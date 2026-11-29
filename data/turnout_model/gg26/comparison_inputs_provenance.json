@@ -2,7 +2,7 @@
   "file": "data/turnout_model/gg26/comparison_inputs.csv",
   "description": "The two inputs the forecast projected, against what happened: final mail ballots (mode_split.csv mail, a projection of counted mail) against ballots received and accepted in the latest sent-returned snapshot (mail_as_of; not a certified final), with mail_error measured against ballots received, and election-day same-day new registrants. county = Maryland is the statewide total.",
   "generated_by": "scripts/turnout_model/05_compare.R",
-  "run_date": "2026-11-29T16:14:04-0500",
+  "run_date": "2026-11-29T16:15:21-0500",
   "sources": [
     "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
     "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: election-night (cards-cast, eligible), sent-returned (received, accepted), same-day (new-election-day)",

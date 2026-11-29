@@ -74,6 +74,14 @@ btc <- rd(gg26("backtest_cells.csv"))
 ms <- rd(gg26("mode_split.csv"))
 evc <- rd(gg26("early_vote_check.csv"))
 sdr <- rd(gg26("same_day_registration.csv"))
+# The comparison with the board's count exists only after 05_compare.R has run.
+has_cmp <- file.exists(gg26("comparison_statewide.csv"))
+if (has_cmp) {
+  cmp_sw <- rd(gg26("comparison_statewide.csv"))
+  cmp_cty <- rd(gg26("comparison_county.csv"))
+  cmp_in <- rd(gg26("comparison_inputs.csv"))
+  p_cmp <- fromJSON(gg26("comparison_statewide_provenance.json"), simplifyVector = FALSE)
+}
 cf <- rd(gg26("composition_factors.csv"))
 polls <- rd(inp("polls_2026.csv"))
 training <- rd(inp("training.csv"))
@@ -188,6 +196,97 @@ registration beyond 2022's level, the same in every scenario; see
 The 2026 rate on eligible is projected. There is no 2026 inactive count yet, so eligible is projected
 active registration times one plus the average of the 2022 and 2024 inactive-to-active ratios. The
 board's own published 2026 percentage will use its actual eligible count and will differ.
+
+```{r cmp-heading, results = "asis", eval = has_cmp}
+cat("## How the forecast did\n\n")
+ck <- cmp_sw[cmp_sw$scenario == "central", ]
+inc <- unlist(p_cmp$canvass_incomplete)
+# Counties whose cards cast are below their votes for governor: the turnout report is behind there.
+behind <- p_cmp$cards_below_governor_votes
+# Invariants of the comparison files.
+stopifnot(nrow(cmp_sw) == 3, sum(cmp_cty$county != STATE) == 24,
+          sum(cmp_cty$actual_ballots[cmp_cty$county != STATE]) == ck$actual_ballots,
+          ck$forecast_ballots == sv("central", "ballots"))
+hl <- function(x) ifelse(x > 0, "high", "low")
+cat(paste0(
+  "The State Board's unofficial count, as of ", fdate(ck$actual_as_of), ", is **", num(ck$actual_ballots),
+  " ballots cast**, ", pct(ck$actual_rate, 2), " of the ", num(ck$actual_eligible),
+  " eligible voters on its election-night report. The central forecast was ", num(ck$forecast_ballots),
+  ", ", num(abs(ck$error_ballots)), " ballots (", sprintf("%.1f%%", abs(ck$error_pct)), ") too ",
+  hl(ck$error_ballots), ". The count is ", if (ck$within_headline_range) "inside" else "outside",
+  " the headline range of ", rng(lo_b, hi_b), " and ", if (ck$within_interval) "inside" else "outside",
+  " the central scenario's within-scenario interval of ", rng(ck$forecast_q05, ck$forecast_q95),
+  ". On a scale from the low scenario's mean (0) to the high scenario's (1), the count sits at ",
+  sprintf("%.2f", ck$position), "; the central forecast sat at ", sprintf("%.2f", ck$position_central),
+  if (ck$position_central > ck$position) ", closer to the 2018-like scenario than the electorate turned out to be."
+  else if (ck$position_central < ck$position) ", closer to the 2022-like scenario than the electorate turned out to be."
+  else ".",
+  if (length(inc)) paste0(" The canvass was not marked complete in ", join(inc), " when the count was taken.") else "",
+  if (length(behind)) paste0(
+    " In ", join(vapply(behind, function(b) paste0(
+      b$county, " the board's turnout report shows ", num(b$cards_cast), " ballots cast and its results show ",
+      num(b$governor_votes), " votes for governor"), character(1))),
+    ". A county cannot have more votes for governor than ballots cast, so the turnout report there is ",
+    "behind the board's own results and the statewide count is a slight undercount.") else "",
+  "\n\nAn error below is the forecast minus the count. Forecast rates divide by the projected active ",
+  "registration; the actual rate divides by the board's eligible count, so the error in points mixes the ",
+  "error in ballots with the difference between the two denominators (", num(sum(cmp_cty$active_forecast[cmp_cty$county != STATE])),
+  " projected, ", num(ck$actual_eligible), " reported). The count is unofficial until the board certifies it.\n\n"))
+```
+
+```{r cmp-table, eval = has_cmp}
+kable(tibble(
+  Scenario = unname(scen[cmp_sw$scenario]),
+  `Forecast ballots` = num(cmp_sw$forecast_ballots),
+  `Error, ballots` = signed(cmp_sw$error_ballots),
+  `Error, %` = pts(cmp_sw$error_pct),
+  `Forecast rate on active` = pct(cmp_sw$forecast_rate_active),
+  `Error, points` = pts(cmp_sw$error_pts),
+  `Count inside the scenario's 90% interval` = ifelse(cmp_sw$within_interval, "yes", "no")),
+  align = c("l", "r", "r", "r", "r", "r", "l"),
+  caption = paste0("Each scenario against the unofficial count of ", num(ck$actual_ballots), " ballots (", pct(ck$actual_rate, 2), ")."))
+```
+
+```{r cmp-county, results = "asis", eval = has_cmp}
+cc_cmp <- cmp_cty |> filter(county != STATE) |> arrange(desc(abs(error_pts)))
+cmp_worst <- head(cc_cmp, 3)
+cat(paste0(
+  "### Counties {#how-the-forecast-did-counties}\n\nThe central forecast missed the counties' turnout rates by ", sprintf("%.2f", ck$county_mae_pts),
+  " points on average (unweighted). Each county's 2022 rate, taken as a naive forecast, missed by ",
+  sprintf("%.2f", ck$county_mae_pts_gg22), " points and its 2018 rate by ", sprintf("%.2f", ck$county_mae_pts_gg18),
+  ". ", ck$counties_within_low_high, " of 24 counties came in between low's 5th and high's 95th percentile. ",
+  "The largest misses were ", join(paste0(cmp_worst$county, " (", pts(cmp_worst$error_pts), ")")), ".\n\n"))
+kable(cc_cmp |> transmute(
+  County = county,
+  `Central forecast` = num(ballots_central),
+  `Unofficial count` = num(actual_ballots),
+  `Error, ballots` = signed(error_ballots),
+  `Forecast rate` = pct(rate_central),
+  `Actual rate` = pct(actual_rate),
+  `Error, points` = pts(error_pts),
+  `2022 rate's error` = pts(error_pts_gg22),
+  `2018 rate's error` = pts(error_pts_gg18),
+  `Between low and high` = ifelse(within_low_high, "yes", "no")),
+  align = c("l", rep("r", 8), "l"),
+  caption = "Counties by the size of the central forecast's miss in points of turnout rate.")
+```
+
+```{r cmp-inputs, results = "asis", eval = has_cmp}
+ci <- cmp_in[cmp_in$county == STATE, ]
+mail_err_acc <- ci$mail_projected - ci$mail_accepted
+cat(paste0(
+  "### The inputs the forecast projected {#how-the-forecast-did-inputs}\n\nThe forecast projected ", num(ci$mail_projected),
+  " counted mail ballots in all, from ", num(ci$mail_received_at_forecast), " received on its last data day and 2022's ",
+  "late-arrival multiplier. As of ", fdate(ci$mail_as_of), ", the board's latest report, it had received ",
+  num(ci$mail_received), " and accepted ", num(ci$mail_accepted), ". Against the ballots received the projection was ",
+  num(abs(ci$mail_error)), " (", sprintf("%.1f%%", abs(ci$mail_error_pct)), ") too ", hl(ci$mail_error),
+  "; against the ballots accepted it was ", num(abs(mail_err_acc)), " too ", hl(mail_err_acc),
+  ". The mail count can still change before certification. The forecast projected ", num(ci$sdr_ed_projected),
+  " same-day new registrants on election day; the board reported ",
+  num(ci$sdr_ed_actual), ".\n\nThe party mix and the mode split are not compared here: the board has not ",
+  "published election-day ballots by party. The rest of this report is the forecast as written before ",
+  "election day.\n\n"))
+```
 
 ## What kind of model this is
 
@@ -773,6 +872,19 @@ md <- c(
          " of eligible registration) and ", num(sv("actual_GG18", "ballots")),
          " in 2018 (", pct(sv("actual_GG18", "rate_active")), ")."),
   "",
+  if (has_cmp) c(
+    "## Against the unofficial count",
+    "",
+    paste0("As of ", fdate(ck$actual_as_of), ", ", num(ck$actual_ballots), " ballots were cast (unofficial), ",
+           pct(ck$actual_rate, 2), " of the board's ", num(ck$actual_eligible), " eligible voters. The central forecast was ",
+           num(abs(ck$error_ballots)), " ballots (", sprintf("%.1f%%", abs(ck$error_pct)), ") too ", hl(ck$error_ballots),
+           "; the count is ", if (ck$within_headline_range) "inside" else "outside", " the range to quote. County rates missed by ",
+           sprintf("%.2f", ck$county_mae_pts), " points on average, against ", sprintf("%.2f", ck$county_mae_pts_gg22),
+           " for each county's 2022 rate and ", sprintf("%.2f", ck$county_mae_pts_gg18), " for its 2018 rate. Mail ballots: ",
+           num(ci$mail_projected), " projected, ", num(ci$mail_received), " received by ", fdate(ci$mail_as_of),
+           " (", num(ci$mail_accepted), " accepted)."),
+    ""
+  ),
   "## Ballots already cast",
   "",
   paste0(num(ev("central", "early")), " early votes (unofficial, voting over) and ", num(lrs$m26),

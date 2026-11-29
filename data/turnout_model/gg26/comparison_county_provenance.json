@@ -2,7 +2,7 @@
   "file": "data/turnout_model/gg26/comparison_county.csv",
   "description": "Each county's central forecast against the unofficial count, with the low and high forecasts, the county's 2022 and 2018 rates as naive forecasts, and within_low_high (the count between low's 5th and high's 95th percentile). county = Maryland is the statewide total.",
   "generated_by": "scripts/turnout_model/05_compare.R",
-  "run_date": "2026-11-29T16:14:04-0500",
+  "run_date": "2026-11-29T16:15:21-0500",
   "sources": [
     "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
     "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: election-night (cards-cast, eligible), sent-returned (received, accepted), same-day (new-election-day)",

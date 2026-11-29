@@ -2,7 +2,7 @@
   "file": "data/turnout_model/gg26/comparison_statewide.csv",
   "description": "The low, central and high forecasts of statewide ballots cast against the unofficial count: errors, whether the count fell inside each scenario's 90% interval and the headline range, its position between the low and high means (0 = low, 1 = high), and the counties' mean absolute error in points for the central forecast and for each county's 2022 and 2018 rate.",
   "generated_by": "scripts/turnout_model/05_compare.R",
-  "run_date": "2026-11-29T16:14:04-0500",
+  "run_date": "2026-11-29T16:15:21-0500",
   "sources": [
     "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
     "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: election-night (cards-cast, eligible), sent-returned (received, accepted), same-day (new-election-day)",
