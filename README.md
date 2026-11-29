@@ -137,6 +137,7 @@ brings only httpx, polars and python-calamine, and the `pdf` and `web` extras ad
 | `make site SITE_BASE=/skipjack` | Render the whole site as static files into `site/` |
 | `make test` | Run the tests |
 | `make turnout-model` | Run the R turnout forecast for the 2026 general and knit its report into `docs/` (see "Turnout model") |
+| `make turnout-compare` | Compare the forecast with the unofficial count and knit the report again; leaves the forecast files alone |
 
 `make all` runs fetch, parse and build-db. Results are not part of the daily workflow: run
 `make results` once, and again when the board corrects a file. The 2026 general (GG26) is
@@ -355,6 +356,12 @@ from the committed CSVs in `data/turnout_model/gg26/`, with the knitted report a
 `/turnout/forecast/report/` and every model input and output CSV offered for download. The
 page changes only when the model is rerun and its outputs committed; the daily snapshots do not
 move it.
+
+Do not run `make turnout-model` after election day: it would rebuild the forecast from
+post-election snapshots. `make turnout-compare` (after `make build-db`) runs
+`scripts/turnout_model/05_compare.R`, which sets the committed forecast against the board's
+unofficial count and writes `comparison_statewide.csv`, `comparison_county.csv` and
+`comparison_inputs.csv` to `data/turnout_model/gg26/`, then knits the report.
 
 ## Publishing
 

@@ -46,8 +46,11 @@ Writes, each with provenance (actual as-of dates, the forecast's run date, `unof
 - `comparison_county.csv`, one row per county: the forecast's active, the board's eligible,
   low/central/high ballots and central rate, actual ballots and rate, error in ballots, percent
   and points, `within_low_high` (actual between low's q05 and high's q95), the county's GG22 and
-  GG18 actual rates. A `Maryland` row holds the mean absolute error in points for central and
-  for the two naive baselines (the county's 2022 rate, its 2018 rate), unweighted.
+  GG18 actual rates, and the error in points of each used as a naive forecast. The `Maryland`
+  row is the statewide total, as `county = Maryland` is in every other model file. The county
+  error summary (the unweighted mean absolute error in points for central and for the two naive
+  baselines, and the count of counties inside low-high) is on `comparison_statewide.csv`,
+  repeated on each row.
 - `comparison_inputs.csv`, one row per county plus `Maryland`: projected mail (`mode_split.csv`
   `mail`), mail received and accepted, error; projected election-day same-day registrants and
   the actual count, error.

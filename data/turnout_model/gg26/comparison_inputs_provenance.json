@@ -1,0 +1,31 @@
+{
+  "file": "data/turnout_model/gg26/comparison_inputs.csv",
+  "description": "The two inputs the forecast projected, against what happened: final mail ballots (mode_split.csv mail) against ballots received and accepted, and election-day same-day new registrants. county = Maryland is the statewide total.",
+  "generated_by": "scripts/turnout_model/05_compare.R",
+  "run_date": "2026-11-29T16:07:22-0500",
+  "sources": [
+    "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
+    "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: election-night (cards-cast, eligible), sent-returned (received, accepted), same-day (new-election-day)",
+    "skipjack.db results_unofficial_status, latest GG26 snapshot (canvass_incomplete)"
+  ],
+  "source_ids": ["sbe-turnout-gg26-same-day-county-20261103-7e6b0139df26", "sbe-turnout-gg26-sent-returned-county-20261122-c239a07f420d"],
+  "checks_passed": [
+    "forecast_run_on_or_before_election_day",
+    "every_precinct_reported",
+    "actual_ballots_between_zero_and_eligible",
+    "county_actuals_sum_to_statewide",
+    "mail_received_not_below_the_forecast_day_count",
+    "election_day_same_day_registrants_present"
+  ],
+  "notes": "The actual counts are the board's unofficial figures and change until certification; rerun 05_compare.R after make build-db.",
+  "unofficial": true,
+  "forecast_run_date": "2026-11-01T15:07:12+0000",
+  "actual_as_of": {
+    "election_night": "2026-11-29",
+    "sent_returned": "2026-11-22",
+    "same_day": "2026-11-03"
+  },
+  "canvass_incomplete": [],
+  "error_definition": "forecast minus actual; error_pts in percentage points of the turnout rate, error_pct in percent of the actual count",
+  "denominators": "forecast rates divide by the forecast's projected active registration; actual rates divide by the board's eligible count on its election-night report"
+}

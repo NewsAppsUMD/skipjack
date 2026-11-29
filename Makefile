@@ -1,4 +1,4 @@
-.PHONY: fetch parse turnout results results-unofficial voterfile race build-db site serve test clean turnout-model
+.PHONY: fetch parse turnout results results-unofficial voterfile race build-db site serve test clean turnout-model turnout-compare
 
 fetch:
 	uv run skipjack fetch
@@ -41,6 +41,7 @@ build-db:
 
 # GG26 turnout forecast in R, then its report (docs/turnout-model-2026.html and .md); run make build-db first.
 # Needs R with the renv project in scripts/turnout_model and pandoc (RStudio's, or PANDOC_DIR=/dir/with/pandoc).
+# Do not run after election day: 01 and 04 read the daily snapshots and would overwrite the forecast. Use make turnout-compare.
 # Usage: make turnout-model
 PANDOC_DIR ?= /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64
 turnout-model:
@@ -52,6 +53,16 @@ turnout-model:
 	Rscript scripts/turnout_model/02_fit.R
 	Rscript scripts/turnout_model/03_compose.R
 	Rscript scripts/turnout_model/04_forecast.R
+	RSTUDIO_PANDOC="$(PANDOC_DIR)" Rscript -e 'source("scripts/turnout_model/R/bootstrap.R"); rmarkdown::render("scripts/turnout_model/report.Rmd", output_dir = "docs", output_file = "turnout-model-2026.html", envir = new.env())'
+
+# The GG26 forecast against the board's unofficial (later certified) count, then the report again;
+# run make build-db first. Leaves the forecast files alone. Usage: make turnout-compare
+turnout-compare:
+	@if [ ! -x "$(PANDOC_DIR)/pandoc" ] && ! command -v pandoc >/dev/null 2>&1; then \
+		echo "turnout-compare: pandoc not found in PANDOC_DIR ($(PANDOC_DIR)) or on PATH; run make turnout-compare PANDOC_DIR=/dir/with/pandoc" >&2; \
+		exit 1; \
+	fi
+	Rscript scripts/turnout_model/05_compare.R
 	RSTUDIO_PANDOC="$(PANDOC_DIR)" Rscript -e 'source("scripts/turnout_model/R/bootstrap.R"); rmarkdown::render("scripts/turnout_model/report.Rmd", output_dir = "docs", output_file = "turnout-model-2026.html", envir = new.env())'
 
 # Usage: make site SITE_BASE=/skipjack   (leave SITE_BASE empty for a site served from the root)

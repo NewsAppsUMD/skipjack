@@ -1,0 +1,31 @@
+{
+  "file": "data/turnout_model/gg26/comparison_statewide.csv",
+  "description": "The low, central and high forecasts of statewide ballots cast against the unofficial count: errors, whether the count fell inside each scenario's 90% interval and the headline range, its position between the low and high means (0 = low, 1 = high), and the counties' mean absolute error in points for the central forecast and for each county's 2022 and 2018 rate.",
+  "generated_by": "scripts/turnout_model/05_compare.R",
+  "run_date": "2026-11-29T16:07:22-0500",
+  "sources": [
+    "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
+    "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: election-night (cards-cast, eligible), sent-returned (received, accepted), same-day (new-election-day)",
+    "skipjack.db results_unofficial_status, latest GG26 snapshot (canvass_incomplete)"
+  ],
+  "source_ids": "sbe-turnout-gg26-election-night-county-20261129-da4e0607f242",
+  "checks_passed": [
+    "forecast_run_on_or_before_election_day",
+    "every_precinct_reported",
+    "actual_ballots_between_zero_and_eligible",
+    "county_actuals_sum_to_statewide",
+    "mail_received_not_below_the_forecast_day_count",
+    "election_day_same_day_registrants_present"
+  ],
+  "notes": "The actual counts are the board's unofficial figures and change until certification; rerun 05_compare.R after make build-db.",
+  "unofficial": true,
+  "forecast_run_date": "2026-11-01T15:07:12+0000",
+  "actual_as_of": {
+    "election_night": "2026-11-29",
+    "sent_returned": "2026-11-22",
+    "same_day": "2026-11-03"
+  },
+  "canvass_incomplete": [],
+  "error_definition": "forecast minus actual; error_pts in percentage points of the turnout rate, error_pct in percent of the actual count",
+  "denominators": "forecast rates divide by the forecast's projected active registration; actual rates divide by the board's eligible count on its election-night report"
+}
