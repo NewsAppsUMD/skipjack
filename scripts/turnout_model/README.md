@@ -19,7 +19,8 @@ the mail figures in `indices.csv` and checks that the two agree. 02 and 03 depen
 certified results and the voter file, so they need no rerun.
 
 After election day, do not rerun 01 or 04: they would rebuild the forecast from post-election
-snapshots. To compare the forecast with the count, run
+snapshots. `make turnout-model` refuses to run once `comparison_statewide.csv` exists, unless
+`FORCE=1` is passed; the scripts run by hand have no such guard. To compare the forecast with the count, run
 
     Rscript scripts/turnout_model/05_compare.R
 
@@ -195,9 +196,10 @@ After adding a dependency to `DESCRIPTION`, run `renv::snapshot()` here and comm
     received when the forecast ran; and election-day same-day new registrants
     (`same_day_registration.csv` `new26_ed_projected`) against the actual count. The mail
     projection is received ballots times 2022's ratio of certified vote-by-mail to received,
-    so it projects counted mail; `mail_error` is measured against `mail_received`, and against
-    `mail_accepted` the miss is larger (the provenance's `mail_error_definition` gives both
-    statewide figures). The sent-returned count is the latest snapshot, dated in `mail_as_of`,
+    so it projects counted mail; `mail_error` is `mail_projected` minus `mail_received`, and
+    `mail_projected` minus `mail_accepted` is higher than that by `mail_received` minus
+    `mail_accepted` (the provenance's `mail_error_definition` gives both statewide figures).
+    The sent-returned count is the latest snapshot, dated in `mail_as_of`,
     not a certified final.
 
   Every error is forecast minus actual, so a positive error is a forecast that ran high. The
@@ -209,8 +211,8 @@ After adding a dependency to `DESCRIPTION`, run `renv::snapshot()` here and comm
   The board's turnout report can lag its own results: the provenance field
   `cards_below_governor_votes` lists each county whose `cards-cast` is below its total votes
   for governor in the latest unofficial results snapshot, with both numbers. A county cannot
-  have more votes for governor than ballots cast, so the turnout figure there is stale and the
-  statewide count a slight undercount. The list is empty when no county is behind.
+  have more votes for governor than ballots cast, which suggests the turnout report there is
+  behind the results; if so, the statewide count is a slight undercount. The list is empty when no county is behind.
   Deterministic.
 
 `R/model.R` (sourced by `R/bootstrap.R`) holds the structure-model helpers shared with the

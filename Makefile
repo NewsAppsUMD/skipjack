@@ -42,9 +42,14 @@ build-db:
 # GG26 turnout forecast in R, then its report (docs/turnout-model-2026.html and .md); run make build-db first.
 # Needs R with the renv project in scripts/turnout_model and pandoc (RStudio's, or PANDOC_DIR=/dir/with/pandoc).
 # Do not run after election day: 01 and 04 read the daily snapshots and would overwrite the forecast. Use make turnout-compare.
+# The target refuses to run once comparison_statewide.csv exists, unless FORCE=1 is passed.
 # Usage: make turnout-model
 PANDOC_DIR ?= /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64
 turnout-model:
+	@if [ -e data/turnout_model/gg26/comparison_statewide.csv ] && [ "$(FORCE)" != "1" ]; then \
+		echo "turnout-model: data/turnout_model/gg26/comparison_statewide.csv exists, so rerunning would rebuild the forecast from post-election snapshots; run make turnout-compare instead, or pass FORCE=1 to rebuild anyway" >&2; \
+		exit 1; \
+	fi
 	@if [ ! -x "$(PANDOC_DIR)/pandoc" ] && ! command -v pandoc >/dev/null 2>&1; then \
 		echo "turnout-model: pandoc not found in PANDOC_DIR ($(PANDOC_DIR)) or on PATH; run make turnout-model PANDOC_DIR=/dir/with/pandoc" >&2; \
 		exit 1; \
@@ -55,7 +60,7 @@ turnout-model:
 	Rscript scripts/turnout_model/04_forecast.R
 	RSTUDIO_PANDOC="$(PANDOC_DIR)" Rscript -e 'source("scripts/turnout_model/R/bootstrap.R"); rmarkdown::render("scripts/turnout_model/report.Rmd", output_dir = "docs", output_file = "turnout-model-2026.html", envir = new.env())'
 
-# The GG26 forecast against the board's unofficial (later certified) count, then the report again;
+# The GG26 forecast against the board's unofficial count, then the report again;
 # run make build-db first. Leaves the forecast files alone. Usage: make turnout-compare
 turnout-compare:
 	@if [ ! -x "$(PANDOC_DIR)/pandoc" ] && ! command -v pandoc >/dev/null 2>&1; then \

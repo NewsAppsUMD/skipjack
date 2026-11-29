@@ -358,7 +358,9 @@ page changes only when the model is rerun and its outputs committed; the daily s
 move it.
 
 Do not run `make turnout-model` after election day: it would rebuild the forecast from
-post-election snapshots. `make turnout-compare` (after `make build-db`) runs
+post-election snapshots. The target refuses to run once
+`data/turnout_model/gg26/comparison_statewide.csv` exists, unless `FORCE=1` is passed.
+`make turnout-compare` (after `make build-db`) runs
 `scripts/turnout_model/05_compare.R`, which sets the committed forecast against the board's
 unofficial count and writes `comparison_statewide.csv`, `comparison_county.csv` and
 `comparison_inputs.csv` to `data/turnout_model/gg26/`, then knits the report.

@@ -226,8 +226,8 @@ cat(paste0(
     " In ", join(vapply(behind, function(b) paste0(
       b$county, " the board's turnout report shows ", num(b$cards_cast), " ballots cast and its results show ",
       num(b$governor_votes), " votes for governor"), character(1))),
-    ". A county cannot have more votes for governor than ballots cast, so the turnout report there is ",
-    "behind the board's own results and the statewide count is a slight undercount.") else "",
+    ". A county cannot have more votes for governor than ballots cast, which suggests the turnout report there is ",
+    "behind the board's own results; if so, the statewide count is a slight undercount.") else "",
   "\n\nAn error below is the forecast minus the count. Forecast rates divide by the projected active ",
   "registration; the actual rate divides by the board's eligible count, so the error in points mixes the ",
   "error in ballots with the difference between the two denominators (", num(sum(cmp_cty$active_forecast[cmp_cty$county != STATE])),
@@ -277,14 +277,14 @@ mail_err_acc <- ci$mail_projected - ci$mail_accepted
 cat(paste0(
   "### The inputs the forecast projected {#how-the-forecast-did-inputs}\n\nThe forecast projected ", num(ci$mail_projected),
   " counted mail ballots in all, from ", num(ci$mail_received_at_forecast), " received on its last data day and 2022's ",
-  "late-arrival multiplier. As of ", fdate(ci$mail_as_of), ", the board's latest report, it had received ",
+  "late-arrival multiplier. As of ", fdate(ci$mail_as_of), ", the latest report in the database, the board had received ",
   num(ci$mail_received), " and accepted ", num(ci$mail_accepted), ". Against the ballots received the projection was ",
   num(abs(ci$mail_error)), " (", sprintf("%.1f%%", abs(ci$mail_error_pct)), ") too ", hl(ci$mail_error),
   "; against the ballots accepted it was ", num(abs(mail_err_acc)), " too ", hl(mail_err_acc),
   ". The mail count can still change before certification. The forecast projected ", num(ci$sdr_ed_projected),
   " same-day new registrants on election day; the board reported ",
-  num(ci$sdr_ed_actual), ".\n\nThe party mix and the mode split are not compared here: the board has not ",
-  "published election-day ballots by party. The rest of this report is the forecast as written before ",
+  num(ci$sdr_ed_actual), ".\n\nThe party mix is not compared here: the board has not published election-day ballots ",
+  "by party. The mode split is not compared beyond the mail projection above. The rest of this report is the forecast as written before ",
   "election day.\n\n"))
 ```
 

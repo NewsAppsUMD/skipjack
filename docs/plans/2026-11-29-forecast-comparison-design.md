@@ -25,8 +25,8 @@ and to the site's `/turnout/forecast/` page.
 In: statewide and county ballots and rates; the two inputs the forecast itself projected (final
 mail ballots, election-day same-day registration).
 
-Out: the mode split and the party mix. The board has not published election-day ballots by
-party; the party mix can be added from the official turnout report.
+Out: the party mix, and the mode split beyond the mail projection. The board has not published
+election-day ballots by party; the party mix can be added from the official turnout report.
 
 ## `scripts/turnout_model/05_compare.R`
 

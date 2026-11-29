@@ -17,6 +17,9 @@ ELECTION_DAY <- as.Date("2026-11-03")
 GENERATED_BY <- "scripts/turnout_model/05_compare.R"
 SCENARIOS <- c("low", "central", "high")
 
+# A whole number with thousands separators; never scientific (format() prints 1e+05 for 100000).
+big <- function(x) formatC(x, format = "d", big.mark = ",")
+
 read_out <- function(name) {
   readr::read_csv(file.path(OUT_DIR, name), show_col_types = FALSE, progress = FALSE)
 }
@@ -66,6 +69,10 @@ main <- function() {
     SELECT county, ev, en, mib1, prov, mib2 FROM results_unofficial_status
     WHERE election = 'GG26' AND snapshot = (SELECT MAX(snapshot) FROM results_unofficial_status
                                             WHERE election = 'GG26')")
+  check_counties(status$county, "GG26 results_unofficial_status")
+  stopifnot(nrow(status) == 24)
+  checks <- c(checks, check(nrow(status) == 24 && !anyDuplicated(status$county),
+                            "canvass_status_has_one_row_for_each_county"))
   incomplete <- sort(status$county[rowSums(status[, c("ev", "en", "mib1", "prov", "mib2")] != "complete") > 0])
 
   act <- wide(en) |>
@@ -198,13 +205,14 @@ main <- function() {
                     "election_day_same_day_registrants_present"))
 
   # mail_error is measured against ballots received. The projection is of counted mail (received
-  # ballots times 2022's ratio of certified vote-by-mail to received), so against accepted
-  # ballots the miss is larger; both statewide figures go in the provenance.
+  # ballots times 2022's ratio of certified vote-by-mail to received); projected minus accepted
+  # is higher than mail_error by received minus accepted, in every row and whatever the sign.
+  # Both statewide figures go in the provenance.
   st_in <- inputs[inputs$county == STATE, ]
   mail_error_definition <- sprintf(
-    "mail_error is mail_projected minus mail_received, the ballots the board had received in its latest sent-returned snapshot (mail_as_of), which is not a certified final. mail_projected (mode_split.csv mail) is received ballots times 2022's ratio of certified vote-by-mail to received, so it projects counted mail; against mail_accepted the miss is larger. Statewide: %s against received, %s against accepted.",
-    format(st_in$mail_error, big.mark = ","),
-    format(st_in$mail_projected - st_in$mail_accepted, big.mark = ","))
+    "mail_error is mail_projected minus mail_received, the ballots the board had received in its latest sent-returned snapshot (mail_as_of), which is not a certified final. mail_projected (mode_split.csv mail) is received ballots times 2022's ratio of certified vote-by-mail to received, so it projects counted mail; mail_projected minus mail_accepted is higher than mail_error by mail_received minus mail_accepted. Statewide, projected minus received is %s and projected minus accepted is %s.",
+    big(st_in$mail_error),
+    big(st_in$mail_projected - st_in$mail_accepted))
 
   # --- where the turnout report lags the results ---------------------------------------------
   # A county cannot have more votes for governor than ballots cast, so a county where the latest
@@ -259,18 +267,18 @@ main <- function() {
       "The two inputs the forecast projected, against what happened: final mail ballots (mode_split.csv mail, a projection of counted mail) against ballots received and accepted in the latest sent-returned snapshot (mail_as_of; not a certified final), with mail_error measured against ballots received, and election-day same-day new registrants. county = Maryland is the statewide total.",
       ids_of(mail, sd))
 
-  message(sprintf("actual %s of %s eligible (%.2f%%), as of %s", format(a_b, big.mark = ","),
-                  format(a_e, big.mark = ","), 100 * a_r, as_of))
+  message(sprintf("actual %s of %s eligible (%.2f%%), as of %s", big(a_b),
+                  big(a_e), 100 * a_r, as_of))
   message(sprintf("central %s: error %+d ballots (%+.2f%%), %+.2f points; position %.2f (central %.2f)",
-                  format(cen$forecast_ballots, big.mark = ","), as.integer(cen$error_ballots),
+                  big(cen$forecast_ballots), as.integer(cen$error_ballots),
                   cen$error_pct, cen$error_pts, cen$position, cen$position_central))
   message(sprintf("county MAE %.2f points (2022 rates %.2f, 2018 rates %.2f); %d of 24 inside low-high",
                   cen$county_mae_pts, cen$county_mae_pts_gg22, cen$county_mae_pts_gg18,
                   cen$counties_within_low_high))
   if (length(incomplete)) message("canvass not complete in: ", paste(incomplete, collapse = ", "))
   if (nrow(lag)) message("cards cast below the votes for governor (turnout report behind the results) in: ",
-                         paste0(lag$county, " (", format(lag$actual_ballots, big.mark = ",", trim = TRUE),
-                                " cards, ", format(lag$governor_votes, big.mark = ",", trim = TRUE),
+                         paste0(lag$county, " (", big(lag$actual_ballots),
+                                " cards, ", big(lag$governor_votes),
                                 " votes)", collapse = ", "))
 }
 

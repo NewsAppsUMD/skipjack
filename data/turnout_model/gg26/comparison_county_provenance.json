@@ -2,7 +2,7 @@
   "file": "data/turnout_model/gg26/comparison_county.csv",
   "description": "Each county's central forecast against the unofficial count, with the low and high forecasts, the county's 2022 and 2018 rates as naive forecasts, and within_low_high (the count between low's 5th and high's 95th percentile). county = Maryland is the statewide total.",
   "generated_by": "scripts/turnout_model/05_compare.R",
-  "run_date": "2026-11-29T16:15:21-0500",
+  "run_date": "2026-11-29T16:25:15-0500",
   "sources": [
     "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
     "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: election-night (cards-cast, eligible), sent-returned (received, accepted), same-day (new-election-day)",
@@ -12,6 +12,7 @@
   "source_ids": "sbe-turnout-gg26-election-night-county-20261129-da4e0607f242",
   "checks_passed": [
     "forecast_run_on_or_before_election_day",
+    "canvass_status_has_one_row_for_each_county",
     "every_precinct_reported",
     "actual_ballots_between_zero_and_eligible",
     "county_actuals_sum_to_statewide",
@@ -34,7 +35,7 @@
       "governor_votes": 34230
     }
   ],
-  "mail_error_definition": "mail_error is mail_projected minus mail_received, the ballots the board had received in its latest sent-returned snapshot (mail_as_of), which is not a certified final. mail_projected (mode_split.csv mail) is received ballots times 2022's ratio of certified vote-by-mail to received, so it projects counted mail; against mail_accepted the miss is larger. Statewide: 50,766 against received, 53,186 against accepted.",
+  "mail_error_definition": "mail_error is mail_projected minus mail_received, the ballots the board had received in its latest sent-returned snapshot (mail_as_of), which is not a certified final. mail_projected (mode_split.csv mail) is received ballots times 2022's ratio of certified vote-by-mail to received, so it projects counted mail; mail_projected minus mail_accepted is higher than mail_error by mail_received minus mail_accepted. Statewide, projected minus received is 50,766 and projected minus accepted is 53,186.",
   "error_definition": "forecast minus actual; error_pts in percentage points of the turnout rate, error_pct in percent of the actual count",
   "denominators": "forecast rates divide by the forecast's projected active registration; actual rates divide by the board's eligible count on its election-night report"
 }

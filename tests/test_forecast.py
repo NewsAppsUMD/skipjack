@@ -77,20 +77,25 @@ def test_the_forecast_is_not_read_as_an_election_slug(monkeypatch):
     assert TestClient(create_app()).get("/turnout/forecast/").status_code == 404
 
 
-def _write_comparison(d):
-    """A two-county comparison in the shape 05_compare.R writes."""
+def _write_comparison(
+    d,
+    central="central,1050,1030,1070,0.525,1000,2000,0.5,50,5,2.5,FALSE,",
+    within_headline_range="TRUE",
+):
+    """A two-county comparison in the shape 05_compare.R writes. `central` is the start of the
+    central scenario's statewide row, up to within_interval."""
     head = (
         "scenario,forecast_ballots,forecast_q05,forecast_q95,forecast_rate_active,actual_ballots,"
         "actual_eligible,actual_rate,error_ballots,error_pct,error_pts,within_interval,"
         "within_headline_range,position,position_central,county_mae_pts,county_mae_pts_gg22,"
         "county_mae_pts_gg18,counties_within_low_high,actual_as_of\n"
     )
-    tail = "TRUE,0.4,0.6,1.5,2.5,4.5,2,2026-11-29\n"
+    tail = f"{within_headline_range},0.4,0.6,1.5,2.5,4.5,2,2026-11-29\n"
     (d / "comparison_statewide.csv").write_text(
         head
         + "low,900,880,920,0.45,1000,2000,0.5,-100,-10,-5,FALSE,"
         + tail
-        + "central,1050,1030,1070,0.525,1000,2000,0.5,50,5,2.5,FALSE,"
+        + central
         + tail
         + "high,1150,1130,1170,0.575,1000,2000,0.5,150,15,7.5,FALSE,"
         + tail
@@ -179,9 +184,37 @@ def test_the_forecast_page_shows_the_comparison_when_it_has_been_run():
     text = TestClient(create_app()).get("/turnout/forecast/").text
     assert "How the forecast did" in text
     assert f"{c['actual']['ballots']:,.0f}" in text
-    assert "unofficial" in text
+    assert "unofficial count, as of" in text
     assert "/downloads/turnout_model/gg26/comparison_county.csv" in text
     assert text.index("How the forecast did") < text.index("The short version")
+
+
+@needs_model
+def test_the_forecast_page_says_when_the_forecast_ran_low_and_outside_its_range(
+    tmp_path, monkeypatch
+):
+    """The branches the committed comparison does not reach: a central forecast below the count,
+    a count outside the headline range, and a canvass that is not complete."""
+    _write_comparison(
+        tmp_path,
+        central="central,950,930,970,0.475,1000,2000,0.5,-50,-5,-2.5,FALSE,",
+        within_headline_range="FALSE",
+    )
+    c = forecast.build_comparison(tmp_path)
+    assert c["central"]["error_ballots"] == -50
+    assert c["within_range"] is False
+    assert c["incomplete"] == ["Kent"]
+    monkeypatch.setattr(forecast, "build_comparison", lambda model_dir=None: c)
+    r = TestClient(create_app()).get("/turnout/forecast/")
+    assert r.status_code == 200
+    text = " ".join(r.text.split())
+    assert "50 ballots (5.0%) too low" in text
+    assert "The count is outside the range the forecast gave to quote" in text
+    assert "The canvass was not marked complete in Kent when this count was taken." in text
+    # The signed filter writes a real minus sign.
+    assert '<td class="num">\u221250</td>' in text
+    assert '<td class="num">\u22125.0%</td>' in text
+    assert '<td class="num">\u22122.5</td>' in text
 
 
 @needs_model

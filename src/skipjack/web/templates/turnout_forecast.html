@@ -110,7 +110,7 @@
 <ul>
     <li><strong>Mail ballots.</strong> The model expected {{ ballots(k.mail.projected) }} in all, at 2022's rate of
         late arrival. {{ ballots(k.mail.received) }} had been received by {{ k.mail.as_of|day_label }}
-        ({{ ballots(k.mail.accepted) }} accepted), so against that count the projection was
+        ({{ ballots(k.mail.accepted) }} accepted), so against the ballots received the projection was
         {{ ballots(k.mail.error|abs) }} ({{ "%.1f"|format(k.mail.error_pct|abs) }}%) too
         {{ "high" if k.mail.error > 0 else "low" }}.</li>
     <li><strong>Same-day registration on election day.</strong> The model expected
