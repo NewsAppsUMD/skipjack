@@ -197,6 +197,33 @@ main <- function() {
               check(sum(inputs$sdr_ed_actual[inputs$county != STATE]) > 0,
                     "election_day_same_day_registrants_present"))
 
+  # mail_error is measured against ballots received. The projection is of counted mail (received
+  # ballots times 2022's ratio of certified vote-by-mail to received), so against accepted
+  # ballots the miss is larger; both statewide figures go in the provenance.
+  st_in <- inputs[inputs$county == STATE, ]
+  mail_error_definition <- sprintf(
+    "mail_error is mail_projected minus mail_received, the ballots the board had received in its latest sent-returned snapshot (mail_as_of), which is not a certified final. mail_projected (mode_split.csv mail) is received ballots times 2022's ratio of certified vote-by-mail to received, so it projects counted mail; against mail_accepted the miss is larger. Statewide: %s against received, %s against accepted.",
+    format(st_in$mail_error, big.mark = ","),
+    format(st_in$mail_projected - st_in$mail_accepted, big.mark = ","))
+
+  # --- where the turnout report lags the results ---------------------------------------------
+  # A county cannot have more votes for governor than ballots cast, so a county where the latest
+  # unofficial results show more has a stale cards-cast figure on the election-night report.
+  gov <- db_query(con, "
+    SELECT county, SUM(total_votes) AS governor_votes FROM results_unofficial
+    WHERE election = 'GG26' AND office LIKE 'Governor%'
+      AND snapshot = (SELECT MAX(snapshot) FROM results_unofficial WHERE election = 'GG26')
+    GROUP BY county")
+  check_counties(gov$county, "GG26 results_unofficial governor")
+  stopifnot(nrow(gov) == 24)
+  lag <- act |>
+    inner_join(gov, by = "county") |>
+    filter(governor_votes > actual_ballots) |>
+    arrange(county)
+  cards_below <- lapply(seq_len(nrow(lag)), function(i) list(
+    county = lag$county[i], cards_cast = lag$actual_ballots[i],
+    governor_votes = lag$governor_votes[i]))
+
   # --- write -----------------------------------------------------------------------------
   extra <- list(
     unofficial = TRUE,
@@ -204,13 +231,16 @@ main <- function() {
     actual_as_of = list(election_night = as_of, sent_returned = unique(mail$as_of),
                         same_day = unique(sd$as_of)),
     canvass_incomplete = as.list(incomplete),
+    cards_below_governor_votes = cards_below,
+    mail_error_definition = mail_error_definition,
     error_definition = "forecast minus actual; error_pts in percentage points of the turnout rate, error_pct in percent of the actual count",
     denominators = "forecast rates divide by the forecast's projected active registration; actual rates divide by the board's eligible count on its election-night report"
   )
   srcs <- list(
     "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
     "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: election-night (cards-cast, eligible), sent-returned (received, accepted), same-day (new-election-day)",
-    "skipjack.db results_unofficial_status, latest GG26 snapshot (canvass_incomplete)"
+    "skipjack.db results_unofficial_status, latest GG26 snapshot (canvass_incomplete)",
+    "skipjack.db results_unofficial, latest GG26 snapshot, votes for governor by county (cards_below_governor_votes)"
   )
   out <- function(df, name, description, ids) {
     path <- file.path(OUT_DIR, name)
@@ -226,7 +256,7 @@ main <- function() {
       "Each county's central forecast against the unofficial count, with the low and high forecasts, the county's 2022 and 2018 rates as naive forecasts, and within_low_high (the count between low's 5th and high's 95th percentile). county = Maryland is the statewide total.",
       ids_of(en))
   out(inputs, "comparison_inputs.csv",
-      "The two inputs the forecast projected, against what happened: final mail ballots (mode_split.csv mail) against ballots received and accepted, and election-day same-day new registrants. county = Maryland is the statewide total.",
+      "The two inputs the forecast projected, against what happened: final mail ballots (mode_split.csv mail, a projection of counted mail) against ballots received and accepted in the latest sent-returned snapshot (mail_as_of; not a certified final), with mail_error measured against ballots received, and election-day same-day new registrants. county = Maryland is the statewide total.",
       ids_of(mail, sd))
 
   message(sprintf("actual %s of %s eligible (%.2f%%), as of %s", format(a_b, big.mark = ","),
@@ -238,6 +268,10 @@ main <- function() {
                   cen$county_mae_pts, cen$county_mae_pts_gg22, cen$county_mae_pts_gg18,
                   cen$counties_within_low_high))
   if (length(incomplete)) message("canvass not complete in: ", paste(incomplete, collapse = ", "))
+  if (nrow(lag)) message("cards cast below the votes for governor (turnout report behind the results) in: ",
+                         paste0(lag$county, " (", format(lag$actual_ballots, big.mark = ",", trim = TRUE),
+                                " cards, ", format(lag$governor_votes, big.mark = ",", trim = TRUE),
+                                " votes)", collapse = ", "))
 }
 
 main()

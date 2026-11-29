@@ -193,7 +193,12 @@ After adding a dependency to `DESCRIPTION`, run `renv::snapshot()` here and comm
   - `comparison_inputs.csv`: the two inputs the forecast projected. Final mail ballots
     (`mode_split.csv` `mail`) against the ballots received and accepted, with the count
     received when the forecast ran; and election-day same-day new registrants
-    (`same_day_registration.csv` `new26_ed_projected`) against the actual count.
+    (`same_day_registration.csv` `new26_ed_projected`) against the actual count. The mail
+    projection is received ballots times 2022's ratio of certified vote-by-mail to received,
+    so it projects counted mail; `mail_error` is measured against `mail_received`, and against
+    `mail_accepted` the miss is larger (the provenance's `mail_error_definition` gives both
+    statewide figures). The sent-returned count is the latest snapshot, dated in `mail_as_of`,
+    not a certified final.
 
   Every error is forecast minus actual, so a positive error is a forecast that ran high. The
   two rates have different denominators: forecast rates divide by the forecast's projected
@@ -201,6 +206,11 @@ After adding a dependency to `DESCRIPTION`, run `renv::snapshot()` here and comm
   report. `county = Maryland` in the county and inputs files is the statewide total. The
   counts are unofficial until the board certifies the election; rerun 05 after a later
   snapshot reaches `skipjack.db`. Each file carries the as-of date of the count it used.
+  The board's turnout report can lag its own results: the provenance field
+  `cards_below_governor_votes` lists each county whose `cards-cast` is below its total votes
+  for governor in the latest unofficial results snapshot, with both numbers. A county cannot
+  have more votes for governor than ballots cast, so the turnout figure there is stale and the
+  statewide count a slight undercount. The list is empty when no county is behind.
   Deterministic.
 
 `R/model.R` (sourced by `R/bootstrap.R`) holds the structure-model helpers shared with the
