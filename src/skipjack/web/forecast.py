@@ -3,7 +3,8 @@
 The model itself is R (scripts/turnout_model, run with ``make turnout-model``) and writes
 CSVs with provenance under data/turnout_model/gg26. This module only reads those files:
 nothing here recomputes a forecast, so the page shows exactly what the last model run
-wrote, dated by its provenance.
+wrote, dated by its provenance. The comparison with the unofficial result
+(``make turnout-compare``, the comparison_*.csv files) is read the same way.
 """
 
 from __future__ import annotations
@@ -70,6 +71,82 @@ def available(model_dir: Path = MODEL_DIR) -> bool:
 
 def report_available() -> bool:
     return REPORT_PATH.is_file()
+
+
+def build_comparison(model_dir: Path = MODEL_DIR) -> dict | None:
+    """The forecast against the board's count, from 05_compare.R's files; None until it has run.
+    Errors are forecast minus actual."""
+    if not (model_dir / "comparison_statewide.csv").is_file():
+        return None
+    sw = {r["scenario"]: r for r in _rows("comparison_statewide.csv", model_dir)}
+    provenance = json.loads(
+        (model_dir / "comparison_statewide_provenance.json").read_text(encoding="utf-8")
+    )
+    c = sw["central"]
+    scenarios = [
+        {
+            "key": s,
+            "label": SCENARIO_LABELS[s],
+            "ballots": _num(sw[s]["forecast_ballots"]),
+            "rate": _pct(sw[s]["forecast_rate_active"]),
+            "error_ballots": _num(sw[s]["error_ballots"]),
+            "error_pct": _num(sw[s]["error_pct"]),
+            "error_pts": _num(sw[s]["error_pts"]),
+            "within_interval": sw[s]["within_interval"] == "TRUE",
+        }
+        for s in SCENARIOS
+    ]
+    counties = [
+        {
+            "county": r["county"],
+            "ballots_central": _num(r["ballots_central"]),
+            "actual_ballots": _num(r["actual_ballots"]),
+            "rate_central": _pct(r["rate_central"]),
+            "actual_rate": _pct(r["actual_rate"]),
+            "error_ballots": _num(r["error_ballots"]),
+            "error_pct": _num(r["error_pct"]),
+            "error_pts": _num(r["error_pts"]),
+            "within": r["within_low_high"] == "TRUE",
+        }
+        for r in _rows("comparison_county.csv", model_dir)
+        if r["county"] != STATEWIDE
+    ]
+    inputs = next(r for r in _rows("comparison_inputs.csv", model_dir) if r["county"] == STATEWIDE)
+    return {
+        "as_of": c["actual_as_of"],
+        "incomplete": list(provenance.get("canvass_incomplete") or []),
+        "actual": {
+            "ballots": _num(c["actual_ballots"]),
+            "eligible": _num(c["actual_eligible"]),
+            "rate": _pct(c["actual_rate"]),
+        },
+        "scenarios": scenarios,
+        "central": scenarios[1],
+        "within_range": c["within_headline_range"] == "TRUE",
+        "position": _pct(c["position"]),
+        "position_central": _pct(c["position_central"]),
+        "county_mae": {
+            "model": _num(c["county_mae_pts"]),
+            "gg22": _num(c["county_mae_pts_gg22"]),
+            "gg18": _num(c["county_mae_pts_gg18"]),
+        },
+        "counties_within": int(_num(c["counties_within_low_high"])),
+        "counties": counties,
+        "mail": {
+            "projected": _num(inputs["mail_projected"]),
+            "received": _num(inputs["mail_received"]),
+            "accepted": _num(inputs["mail_accepted"]),
+            "error": _num(inputs["mail_error"]),
+            "error_pct": _num(inputs["mail_error_pct"]),
+            "as_of": inputs["mail_as_of"],
+        },
+        "same_day": {
+            "projected": _num(inputs["sdr_ed_projected"]),
+            "actual": _num(inputs["sdr_ed_actual"]),
+            "error": _num(inputs["sdr_ed_error"]),
+            "as_of": inputs["same_day_as_of"],
+        },
+    }
 
 
 def build_forecast(model_dir: Path = MODEL_DIR) -> dict:
@@ -235,4 +312,5 @@ def build_forecast(model_dir: Path = MODEL_DIR) -> dict:
         "early_as_of": provenance.get("early_as_of", {}).get("early_voting"),
         "run_date": provenance["run_date"][:10],
         "downloads": downloads,
+        "comparison": build_comparison(model_dir),
     }

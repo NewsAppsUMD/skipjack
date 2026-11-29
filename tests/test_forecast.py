@@ -5,6 +5,7 @@ model run does not break them."""
 from __future__ import annotations
 
 import csv
+import json
 
 import pytest
 from fastapi.testclient import TestClient
@@ -74,3 +75,97 @@ def test_the_nav_offers_the_forecast_under_turnout():
 def test_the_forecast_is_not_read_as_an_election_slug(monkeypatch):
     monkeypatch.setattr(forecast, "available", lambda: False)
     assert TestClient(create_app()).get("/turnout/forecast/").status_code == 404
+
+
+def _write_comparison(d):
+    """A two-county comparison in the shape 05_compare.R writes."""
+    head = (
+        "scenario,forecast_ballots,forecast_q05,forecast_q95,forecast_rate_active,actual_ballots,"
+        "actual_eligible,actual_rate,error_ballots,error_pct,error_pts,within_interval,"
+        "within_headline_range,position,position_central,county_mae_pts,county_mae_pts_gg22,"
+        "county_mae_pts_gg18,counties_within_low_high,actual_as_of\n"
+    )
+    tail = "TRUE,0.4,0.6,1.5,2.5,4.5,2,2026-11-29\n"
+    (d / "comparison_statewide.csv").write_text(
+        head
+        + "low,900,880,920,0.45,1000,2000,0.5,-100,-10,-5,FALSE,"
+        + tail
+        + "central,1050,1030,1070,0.525,1000,2000,0.5,50,5,2.5,FALSE,"
+        + tail
+        + "high,1150,1130,1170,0.575,1000,2000,0.5,150,15,7.5,FALSE,"
+        + tail
+    )
+    (d / "comparison_statewide_provenance.json").write_text(
+        json.dumps({"canvass_incomplete": ["Kent"], "run_date": "2026-11-29T12:00:00+0000"})
+    )
+    (d / "comparison_county.csv").write_text(
+        "county,active_forecast,ballots_low,ballots_central,ballots_high,range_low,range_high,"
+        "rate_central,rate_gg22,rate_gg18,actual_ballots,actual_eligible,actual_rate,error_ballots,"
+        "error_pct,error_pts,error_pts_gg22,error_pts_gg18,within_low_high,actual_as_of\n"
+        "Kent,800,350,420,460,340,470,0.525,0.48,0.56,400,800,0.5,20,5,2.5,-2,6,TRUE,2026-11-29\n"
+        "Talbot,1200,550,630,690,540,700,0.525,0.47,0.55,600,1200,0.5,30,5,2.5,-3,5,TRUE,2026-11-29\n"
+        "Maryland,2000,900,1050,1150,880,1170,0.525,0.47,0.55,1000,2000,0.5,50,5,2.5,-3,5,TRUE,2026-11-29\n"
+    )
+    (d / "comparison_inputs.csv").write_text(
+        "county,mail_projected,mail_received_at_forecast,mail_received,mail_accepted,mail_error,"
+        "mail_error_pct,sdr_ed_projected,sdr_ed_actual,sdr_ed_error,mail_as_of,same_day_as_of\n"
+        "Kent,110,70,100,99,10,10,5.5,5,0.5,2026-11-22,2026-11-03\n"
+        "Maryland,330,200,300,297,30,10,16.5,15,1.5,2026-11-22,2026-11-03\n"
+    )
+
+
+def test_there_is_no_comparison_before_the_files_exist(tmp_path):
+    assert forecast.build_comparison(tmp_path) is None
+
+
+def test_the_comparison_reads_the_statewide_result(tmp_path):
+    _write_comparison(tmp_path)
+    c = forecast.build_comparison(tmp_path)
+    assert c["as_of"] == "2026-11-29"
+    assert c["incomplete"] == ["Kent"]
+    assert c["actual"] == {"ballots": 1000, "eligible": 2000, "rate": 50.0}
+    assert [s["key"] for s in c["scenarios"]] == ["low", "central", "high"]
+    assert c["central"]["error_ballots"] == 50
+    assert c["central"]["error_pct"] == 5
+    assert c["central"]["error_pts"] == 2.5
+    assert c["central"]["within_interval"] is False
+    assert c["within_range"] is True
+    assert (c["position"], c["position_central"]) == (40.0, 60.0)
+    assert c["county_mae"] == {"model": 1.5, "gg22": 2.5, "gg18": 4.5}
+    assert c["counties_within"] == 2
+
+
+def test_the_comparison_lists_counties_without_the_state_row(tmp_path):
+    _write_comparison(tmp_path)
+    c = forecast.build_comparison(tmp_path)
+    assert [x["county"] for x in c["counties"]] == ["Kent", "Talbot"]
+    kent = c["counties"][0]
+    assert kent["ballots_central"] == 420 and kent["actual_ballots"] == 400
+    assert kent["rate_central"] == 52.5 and kent["actual_rate"] == 50.0
+    assert kent["error_pts"] == 2.5 and kent["within"] is True
+
+
+def test_the_comparison_reads_the_projected_inputs_statewide(tmp_path):
+    _write_comparison(tmp_path)
+    c = forecast.build_comparison(tmp_path)
+    assert c["mail"] == {
+        "projected": 330,
+        "received": 300,
+        "accepted": 297,
+        "error": 30,
+        "error_pct": 10,
+        "as_of": "2026-11-22",
+    }
+    assert c["same_day"] == {"projected": 16.5, "actual": 15, "error": 1.5, "as_of": "2026-11-03"}
+
+
+@needs_model
+def test_the_forecast_carries_the_comparison_when_it_has_been_run():
+    f = forecast.build_forecast()
+    has = (forecast.MODEL_DIR / "comparison_statewide.csv").is_file()
+    assert (f["comparison"] is not None) == has
+    if has:
+        c = f["comparison"]
+        assert len(c["counties"]) == 24
+        assert sum(x["actual_ballots"] for x in c["counties"]) == c["actual"]["ballots"]
+        assert c["central"]["error_ballots"] == f["central"]["ballots"] - c["actual"]["ballots"]
