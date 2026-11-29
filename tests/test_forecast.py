@@ -169,3 +169,25 @@ def test_the_forecast_carries_the_comparison_when_it_has_been_run():
         assert len(c["counties"]) == 24
         assert sum(x["actual_ballots"] for x in c["counties"]) == c["actual"]["ballots"]
         assert c["central"]["error_ballots"] == f["central"]["ballots"] - c["actual"]["ballots"]
+
+
+@needs_model
+def test_the_forecast_page_shows_the_comparison_when_it_has_been_run():
+    c = forecast.build_comparison()
+    if c is None:
+        pytest.skip("05_compare.R has not been run")
+    text = TestClient(create_app()).get("/turnout/forecast/").text
+    assert "How the forecast did" in text
+    assert f"{c['actual']['ballots']:,.0f}" in text
+    assert "unofficial" in text
+    assert "/downloads/turnout_model/gg26/comparison_county.csv" in text
+    assert text.index("How the forecast did") < text.index("The short version")
+
+
+@needs_model
+def test_the_forecast_page_renders_without_a_comparison(monkeypatch):
+    monkeypatch.setattr(forecast, "build_comparison", lambda model_dir=None: None)
+    r = TestClient(create_app()).get("/turnout/forecast/")
+    assert r.status_code == 200
+    assert "How the forecast did" not in r.text
+    assert "This is a forecast, not a count." in r.text

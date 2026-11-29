@@ -14,11 +14,116 @@
     reports. Mail-in data through {{ f.mail_as_of|day_label }}; early voting through {{ f.early_as_of|day_label }}.
     Model last run {{ f.run_date|day_label }}.</p>
 
+{% if f.comparison %}
+{% set k = f.comparison %}
+<div class="section-head" id="result"><h2>How the forecast did</h2></div>
+<p>The State Board's unofficial count, as of {{ k.as_of|day_label }}, is
+    <strong>{{ ballots(k.actual.ballots) }} ballots cast</strong>, {{ m.p(k.actual.rate, 1) }} of the
+    {{ ballots(k.actual.eligible) }} eligible voters on the Board's election-night report (the
+    <a href="{{ base }}/turnout/gg26/">2026 general election page</a> tracks the Board's reports). The central
+    forecast was {{ ballots(k.central.ballots) }}: {{ ballots(k.central.error_ballots|abs) }} ballots
+    ({{ "%.1f"|format(k.central.error_pct|abs) }}%) too {{ "high" if k.central.error_ballots > 0 else "low" }}.
+    The count is {{ "inside" if k.within_range else "outside" }} the range the forecast gave to quote,
+    {{ ballots(f.range.low) }} to {{ ballots(f.range.high) }}, and
+    {{ "inside" if k.central.within_interval else "outside" }} the central scenario's own narrow 90% interval.
+    On a scale from the low scenario (0) to the high scenario (100), the result sits at
+    {{ "%.0f"|format(k.position) }}; the central forecast sat at {{ "%.0f"|format(k.position_central) }}.</p>
+{% if k.incomplete %}<p><small>The canvass was not marked complete in {{ k.incomplete|join(", ") }} when this count
+    was taken.</small></p>{% endif %}
+<div class="overflow-auto">
+<table>
+    <thead>
+        <tr>
+            <th>Scenario</th>
+            <th class="num">Forecast ballots</th>
+            <th class="num">Miss</th>
+            <th class="num">Miss, %</th>
+            <th class="num">Forecast rate</th>
+            <th class="num">Miss, points</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in k.scenarios %}
+        <tr>
+            <td>{{ s.label }}</td>
+            <td class="num">{{ ballots(s.ballots) }}</td>
+            <td class="num">{{ s.error_ballots|signed }}</td>
+            <td class="num">{{ s.error_pct|signed(1, "%") }}</td>
+            <td class="num">{{ m.p(s.rate, 1) }}</td>
+            <td class="num">{{ s.error_pts|signed(1) }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="muted">
+            <td>Unofficial count</td>
+            <td class="num">{{ ballots(k.actual.ballots) }}</td>
+            <td class="num"></td>
+            <td class="num"></td>
+            <td class="num">{{ m.p(k.actual.rate, 1) }}</td>
+            <td class="num"></td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<p><small>A miss is the forecast minus the count, so a positive number means the forecast was too high. Forecast
+    rates divide by the active registration the model projected; the actual rate divides by the Board's own
+    count of eligible voters. The count is unofficial until the Board certifies it.</small></p>
+
+<h3 style="font-size:1.05rem">Counties</h3>
+<p>The central forecast missed the counties' turnout rates by {{ "%.1f"|format(k.county_mae.model) }} points on
+    average. Assuming each county simply repeated its 2022 rate would have missed by
+    {{ "%.1f"|format(k.county_mae.gg22) }} points; its 2018 rate, by {{ "%.1f"|format(k.county_mae.gg18) }}.
+    In {{ k.counties_within }} of {{ k.counties|length }} counties the count fell inside the county's range: between
+    the 5th percentile of its low scenario and the 95th percentile of its high scenario.
+    Click a column heading to sort.</p>
+<div class="overflow-auto">
+<table data-sortable>
+    <thead>
+        <tr>
+            <th>County</th>
+            <th class="num">Central forecast</th>
+            <th class="num">Unofficial count</th>
+            <th class="num">Miss</th>
+            <th class="num">Forecast rate</th>
+            <th class="num">Actual rate</th>
+            <th class="num">Miss, points</th>
+            <th>Inside the county's range</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in k.counties %}
+        <tr>
+            <td>{{ c.county }}</td>
+            <td class="num" data-sort="{{ c.ballots_central }}">{{ ballots(c.ballots_central) }}</td>
+            <td class="num" data-sort="{{ c.actual_ballots }}">{{ ballots(c.actual_ballots) }}</td>
+            <td class="num" data-sort="{{ c.error_ballots }}">{{ c.error_ballots|signed }}</td>
+            <td class="num" data-sort="{{ c.rate_central }}">{{ m.p(c.rate_central, 1) }}</td>
+            <td class="num" data-sort="{{ c.actual_rate }}">{{ m.p(c.actual_rate, 1) }}</td>
+            <td class="num" data-sort="{{ c.error_pts }}">{{ c.error_pts|signed(1) }}</td>
+            <td>{{ "yes" if c.within else "no" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<h3 style="font-size:1.05rem">What the forecast itself had to project</h3>
+<ul>
+    <li><strong>Mail ballots.</strong> The model expected {{ ballots(k.mail.projected) }} in all, at 2022's rate of
+        late arrival. {{ ballots(k.mail.received) }} had been received by {{ k.mail.as_of|day_label }}
+        ({{ ballots(k.mail.accepted) }} accepted), so against that count the projection was
+        {{ ballots(k.mail.error|abs) }} ({{ "%.1f"|format(k.mail.error_pct|abs) }}%) too
+        {{ "high" if k.mail.error > 0 else "low" }}.</li>
+    <li><strong>Same-day registration on election day.</strong> The model expected
+        {{ ballots(k.same_day.projected) }} new registrants; the Board reported {{ ballots(k.same_day.actual) }}.</li>
+</ul>
+<p><small>Everything below this point is the forecast as published before election day, unchanged.</small></p>
+{% else %}
 <div class="callout">
     <strong>This is a forecast, not a count.</strong>
     The figures below are what the model expects from what was known before election day. The
     <a href="{{ base }}/turnout/gg26/">2026 general election page</a> tracks the State Board's actual reports.
 </div>
+{% endif %}
 
 {% set c = f.central %}
 <div class="section-head"><h2>The short version</h2></div>
