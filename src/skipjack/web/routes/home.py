@@ -55,7 +55,9 @@ def _results_lead(conn: sqlite3.Connection, election: dict, unofficial: dict) ->
     statewide = next((g for g in hub["groups"] if g["scope"] == "statewide"), None) if hub else None
     panels = []
     for summary in statewide["contests"] if statewide else []:
-        if summary["has_against"] or not {"DEM", "REP"} <= {c["party"] for c in summary["candidates"]}:
+        if summary["has_against"] or not {"DEM", "REP"} <= {
+            c["party"] for c in summary["candidates"]
+        }:
             continue
         contest = qu.contest(conn, code, summary["slug"])
         named = [c for c in contest["candidates"] if not c["write_in"]]

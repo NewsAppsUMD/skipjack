@@ -188,11 +188,7 @@ def highlights(conn: sqlite3.Connection) -> dict:
             "label": "active registered voters",
             "value": totals[i],
             "change": totals[i] - totals[i - 1] if i else None,
-            "sub": (
-                f"{signed(c[2], 1, '%')} in a year"
-                if (c := change(12)) is not None
-                else None
-            ),
+            "sub": (f"{signed(c[2], 1, '%')} in a year" if (c := change(12)) is not None else None),
         }
     ]
     for p in MAJOR:
@@ -204,7 +200,9 @@ def highlights(conn: sqlite3.Connection) -> dict:
             {
                 "label": f"{p} share",
                 "value_text": f"{shares[p][i]:.1f}%",
-                "sub": f"{signed(shares[p][i] - then, 1)} points in a year" if then is not None else None,
+                "sub": f"{signed(shares[p][i] - then, 1)} points in a year"
+                if then is not None
+                else None,
             }
         )
 
