@@ -1,0 +1,26 @@
+{
+  "source_id": "sbe-results-unofficial-GG26-2026-12-03T102734-gen_results_2026_by_county_4",
+  "source_url": "https://elections.maryland.gov/elections/2026/General_results/gen_results_2026_by_county_4.html",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 unofficial results, gen_results_2026_by_county_4.html (refreshed 12/03/2026 10:27:34 AM)",
+  "fetch_date": "2026-12-03T17:48:48+00:00",
+  "parse_date": "2026-12-03T17:48:48+00:00",
+  "sha256_original": "e05c932336a80edcd5c268c20a0ee9bc89ba342b67e0a4160067b38793e930c6",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GG26",
+  "family": "results-unofficial",
+  "geography": "county",
+  "notes": "GG26 Baltimore County, the board's unofficial and incomplete count as of 12/03/2026 10:27:34 AM. Empty vote cells are not reported (NR), or a printed 0 in a canvass the county had not reported.",
+  "extraction_method": "html",
+  "checks": {
+    "unofficial": true,
+    "last_refreshed": "12/03/2026 10:27:34 AM",
+    "tables": 66,
+    "rows": 197,
+    "row_totals": "ok",
+    "table_totals": "ok",
+    "statewide_check": "ok: 145 statewide tables match the county pages (2703 rows checked across the snapshot)",
+    "zeros_not_reported": 0,
+    "canvass_status_source": "sbe-results-unofficial-GG26-2026-12-03T102734-status"
+  }
+}

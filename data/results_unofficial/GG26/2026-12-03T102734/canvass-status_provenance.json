@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-results-unofficial-GG26-2026-12-03T102734-status",
+  "source_url": "https://elections.maryland.gov/",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 unofficial results, status.html (refreshed 12/03/2026 10:27:34 AM)",
+  "fetch_date": "2026-12-03T17:48:48+00:00",
+  "parse_date": "2026-12-03T17:48:48+00:00",
+  "sha256_original": "f1c50d71e31062607c7ef22eb609c88dc82a1b8412bcec9aa1b2c12c5bb74712",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GG26",
+  "family": "results-unofficial",
+  "geography": "status",
+  "notes": "GG26 canvass status per county from the board's home page, snapshot 2026-12-03T102734.",
+  "extraction_method": "html",
+  "checks": {
+    "unofficial": true,
+    "counties": 24
+  }
+}
