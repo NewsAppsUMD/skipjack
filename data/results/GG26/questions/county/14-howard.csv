@@ -1,6 +1,6 @@
-election,county,question,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
-GG26,Howard,1,State,1,28621,8479,47432,16177,22352,5196,4497,849,44,4,102946,30705
-GG26,Howard,2,State,1,26517,10389,41427,21390,21317,5983,3946,1286,44,5,93251,39053
-GG26,Howard,3,State,1,25155,12492,38855,25812,19651,7697,3844,1477,33,10,87538,47488
-GG26,Howard,A,County,0,18609,19195,27446,37693,16073,12286,3010,2306,34,11,65172,71491
-GG26,Howard,B,County,1,22865,14525,35672,28583,17017,10768,3735,1496,36,11,79325,55383
+election,county,question,question_type,title,text_url,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
+GG26,Howard,1,Constitutional Amendment,(Ch. 155 of the 2026 Legislative Session) — Arbitration Reform for State Employees Act of 2026,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_1.html,State,1,28621,8479,47432,16177,22352,5196,4497,849,44,4,102946,30705
+GG26,Howard,2,Constitutional Amendment,(Ch. 878 of the 2026 Legislative Session) — Temporary Appointments on the Commission on Judicial Disabilities,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_2.html,State,1,26517,10389,41427,21390,21317,5983,3946,1286,44,5,93251,39053
+GG26,Howard,3,Constitutional Amendment,(Ch. 881 of the 2026 Legislative Session) — Election Districts – General Assembly and Representatives in Congress,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_3.html,State,1,25155,12492,38855,25812,19651,7697,3844,1477,33,10,87538,47488
+GG26,Howard,A,Charter Amendment,Gender Neutrality,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_36.html,County,0,18609,19195,27446,37693,16073,12286,3010,2306,34,11,65172,71491
+GG26,Howard,B,Charter Amendment,Affordable For-Sale Housing Projects,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_37.html,County,1,22865,14525,35672,28583,17017,10768,3735,1496,36,11,79325,55383

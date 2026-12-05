@@ -1068,3 +1068,15 @@ def test_one_question_number_run_two_ways_gets_two_anchors_and_two_picker_entrie
     assert [(c["anchor"], c["question"], c["how_it_runs"]) for c in picker] == [
         ("question-1", "1", "State"), ("question-1-2", "1", "County"),
     ]  # fmt: skip
+
+
+@pytest.mark.skipif(not _real_results(), reason="skipjack.db has no results rows")
+def test_real_gg26_county_page_titles_its_questions():
+    response = TestClient(create_app()).get("/results/gg26/county/howard/")
+    assert response.status_code == 200
+    text = response.text
+    assert "Question 1: Constitutional Amendment" in text
+    assert "Arbitration Reform for State Employees Act of 2026" in text
+    assert "Question A: Charter Amendment" in text
+    assert "Gender Neutrality" in text
+    assert "gen_qtext_2026_C_1.html" in text

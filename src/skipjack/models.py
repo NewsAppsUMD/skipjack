@@ -212,6 +212,10 @@ CREATE INDEX IF NOT EXISTS idx_results_precinct_votes_result
 -- NULL elsewhere and where blank). Through 2018 the precinct rows are election-night votes only,
 -- so there total_third is the election-night third choice. winner is the board's flag as
 -- printed (whether it marks the statewide or the county outcome is not documented).
+-- question_type ("Constitutional Amendment", "Bond Issue"), title (chapter and short title) and
+-- text_url (the ballot text) are from the board's unofficial results pages, which print them
+-- and the certified files do not: only for an election whose unofficial count was tracked
+-- (2026 general on), NULL otherwise.
 CREATE TABLE IF NOT EXISTS results_questions (
     id INTEGER PRIMARY KEY,
     source_id TEXT REFERENCES sources(source_id),
@@ -222,6 +226,9 @@ CREATE TABLE IF NOT EXISTS results_questions (
     congressional TEXT,
     legislative TEXT,
     question TEXT NOT NULL,
+    question_type TEXT,
+    title TEXT,
+    text_url TEXT,
     how_it_runs TEXT NOT NULL,
     winner INTEGER NOT NULL,
     total_votes INTEGER NOT NULL,

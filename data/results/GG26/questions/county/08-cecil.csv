@@ -1,5 +1,5 @@
-election,county,question,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
-GG26,Cecil,1,State,1,5548,3259,11940,6353,1728,467,526,162,2267,720,22009,10961
-GG26,Cecil,2,State,1,4463,4304,8873,9365,1484,700,417,268,1926,1057,17163,15694
-GG26,Cecil,3,State,1,3386,5785,6379,12759,1339,749,372,324,1775,1306,13251,20923
-GG26,Cecil,A,County,1,5837,2767,12049,5818,1697,406,478,165,2332,581,22393,9737
+election,county,question,question_type,title,text_url,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
+GG26,Cecil,1,Constitutional Amendment,(Ch. 155 of the 2026 Legislative Session) — Arbitration Reform for State Employees Act of 2026,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_1.html,State,1,5548,3259,11940,6353,1728,467,526,162,2267,720,22009,10961
+GG26,Cecil,2,Constitutional Amendment,(Ch. 878 of the 2026 Legislative Session) — Temporary Appointments on the Commission on Judicial Disabilities,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_2.html,State,1,4463,4304,8873,9365,1484,700,417,268,1926,1057,17163,15694
+GG26,Cecil,3,Constitutional Amendment,(Ch. 881 of the 2026 Legislative Session) — Election Districts – General Assembly and Representatives in Congress,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_3.html,State,1,3386,5785,6379,12759,1339,749,372,324,1775,1306,13251,20923
+GG26,Cecil,A,Charter Amendment,Date for Submission of the Budget,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_30.html,County,1,5837,2767,12049,5818,1697,406,478,165,2332,581,22393,9737

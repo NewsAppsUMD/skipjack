@@ -1,13 +1,13 @@
-election,county,question,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
-GG26,Baltimore City,1,State,1,27319,3925,70371,11142,7755,1483,11948,1255,21832,3446,139225,21251
-GG26,Baltimore City,2,State,1,25676,6044,63935,18349,7823,1897,10749,2737,20940,4708,129123,33735
-GG26,Baltimore City,3,State,1,26010,6471,65603,18908,7445,2199,11224,2485,20414,5726,130696,35789
-GG26,Baltimore City,A,County,1,27989,4569,70763,14240,8406,1734,11073,1316,23019,3838,141250,25697
-GG26,Baltimore City,B,County,1,28518,3895,72783,11638,8277,1590,11118,1104,22911,3418,143607,21645
-GG26,Baltimore City,C,County,1,27140,5017,68761,14942,8010,1773,10602,1517,21842,4209,136355,27458
-GG26,Baltimore City,D,County,1,27741,4433,70601,13239,8238,1565,10758,1399,22651,3502,139989,24138
-GG26,Baltimore City,E,County,1,19399,11896,52304,28495,5537,3829,7737,3817,15731,9227,100708,57264
-GG26,Baltimore City,F,County,1,19752,11493,52966,27767,5890,3603,8358,3283,15649,9148,102615,55294
-GG26,Baltimore City,G,County,1,23308,7709,60895,19534,6947,2347,9029,2450,19585,4984,119764,37024
-GG26,Baltimore City,H,County,1,23737,7605,62907,18517,7196,2226,9507,2072,19509,5432,122856,35852
-GG26,Baltimore City,I,County,1,22422,9531,60924,22809,5974,3804,9769,2212,16954,8862,116043,47218
+election,county,question,question_type,title,text_url,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
+GG26,Baltimore City,1,Constitutional Amendment,(Ch. 155 of the 2026 Legislative Session) — Arbitration Reform for State Employees Act of 2026,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_1.html,State,1,27319,3925,70371,11142,7755,1483,11948,1255,21832,3446,139225,21251
+GG26,Baltimore City,2,Constitutional Amendment,(Ch. 878 of the 2026 Legislative Session) — Temporary Appointments on the Commission on Judicial Disabilities,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_2.html,State,1,25676,6044,63935,18349,7823,1897,10749,2737,20940,4708,129123,33735
+GG26,Baltimore City,3,Constitutional Amendment,(Ch. 881 of the 2026 Legislative Session) — Election Districts – General Assembly and Representatives in Congress,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_3.html,State,1,26010,6471,65603,18908,7445,2199,11224,2485,20414,5726,130696,35789
+GG26,Baltimore City,A,Bond Issue,Affordable Housing Loan,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_7.html,County,1,27989,4569,70763,14240,8406,1734,11073,1316,23019,3838,141250,25697
+GG26,Baltimore City,B,Bond Issue,School Loan,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_8.html,County,1,28518,3895,72783,11638,8277,1590,11118,1104,22911,3418,143607,21645
+GG26,Baltimore City,C,Bond Issue,Community and Economic Development Loan,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_9.html,County,1,27140,5017,68761,14942,8010,1773,10602,1517,21842,4209,136355,27458
+GG26,Baltimore City,D,Bond Issue,Public Infrastructure Loan,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_10.html,County,1,27741,4433,70601,13239,8238,1565,10758,1399,22651,3502,139989,24138
+GG26,Baltimore City,E,Charter Amendment,Contract Bidding and Awards,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_11.html,County,1,19399,11896,52304,28495,5537,3829,7737,3817,15731,9227,100708,57264
+GG26,Baltimore City,F,Charter Amendment,"Legislation, Budget, and Board of Estimates",https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_12.html,County,1,19752,11493,52966,27767,5890,3603,8358,3283,15649,9148,102615,55294
+GG26,Baltimore City,G,Charter Amendment,Franchises and Minor Privileges,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_13.html,County,1,23308,7709,60895,19534,6947,2347,9029,2450,19585,4984,119764,37024
+GG26,Baltimore City,H,Charter Amendment,Department of Water and Wastewater,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_14.html,County,1,23737,7605,62907,18517,7196,2226,9507,2072,19509,5432,122856,35852
+GG26,Baltimore City,I,Charter Amendment,Baltimore Baby Fund,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_15.html,County,1,22422,9531,60924,22809,5974,3804,9769,2212,16954,8862,116043,47218

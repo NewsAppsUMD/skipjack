@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 St. Mary's ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:59+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:04+00:00",
   "sha256_original": "88dcba88d822e38b7014be8e8a61e589ded978a14a328f7a9906ad5adc075450",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-19",
       "sha256": "b4480c0cc4167b0aa57bcb6b51350f2146f6b488a461248273cc3c51a6fd95a5"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/19-st-marys.csv",
+      "sha256": "9040752c5d68e0753e371b5e77d4af2437d4113d5869daa13e332e928ff871c0"
     }
   }
 }

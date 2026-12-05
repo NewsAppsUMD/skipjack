@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Washington ballot questions by precinct",
   "fetch_date": "2026-12-05T17:54:00+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:04+00:00",
   "sha256_original": "aacd2c3243bf7e7e0c384999c6ef9f578bdf1ac571e31629c768144e3074ad8c",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-22",
       "sha256": "b12132232a5ffc7adc2955a088f26af89788c9dd153aa81922a27b92e9f222dd"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/22-washington.csv",
+      "sha256": "a75543da709868df541c11874a130ef2ded5fd479729be979e02e3977ff25c1c"
     }
   }
 }

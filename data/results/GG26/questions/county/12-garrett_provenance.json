@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Garrett ballot questions",
   "fetch_date": "2026-12-05T17:53:56+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "27f7ccc755006801a68ee593c3047b4e67b9f6646620980b0e4c564155bde68b",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "statewide_source": {
       "source_id": "sbe-results-GG26-question-check",
       "sha256": "7e32e76c65f764914965a4c939986a200dde22df623bb98ce90dae25f17eff54"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/12-garrett.csv",
+      "sha256": "f4c9d44cff8045d62a2f2ad11d3347c39453d52d9a268e92afd297bafd49f66b"
     }
   }
 }

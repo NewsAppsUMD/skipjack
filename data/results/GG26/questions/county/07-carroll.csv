@@ -1,4 +1,4 @@
-election,county,question,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
-GG26,Carroll,1,State,1,10160,7047,21657,16859,7804,2395,1315,452,1134,315,42070,27068
-GG26,Carroll,2,State,1,8697,8499,16726,21717,6911,3311,1090,656,979,458,34403,34641
-GG26,Carroll,3,State,1,6471,11508,11695,28829,5978,4370,995,847,842,663,25981,46217
+election,county,question,question_type,title,text_url,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
+GG26,Carroll,1,Constitutional Amendment,(Ch. 155 of the 2026 Legislative Session) — Arbitration Reform for State Employees Act of 2026,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_1.html,State,1,10160,7047,21657,16859,7804,2395,1315,452,1134,315,42070,27068
+GG26,Carroll,2,Constitutional Amendment,(Ch. 878 of the 2026 Legislative Session) — Temporary Appointments on the Commission on Judicial Disabilities,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_2.html,State,1,8697,8499,16726,21717,6911,3311,1090,656,979,458,34403,34641
+GG26,Carroll,3,Constitutional Amendment,(Ch. 881 of the 2026 Legislative Session) — Election Districts – General Assembly and Representatives in Congress,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_3.html,State,1,6471,11508,11695,28829,5978,4370,995,847,842,663,25981,46217

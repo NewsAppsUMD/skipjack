@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Charles ballot questions",
   "fetch_date": "2026-12-05T17:53:56+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "d015d4c6878c0b8219e2225e818af9c13a6802920b656cd9b589725527fcb6af",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "statewide_source": {
       "source_id": "sbe-results-GG26-question-check",
       "sha256": "7e32e76c65f764914965a4c939986a200dde22df623bb98ce90dae25f17eff54"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/09-charles.csv",
+      "sha256": "c4bc9cbe7ef0c37e2e4d81d94ebe6212d02583b77722207c2acc1dc15c7d19e4"
     }
   }
 }

@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Anne Arundel ballot questions",
   "fetch_date": "2026-12-05T17:53:55+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "214608e3710155b1caa5265b5a71e45dfce9b4817fad224dc29aa322e2e54b31",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "statewide_source": {
       "source_id": "sbe-results-GG26-question-check",
       "sha256": "7e32e76c65f764914965a4c939986a200dde22df623bb98ce90dae25f17eff54"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/02-anne-arundel.csv",
+      "sha256": "34e5a4cb480642ed9c6ff17a69b134ce283de72be79c9abf33f0deedffb93e26"
     }
   }
 }

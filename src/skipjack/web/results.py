@@ -631,7 +631,7 @@ def _county_questions(
     try:
         rows = conn.execute(
             """SELECT id, source_id, question, how_it_runs, total_votes, total_against,
-                      total_third
+                      total_third, question_type, title, text_url
                FROM results_questions
                WHERE election = ? AND county = ? AND geography = 'county'
                ORDER BY how_it_runs <> 'State', id""",
@@ -664,7 +664,7 @@ def _county_questions(
         else set()
     )
     out = []
-    for qid, source_id, number, runs, for_votes, against, third in rows:
+    for qid, source_id, number, runs, for_votes, against, third, qtype, detail, url in rows:
         mine = votes.get(qid, {})
         has_third = third is not None or any(v["third"] is not None for v in mine.values())
         totals = {"votes": for_votes, "against": against, "third": third or 0}
@@ -684,6 +684,10 @@ def _county_questions(
                 "anchor": anchor,
                 "statewide": runs == "State",
                 "kind": question_kind(runs),
+                # from the unofficial results pages, where tracked (2026 general on)
+                "question_type": qtype,
+                "detail": detail,
+                "text_url": url,
                 "has_third": has_third,
                 "choices": [
                     {

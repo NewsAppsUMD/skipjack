@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Baltimore City ballot questions",
   "fetch_date": "2026-12-05T17:53:55+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "317044082cb51da5f91fcba799154771674061a70de6d23d143be66d6157c070",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "statewide_source": {
       "source_id": "sbe-results-GG26-question-check",
       "sha256": "7e32e76c65f764914965a4c939986a200dde22df623bb98ce90dae25f17eff54"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/03-baltimore-city.csv",
+      "sha256": "6369f5d80f4d2cdfb096d60f45053851cc8e708064931249359ad1722514dde5"
     }
   }
 }

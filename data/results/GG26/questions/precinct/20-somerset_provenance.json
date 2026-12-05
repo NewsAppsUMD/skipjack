@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Somerset ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:59+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:04+00:00",
   "sha256_original": "2543e6ea48c32651a9433c927d44cd1872153c4b54a5ccb6ac3fc02c8ef28fc9",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-20",
       "sha256": "5741e306968d54e857b0629880d5fcbc0a283c1a7e4a3a961c6194fe7b34a074"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/20-somerset.csv",
+      "sha256": "cb0ec3a784460f08d4293d5042bda7c963f4414f45243557ca35fd0352720357"
     }
   }
 }

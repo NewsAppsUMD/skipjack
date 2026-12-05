@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Calvert ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:58+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "5bd02e56ebb6248d89b75aba3da64532aa7bd04c1ef88f69dec375f02dce3c31",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-05",
       "sha256": "b1f932fdfec777bdddec71826f5d7fede8b18574065469b69772994d4404b383"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/05-calvert.csv",
+      "sha256": "a41e03d930ed10bc22d9b0aa6adf451833c3e3671dbc8869bb354b0ec9cc9b4e"
     }
   }
 }

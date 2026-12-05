@@ -825,6 +825,67 @@ QUESTION_PRECINCT_ID_COLUMNS = [
     "how_it_runs", "winner",
 ]  # fmt: skip
 QUESTION_TOTALS = ("Total Votes", "Total Votes Against", "Total 3rd option")
+# What the board's results pages print about a question and its certified files do not: the
+# kind after the number ("Question 1: Constitutional Amendment"), the chapter and short title
+# ("(Ch. 155 of the 2026 Legislative Session) — Arbitration Reform for State Employees Act of
+# 2026") and the link to the ballot text. Written after "question" in every question file of an
+# election whose unofficial count was tracked (see question_titles); absent otherwise.
+QUESTION_TITLE_COLUMNS = ["question_type", "title", "text_url"]
+_QUESTION_OFFICE = re.compile(r"Question (?P<number>.+?): (?P<type>.+)")
+
+
+class QuestionTitles(NamedTuple):
+    titles: dict[str, tuple[str, str, str]]  # question number -> (question_type, title, text_url)
+    source: dict  # {"path": the unofficial county CSV, relative to data/, "sha256": its bytes'}
+
+
+def question_titles(
+    election: ResultsElection, county_code: str, county: str, data_dir: Path
+) -> QuestionTitles | None:
+    """A county's question titles from the last snapshot of the election's unofficial count
+    (data/results_unofficial/<CODE>/<snapshot>/county/<cc>-<slug>.csv, its "question" rows):
+    the certified files print none. None when the election's count was not tracked. Every row
+    of a question must say the same."""
+    root = data_dir / "results_unofficial" / election.code
+    snaps = sorted(p.name for p in root.iterdir() if p.is_dir()) if root.exists() else []
+    if not snaps:
+        return None
+    path = root / snaps[-1] / "county" / f"{county_code}-{county_slug(county)}.csv"
+    if not path.exists():
+        raise ResultsParseError(f"{election.code} {county}: no unofficial results file {path}")
+    data = path.read_bytes()
+    titles: dict[str, tuple[str, str, str]] = {}
+    for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
+        if row["kind"] != "question":
+            continue
+        m = _QUESTION_OFFICE.fullmatch(row["office"])
+        if m is None:
+            raise ResultsParseError(f"{path}: question office {row['office']!r} unreadable")
+        number = question_number(m["number"])
+        found = (m["type"], row["detail"], row["text_url"])
+        if titles.setdefault(number, found) != found:
+            raise ResultsParseError(f"{path}: question {number} titled two ways")
+    rel = path.relative_to(data_dir).as_posix()
+    return QuestionTitles(titles, {"path": rel, "sha256": hashlib.sha256(data).hexdigest()})
+
+
+def with_question_titles(frame: pl.DataFrame, titles: QuestionTitles, where: str) -> pl.DataFrame:
+    """The frame with QUESTION_TITLE_COLUMNS after "question". Every question in the frame must
+    have a title and every titled question a row: the unofficial count and the certified files
+    name the same questions."""
+    numbers = set(frame["question"].unique())
+    if missing := sorted(numbers - titles.titles.keys()):
+        raise ResultsParseError(f"{where}: no title for questions {missing}")
+    if extra := sorted(titles.titles.keys() - numbers):
+        raise ResultsParseError(f"{where}: titled questions {extra} not in the certified file")
+    for i, column in enumerate(QUESTION_TITLE_COLUMNS):
+        lookup = {n: t[i] for n, t in titles.titles.items()}
+        frame = frame.with_columns(
+            pl.col("question").replace_strict(lookup, return_dtype=pl.Utf8).alias(column)
+        )
+    at = frame.columns.index("question") + 1
+    order = [c for c in frame.columns if c not in QUESTION_TITLE_COLUMNS]
+    return frame.select(order[:at] + QUESTION_TITLE_COLUMNS + order[at:])
 
 
 def question_third(election: ResultsElection) -> bool:
@@ -1905,6 +1966,16 @@ def _statewide_source_changed(csv_path: Path, check_file: ResultsFile) -> bool:
     return newest is None or recorded != {"source_id": newest.source_id, "sha256": newest.sha256}
 
 
+def _titles_source_changed(csv_path: Path, titles: QuestionTitles | None) -> bool:
+    """Whether a question CSV's sidecar records other titles than the current ones (or titles
+    where there are none now, or none where there are)."""
+    sidecar = sidecar_path(csv_path)
+    if not sidecar.exists():
+        return True
+    recorded = ProvenanceSidecar.read(sidecar).checks.get("titles_source")
+    return recorded != (titles.source if titles is not None else None)
+
+
 def _parse_questions(e: ResultsElection, force: bool, data_dir: Path) -> int:
     """Check a general's ballot-question files and write them: the county files to
     questions/county/ (plain CSV) and the precinct files, each checked against its county file,
@@ -1927,10 +1998,16 @@ def _parse_questions(e: ResultsElection, force: bool, data_dir: Path) -> int:
             raise ResultsParseError(f"missing required file {f.file_name} ({f.source_id})")
     data_files = [f for f in files if f.role != "question-check"]
     check_file = next((f for f in files if f.role == "question-check"), None)
+    titles = {
+        f.county: question_titles(e, f.county_code, f.county, data_dir)
+        for f in data_files
+        if f.role == "question"
+    }
     stale = {
         f.source_id
         for f in data_files
         if force
+        or _titles_source_changed(_question_out(data_dir, f), titles.get(f.county))
         or _revision_updated(_question_out(data_dir, f), records[f.source_id])
         or (
             f.role == "question-precinct"
@@ -1958,7 +2035,12 @@ def _parse_questions(e: ResultsElection, force: bool, data_dir: Path) -> int:
     for f in (f for f in data_files if f.role == "question"):
         data, record = read(f)
         try:
-            counties[f.county] = (f, record, read_questions(data, e, f.county))
+            rd = read_questions(data, e, f.county)
+            if titles[f.county] is not None:
+                rd = rd._replace(
+                    frame=with_question_titles(rd.frame, titles[f.county], f.file_name)
+                )
+            counties[f.county] = (f, record, rd)
         except ResultsParseError as err:
             raise ResultsParseError(f"{f.file_name}: {err}") from None
     statewide_source = None
@@ -1988,6 +2070,10 @@ def _parse_questions(e: ResultsElection, force: bool, data_dir: Path) -> int:
         try:
             rd = read_questions(data, e, f.county, level="precinct")
             check = _check_question_precincts(e, f.county, rd.frame, counties[f.county][2].frame)
+            if titles[f.county] is not None:
+                rd = rd._replace(
+                    frame=with_question_titles(rd.frame, titles[f.county], f.file_name)
+                )
         except ResultsParseError as err:
             raise ResultsParseError(f"{f.file_name}: {err}") from None
         precincts.append((f, record, rd, check))
@@ -2029,6 +2115,13 @@ def _parse_questions(e: ResultsElection, force: bool, data_dir: Path) -> int:
             if check.exceptions:
                 checks["county_check_exceptions"] = check.exceptions
             data = _gzip_csv(rd.frame)
+        if titles[f.county] is not None:
+            checks["titles"] = (
+                "question_type, title and text_url from the board's unofficial results page "
+                "(its last snapshot): the certified files print none"
+            )
+            # the unofficial file read: a changed one writes the titles again
+            checks["titles_source"] = titles[f.county].source
         sidecar = ProvenanceSidecar.from_source(
             record,
             parser_version=PARSER_VERSION,

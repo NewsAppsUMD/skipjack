@@ -75,7 +75,9 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   disagreed with the statewide result, and a wall of winners. County pages also list the
   certified ballot questions, For and Against by way of voting (and the third choice where the
   board printed one, 2016-2020), the statewide ones checked against the board's statewide
-  question breakdown (2012 on; 2010 posts none).
+  question breakdown (2012 on; 2010 posts none). From the 2026 general on, each question has its
+  kind, chapter and short title and a link to its ballot text, taken from the board's unofficial
+  results pages because the certified files print none.
   Each county has one precinct page per election, at `/results/<code>/county/<county>/precincts/`
   (for example `/results/pg24/county/montgomery/precincts/`), linked from the county page and
   from each contest and question there that has precinct rows. Pick a contest or a ballot
@@ -201,7 +203,11 @@ a county, which is why `--precinct` needs `--county`), `congressional` and `legi
 2010). Ballot-question rows have `question` (an all-digit number without leading zeros, `1`; others
 as printed, `A`), `how_it_runs` (the board's `State`, `County`, or `Ed` for one election district's question), and per way of voting
 `*_votes` (For) and `*_against` (Against), plus `*_third` and `total_third` where the board printed
-a third choice (2016-2020). Through 2018 a precinct pull's totals are election-day votes, and
+a third choice (2016-2020). From the 2026 general on, `question_type` (`Constitutional Amendment`,
+`Bond Issue`, `Charter Amendment`, `County Ordinance`), `title` (the chapter and short title) and
+`text_url` (the ballot text) follow `question`. They come from the last snapshot of the board's
+unofficial results pages, since the certified files print none; each county's titled questions
+must be exactly its certified ones. Earlier elections' files do not have these columns. Through 2018 a precinct pull's totals are election-day votes, and
 `meta` has a note saying so. The precinct files are published gzipped (`.csv.gz`); `skipjack get`
 decompresses them. Turnout rows are long: one `measure` and its `value` per row.
 

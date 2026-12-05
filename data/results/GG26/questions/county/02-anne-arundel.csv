@@ -1,7 +1,7 @@
-election,county,question,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
-GG26,Anne Arundel,1,State,1,41913,17804,69709,32486,28097,6744,6259,1540,11665,2706,157643,61280
-GG26,Anne Arundel,2,State,1,37311,22198,57954,43859,26419,8595,5372,2377,10468,3880,137524,80909
-GG26,Anne Arundel,3,State,1,33159,27950,49603,56198,23348,11231,5233,2783,9590,5232,120933,103394
-GG26,Anne Arundel,A,County,1,41600,17209,68078,32424,27258,7489,5607,1788,11311,2821,153854,61731
-GG26,Anne Arundel,B,County,1,29852,27171,49282,47651,18167,14355,4056,3015,7677,5500,109034,97692
-GG26,Anne Arundel,C,County,1,41919,16045,68745,29975,26378,7366,5473,1777,10868,2778,153383,57941
+election,county,question,question_type,title,text_url,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
+GG26,Anne Arundel,1,Constitutional Amendment,(Ch. 155 of the 2026 Legislative Session) — Arbitration Reform for State Employees Act of 2026,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_1.html,State,1,41913,17804,69709,32486,28097,6744,6259,1540,11665,2706,157643,61280
+GG26,Anne Arundel,2,Constitutional Amendment,(Ch. 878 of the 2026 Legislative Session) — Temporary Appointments on the Commission on Judicial Disabilities,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_2.html,State,1,37311,22198,57954,43859,26419,8595,5372,2377,10468,3880,137524,80909
+GG26,Anne Arundel,3,Constitutional Amendment,(Ch. 881 of the 2026 Legislative Session) — Election Districts – General Assembly and Representatives in Congress,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_3.html,State,1,33159,27950,49603,56198,23348,11231,5233,2783,9590,5232,120933,103394
+GG26,Anne Arundel,A,Charter Amendment,Executive Branch - Merit System - Binding Arbitration,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_4.html,County,1,41600,17209,68078,32424,27258,7489,5607,1788,11311,2821,153854,61731
+GG26,Anne Arundel,B,Charter Amendment,Legislative Branch - Officers - Specific Position Titles,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_5.html,County,1,29852,27171,49282,47651,18167,14355,4056,3015,7677,5500,109034,97692
+GG26,Anne Arundel,C,Charter Amendment,Executive Branch - Planning Advisory Board - Staggered Terms - Council Confirmation,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_6.html,County,1,41919,16045,68745,29975,26378,7366,5473,1777,10868,2778,153383,57941

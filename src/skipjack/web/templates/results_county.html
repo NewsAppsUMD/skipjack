@@ -115,7 +115,8 @@
     {{ u.question_detail(q) }}
     {{ u.question_table(q, q.title ~ " in " ~ county, vote_types, compact=true) }}
     {% else %}
-    <h3>{{ q.title }}{% if q.kind %} <span class="tag">{{ q.kind }}</span>{% endif %}</h3>
+    <h3>{{ q.title }}{% if q.question_type %}: {{ q.question_type }}{% endif %}{% if q.kind %} <span class="tag">{{ q.kind }}</span>{% endif %}</h3>
+    {{ u.question_detail(q) }}
     {{ r.question_table(q, q.title ~ " in " ~ county, vote_types, compact=true) }}
     {% if q.by_precinct %}<p class="note"><a href="{{ base }}/results/{{ election.slug }}/county/{{ county|slug }}/precincts/#{{ q.anchor }}">By precinct</a></p>{% endif %}
     {% endif %}

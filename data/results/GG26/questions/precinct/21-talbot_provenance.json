@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Talbot ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:59+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:04+00:00",
   "sha256_original": "a51d4b9745c4b4588338a5637587302fa9e8ef1bf8932721efa361dcff12f928",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-21",
       "sha256": "284dd332a483840a344b480f1bd8e12db804e623fb47547c9dd15e3ed88b608d"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/21-talbot.csv",
+      "sha256": "a498bfc16b1e88a66e7fbfebd6f4a3f0468ab502c124b13472651e2e1d76668d"
     }
   }
 }

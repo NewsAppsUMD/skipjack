@@ -1,18 +1,18 @@
-election,county,question,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
-GG26,Baltimore County,1,State,1,52710,19523,96205,37184,19025,5294,9287,1769,30651,7522,207878,71292
-GG26,Baltimore County,2,State,1,49233,24450,85431,50509,18681,6586,8484,2969,28998,9923,190827,94437
-GG26,Baltimore County,3,State,1,44964,31221,76785,65148,16862,7941,8363,3336,27191,13034,174165,120680
-GG26,Baltimore County,A,County,1,53672,19737,95890,39472,19379,5951,7443,2397,29747,9001,206131,76558
-GG26,Baltimore County,B,County,1,59639,14138,111187,25317,21088,4220,8709,1182,33058,5950,233681,50807
-GG26,Baltimore County,C,County,1,51931,20712,92804,39558,18709,6110,7291,2264,29406,8574,200141,77218
-GG26,Baltimore County,D,County,1,43904,28730,77336,55296,15741,9274,6727,2919,25456,12601,169164,108820
-GG26,Baltimore County,E,County,1,48336,24610,86965,47111,17527,7672,7338,2442,28076,10333,188242,92168
-GG26,Baltimore County,F,County,1,50921,23139,86335,50242,20609,5216,7383,2561,31124,8395,196372,89553
-GG26,Baltimore County,G,County,1,50426,24028,87031,51004,18678,7166,7744,2333,29442,10339,193321,94870
-GG26,Baltimore County,H,County,1,55177,18635,95990,39858,20884,4195,7949,1861,32277,6595,212277,71144
-GG26,Baltimore County,I,County,1,56418,17614,101609,34918,20427,4625,8298,1565,32728,6270,219480,64992
-GG26,Baltimore County,J,County,1,53626,20224,96029,40293,19251,5811,8048,1812,30621,8331,207575,76471
-GG26,Baltimore County,K,County,1,52042,21251,92857,42198,19327,5592,7575,2172,29998,8557,201799,79770
-GG26,Baltimore County,L,County,1,55453,18970,97792,39996,21347,4653,8360,1721,32898,7047,215850,72387
-GG26,Baltimore County,M,County,1,56063,18480,100497,37564,21340,4629,8353,1716,33027,6823,219280,69212
-GG26,Baltimore County,N,County,1,48564,22928,83362,48137,18724,5960,7116,2446,28796,9319,186562,88790
+election,county,question,question_type,title,text_url,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
+GG26,Baltimore County,1,Constitutional Amendment,(Ch. 155 of the 2026 Legislative Session) — Arbitration Reform for State Employees Act of 2026,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_1.html,State,1,52710,19523,96205,37184,19025,5294,9287,1769,30651,7522,207878,71292
+GG26,Baltimore County,2,Constitutional Amendment,(Ch. 878 of the 2026 Legislative Session) — Temporary Appointments on the Commission on Judicial Disabilities,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_2.html,State,1,49233,24450,85431,50509,18681,6586,8484,2969,28998,9923,190827,94437
+GG26,Baltimore County,3,Constitutional Amendment,(Ch. 881 of the 2026 Legislative Session) — Election Districts – General Assembly and Representatives in Congress,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_3.html,State,1,44964,31221,76785,65148,16862,7941,8363,3336,27191,13034,174165,120680
+GG26,Baltimore County,A,Charter Amendment,Baltimore County Farmland Preservation Act (URDL) — (Bill 19-25),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_16.html,County,1,53672,19737,95890,39472,19379,5951,7443,2397,29747,9001,206131,76558
+GG26,Baltimore County,B,Charter Amendment,Department of Agriculture – Establishment of Department — (Bill 49-25),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_17.html,County,1,59639,14138,111187,25317,21088,4220,8709,1182,33058,5950,233681,50807
+GG26,Baltimore County,C,Charter Amendment,Inspector General Appointment Board — (Bill 50-25),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_18.html,County,1,51931,20712,92804,39558,18709,6110,7291,2264,29406,8574,200141,77218
+GG26,Baltimore County,D,Charter Amendment,Charter Review Commission – Membership — (Bill 52-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_19.html,County,1,43904,28730,77336,55296,15741,9274,6727,2919,25456,12601,169164,108820
+GG26,Baltimore County,E,Charter Amendment,Board of Recreation and Parks – Membership and Duties — (Bill 61-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_20.html,County,1,48336,24610,86965,47111,17527,7672,7338,2442,28076,10333,188242,92168
+GG26,Baltimore County,F,County Ordinance,Refuse Disposal Borrowing — (Bill 42-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_21.html,County,1,50921,23139,86335,50242,20609,5216,7383,2561,31124,8395,196372,89553
+GG26,Baltimore County,G,County Ordinance,Community College Borrowing — (Bill 43-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_22.html,County,1,50426,24028,87031,51004,18678,7166,7744,2333,29442,10339,193321,94870
+GG26,Baltimore County,H,County Ordinance,Public Works Borrowing — (Bill 44-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_23.html,County,1,55177,18635,95990,39858,20884,4195,7949,1861,32277,6595,212277,71144
+GG26,Baltimore County,I,County Ordinance,"Parks, Preservation and Greenways Borrowing — (Bill 45-26)",https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_24.html,County,1,56418,17614,101609,34918,20427,4625,8298,1565,32728,6270,219480,64992
+GG26,Baltimore County,J,County Ordinance,School Borrowing — (Bill 46-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_25.html,County,1,53626,20224,96029,40293,19251,5811,8048,1812,30621,8331,207575,76471
+GG26,Baltimore County,K,County Ordinance,Agricultural and Rural Land Preservation Borrowing — (Bill 47-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_26.html,County,1,52042,21251,92857,42198,19327,5592,7575,2172,29998,8557,201799,79770
+GG26,Baltimore County,L,County Ordinance,Community Improvement Project Borrowing — (Bill 48-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_27.html,County,1,55453,18970,97792,39996,21347,4653,8360,1721,32898,7047,215850,72387
+GG26,Baltimore County,M,County Ordinance,Waterway Improvement Program Borrowing — (Bill 49-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_28.html,County,1,56063,18480,100497,37564,21340,4629,8353,1716,33027,6823,219280,69212
+GG26,Baltimore County,N,County Ordinance,Operational Buildings Borrowing — (Bill 50-26),https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_29.html,County,1,48564,22928,83362,48137,18724,5960,7116,2446,28796,9319,186562,88790

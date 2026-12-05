@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Carroll ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:58+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "aa63fe24e9ec72e1b9908bcdb0e0b6e607894ba16ddc0b82da127a128d7b5418",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-07",
       "sha256": "f0eceb300e5df20477dbfa852850c22ecdfcca30b7014c48f5fab0201406dee9"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/07-carroll.csv",
+      "sha256": "0f236d44bbc5d1bbf3a1e1c40d66e1f958e5741e3c93629881d98d71ec4f2193"
     }
   }
 }

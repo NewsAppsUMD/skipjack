@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Prince George's ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:59+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:04+00:00",
   "sha256_original": "dc8068795f5fc3e6bebd2bfc1701948c7a2c1e3dd8d7bd3af63595134ea34746",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-17",
       "sha256": "4ee57c9c5cfae6c2b92e4f021e62aab28507ca00d27be76cb7798ffc19bb04e5"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/17-prince-georges.csv",
+      "sha256": "fde756ff679e69e5a20fbabd4718754ffddacab2a399e59e032a0dc669500799"
     }
   }
 }

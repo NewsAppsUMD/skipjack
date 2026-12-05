@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Frederick ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:58+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "d3ecaa80c2baad3bedfe7bac3dab13b8a4333227b7fd6d895fa0c5e8959b9a75",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-11",
       "sha256": "1a28cee1a6b32f5502283319d5169c7c3e13b377d250c5c7cf201d3f93a3b7dd"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/11-frederick.csv",
+      "sha256": "551dcd1ce51e5862351623e1b32b3a1a1c290bf5790a2424ce23ee7270e61d29"
     }
   }
 }

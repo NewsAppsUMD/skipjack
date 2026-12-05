@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Montgomery ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:59+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "b0ebea6ff91e3ecf449189bb90353d9be450858685bfbffd2cc473b31a0d3713",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-16",
       "sha256": "21dafad47cc5ac9a439790d9973b5d1caf551203d96fb81c5b6d0252cd3f9a6f"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/16-montgomery.csv",
+      "sha256": "d21b0515de8d1a132c298b7729de111a5d88a736a464703560f79b20c0fc7629"
     }
   }
 }

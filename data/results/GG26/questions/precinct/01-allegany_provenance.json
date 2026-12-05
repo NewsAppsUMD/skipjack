@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Allegany ballot questions by precinct",
   "fetch_date": "2026-12-05T17:53:57+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "8de9e84894e9bf4ce76e8e28c2ebaed7cf87b5f6fbec4d5ea7d8d76a87213328",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "county_source": {
       "source_id": "sbe-results-GG26-question-01",
       "sha256": "543d30275ae0102cdd6c9985181651e697ea5838439dd67d39a94eccd1a48f6f"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/01-allegany.csv",
+      "sha256": "d0a835f88249e454e2e3b9dda910d2e04fcf0ed166985ffb47d37b3dcd124599"
     }
   }
 }

@@ -1892,3 +1892,73 @@ def test_fetch_named_primary_skips_absent_non_files(env, monkeypatch):
         env / "archives/sbe/results/GP14/State_Congressional_Districts_Republican_2014_Primary.csv"
     ).exists()
     assert not any("NonPartisan" in r.source_url for r in records)
+
+
+# --- question titles from the unofficial count ------------------------------------------------
+
+
+def _unofficial_questions(tmp_path: Path, snap: str, rows: list[tuple[str, str, str]]) -> None:
+    folder = tmp_path / "results_unofficial" / "GG26" / snap / "county"
+    folder.mkdir(parents=True)
+    lines = ["kind,office,detail,text_url,choice"]
+    lines.append("contest,Governor / Lt. Governor,,,")
+    for office, detail, url in rows:
+        for choice in ("For", "Against"):
+            lines.append(f'question,{office},"{detail}",{url},{choice}')
+    (folder / "14-howard.csv").write_text("\n".join(lines) + "\n")
+
+
+def _question_frame(numbers: list[str]) -> pl.DataFrame:
+    return pl.DataFrame(
+        {
+            "election": ["GG26"] * len(numbers),
+            "county": ["Howard"] * len(numbers),
+            "question": numbers,
+            "how_it_runs": ["State" if n.isdigit() else "County" for n in numbers],
+            "winner": [1] * len(numbers),
+            "total_votes": [10] * len(numbers),
+        }
+    )
+
+
+def test_question_titles_come_from_the_last_unofficial_snapshot(tmp_path):
+    e = results.RESULTS_ELECTIONS["GG26"]
+    _unofficial_questions(tmp_path, "2026-11-04T160222", [("Question 1: Old", "old", "u0")])
+    _unofficial_questions(
+        tmp_path,
+        "2026-12-03T102734",
+        [
+            ("Question 1: Constitutional Amendment", "(Ch. 155) — Arbitration, Reform", "u1"),
+            ("Question A: Charter Amendment", "Gender Neutrality", "uA"),
+        ],
+    )
+    titles = results.question_titles(e, "14", "Howard", tmp_path)
+    assert titles.titles == {
+        "1": ("Constitutional Amendment", "(Ch. 155) — Arbitration, Reform", "u1"),
+        "A": ("Charter Amendment", "Gender Neutrality", "uA"),
+    }
+    assert titles.source["path"] == (
+        "results_unofficial/GG26/2026-12-03T102734/county/14-howard.csv"
+    )
+    frame = results.with_question_titles(_question_frame(["1", "A"]), titles, "here")
+    assert frame.columns[:7] == [
+        "election", "county", "question", "question_type", "title", "text_url", "how_it_runs",
+    ]  # fmt: skip
+    assert frame["title"].to_list() == ["(Ch. 155) — Arbitration, Reform", "Gender Neutrality"]
+
+
+def test_question_titles_none_without_an_unofficial_count(tmp_path):
+    e = results.RESULTS_ELECTIONS["GG26"]
+    assert results.question_titles(e, "14", "Howard", tmp_path) is None
+
+
+def test_question_titles_must_name_the_certified_questions(tmp_path):
+    e = results.RESULTS_ELECTIONS["GG26"]
+    _unofficial_questions(
+        tmp_path, "2026-12-03T102734", [("Question A: Charter Amendment", "x", "u")]
+    )
+    titles = results.question_titles(e, "14", "Howard", tmp_path)
+    with pytest.raises(results.ResultsParseError, match=r"no title for questions \['B'\]"):
+        results.with_question_titles(_question_frame(["A", "B"]), titles, "here")
+    with pytest.raises(results.ResultsParseError, match=r"titled questions \['A'\] not in"):
+        results.with_question_titles(_question_frame([]), titles, "here")

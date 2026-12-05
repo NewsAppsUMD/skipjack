@@ -1,4 +1,4 @@
-election,county,question,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
-GG26,St. Mary's,1,State,1,8427,5233,11931,7570,3629,1005,828,259,1316,405,26131,14472
-GG26,St. Mary's,2,State,1,7065,6487,9214,10062,3222,1384,647,417,1119,568,21267,18918
-GG26,St. Mary's,3,State,1,5847,7913,7211,12445,2842,1631,627,436,978,730,17505,23155
+election,county,question,question_type,title,text_url,how_it_runs,winner,early_votes,early_against,election_night_votes,election_night_against,mail_in_1_votes,mail_in_1_against,provisional_votes,provisional_against,mail_in_2_votes,mail_in_2_against,total_votes,total_against
+GG26,St. Mary's,1,Constitutional Amendment,(Ch. 155 of the 2026 Legislative Session) — Arbitration Reform for State Employees Act of 2026,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_1.html,State,1,8427,5233,11931,7570,3629,1005,828,259,1316,405,26131,14472
+GG26,St. Mary's,2,Constitutional Amendment,(Ch. 878 of the 2026 Legislative Session) — Temporary Appointments on the Commission on Judicial Disabilities,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_2.html,State,1,7065,6487,9214,10062,3222,1384,647,417,1119,568,21267,18918
+GG26,St. Mary's,3,Constitutional Amendment,(Ch. 881 of the 2026 Legislative Session) — Election Districts – General Assembly and Representatives in Congress,https://elections.maryland.gov/elections/2026/General_results/gen_qtext_2026_C_3.html,State,1,5847,7913,7211,12445,2842,1631,627,436,978,730,17505,23155

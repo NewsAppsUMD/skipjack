@@ -16,6 +16,7 @@ from skipjack.pipeline.officials import load_officials
 from skipjack.pipeline.provenance import sidecar_path
 from skipjack.pipeline.results import (
     COUNTY_CODES,
+    QUESTION_TITLE_COLUMNS,
     RESULTS_ELECTIONS,
     ROW_TOTAL_EXCEPTIONS,
     county_slug,
@@ -677,9 +678,20 @@ def load_results_questions(conn: sqlite3.Connection, data_dir: Path = DATA_DIR) 
         missing = [c for c in overrides if c not in df.columns]
         if missing:
             raise ResultsLoadError(f"{path}: missing columns {missing} for {code}")
+        # the titles from the unofficial count come all together or not at all
+        titled = [c for c in QUESTION_TITLE_COLUMNS if c in df.columns]
+        if titled and titled != QUESTION_TITLE_COLUMNS:
+            raise ResultsLoadError(f"{path}: title columns {titled} without the rest")
+        if titled:
+            for c in titled:
+                if df[c].dtype != pl.String:
+                    df = df.with_columns(pl.col(c).cast(pl.String))
+            blank = [c for c in titled if df[c].fill_null("").str.len_chars().min() == 0]
+            if blank:
+                raise ResultsLoadError(f"{path}: blank {blank}")
         # a column the election's files do not have (a *_third in a coded-layout file, a vote
         # type from another year) would be dropped unread: refuse it
-        unexpected = [c for c in df.columns if c not in overrides]
+        unexpected = [c for c in df.columns if c not in overrides and c not in titled]
         if unexpected:
             raise ResultsLoadError(f"{path}: unexpected columns {unexpected} for {code}")
         if df.height == 0:
@@ -727,7 +739,8 @@ def load_results_questions(conn: sqlite3.Connection, data_dir: Path = DATA_DIR) 
                 (
                     next_id, prov["source_id"], code, geography, row["county"],
                     row.get("precinct"), row.get("congressional"), row.get("legislative"),
-                    row["question"], row["how_it_runs"], row["winner"],
+                    row["question"], row.get("question_type"), row.get("title"),
+                    row.get("text_url"), row["how_it_runs"], row["winner"],
                     row["total_votes"], row["total_against"], row.get("total_third"),
                 )
             )  # fmt: skip
@@ -735,8 +748,9 @@ def load_results_questions(conn: sqlite3.Connection, data_dir: Path = DATA_DIR) 
         conn.executemany(
             """INSERT INTO results_questions
                (id, source_id, election, geography, county, precinct, congressional, legislative,
-                question, how_it_runs, winner, total_votes, total_against, total_third)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                question, question_type, title, text_url, how_it_runs, winner, total_votes,
+                total_against, total_third)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             question_rows,
         )
         conn.executemany(

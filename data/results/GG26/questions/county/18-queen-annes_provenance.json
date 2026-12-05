@@ -4,7 +4,7 @@
   "source_name": "Maryland State Board of Elections",
   "document_title": "GG26 Queen Anne's ballot questions",
   "fetch_date": "2026-12-05T17:53:56+00:00",
-  "parse_date": "2026-12-05T17:54:05+00:00",
+  "parse_date": "2026-12-05T22:07:03+00:00",
   "sha256_original": "61df33633bc571b22afd9b610d486f6f1269a4384a1a1ee26162206d5215ab6d",
   "parser_version": "skipjack 0.4.0",
   "election": "GG26",
@@ -19,6 +19,11 @@
     "statewide_source": {
       "source_id": "sbe-results-GG26-question-check",
       "sha256": "7e32e76c65f764914965a4c939986a200dde22df623bb98ce90dae25f17eff54"
+    },
+    "titles": "question_type, title and text_url from the board's unofficial results page (its last snapshot): the certified files print none",
+    "titles_source": {
+      "path": "results_unofficial/GG26/2026-12-03T102734/county/18-queen-annes.csv",
+      "sha256": "c5ed1ad63f4d896d62bed89b9f9e4e97450b4d0f65ee4f666b7ecc3793b8a899"
     }
   }
 }
