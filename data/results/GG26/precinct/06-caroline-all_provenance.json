@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-06-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_06PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Caroline results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:51+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "858ac9743edd172a00dddbd54e8bf5cd1f35f2eb0cc6149e483766a4646737c2",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Caroline results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 343,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_06CountyResults.csv's 54 rows (16 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-06-all",
+      "sha256": "80a3f73e5ab38904448debeee2caa5e2ca27f609154c70d04f65eaa2e48b2214"
+    }
+  }
+}

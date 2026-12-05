@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-04-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_04PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Baltimore County results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:51+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "c830f9da78d181451f48363a6c01abd1f8c4a07dc35ff421e92f5269a7888b16",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Baltimore County results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 14007,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_04CountyResults.csv's 162 rows (49 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-04-all",
+      "sha256": "7e31597d9b98fa9527a79538137a9899e976555f6fa65421d9a813814974b772"
+    }
+  }
+}

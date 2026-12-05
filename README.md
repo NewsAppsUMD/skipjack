@@ -18,9 +18,9 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
 | **Registration activity** (address, name and party changes, inactive voters) | Same reports | Same |
 | **New registrations and removals**, by method and by reason | Same reports, statewide | Same |
 | **Turnout tracking** (mail-in ballot requests, ballots sent, returned and accepted) | The certified reports of the 2022 and 2026 primaries, the 2018 and 2022 generals and the 2024 primary and general, and snapshots of the 2026 general election's, daily as they change; the daily mail-in sent-and-returned reports of the 2022 and 2024 generals | SBE press-room statistical reports (2018: the SBE's election archive), PDF and XLSX; the earlier daily reports as [maryland_git_scraping](https://github.com/dwillis/maryland_git_scraping) saved them |
-| **Election results by county** (every contest, candidate and vote type) | Every primary and general from 2010 through 2024 and the 2026 primary | SBE election data pages, county CSV files |
+| **Election results by county** (every contest, candidate and vote type) | Every primary and general from 2010 through 2026 | SBE election data pages, county CSV files |
 | **Election results by precinct** | The same elections, except the 2020 primary, for which the board posted none; through 2018, election-day votes only | SBE election data pages, precinct CSV files by county |
-| **Ballot questions** (For, Against and any third choice, by county and by precinct) | Every general from 2010 through 2024 | SBE election data pages, question CSV files |
+| **Ballot questions** (For, Against and any third choice, by county and by precinct) | Every general from 2010 through 2026 | SBE election data pages, question CSV files |
 | **Voter file aggregates** (participation by party, age and district; voting habits; first-time registrants by age at registration) | Snapshots of 2024-09-11 and 2026-08-12 | SBE statewide voter list, aggregates only |
 
 ### The site
@@ -81,11 +81,13 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   election-day votes only (early, absentee and provisional ballots were counted by county), so
   those tables say so; from 2020 every way of voting is split by precinct. The 2020 primary has
   no precinct files. No precinct maps.
-  While the 2026 general is being counted, its pages show the board's unofficial results pages
+  While the 2026 general was being counted, its pages showed the board's unofficial results pages
   instead, as of each refresh: marked unofficial and incomplete, with "not yet counted" for
-  canvasses a county has not reported, no winner marks, and the statewide ballot questions. The
-  newest snapshot is offered on the Data page. These pages and files drop out once the certified
-  results are published (`published` in the registry).
+  canvasses a county had not reported, no winner marks, and the statewide ballot questions, with
+  the newest snapshot on the Data page. The board posted the certified files on its election data
+  page by 2026-12-05 (`published` in the registry), and those pages and files gave way to the
+  certified ones; the snapshots stay in `data/results_unofficial/` and the database, where the
+  turnout comparison reads them.
 - **Young voters**: how many 18-to-22-year-olds registered for the first time from January 1 to the
   snapshot date, against the same stretch of earlier election years, which party they choose, and how it
   differs by county. Earlier years are undercounted because voters leave the list, so the page measures
@@ -140,9 +142,9 @@ brings only httpx, polars and python-calamine, and the `pdf` and `web` extras ad
 | `make turnout-compare` | Compare the forecast with the unofficial count and knit the report again; leaves the forecast files alone |
 
 `make all` runs fetch, parse and build-db. Results are not part of the daily workflow: run
-`make results` once, and again when the board corrects a file. The 2026 general (GG26) is
-registered but not yet published by the SBE, so `make results` skips it until it is posted; flip
-`published` in the registry (`pipeline/results.py`) then. `results-fetch` and `results-parse` take
+`make results` once, and again when the board corrects a file. An election registered before
+the SBE posts its files is marked unpublished in the registry (`pipeline/results.py`), and
+`make results` skips it until `published` is flipped, as GG26 was until 2026-12-05. `results-fetch` and `results-parse` take
 `--level county|precinct|questions|all` (default all). The board's precinct and question files
 (about 270 MB) are archived under `archives/sbe/results-precinct/` and `results-questions/`,
 recorded in `archives/manifest.csv`, and gitignored: `skipjack results-fetch` gets them again,

@@ -59,9 +59,7 @@ def test_registry():
         "GP22", "GG22", "PP24", "PG24", "GP26", "GG26", "PG20", "PP20",
         "GP10", "GG10", "PP12", "PG12", "GP14", "GG14", "PP16", "PG16", "GP18", "GG18",
     }  # fmt: skip
-    gg26 = results.RESULTS_ELECTIONS["GG26"]
-    assert gg26.published is False
-    assert all(e.published for c, e in results.RESULTS_ELECTIONS.items() if c != "GG26")
+    assert all(e.published for e in results.RESULTS_ELECTIONS.values())
     named = {c for c, e in results.RESULTS_ELECTIONS.items() if e.layout == "named"}
     assert named == {c for c, e in results.RESULTS_ELECTIONS.items() if e.year <= 2020}
     assert results.RESULTS_ELECTIONS["GP22"].layout == "coded"
@@ -278,7 +276,8 @@ def test_parse_missing_required_file_fails_but_missing_non_is_fine(env):
     assert not (env / "data" / "results" / "GP26").exists()
 
 
-def test_parse_skips_unpublished_and_skips_existing(env):
+def test_parse_skips_unpublished_and_skips_existing(env, monkeypatch):
+    monkeypatch.setattr(results.RESULTS_ELECTIONS["GG26"], "published", False)
     assert results.results_parse("GG26", level="county", data_dir=env / "data") == (0, [])
     fill(env, results.RESULTS_ELECTIONS["GP26"])
     assert results.results_parse("GP26", level="county", data_dir=env / "data")[0] == 48
@@ -321,6 +320,7 @@ def test_results_fetch(env, monkeypatch):
 
 
 def test_fetch_unpublished_election_fetches_nothing(env, monkeypatch):
+    monkeypatch.setattr(results.RESULTS_ELECTIONS["GG26"], "published", False)
     monkeypatch.setattr(fetch.httpx, "Client", fake_client(lambda u: pytest.fail(u)))
     assert results.results_fetch("GG26") == []
 

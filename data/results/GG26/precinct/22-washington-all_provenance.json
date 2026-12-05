@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-22-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_22PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Washington results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:54+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "75b0c89560eb69672337acfde2b4fb6b858dca72f20ae24ebc803247b23cfffe",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Washington results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 2776,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_22CountyResults.csv's 69 rows (18 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-22-all",
+      "sha256": "1d64c59793eb59219b9214c68770869d0a33b545fab75000e867c5e887c0d41f"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-question-01",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_01QuestionResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Allegany ballot questions",
+  "fetch_date": "2026-12-05T17:53:55+00:00",
+  "parse_date": "2026-12-05T17:54:05+00:00",
+  "sha256_original": "543d30275ae0102cdd6c9985181651e697ea5838439dd67d39a94eccd1a48f6f",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "questions",
+  "geography": "county",
+  "notes": "GG26 Allegany ballot questions (county), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 3,
+    "row_totals": "ok",
+    "statewide_check": "ok: 3 statewide questions match GG26_AllQuestionsCongressionalBreakDown.csv",
+    "statewide_source": {
+      "source_id": "sbe-results-GG26-question-check",
+      "sha256": "7e32e76c65f764914965a4c939986a200dde22df623bb98ce90dae25f17eff54"
+    }
+  }
+}

@@ -498,8 +498,10 @@ def test_source_ids_in_first_seen_order(allegany):
 
 
 @pytest.fixture
-def with_gg26(history):
-    assert results_unofficial.is_unofficial("GG26")  # RESULTS_ELECTIONS["GG26"].published is False
+def with_gg26(history, monkeypatch):
+    # GG26 as it was while counted, before its certified results were published (2026-12-05)
+    monkeypatch.setattr(RESULTS_ELECTIONS["GG26"], "published", False)
+    assert results_unofficial.is_unofficial("GG26")
     for county in COUNTIES:
         add_unofficial(history, county, "Governor / Lt. Governor", "",
                        [("Wes Moore and Aruna Miller", "Democratic", 30),
@@ -620,11 +622,11 @@ def test_real_every_county_builds(real):
                     assert len(pts) == len(t["primaries"])
 
 
-def test_real_allegany_governor_spans_2010_to_2022(real):
+def test_real_allegany_governor_spans_2010_to_2026(real):
     t = results_trends.county_trends(real, "allegany")
     gov = _series(t, "state", "governor")
     certified = [p for p in gov["general"] if p and not p["unofficial"]]
-    assert [p["year"] for p in certified] == [2010, 2014, 2018, 2022]
+    assert [p["year"] for p in certified] == [2010, 2014, 2018, 2022, 2026]
     assert all(p["contested"] and p["margin"] is not None for p in certified)
     assert all(p["winners"] for p in certified)
     house = _series(t, "federal", "us_house-6")
@@ -634,16 +636,18 @@ def test_real_allegany_governor_spans_2010_to_2022(real):
 
 
 def test_real_lettered_districts_join_their_series_and_keep_no_false_break(real):
-    """Harford's council and board seats are "District A" .. "District F" on the unofficial
-    pages and "A" .. "F" in the certified files: one series each, and no break in 2026. Where a
-    county really gained a seat for 2026 (Baltimore County's eighth and ninth council districts,
-    Wicomico's sixth and seventh) the break stays."""
+    """Harford's council and board seats are "A" .. "F" in the certified files (and were
+    "District A" .. "District F" on the unofficial pages while GG26 was counted): one series
+    each, and no break in 2026. Where a county really gained a seat for 2026 (Baltimore
+    County's eighth and ninth council districts, Wicomico's sixth and seventh) the break
+    stays."""
     harford = results_trends.county_trends(real, "harford")
     for key in ("county_council", "board_of_education"):
         for letter in "ABCDEF":
             s = _series(harford, "county", f"{key}-{letter.lower()}")
             assert 2026 not in s["breaks"], s["id"]
-            assert s["general"][-1] is not None and s["general"][-1]["unofficial"], s["id"]
+            assert s["general"][-1] is not None and s["general"][-1]["year"] == 2026, s["id"]
+            assert not s["general"][-1]["unofficial"], s["id"]
     baltimore = results_trends.county_trends(real, "baltimore-county")
     assert _series(baltimore, "county", "county_council-9")["breaks"] == [2026]
     assert _series(baltimore, "county", "county_council-8")["general"][-2] is None

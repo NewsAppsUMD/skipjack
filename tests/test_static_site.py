@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from skipjack.pipeline.results import RESULTS_ELECTIONS
 from skipjack.web import static_site
 from skipjack.web.bulk import BULK_FILES
 from skipjack.web.db import DB_PATH
@@ -148,8 +149,10 @@ def test_download_files_drops_unofficial_tallies_of_certified_elections(tmp_path
     ]
 
 
-def test_download_files_offers_results_only_for_published_elections(tmp_path):
-    """GG26 is registered unpublished: its files would be neither listed nor copied."""
+def test_download_files_offers_results_only_for_published_elections(tmp_path, monkeypatch):
+    """An unpublished election's files (GG26's, before its certified results) are neither
+    listed nor copied."""
+    monkeypatch.setattr(RESULTS_ELECTIONS["GG26"], "published", False)
     for code in ("GP26", "GG26", "ZZ99"):
         (tmp_path / "results" / code / "county").mkdir(parents=True)
         (tmp_path / "results" / code / "county" / "01-allegany-dem.csv").write_text("x")

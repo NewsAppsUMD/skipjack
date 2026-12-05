@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-GG26-county-02-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_02CountyResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Anne Arundel results (all)",
+  "fetch_date": "2026-12-05T17:53:47+00:00",
+  "parse_date": "2026-12-05T17:54:01+00:00",
+  "sha256_original": "ccbb5693b649f3f512e5ff5a876bb2eee1f70afc63b81ee9d0ff062ca44c7478",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "county",
+  "notes": "GG26 Anne Arundel county results (all), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 119,
+    "row_totals": "ok",
+    "statewide_check": "ok: 454 statewide rows (452 for, 2 against) match GG26_CongressionalBreakDown.csv"
+  }
+}

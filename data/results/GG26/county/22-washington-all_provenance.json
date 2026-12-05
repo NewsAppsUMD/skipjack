@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-GG26-county-22-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_22CountyResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Washington results (all)",
+  "fetch_date": "2026-12-05T17:53:49+00:00",
+  "parse_date": "2026-12-05T17:54:01+00:00",
+  "sha256_original": "1d64c59793eb59219b9214c68770869d0a33b545fab75000e867c5e887c0d41f",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "county",
+  "notes": "GG26 Washington county results (all), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 69,
+    "row_totals": "ok",
+    "statewide_check": "ok: 454 statewide rows (452 for, 2 against) match GG26_CongressionalBreakDown.csv"
+  }
+}

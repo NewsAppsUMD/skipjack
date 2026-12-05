@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-11-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_11PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Frederick results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:52+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "c0ca4cf1763f3f5d50eb6ffed3e55b3cf2581fa8234ea7ea0c7bf9c045add801",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Frederick results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 4362,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_11CountyResults.csv's 104 rows (27 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-11-all",
+      "sha256": "5f59278c74738d5af8d209f74af2a154b3dc6b5559ad906cbfe08220fad4b8d2"
+    }
+  }
+}

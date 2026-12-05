@@ -1,0 +1,36 @@
+{
+  "source_id": "sbe-results-GG26-precinct-08-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_08PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Cecil results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:52+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "b182f70483feb0e01e20fccf42951b3ef1a9332f89baaa1b7ce5d2f5fd352bb3",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Cecil results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 1622,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_08CountyResults.csv's 70 rows (22 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against; the board's own files disagree on Board of Education 003 / Dominick F. Mannella, Jr. (NON) early_votes: precincts 3741, county file 3750; Board of Education 003 / Dominick F. Mannella, Jr. (NON) election_night_votes: precincts 7573, county file 7575; Board of Education 003 / Dominick F. Mannella, Jr. (NON) provisional_votes: precincts 243, county file 244; Board of Education 003 / Dominick F. Mannella, Jr. (NON) mail_in_2_votes: precincts 894, county file 893; Board of Education 003 / Dominick F. Mannella, Jr. (NON) total_votes: precincts 13044, county file 13055; Board of Education 003 / Joe Ferdinando (NON) early_votes: precincts 3304, county file 3295; Board of Education 003 / Joe Ferdinando (NON) election_night_votes: precincts 7373, county file 7381; Board of Education 003 / Joe Ferdinando (NON) provisional_votes: precincts 273, county file 272; Board of Education 003 / Joe Ferdinando (NON) mail_in_2_votes: precincts 1256, county file 1248; Board of Education 003 / Joe Ferdinando (NON) total_votes: precincts 13095, county file 13085 (listed in PRECINCT_CHECK_EXCEPTIONS, recorded, not corrected)",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-08-all",
+      "sha256": "09706dfcf95b7c7fe465243c69cdcc2306f8db6999ac9d9c49b63be7631cad02"
+    },
+    "county_check_exceptions": [
+      "Board of Education 003 / Dominick F. Mannella, Jr. (NON) early_votes: precincts 3741, county file 3750",
+      "Board of Education 003 / Dominick F. Mannella, Jr. (NON) election_night_votes: precincts 7573, county file 7575",
+      "Board of Education 003 / Dominick F. Mannella, Jr. (NON) provisional_votes: precincts 243, county file 244",
+      "Board of Education 003 / Dominick F. Mannella, Jr. (NON) mail_in_2_votes: precincts 894, county file 893",
+      "Board of Education 003 / Dominick F. Mannella, Jr. (NON) total_votes: precincts 13044, county file 13055",
+      "Board of Education 003 / Joe Ferdinando (NON) early_votes: precincts 3304, county file 3295",
+      "Board of Education 003 / Joe Ferdinando (NON) election_night_votes: precincts 7373, county file 7381",
+      "Board of Education 003 / Joe Ferdinando (NON) provisional_votes: precincts 273, county file 272",
+      "Board of Education 003 / Joe Ferdinando (NON) mail_in_2_votes: precincts 1256, county file 1248",
+      "Board of Education 003 / Joe Ferdinando (NON) total_votes: precincts 13095, county file 13085"
+    ]
+  }
+}

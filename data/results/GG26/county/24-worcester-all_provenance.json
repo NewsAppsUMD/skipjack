@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-GG26-county-24-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_24CountyResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Worcester results (all)",
+  "fetch_date": "2026-12-05T17:53:50+00:00",
+  "parse_date": "2026-12-05T17:54:01+00:00",
+  "sha256_original": "e982b6e3e3820f248bf3ba371dfe140edf96d9f0f365f0a8d178ee32a1963962",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "county",
+  "notes": "GG26 Worcester county results (all), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 64,
+    "row_totals": "ok",
+    "statewide_check": "ok: 454 statewide rows (452 for, 2 against) match GG26_CongressionalBreakDown.csv"
+  }
+}

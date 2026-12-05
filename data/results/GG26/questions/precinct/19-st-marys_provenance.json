@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-question-precinct-19",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_19QuestionbyPrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 St. Mary's ballot questions by precinct",
+  "fetch_date": "2026-12-05T17:53:59+00:00",
+  "parse_date": "2026-12-05T17:54:05+00:00",
+  "sha256_original": "88dcba88d822e38b7014be8e8a61e589ded978a14a328f7a9906ad5adc075450",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "GG26 St. Mary's ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 81,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to GG26_19QuestionResults.csv's 3 rows (3 questions) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-question-19",
+      "sha256": "b4480c0cc4167b0aa57bcb6b51350f2146f6b488a461248273cc3c51a6fd95a5"
+    }
+  }
+}

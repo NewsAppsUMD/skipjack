@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-GG26-county-21-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_21CountyResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Talbot results (all)",
+  "fetch_date": "2026-12-05T17:53:49+00:00",
+  "parse_date": "2026-12-05T17:54:01+00:00",
+  "sha256_original": "ff3b7d3e4d6261565faf2f8ef1624f8cf087b6f7dca8b277af4e6abc63d38e20",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "county",
+  "notes": "GG26 Talbot county results (all), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 61,
+    "row_totals": "ok",
+    "statewide_check": "ok: 454 statewide rows (452 for, 2 against) match GG26_CongressionalBreakDown.csv"
+  }
+}

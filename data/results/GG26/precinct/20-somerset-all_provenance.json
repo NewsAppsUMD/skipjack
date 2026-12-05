@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-20-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_20PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Somerset results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:54+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "85efc830ba92e7ccc0aa1bee89af77d3b949be0f599aac8dde2da7d0ec4ce2e8",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Somerset results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 878,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_20CountyResults.csv's 54 rows (20 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-20-all",
+      "sha256": "3bf931ed4d4292b03b7a6890dd46bb63fa6769c108b91171098e1ea65cb42f67"
+    }
+  }
+}

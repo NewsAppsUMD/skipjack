@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-question-precinct-07",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_07QuestionbyPrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Carroll ballot questions by precinct",
+  "fetch_date": "2026-12-05T17:53:58+00:00",
+  "parse_date": "2026-12-05T17:54:05+00:00",
+  "sha256_original": "aa63fe24e9ec72e1b9908bcdb0e0b6e607894ba16ddc0b82da127a128d7b5418",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "GG26 Carroll ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 147,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to GG26_07QuestionResults.csv's 3 rows (3 questions) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-question-07",
+      "sha256": "f0eceb300e5df20477dbfa852850c22ecdfcca30b7014c48f5fab0201406dee9"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-GG26-county-01-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_01CountyResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Allegany results (all)",
+  "fetch_date": "2026-12-05T17:53:47+00:00",
+  "parse_date": "2026-12-05T17:54:01+00:00",
+  "sha256_original": "58f17f22613abe43caee19fa1cf2b1420ee880d2a734319876f4dd7f13d60fd6",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "county",
+  "notes": "GG26 Allegany county results (all), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 62,
+    "row_totals": "ok",
+    "statewide_check": "ok: 454 statewide rows (452 for, 2 against) match GG26_CongressionalBreakDown.csv"
+  }
+}

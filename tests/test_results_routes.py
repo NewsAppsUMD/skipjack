@@ -856,9 +856,11 @@ def test_an_unpublished_elections_precinct_page_is_404(client, db, monkeypatch):
     assert not [u for u in results_urls(db) if u.endswith("/precincts/")]
 
 
-def test_an_unofficial_elections_precinct_page_is_404(client, db):
+def test_an_unofficial_elections_precinct_page_is_404(client, db, monkeypatch):
+    from skipjack.pipeline.results import RESULTS_ELECTIONS
     from skipjack.web.results_unofficial import is_unofficial, site_elections
 
+    monkeypatch.setattr(RESULTS_ELECTIONS["GG26"], "published", False)
     assert is_unofficial("GG26")
     add(db, "GG26", "Allegany", "all", "Governor / Lt. Governor", "",
         [("Wes Moore", "DEM", True, {"early": 60})])  # fmt: skip

@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-24-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_24PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Worcester results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:55+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "a13129351f1a99c4b9f9e533a9b2d16b3dc3570e9a7f69375dc782df6bcb88e9",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Worcester results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 880,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_24CountyResults.csv's 64 rows (25 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-24-all",
+      "sha256": "e982b6e3e3820f248bf3ba371dfe140edf96d9f0f365f0a8d178ee32a1963962"
+    }
+  }
+}

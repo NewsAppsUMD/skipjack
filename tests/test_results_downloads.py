@@ -24,7 +24,8 @@ def client():
     return TestClient(create_app())
 
 
-def test_the_listing_skips_unpublished_elections(tmp_path):
+def test_the_listing_skips_unpublished_elections(tmp_path, monkeypatch):
+    monkeypatch.setattr(RESULTS_ELECTIONS["GG26"], "published", False)
     for code in ("GP26", "GG26"):
         county = tmp_path / "results" / code / "county"
         county.mkdir(parents=True)

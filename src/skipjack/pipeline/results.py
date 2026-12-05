@@ -162,6 +162,21 @@ ROW_TOTAL_EXCEPTIONS: dict[tuple[str, str, str], int] = {("GG10", "Baltimore Cit
 # vote. A mismatch is accepted only when it equals the listed pair, and any other fails the
 # election.
 PRECINCT_CHECK_EXCEPTIONS: dict[tuple[str, ...], tuple[int, int]] = {
+    # GG26_08PrecinctsResults.csv against GG26_08CountyResults.csv (Cecil), found 2026-12-05:
+    # Board of Education district 003, both candidates, on four vote types. The precincts give
+    # Mannella 13,044 and Ferdinando 13,095; the county file 13,055 and 13,085, as did the
+    # board's last unofficial count (2026-11-29). Ferdinando wins on either; the two candidates'
+    # totals together differ by one vote. Mail-In Ballot 1 agrees.
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Dominick F. Mannella, Jr.", "NON", "early_votes"): (3741, 3750),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Dominick F. Mannella, Jr.", "NON", "election_night_votes"): (7573, 7575),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Dominick F. Mannella, Jr.", "NON", "provisional_votes"): (243, 244),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Dominick F. Mannella, Jr.", "NON", "mail_in_2_votes"): (894, 893),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Dominick F. Mannella, Jr.", "NON", "total_votes"): (13044, 13055),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Joe Ferdinando", "NON", "early_votes"): (3304, 3295),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Joe Ferdinando", "NON", "election_night_votes"): (7373, 7381),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Joe Ferdinando", "NON", "provisional_votes"): (273, 272),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Joe Ferdinando", "NON", "mail_in_2_votes"): (1256, 1248),
+    ("GG26", "Cecil", "all", "Board of Education", "003", "Joe Ferdinando", "NON", "total_votes"): (13095, 13085),
     # GG22_21PrecinctsResults.csv against GG22_21CountyResults.csv (Talbot): the Board of
     # Education write-ins. District 001: the precincts carry 1 election-night write-in, the
     # county file 2 (one apart). District 003: the precincts carry none, the county file 1 early
@@ -293,16 +308,7 @@ RESULTS_ELECTIONS: dict[str, ResultsElection] = {
     e.code: e
     for e in [
         _election("GP26", 2026, "primary", "2026 gubernatorial primary", "2026-06-23", live=True),
-        # unofficial until certified; flip published when the SBE posts the files
-        _election(
-            "GG26",
-            2026,
-            "general",
-            "2026 general election",
-            "2026-11-03",
-            live=True,
-            published=False,
-        ),  # fmt: skip
+        _election("GG26", 2026, "general", "2026 general election", "2026-11-03", live=True),
         _election("PG24", 2024, "general", "2024 presidential general election", "2024-11-05"),
         _election("PP24", 2024, "primary", "2024 presidential primary", "2024-05-14"),
         _election("GG22", 2022, "general", "2022 gubernatorial general election", "2022-11-08"),

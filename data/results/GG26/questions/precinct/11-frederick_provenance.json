@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-question-precinct-11",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_11QuestionbyPrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Frederick ballot questions by precinct",
+  "fetch_date": "2026-12-05T17:53:58+00:00",
+  "parse_date": "2026-12-05T17:54:05+00:00",
+  "sha256_original": "d3ecaa80c2baad3bedfe7bac3dab13b8a4333227b7fd6d895fa0c5e8959b9a75",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "GG26 Frederick ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 264,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to GG26_11QuestionResults.csv's 4 rows (4 questions) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-question-11",
+      "sha256": "1a28cee1a6b32f5502283319d5169c7c3e13b377d250c5c7cf201d3f93a3b7dd"
+    }
+  }
+}

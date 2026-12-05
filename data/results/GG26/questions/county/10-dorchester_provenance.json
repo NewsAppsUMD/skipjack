@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-question-10",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_10QuestionResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Dorchester ballot questions",
+  "fetch_date": "2026-12-05T17:53:56+00:00",
+  "parse_date": "2026-12-05T17:54:05+00:00",
+  "sha256_original": "cd41f3529f808fdc3296c383c46d9935dafe7bb888e141a93843442838866c38",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "questions",
+  "geography": "county",
+  "notes": "GG26 Dorchester ballot questions (county), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 7,
+    "row_totals": "ok",
+    "statewide_check": "ok: 3 statewide questions match GG26_AllQuestionsCongressionalBreakDown.csv",
+    "statewide_source": {
+      "source_id": "sbe-results-GG26-question-check",
+      "sha256": "7e32e76c65f764914965a4c939986a200dde22df623bb98ce90dae25f17eff54"
+    }
+  }
+}

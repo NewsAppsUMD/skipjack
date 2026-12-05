@@ -29,6 +29,13 @@ SNAP = "2026-11-04T160222"
 REPO_DATA = Path(__file__).resolve().parents[1] / "data"
 
 
+@pytest.fixture(autouse=True)
+def gg26_being_counted(monkeypatch):
+    """These tests are of the pages while the count runs: GG26 as it was before its certified
+    results were published (2026-12-05). A test may flip it back to published."""
+    monkeypatch.setattr(RESULTS_ELECTIONS["GG26"], "published", False)
+
+
 @pytest.fixture(scope="module")
 def db(tmp_path_factory):
     data = tmp_path_factory.mktemp("data")
@@ -414,5 +421,6 @@ def test_the_static_site_plans_gg26_pages_only_while_live(monkeypatch):
     } <= urls
     monkeypatch.setattr(RESULTS_ELECTIONS["GG26"], "published", True)
     urls = set(page_urls())
-    assert not any(u.startswith("/results/gg26/") for u in urls)
+    # the unofficial pages go; what is left of gg26 is the certified results', if loaded
+    assert "/results/gg26/house-of-delegates-district-10-all/" not in urls
     assert "/results/" in urls

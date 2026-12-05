@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-question-precinct-12",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_12QuestionbyPrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Garrett ballot questions by precinct",
+  "fetch_date": "2026-12-05T17:53:59+00:00",
+  "parse_date": "2026-12-05T17:54:05+00:00",
+  "sha256_original": "a4405aa518f67d49eaa1f592192611d0eee03930f7b99ad6cb4f15134c50a455",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "GG26 Garrett ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 57,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to GG26_12QuestionResults.csv's 3 rows (3 questions) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-question-12",
+      "sha256": "27f7ccc755006801a68ee593c3047b4e67b9f6646620980b0e4c564155bde68b"
+    }
+  }
+}

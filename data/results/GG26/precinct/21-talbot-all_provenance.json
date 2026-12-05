@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-21-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_21PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Talbot results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:54+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "31ebfddf4a1c9243b7801bef7504e7d705e68f6548e7dab7fe64f80e0862a521",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Talbot results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 642,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_21CountyResults.csv's 61 rows (18 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-21-all",
+      "sha256": "ff3b7d3e4d6261565faf2f8ef1624f8cf087b6f7dca8b277af4e6abc63d38e20"
+    }
+  }
+}

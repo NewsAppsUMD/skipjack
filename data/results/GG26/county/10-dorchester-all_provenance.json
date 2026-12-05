@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-GG26-county-10-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_10CountyResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Dorchester results (all)",
+  "fetch_date": "2026-12-05T17:53:48+00:00",
+  "parse_date": "2026-12-05T17:54:01+00:00",
+  "sha256_original": "5c6d33ca48af8e9c9eda3730bf29b0aba4f46b8e53037537312e5f19e1f5ba48",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "county",
+  "notes": "GG26 Dorchester county results (all), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 60,
+    "row_totals": "ok",
+    "statewide_check": "ok: 454 statewide rows (452 for, 2 against) match GG26_CongressionalBreakDown.csv"
+  }
+}

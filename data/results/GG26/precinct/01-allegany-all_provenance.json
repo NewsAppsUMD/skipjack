@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-01-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_01PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Allegany results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:50+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "dc8adc48ed7a22f2e357a77cd2a87acd65c4d0247ae948d8d65894f675097591",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Allegany results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 1512,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_01CountyResults.csv's 62 rows (18 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-01-all",
+      "sha256": "58f17f22613abe43caee19fa1cf2b1420ee880d2a734319876f4dd7f13d60fd6"
+    }
+  }
+}

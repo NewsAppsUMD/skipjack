@@ -18,6 +18,15 @@ from skipjack.pipeline import results_unofficial as ru
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "results_unofficial"
 
 
+@pytest.fixture(autouse=True)
+def gg26_being_counted(monkeypatch):
+    """These tests are of the count while it runs: GG26 as it was before its certified results
+    were published (2026-12-05). A test may flip it back to published."""
+    from skipjack.pipeline.results import RESULTS_ELECTIONS
+
+    monkeypatch.setattr(RESULTS_ELECTIONS["GG26"], "published", False)
+
+
 def page(name: str) -> str:
     return (FIXTURES / name).read_text(encoding="utf-8")
 

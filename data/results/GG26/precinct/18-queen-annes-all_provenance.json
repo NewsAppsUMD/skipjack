@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-18-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_18PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Queen Anne's results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:54+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "a8f39652fc77f5191841a36a3cf5e7aba477e518922986bbafdc3d80d6da1923",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Queen Anne's results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 660,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_18CountyResults.csv's 60 rows (19 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-18-all",
+      "sha256": "e2046897520fbea7070cf33f013a94ab06cb627cfd31559225690a252775ac91"
+    }
+  }
+}

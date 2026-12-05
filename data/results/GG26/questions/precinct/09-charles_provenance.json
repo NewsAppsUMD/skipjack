@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-question-precinct-09",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_09QuestionbyPrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Charles ballot questions by precinct",
+  "fetch_date": "2026-12-05T17:53:58+00:00",
+  "parse_date": "2026-12-05T17:54:05+00:00",
+  "sha256_original": "5fd1edf5f89d93b65416434e5e9846ed75304d144acebd1c11cb8d3f33c4b32b",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "GG26 Charles ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 102,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to GG26_09QuestionResults.csv's 3 rows (3 questions) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-question-09",
+      "sha256": "d015d4c6878c0b8219e2225e818af9c13a6802920b656cd9b589725527fcb6af"
+    }
+  }
+}

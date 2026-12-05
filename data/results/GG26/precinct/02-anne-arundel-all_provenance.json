@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-GG26-precinct-02-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_02PrecinctsResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Anne Arundel results by precinct (all)",
+  "fetch_date": "2026-12-05T17:53:51+00:00",
+  "parse_date": "2026-12-05T17:54:53+00:00",
+  "sha256_original": "ab807f3116451d8b818e74beb1be0b43cf9734597856f1b3d67d6f2d63eb5210",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "GG26 Anne Arundel results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 10315,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to GG26_02CountyResults.csv's 119 rows (35 contests) on early_votes, early_against, election_night_votes, election_night_against, mail_in_1_votes, mail_in_1_against, provisional_votes, provisional_against, mail_in_2_votes, mail_in_2_against, total_votes, total_against",
+    "county_source": {
+      "source_id": "sbe-results-GG26-county-02-all",
+      "sha256": "ccbb5693b649f3f512e5ff5a876bb2eee1f70afc63b81ee9d0ff062ca44c7478"
+    }
+  }
+}

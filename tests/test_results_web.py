@@ -485,7 +485,7 @@ def test_real_hub_and_county_page_shape(real):
     assert [g["party_file"] for g in page["groups"]] == ["dem", "rep", "non"]
     caroline = results.county_page(real, "GP26", "caroline")
     assert [g["party_file"] for g in caroline["groups"]] == ["dem", "rep"]
-    assert [e["code"] for e in results.elections(real)][:2] == ["GP26", "PG24"]
+    assert [e["code"] for e in results.elections(real)][:3] == ["GG26", "GP26", "PG24"]
 
 
 def test_local_offices_mixing_blank_and_district_rows_are_shown_as_published(conn):

@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-GG26-county-20-all",
+  "source_url": "https://elections.maryland.gov/elections/2026/election_data/GG26_20CountyResults.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 Somerset results (all)",
+  "fetch_date": "2026-12-05T17:53:49+00:00",
+  "parse_date": "2026-12-05T17:54:01+00:00",
+  "sha256_original": "3bf931ed4d4292b03b7a6890dd46bb63fa6769c108b91171098e1ea65cb42f67",
+  "parser_version": "skipjack 0.4.0",
+  "election": "GG26",
+  "family": "results",
+  "geography": "county",
+  "notes": "GG26 Somerset county results (all), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 54,
+    "row_totals": "ok",
+    "statewide_check": "ok: 454 statewide rows (452 for, 2 against) match GG26_CongressionalBreakDown.csv"
+  }
+}

@@ -887,4 +887,4 @@ def test_the_listed_disagreements_are_accepted_and_no_other_figure_is():
         results.ResultsParseError, match="precincts sum to 431 election_night_votes"
     ):
         check(431)
-    assert len(results.PRECINCT_CHECK_EXCEPTIONS) == 10
+    assert len(results.PRECINCT_CHECK_EXCEPTIONS) == 20
