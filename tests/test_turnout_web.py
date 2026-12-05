@@ -18,6 +18,15 @@ from skipjack.web import turnout
 from skipjack.web.db import DB_PATH
 
 
+@pytest.fixture(autouse=True)
+def gg26_in_flight(monkeypatch):
+    """Most tests here use GG26 as the election being run: as it was before its certified
+    reports (dated 2026-12-03). A test of the real, certified GG26 sets it back."""
+    from skipjack.pipeline.turnout import ELECTIONS
+
+    monkeypatch.setattr(ELECTIONS["GG26"], "certified", False)
+
+
 @pytest.fixture
 def conn():
     c = sqlite3.connect(":memory:")
@@ -413,37 +422,38 @@ needs_db = pytest.mark.skipif(not DB_PATH.exists(), reason="skipjack.db not buil
 
 
 @needs_db
-def test_turnout_pages_render_the_real_election():
-    """The db-backed render check on the real data: the pages show what the committed
-    rows sum to, whatever day that is — the numbers' pins live in the parse's printed
-    reconciliation, not in tests (a pinned day went red on the next snapshot). The
-    election page is the hub now: the statewide figures stay on it and the county table
-    lives on its county subpage."""
+def test_turnout_pages_render_the_real_election(monkeypatch):
+    """The real GG26 page is its page of record now: the board's certified reports dated
+    2026-12-03, pinned here as the PG24 page's are. Its by-party sheet was not posted on
+    2026-12-05, so the percentage is ballots cast over active and inactive voters, not the
+    board's printed figure. The campaign-time hub (mail-in tiles, early voting, pace) is
+    tested on fixtures, with GG26 in flight."""
     from fastapi.testclient import TestClient
 
+    from skipjack.pipeline.turnout import ELECTIONS
     from skipjack.web.app import create_app
-    from skipjack.web.dates import day_label
-    from skipjack.web.db import get_db
 
+    monkeypatch.setattr(ELECTIONS["GG26"], "certified", True)
     client = TestClient(create_app())
     r = client.get("/turnout/")
     assert r.status_code == 200
     assert "2026 General Election" in r.text
     r = client.get("/turnout/gg26/")
     assert r.status_code == 200
-    with get_db() as conn:
-        headline = turnout.headline(conn, "GG26")
-    requests_total = headline["requests"]["requests_total"]
-    sent_returned = headline["sent-returned"]
-    for value in (requests_total, sent_returned["sent"], sent_returned["received"]):
-        assert f"{value:,}" in r.text  # the tiles carry the statewide figures
-    assert day_label(sent_returned["as_of"]) in r.text  # the page says which day it shows
-    assert "November 3, 2026" in r.text
-    assert 'id="turnout-data"' in r.text
-    # the hub links to the area pages and carries no sortable county table
+    assert "Final turnout" in r.text
+    assert "2,295,318" in r.text  # ballots cast
+    assert "2,291,460" in r.text  # votes counted
+    assert "604,393" in r.text  # early voting
+    assert "1,092,299" in r.text  # election day
+    assert "510,413" in r.text  # vote by mail
+    assert "88,213" in r.text  # provisional
+    assert "508,150" in r.text  # mail-in accepted
+    assert "50.1%" in r.text  # cast over active and inactive voters
     assert "/turnout/gg26/county/" in r.text
-    assert "/turnout/gg26/congressional/" in r.text
-    assert "data-sortable" not in r.text
+    assert client.get("/turnout/gg26/county/").status_code == 200
+    # the campaign-time legislative page and the unofficial tallies are gone
+    assert client.get("/turnout/gg26/legislative/").status_code == 404
+    assert "/downloads/turnout/GG26/early-voting" not in r.text
     assert client.get("/turnout/nope/").status_code == 404
 
 
@@ -539,49 +549,32 @@ def test_turnout_nav_reaches_the_nav():
 
 
 @needs_db
-def test_real_gg26_headline_against_the_committed_data():
-    """The headline reads each family at its own latest snapshot. The day and its
-    figures are read from the db (they move as snapshots land), and the check sums the
-    committed county rows independently — schema or query drift fails, a new snapshot
-    does not."""
+def test_real_gg26_headline_against_the_committed_data(monkeypatch):
+    """The certified headline reads each family at its own latest snapshot, and the check
+    sums the committed county rows independently: schema or query drift fails."""
+    from skipjack.pipeline.turnout import ELECTIONS
     from skipjack.web.db import get_db
 
+    monkeypatch.setattr(ELECTIONS["GG26"], "certified", True)
     with get_db() as conn:
-        headline = turnout.headline(conn, "GG26")
-        latest = {
-            family: conn.execute(
-                "SELECT MAX(as_of) FROM turnout_counts WHERE election = 'GG26' AND family = ?",
-                (family,),
-            ).fetchone()[0]
-            for family in ("requests", "sent-returned")
-        }
+        cert = turnout.certified_headline(conn, "GG26")
 
-        def county_sum(family, measure, as_of):
+        def county_sum(family, measure):
             return conn.execute(
                 """SELECT SUM(value) FROM turnout_counts
                    WHERE election = 'GG26' AND family = ? AND measure = ? AND as_of = ?
                      AND geography = 'county' AND district = '' AND category = 'ALL'
                      AND party = 'ALL' AND county != ''""",
-                (family, measure, as_of),
+                (family, measure, cert["as_ofs"][family]),
             ).fetchone()[0]
 
-        sent_returned = headline["sent-returned"]
-        assert headline["latest"] == max(latest.values())
-        assert sent_returned["as_of"] == latest["sent-returned"]
-        assert headline["requests"]["as_of"] == latest["requests"]
-        assert sent_returned["sent"] == county_sum("sent-returned", "sent", latest["sent-returned"])
-        assert sent_returned["received"] == county_sum(
-            "sent-returned", "received", latest["sent-returned"]
-        )
-        assert sent_returned["accepted"] == county_sum(
-            "sent-returned", "accepted", latest["sent-returned"]
-        )
-        assert headline["requests"]["requests_total"] == county_sum(
-            "requests", "total", latest["requests"]
-        )
-        rows = {r["county"]: r for r in turnout.county_rows(conn, "GG26", latest["sent-returned"])}
-        assert len(rows) == 24  # every county has published mail figures
-        assert rows["Allegany"]["return_rate"] is not None
+        assert cert["as_ofs"]["county-canvass"] == "2026-12-03"
+        assert cert["cast"] == county_sum("county-canvass", "total")
+        assert cert["counted"] == county_sum("votes-accepted", "total")
+        assert cert["mail-voting"]["accepted"] == county_sum("mail-voting", "accepted")
+        assert sum(m["cast"] for m in cert["by_mode"].values()) == cert["cast"]
+        rows = turnout.certified_county_rows(conn, "GG26", cert["as_ofs"])
+        assert len(rows) == 24
 
 
 @needs_db

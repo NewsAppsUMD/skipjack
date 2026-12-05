@@ -175,13 +175,16 @@ def assert_outlines_once(html: str) -> None:
 
 @pytest.fixture
 def home_today(monkeypatch):
-    """Pin the day the home page picks its lead on."""
+    """Pin the day the home page picks its lead on, with GG26's turnout as it was before
+    its certified reports (dated 2026-12-03)."""
     from datetime import date
 
+    from skipjack.pipeline.turnout import ELECTIONS
     from skipjack.web.routes import home
 
     def pin(day: str) -> None:
         monkeypatch.setattr(home, "_today", lambda: date.fromisoformat(day))
+        monkeypatch.setattr(ELECTIONS["GG26"], "certified", False)
 
     return pin
 
@@ -227,13 +230,14 @@ def test_home_leads_with_mail_and_early_voting_while_an_election_is_under_way(ho
 
 
 @needs_db
-def test_the_home_lead_s_already_voted_is_the_two_families_summed():
+def test_the_home_lead_s_already_voted_is_the_two_families_summed(home_today):
     from datetime import date
 
     from skipjack.web import turnout as qt
     from skipjack.web.db import get_db
     from skipjack.web.routes.home import home_context
 
+    home_today("2026-10-24")  # GG26 in flight
     with get_db() as conn:
         lead = home_context(conn, date(2026, 10, 24))["lead"]
         received = qt.headline(conn, "GG26")["sent-returned"]["received"]
@@ -246,13 +250,14 @@ def test_the_home_lead_s_already_voted_is_the_two_families_summed():
 
 
 @needs_db
-def test_the_home_lead_s_same_day_tab_lines_up_with_the_earlier_generals():
+def test_the_home_lead_s_same_day_tab_lines_up_with_the_earlier_generals(home_today):
     from datetime import date
 
     from skipjack.web import turnout as qt
     from skipjack.web.db import get_db
     from skipjack.web.routes.home import home_context
 
+    home_today("2026-10-24")  # GG26 in flight
     with get_db() as conn:
         lead = home_context(conn, date(2026, 10, 24))["lead"]
         sd = qt.same_day(conn, "GG26")
@@ -344,7 +349,8 @@ def test_the_first_month_has_no_change_map():
 @pytest.mark.parametrize(
     "url,titles",
     [
-        ("/turnout/gg26/county/", ["Mail ballots returned"]),
+        # certified, without the board's by-party sheet: no turnout map yet
+        ("/turnout/gg26/county/", ["Voted by mail", "Mail ballots rejected"]),
         ("/turnout/pg24/county/", ["Turnout", "Voted by mail", "Mail ballots rejected"]),
     ],
 )

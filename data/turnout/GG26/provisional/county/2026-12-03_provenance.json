@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gg26-provisional-county-20261203-ea8bcc3fe376",
+  "source_url": "https://elections.maryland.gov/press_room/2026_stats/GG26/Official Provisional Voting.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 provisional (county) as of 2026-12-03",
+  "fetch_date": "2026-12-05T18:25:06+00:00",
+  "parse_date": "2026-12-05T18:25:13+00:00",
+  "sha256_original": "ea8bcc3fe37673a979ad8768ab2fea02e258b1a0ebb24ed13305bb410fe2d127",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GG26",
+  "family": "provisional",
+  "geography": "county",
+  "notes": "GG26 provisional (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 111,
+    "as_of": "2026-12-03"
+  }
+}

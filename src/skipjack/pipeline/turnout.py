@@ -127,7 +127,38 @@ def _gg26_files() -> list[FamilyFile]:
             "pdf",
             f"{base}/2026-general_election_night_unofficial_turnout.pdf",
         ),
-    ]
+        # the certified reports, posted by 2026-12-05 under GP26's names. The press room
+        # links the three by-party workbooks, but on 2026-12-05 their URLs answered the
+        # site's HTML page, so the fetch skips them until they are posted (only their pdf
+        # prints were up, which the parse does not read)
+        *(
+            FamilyFile("official-turnout", geography, "xlsx", f"{base}/Official by Party and {stem}.xlsx")
+            for geography, stem in (
+                ("county", "County"),
+                ("congressional", "Congressional"),
+                ("legislative", "Legislative"),
+            )
+        ),
+        *(
+            FamilyFile(family, "county", "pdf", f"{base}/{stem}.pdf")
+            for family, stem in (
+                ("county-canvass", "Official County and Canvass"),
+                ("votes-accepted", "Official Votes Accepted by County and Canvass"),
+                ("mail-voting", "Official Mail-In Voting Voting"),
+                ("provisional", "Official Provisional Voting"),
+            )
+        ),
+        *(
+            FamilyFile("eligible-active", geography, "xlsx", f"{base}/Eligible Active Voters by {stem} - GG26.xlsx")
+            for geography, stem in (
+                ("county", "County"),
+                ("congressional", "Congressional"),
+                ("legislative", "Legislative"),
+                ("councilmanic", "Councilmanic"),
+            )
+        ),
+        FamilyFile("eligible-inactive", "county", "xlsx", f"{base}/Eligible Inactive Voters - GG26.xlsx"),
+    ]  # fmt: skip
 
 
 # --- GP26 and the certified families ----------------------------------------------------------
@@ -378,6 +409,7 @@ ELECTIONS: dict[str, Election] = {
         name="2026 general election",
         election_day="2026-11-03",
         files=_gg26_files(),
+        certified=True,
         early_voting_start="2026-10-22",
         pace_comparisons=("GG22", "PG24"),
     ),
@@ -1954,10 +1986,12 @@ def eight_day_snapshot_date(text: str, election: str) -> str | None:
     While the election is in flight the board re-posts the same files every night, each
     headed by the same election date, so a campaign snapshot is dated by its
     eligible-actives footnote instead: the board moves it to the last early-voting day
-    the file counts. A certified election's files keep their election date (the rule
-    their archived snapshots were named by)."""
+    the file counts. An election tracked so (early_voting_start set: GG26) keeps that rule
+    once certified, so a re-parse names its nightly snapshots as they were archived. An
+    election certified before it was tracked keeps its election date (the rule its
+    archived snapshots were named by)."""
     config = ELECTIONS.get(election)
-    if config is not None and not config.certified:
+    if config is not None and (not config.certified or config.early_voting_start):
         if found := extract_eligible_as_of_text(text):
             return found
     return pdf_snapshot_date(text)
@@ -3056,11 +3090,12 @@ def same_day_snapshot_date(
     footnote, only the election date, so while the election is in flight a snapshot is
     dated by the last early-voting day it counts: the first early-voting day plus the
     last day column with any registration or address change in the file's rows (election
-    day, once its NEW column counts). A file with no counts yet has no date. A certified
-    election's files keep their election date, as eight_day_snapshot_date dates them.
+    day, once its NEW column counts). A file with no counts yet has no date. An election
+    tracked so (early_voting_start set) keeps this rule once certified; any other keeps its
+    election date, as eight_day_snapshot_date dates it.
     """
     config = ELECTIONS.get(election)
-    if config is None or config.certified or not config.early_voting_start:
+    if config is None or not config.early_voting_start:
         return eight_day_snapshot_date(text, election)
     if found := extract_eligible_as_of_text(text):
         return found

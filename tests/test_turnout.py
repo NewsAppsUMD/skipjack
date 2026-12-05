@@ -118,6 +118,15 @@ def test_election_config_matches_the_live_press_room():
     ):
         assert urls[("early-voting", geo, "pdf")] == f"{base}/EarlyVoting_by_{stem}.pdf"
     assert gg26.early_voting_start == "2026-10-22"
+    # certified (reports dated 2026-12-03), its reports named as GP26's, with spaces
+    assert gg26.certified
+    assert urls[("county-canvass", "county", "pdf")] == f"{base}/Official County and Canvass.pdf"
+    assert urls[("official-turnout", "county", "xlsx")] == (
+        f"{base}/Official by Party and County.xlsx"
+    )
+    assert urls[("eligible-inactive", "county", "xlsx")] == (
+        f"{base}/Eligible Inactive Voters - GG26.xlsx"
+    )
 
 
 REQUESTS_TEXT = """
@@ -1263,16 +1272,12 @@ def test_sent_returned_rejects_a_non_numeric_cell():
 
 # --- the turnout commands: fetch and parse -------------------------------------------------
 
-# the fetch/parse tests below drive the four mail-in files; the eight-day files have
-# their own tests
+# the fetch/parse tests below drive the four mail-in files of GG26 in flight; the
+# eight-day files have their own tests, and the certified reports are GP26's and PG24's
 GG26 = dataclasses.replace(
     turnout.ELECTIONS["GG26"],
-    files=[
-        f
-        for f in turnout.ELECTIONS["GG26"].files
-        # the eight-day and election-night PDFs are dated and parsed in their own tests
-        if f.family not in (*turnout.UNOFFICIAL_TALLY_FAMILIES, "election-night")
-    ],
+    certified=False,
+    files=[f for f in turnout.ELECTIONS["GG26"].files if f.family in ("requests", "sent-returned")],
 )
 
 
@@ -4658,7 +4663,7 @@ def test_same_day_location_grand_total_must_agree_with_its_locations():
         turnout.parse_same_day_rows(torn, "GP26", "location", as_of="2026-06-23")
 
 
-def test_may_publish_which_report_families():
+def test_may_publish_which_report_families(monkeypatch):
     """A certified election's unofficial early-voting tallies stay out of its pages and
     downloads (the certified canvass counts early voting). Same-day registrations have
     no certified counterpart, so they publish for every election. An in-flight election
@@ -4666,10 +4671,13 @@ def test_may_publish_which_report_families():
     assert turnout.may_publish("GP26", "county-canvass")
     assert turnout.may_publish("GP26", "requests")
     assert turnout.may_publish("GG26", "sent-returned")
-    assert turnout.may_publish("GG26", "early-voting")
+    assert not turnout.may_publish("GG26", "early-voting")  # certified 2026-12-03
     assert not turnout.may_publish("GP26", "early-voting")
     for code in ("GG26", "GP26", "PG24", "PP24", "GG22", "GP22"):
         assert turnout.may_publish(code, "same-day")
+    # GG26 while it was in flight
+    monkeypatch.setattr(turnout.ELECTIONS["GG26"], "certified", False)
+    assert turnout.may_publish("GG26", "early-voting")
 
 
 def test_pg24_is_a_certified_election_whose_files_cover_its_families():
@@ -5664,9 +5672,11 @@ def test_election_night_rejects_a_report_that_does_not_add_up(old, new, message)
         turnout.parse_election_night_text(ELECTION_NIGHT_TEXT.replace(old, new), "GG26")
 
 
-def test_election_night_publishes_only_while_the_election_is_uncertified():
-    assert turnout.may_publish("GG26", "election-night")
+def test_election_night_publishes_only_while_the_election_is_uncertified(monkeypatch):
+    assert not turnout.may_publish("GG26", "election-night")
     assert not turnout.may_publish("GP26", "election-night")
+    monkeypatch.setattr(turnout.ELECTIONS["GG26"], "certified", False)
+    assert turnout.may_publish("GG26", "election-night")
 
 
 ELECTION_NIGHT_ARCHIVE = (

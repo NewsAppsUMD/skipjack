@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gg26-mail-voting-county-20261203-dbe109061223",
+  "source_url": "https://elections.maryland.gov/press_room/2026_stats/GG26/Official Mail-In Voting Voting.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 mail-voting (county) as of 2026-12-03",
+  "fetch_date": "2026-12-05T18:25:06+00:00",
+  "parse_date": "2026-12-05T18:25:13+00:00",
+  "sha256_original": "dbe109061223f09e98ac05c5cd825ea9c6801ec0feedcf6f5fd9fd587cf61574",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GG26",
+  "family": "mail-voting",
+  "geography": "county",
+  "notes": "GG26 mail-voting (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 108,
+    "as_of": "2026-12-03"
+  }
+}

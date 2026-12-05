@@ -53,6 +53,13 @@ def archived(folder: Path):
 
 
 @pytest.fixture(autouse=True)
+def gg26_turnout_in_flight(monkeypatch):
+    """The live turnout tests read GG26's eight-day files, as the board served them before
+    its certified reports (dated 2026-12-03)."""
+    monkeypatch.setattr(turnout.ELECTIONS["GG26"], "certified", False)
+
+
+@pytest.fixture(autouse=True)
 def no_network(monkeypatch):
     """Any download a test does not patch fails the test rather than reach the board."""
 

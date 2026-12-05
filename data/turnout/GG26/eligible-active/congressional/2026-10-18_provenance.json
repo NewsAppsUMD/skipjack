@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gg26-eligible-active-congressional-20261018-b0016c60dafa",
+  "source_url": "https://elections.maryland.gov/press_room/2026_stats/GG26/Eligible Active Voters by Congressional - GG26.xlsx",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 eligible-active (congressional) as of 2026-10-18",
+  "fetch_date": "2026-12-05T18:25:06+00:00",
+  "parse_date": "2026-12-05T18:25:12+00:00",
+  "sha256_original": "b0016c60dafacab23b7dd5b9a2428378e9b6bcf72a1406b76c53cd988d0ab63d",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GG26",
+  "family": "eligible-active",
+  "geography": "congressional",
+  "notes": "GG26 eligible-active (congressional) snapshot, reconciled against its printed totals.",
+  "extraction_method": "xlsx (calamine)",
+  "checks": {
+    "rows": 56,
+    "as_of": "2026-10-18"
+  }
+}

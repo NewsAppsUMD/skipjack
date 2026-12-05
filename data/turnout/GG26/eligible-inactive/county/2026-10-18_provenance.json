@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gg26-eligible-inactive-county-20261018-49ca88279c30",
+  "source_url": "https://elections.maryland.gov/press_room/2026_stats/GG26/Eligible Inactive Voters - GG26.xlsx",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 eligible-inactive (county) as of 2026-10-18",
+  "fetch_date": "2026-12-05T18:25:07+00:00",
+  "parse_date": "2026-12-05T18:25:12+00:00",
+  "sha256_original": "49ca88279c3090cede0f08f2f80baba850842241210c76d4f6f02c1edb675106",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GG26",
+  "family": "eligible-inactive",
+  "geography": "county",
+  "notes": "GG26 eligible-inactive (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "xlsx (calamine)",
+  "checks": {
+    "rows": 168,
+    "as_of": "2026-10-18"
+  }
+}

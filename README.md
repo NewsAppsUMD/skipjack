@@ -17,7 +17,7 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
 | **Voter registration by county and party** | Jan 2010 to Nov 2026, 203 monthly reports | State Board of Elections (SBE) *Voter Registration Activity Reports*, PDF |
 | **Registration activity** (address, name and party changes, inactive voters) | Same reports | Same |
 | **New registrations and removals**, by method and by reason | Same reports, statewide | Same |
-| **Turnout tracking** (mail-in ballot requests, ballots sent, returned and accepted) | The certified reports of the 2022 and 2026 primaries, the 2018 and 2022 generals and the 2024 primary and general, and snapshots of the 2026 general election's, daily as they change; the daily mail-in sent-and-returned reports of the 2022 and 2024 generals | SBE press-room statistical reports (2018: the SBE's election archive), PDF and XLSX; the earlier daily reports as [maryland_git_scraping](https://github.com/dwillis/maryland_git_scraping) saved them |
+| **Turnout tracking** (mail-in ballot requests, ballots sent, returned and accepted) | The certified reports of the 2018, 2022 and 2026 generals, the 2022 and 2026 primaries and the 2024 primary and general, and the 2026 general's campaign snapshots, daily as they changed; the daily mail-in sent-and-returned reports of the 2022 and 2024 generals | SBE press-room statistical reports (2018: the SBE's election archive), PDF and XLSX; the earlier daily reports as [maryland_git_scraping](https://github.com/dwillis/maryland_git_scraping) saved them |
 | **Election results by county** (every contest, candidate and vote type) | Every primary and general from 2010 through 2026 | SBE election data pages, county CSV files |
 | **Election results by precinct** | The same elections, except the 2020 primary, for which the board posted none; through 2018, election-day votes only | SBE election data pages, precinct CSV files by county |
 | **Ballot questions** (For, Against and any third choice, by county and by precinct) | Every general from 2010 through 2026 | SBE election data pages, question CSV files |
@@ -47,7 +47,12 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   board's election-night unofficial turnout report (GG26 only): ballots cast so far by county
   against the eligible voters it prints, the election-day precincts reported, and the canvasses
   its title says the count holds. It is dated by its run date and drops out, like the
-  early-voting counts, once the election is certified.
+  early-voting counts, once the election is certified. GG26 was certified with reports
+  dated 2026-12-03. The board linked its by-party turnout workbooks but had not posted them by
+  2026-12-05, so until it does its page shows ballots cast over active and inactive voters
+  (50.1%) in place of the board's printed percentage, and it has no congressional page; the
+  daily fetch picks the workbooks up once they are posted. Its nightly eight-day snapshots
+  keep the dates they were tracked under, so a re-parse names them as they were archived.
 - **Same-day registration**: every election from 2022 on has a `/turnout/<code>/same-day/` page
   from the board's unofficial same-day reports: new registrants (during early voting and on
   election day) and registered voters who changed their address and voted, by day, party,
