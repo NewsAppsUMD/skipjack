@@ -50,8 +50,8 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   early-voting counts, once the election is certified. GG26 was certified with reports
   dated 2026-12-03. The board linked its by-party turnout workbooks but had not posted them by
   2026-12-05, so until it does its page shows ballots cast over active and inactive voters
-  (50.1%) in place of the board's printed percentage, and it has no congressional page; the
-  daily fetch picks the workbooks up once they are posted. Its nightly eight-day snapshots
+  (50.1%) in place of the board's printed percentage, and it has no congressional page.
+  The daily snapshot is off, so `make turnout` picks the workbooks up once they are posted. Its nightly eight-day snapshots
   keep the dates they were tracked under, so a re-parse names them as they were archived.
 - **Same-day registration**: every election from 2022 on has a `/turnout/<code>/same-day/` page
   from the board's unofficial same-day reports: new registrants (during early voting and on
@@ -390,7 +390,10 @@ is 20. One-time setup: in the repository's **Settings > Pages**, set the source 
 During a campaign, `.github/workflows/turnout-daily.yml` snapshots the press-room turnout
 files once a day (fetch, parse, build, test), commits what changed, and pushes — then
 starts the Pages workflow itself, because GitHub ignores pushes made by a workflow's own
-token. `make turnout` runs the fetching and parsing by hand: commit and push what it
+token. It has been off since 2026-12-06, after GG26 was certified (`gh workflow disable`; the
+file is unchanged, and `gh workflow enable turnout-daily.yml` turns it back on for the next
+campaign). Still unposted when it was turned off: GG26's by-party turnout workbooks and
+GP26's official-turnout and eligible files. `make turnout` runs the fetching and parsing by hand: commit and push what it
 produces, and — because your push is a person's push — `pages.yml` runs on its own.
 
 Pages sites are public, even for a private repository.
@@ -410,7 +413,7 @@ archives/             original PDFs and the download manifest
 scripts/turnout_model/
                       R turnout forecast for the 2026 general (renv project) and its report
 tests/                pytest suite; the voter file tests use made-up data
-.github/workflows/    GitHub Pages deploy; the daily turnout snapshot
+.github/workflows/    GitHub Pages deploy; the daily turnout snapshot (off)
 ```
 
 ## License
