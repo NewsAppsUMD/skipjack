@@ -10,9 +10,9 @@ Mail-in data through October 30, 2026; early voting and same-day registration th
 
 The range to quote is 2,060,722 to 2,553,256 ballots cast (low's 5th to high's 95th percentile), 47.9% to 59.4% of active registration. For comparison, 2,031,635 ballots were cast in 2022 (49.3% of active registration, 45.7% of eligible registration) and 2,335,128 in 2018 (59.1%).
 
-## Against the unofficial count
+## Against the certified count
 
-As of November 29, 2026, 2,290,671 ballots were cast (unofficial), 53.35% of the board's 4,293,322 eligible voters. The central forecast was 40,194 ballots (1.8%) too high; the count is inside the range to quote. County rates missed by 1.89 points on average, against 2.85 for each county's 2022 rate and 5.23 for its 2018 rate. Mail ballots: 560,543 projected, 509,777 received by November 22, 2026 (507,357 accepted).
+The board certified 2,295,318 ballots cast (as of December 3, 2026), 53.46% of its 4,293,322 eligible active voters. The central forecast was 35,547 ballots (1.5%) too high; the count is inside the range to quote. County rates missed by 1.84 points on average, against 2.95 for each county's 2022 rate and 5.12 for its 2018 rate. Mail ballots: 560,543 projected, 510,413 cast; election day 1,093,167 projected, 1,092,299 cast.
 
 ## Ballots already cast
 

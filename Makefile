@@ -60,7 +60,7 @@ turnout-model:
 	Rscript scripts/turnout_model/04_forecast.R
 	RSTUDIO_PANDOC="$(PANDOC_DIR)" Rscript -e 'source("scripts/turnout_model/R/bootstrap.R"); rmarkdown::render("scripts/turnout_model/report.Rmd", output_dir = "docs", output_file = "turnout-model-2026.html", envir = new.env())'
 
-# The GG26 forecast against the board's unofficial count, then the report again;
+# The GG26 forecast against the board's certified count, then the report again;
 # run make build-db first. Leaves the forecast files alone. Usage: make turnout-compare
 turnout-compare:
 	@if [ ! -x "$(PANDOC_DIR)/pandoc" ] && ! command -v pandoc >/dev/null 2>&1; then \

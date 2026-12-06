@@ -3,7 +3,7 @@
 The model itself is R (scripts/turnout_model, run with ``make turnout-model``) and writes
 CSVs with provenance under data/turnout_model/gg26. This module only reads those files:
 nothing here recomputes a forecast, so the page shows exactly what the last model run
-wrote, dated by its provenance. The comparison with the unofficial result
+wrote, dated by its provenance. The comparison with the certified result
 (``make turnout-compare``, the comparison_*.csv files) is read the same way.
 """
 
@@ -65,6 +65,14 @@ def _pct(v: str | float | None) -> float | None:
     return None if x is None else 100 * x
 
 
+MODE_LABELS = [
+    ("early", "Early voting"),
+    ("election_day", "Election day"),
+    ("mail", "Mail"),
+    ("provisional", "Provisional"),
+]
+
+
 def available(model_dir: Path = MODEL_DIR) -> bool:
     return (model_dir / "forecast_statewide.csv").is_file()
 
@@ -74,14 +82,11 @@ def report_available() -> bool:
 
 
 def build_comparison(model_dir: Path = MODEL_DIR) -> dict | None:
-    """The forecast against the board's count, from 05_compare.R's files; None until it has run.
-    Errors are forecast minus actual."""
+    """The forecast against the board's certified count, from 05_compare.R's files; None until it
+    has run. Errors are forecast minus actual."""
     if not (model_dir / "comparison_statewide.csv").is_file():
         return None
     sw = {r["scenario"]: r for r in _rows("comparison_statewide.csv", model_dir)}
-    provenance = json.loads(
-        (model_dir / "comparison_statewide_provenance.json").read_text(encoding="utf-8")
-    )
     c = sw["central"]
     scenarios = [
         {
@@ -114,7 +119,6 @@ def build_comparison(model_dir: Path = MODEL_DIR) -> dict | None:
     inputs = next(r for r in _rows("comparison_inputs.csv", model_dir) if r["county"] == STATEWIDE)
     return {
         "as_of": c["actual_as_of"],
-        "incomplete": list(provenance.get("canvass_incomplete") or []),
         "actual": {
             "ballots": _num(c["actual_ballots"]),
             "eligible": _num(c["actual_eligible"]),
@@ -134,12 +138,22 @@ def build_comparison(model_dir: Path = MODEL_DIR) -> dict | None:
         "counties": counties,
         "mail": {
             "projected": _num(inputs["mail_projected"]),
+            "cast": _num(inputs["mail_cast"]),
             "received": _num(inputs["mail_received"]),
             "accepted": _num(inputs["mail_accepted"]),
             "error": _num(inputs["mail_error"]),
             "error_pct": _num(inputs["mail_error_pct"]),
             "as_of": inputs["mail_as_of"],
         },
+        "modes": [
+            {
+                "label": label,
+                "projected": _num(inputs[f"{key}_projected"]),
+                "actual": _num(inputs[f"{key}_cast" if key == "mail" else f"{key}_actual"]),
+                "error": _num(inputs[f"{key}_error"]),
+            }
+            for key, label in MODE_LABELS
+        ],
         "same_day": {
             "projected": _num(inputs["sdr_ed_projected"]),
             "actual": _num(inputs["sdr_ed_actual"]),

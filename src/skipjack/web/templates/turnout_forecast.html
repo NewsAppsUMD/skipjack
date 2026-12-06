@@ -17,10 +17,10 @@
 {% if f.comparison %}
 {% set k = f.comparison %}
 <div class="section-head" id="result"><h2>How the forecast did</h2></div>
-<p>The State Board's unofficial count, as of {{ k.as_of|day_label }}, is
+<p>The State Board's certified count, as of {{ k.as_of|day_label }}, is
     <strong>{{ ballots(k.actual.ballots) }} ballots cast</strong>, {{ m.p(k.actual.rate, 1) }} of the
-    {{ ballots(k.actual.eligible) }} eligible voters on the Board's election-night report (the
-    <a href="{{ base }}/turnout/gg26/">2026 general election page</a> tracks the Board's reports). The central
+    {{ ballots(k.actual.eligible) }} eligible active voters the Board certified (the
+    <a href="{{ base }}/turnout/gg26/">2026 general election page</a> has the Board's reports). The central
     forecast was {{ ballots(k.central.ballots) }}: {{ ballots(k.central.error_ballots|abs) }} ballots
     ({{ "%.1f"|format(k.central.error_pct|abs) }}%) too {{ "high" if k.central.error_ballots > 0 else "low" }}.
     The count is {{ "inside" if k.within_range else "outside" }} the range the forecast gave to quote,
@@ -28,8 +28,6 @@
     {{ "inside" if k.central.within_interval else "outside" }} the central scenario's own narrow 90% interval.
     On a scale from the low scenario (0) to the high scenario (100), the result sits at
     {{ "%.0f"|format(k.position) }}; the central forecast sat at {{ "%.0f"|format(k.position_central) }}.</p>
-{% if k.incomplete %}<p><small>The canvass was not marked complete in {{ k.incomplete|join(", ") }} when this count
-    was taken.</small></p>{% endif %}
 <div class="overflow-auto">
 <table>
     <thead>
@@ -54,7 +52,7 @@
         </tr>
         {% endfor %}
         <tr class="muted">
-            <td>Unofficial count</td>
+            <td>Certified count</td>
             <td class="num">{{ ballots(k.actual.ballots) }}</td>
             <td class="num"></td>
             <td class="num"></td>
@@ -66,7 +64,8 @@
 </div>
 <p><small>A miss is the forecast minus the count, so a positive number means the forecast was too high. Forecast
     rates divide by the active registration the model projected; the actual rate divides by the Board's own
-    count of eligible voters. The count is unofficial until the Board certifies it.</small></p>
+    count of eligible active voters. Ballots cast include provisional and mail ballots the Board later rejected,
+    as in the 2018 and 2022 counts the model was built on.</small></p>
 
 <h3 style="font-size:1.05rem">Counties</h3>
 <p>The central forecast missed the counties' turnout rates by {{ "%.1f"|format(k.county_mae.model) }} points on
@@ -81,7 +80,7 @@
         <tr>
             <th>County</th>
             <th class="num">Central forecast</th>
-            <th class="num">Unofficial count</th>
+            <th class="num">Certified count</th>
             <th class="num">Miss</th>
             <th class="num">Forecast rate</th>
             <th class="num">Actual rate</th>
@@ -106,13 +105,37 @@
 </table>
 </div>
 
-<h3 style="font-size:1.05rem">What the forecast itself had to project</h3>
+<h3 style="font-size:1.05rem">How the ballots were cast</h3>
+<p>The forecast split its central figure by how ballots would be cast. Early voting was already over and counted
+    when it ran.</p>
+<div class="overflow-auto">
+<table>
+    <thead>
+        <tr>
+            <th>Mode</th>
+            <th class="num">Central forecast</th>
+            <th class="num">Certified count</th>
+            <th class="num">Miss</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for x in k.modes %}
+        <tr>
+            <td>{{ x.label }}</td>
+            <td class="num">{{ ballots(x.projected) }}</td>
+            <td class="num">{{ ballots(x.actual) }}</td>
+            <td class="num">{{ x.error|signed }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
 <ul>
     <li><strong>Mail ballots.</strong> The model expected {{ ballots(k.mail.projected) }} in all, at 2022's rate of
-        late arrival. {{ ballots(k.mail.received) }} had been received by {{ k.mail.as_of|day_label }}
-        ({{ ballots(k.mail.accepted) }} accepted), so against the ballots received the projection was
-        {{ ballots(k.mail.error|abs) }} ({{ "%.1f"|format(k.mail.error_pct|abs) }}%) too
-        {{ "high" if k.mail.error > 0 else "low" }}.</li>
+        late arrival. The certified count is {{ ballots(k.mail.cast) }} mail ballots cast
+        ({{ ballots(k.mail.received) }} received and {{ ballots(k.mail.accepted) }} accepted, on the Board's
+        certified mail-in report), so the projection was {{ ballots(k.mail.error|abs) }}
+        ({{ "%.1f"|format(k.mail.error_pct|abs) }}%) too {{ "high" if k.mail.error > 0 else "low" }}.</li>
     <li><strong>Same-day registration on election day.</strong> The model expected
         {{ ballots(k.same_day.projected) }} new registrants; the Board reported {{ ballots(k.same_day.actual) }}.</li>
 </ul>

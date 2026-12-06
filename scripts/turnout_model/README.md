@@ -169,12 +169,12 @@ After adding a dependency to `DESCRIPTION`, run `renv::snapshot()` here and comm
   noise and the shift of the 2026 mix, because every draw is calibrated to a reference year. The
   spread from low to central to high is the level uncertainty. Seeded and deterministic.
 
-- `05_compare.R` compares the forecast with the board's count of the election. It reads
-  `forecast_statewide.csv`, `forecast_county.csv`, `mode_split.csv` and
+- `05_compare.R` compares the forecast with the board's certified count of the election. It
+  reads `forecast_statewide.csv`, `forecast_county.csv`, `mode_split.csv` and
   `same_day_registration.csv` as committed, and the latest GG26 county rows of the
-  `election-night`, `sent-returned` and `same-day` families in `skipjack.db`. It writes three
-  files to `data/turnout_model/gg26/`, each with provenance (the forecast's run date, the as-of
-  date of each count, `unofficial: true`, and any county whose canvass is not complete):
+  `county-canvass`, `eligible-active`, `mail-voting` and `same-day` families in `skipjack.db`.
+  It writes three files to `data/turnout_model/gg26/`, each with provenance (the forecast's run
+  date, the as-of date of each report, `certified: true`):
   - `comparison_statewide.csv`: one row each for low, central and high. The forecast's ballots,
     its 5th and 95th percentiles and its rate on active registration; the actual ballots, the
     board's eligible count and the actual rate; the error in ballots, in percent of the actual
@@ -191,29 +191,25 @@ After adding a dependency to `DESCRIPTION`, run `renv::snapshot()` here and comm
     eligible count and rate; the central forecast's error in ballots, percent and points; the
     error in points of the 2022 and 2018 rates; and `within_low_high`, whether the count fell
     between `range_low` and `range_high`.
-  - `comparison_inputs.csv`: the two inputs the forecast projected. Final mail ballots
-    (`mode_split.csv` `mail`) against the ballots received and accepted, with the count
-    received when the forecast ran; and election-day same-day new registrants
-    (`same_day_registration.csv` `new26_ed_projected`) against the actual count. The mail
-    projection is received ballots times 2022's ratio of certified vote-by-mail to received,
-    so it projects counted mail; `mail_error` is `mail_projected` minus `mail_received`, and
-    `mail_projected` minus `mail_accepted` is higher than that by `mail_received` minus
-    `mail_accepted` (the provenance's `mail_error_definition` gives both statewide figures).
-    The sent-returned count is the latest snapshot, dated in `mail_as_of`,
-    not a certified final.
+  - `comparison_inputs.csv`: the central forecast's ballots by mode (`mode_split.csv`) against
+    the certified canvass: `early_*`, `election_day_*`, `provisional_*` (projected, actual,
+    error) and mail. The mail projection is received ballots times 2022's ratio of certified
+    vote-by-mail to received, so it projects the canvass's vote-by-mail: `mail_error` is
+    `mail_projected` minus `mail_cast`, the canvass's mail ballots, with the certified mail-in
+    report's `mail_received` and `mail_accepted` and the count received when the forecast ran
+    beside it. Also election-day same-day new registrants (`same_day_registration.csv`
+    `new26_ed_projected`) against the board's last same-day report, which has no certified
+    version.
 
-  Every error is forecast minus actual, so a positive error is a forecast that ran high. The
-  two rates have different denominators: forecast rates divide by the forecast's projected
-  active registration, actual rates by the board's eligible count on its election-night
-  report. `county = Maryland` in the county and inputs files is the statewide total. The
-  counts are unofficial until the board certifies the election; rerun 05 after a later
-  snapshot reaches `skipjack.db`. Each file carries the as-of date of the count it used.
-  The board's turnout report can lag its own results: the provenance field
-  `cards_below_governor_votes` lists each county whose `cards-cast` is below its total votes
-  for governor in the latest unofficial results snapshot, with both numbers. A county cannot
-  have more votes for governor than ballots cast, which suggests the turnout report there is
-  behind the results; if so, the statewide count is a slight undercount. The list is empty when no county is behind.
-  Deterministic.
+  Ballots cast are the canvass total (early voting, election day, mail and provisional ballots
+  cast), the measure the model was trained on; the board's ballots counted, after rejected mail
+  and provisional ballots, are fewer. Every error is forecast minus actual, so a positive error
+  is a forecast that ran high. The two rates have different denominators: forecast rates divide
+  by the forecast's projected active registration, actual rates by the board's certified count
+  of eligible active voters. `county = Maryland` in the county and inputs files is the statewide
+  total. 05 checks that the canvass modes sum to each county's total and that no county has more
+  certified votes for governor than ballots cast. It stops if the certified reports are not in
+  `skipjack.db`. Deterministic.
 
 `R/model.R` (sourced by `R/bootstrap.R`) holds the structure-model helpers shared with the
 forecast: `model_frame()`, `build_formula()`, `fit_glmer()`, `cell_key()`, `alpha_name()`,

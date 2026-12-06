@@ -1,41 +1,36 @@
 {
   "file": "data/turnout_model/gg26/comparison_inputs.csv",
-  "description": "The two inputs the forecast projected, against what happened: final mail ballots (mode_split.csv mail, a projection of counted mail) against ballots received and accepted in the latest sent-returned snapshot (mail_as_of; not a certified final), with mail_error measured against ballots received, and election-day same-day new registrants. county = Maryland is the statewide total.",
+  "description": "The central forecast's ballots by mode (mode_split.csv) against the certified county canvass: mail (a projection of counted mail, with the certified mail-in report's ballots received and accepted beside it), early voting, election day and provisional; and election-day same-day new registrants against the board's last same-day report. county = Maryland is the statewide total.",
   "generated_by": "scripts/turnout_model/05_compare.R",
-  "run_date": "2026-11-29T16:25:15-0500",
+  "run_date": "2026-12-06T14:27:16-0500",
   "sources": [
     "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
-    "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: election-night (cards-cast, eligible), sent-returned (received, accepted), same-day (new-election-day)",
-    "skipjack.db results_unofficial_status, latest GG26 snapshot (canvass_incomplete)",
-    "skipjack.db results_unofficial, latest GG26 snapshot, votes for governor by county (cards_below_governor_votes)"
+    "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: county-canvass (early-voting, election-day, vote-by-mail, provisional, total), eligible-active (active), mail-voting (received, accepted), same-day (new-election-day)",
+    "skipjack.db results_county, GG26, votes for governor by county (a check that no county has more votes than ballots cast)"
   ],
-  "source_ids": ["sbe-turnout-gg26-same-day-county-20261103-7e6b0139df26", "sbe-turnout-gg26-sent-returned-county-20261122-c239a07f420d"],
+  "source_ids": ["sbe-turnout-gg26-county-canvass-county-20261203-161d44bf6201", "sbe-turnout-gg26-mail-voting-county-20261203-dbe109061223", "sbe-turnout-gg26-same-day-county-20261103-7e6b0139df26"],
   "checks_passed": [
     "forecast_run_on_or_before_election_day",
-    "canvass_status_has_one_row_for_each_county",
-    "every_precinct_reported",
+    "canvass_modes_sum_to_the_county_total",
+    "canvass_dated_after_election_day",
     "actual_ballots_between_zero_and_eligible",
+    "certified_governor_votes_not_above_ballots_cast",
     "county_actuals_sum_to_statewide",
     "mail_received_not_below_the_forecast_day_count",
+    "modes_sum_to_statewide_ballots_cast",
     "election_day_same_day_registrants_present"
   ],
-  "notes": "The actual counts are the board's unofficial figures and change until certification; rerun 05_compare.R after make build-db.",
-  "unofficial": true,
+  "notes": "The actual counts are the board's certified figures. Same-day registration has no certified report; it is the board's last same-day report.",
+  "certified": true,
   "forecast_run_date": "2026-11-01T15:07:12+0000",
   "actual_as_of": {
-    "election_night": "2026-11-29",
-    "sent_returned": "2026-11-22",
+    "county_canvass": "2026-12-03",
+    "eligible_active": "2026-10-18",
+    "mail_voting": "2026-12-03",
     "same_day": "2026-11-03"
   },
-  "canvass_incomplete": [],
-  "cards_below_governor_votes": [
-    {
-      "county": "Wicomico",
-      "cards_cast": 33980,
-      "governor_votes": 34230
-    }
-  ],
-  "mail_error_definition": "mail_error is mail_projected minus mail_received, the ballots the board had received in its latest sent-returned snapshot (mail_as_of), which is not a certified final. mail_projected (mode_split.csv mail) is received ballots times 2022's ratio of certified vote-by-mail to received, so it projects counted mail; mail_projected minus mail_accepted is higher than mail_error by mail_received minus mail_accepted. Statewide, projected minus received is 50,766 and projected minus accepted is 53,186.",
+  "mail_error_definition": "mail_error is mail_projected minus mail_cast, the mail-in ballots cast in the board's certified county canvass (canvass_as_of). mail_projected (mode_split.csv mail) is ballots received when the forecast ran times 2022's ratio of certified vote-by-mail to received, so it projects the canvass's vote-by-mail. mail_received and mail_accepted are from the board's certified mail-in report (mail_as_of). Statewide, projected minus cast is 50,130, projected minus received 50,043 and projected minus accepted 52,393.",
   "error_definition": "forecast minus actual; error_pts in percentage points of the turnout rate, error_pct in percent of the actual count",
-  "denominators": "forecast rates divide by the forecast's projected active registration; actual rates divide by the board's eligible count on its election-night report"
+  "denominators": "forecast rates divide by the forecast's projected active registration; actual rates divide by the board's certified count of eligible active voters (as of 2026-10-18)",
+  "ballots_cast": "the certified county canvass total: early voting, election day, vote-by-mail and provisional ballots cast, the count the model was trained on (ballots counted, after rejected mail and provisional ballots, are fewer)"
 }
