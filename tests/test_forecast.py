@@ -187,6 +187,63 @@ def test_the_forecast_carries_the_comparison_when_it_has_been_run():
         assert c["central"]["error_ballots"] == f["central"]["ballots"] - c["actual"]["ballots"]
         assert sum(m["actual"] for m in c["modes"]) == c["actual"]["ballots"]
         assert sum(m["projected"] for m in c["modes"]) == f["central"]["ballots"]
+        if c["parties"]:
+            assert sum(r["actual_ballots"] for r in c["parties"]["rows"]) == c["actual"]["ballots"]
+            assert sum(r["actual_share"] for r in c["parties"]["rows"]) == pytest.approx(100)
+
+
+def _write_party(d):
+    """comparison_party.csv's statewide rows in 05_compare.R's shape, and the share MAEs on the
+    statewide file's rows."""
+    sw = (d / "comparison_statewide.csv").read_text().splitlines()
+    sw = [sw[0] + ",party_share_mae_pts,party_share_mae_pts_gg22,party_share_mae_pts_gg18"] + [
+        r + ",2.2,2,3" for r in sw[1:]
+    ]
+    (d / "comparison_statewide.csv").write_text("\n".join(sw) + "\n")
+    head = (
+        "county,party_group,active_forecast,ballots_low,ballots_central,ballots_high,"
+        "rate_central,share_central,ballots_gg22,share_gg22,ballots_gg18,share_gg18,"
+        "actual_ballots,actual_eligible,actual_rate,actual_share,error_ballots,error_pct,"
+        "error_pts,error_share_pts,error_share_pts_gg22,error_share_pts_gg18,actual_as_of\n"
+    )
+    rows = [
+        "Kent,DEM,400,200,220,240,0.55,0.52381,190,0.5,210,0.52,230,400,0.575,0.575,-10,-4.348,-2.5,-5.119,-7.5,-5.5,2026-12-03",
+        "Maryland,DEM,1000,450,540,600,0.54,0.514286,480,0.53,560,0.55,560,1000,0.56,0.56,-20,-3.571,-2,-4.571,-3,-1,2026-12-03",
+        "Maryland,REP,600,280,300,330,0.5,0.285714,250,0.28,270,0.27,260,600,0.433333,0.26,40,15.385,6.667,2.571,2,1,2026-12-03",
+        "Maryland,OTH,400,170,210,220,0.525,0.2,170,0.19,180,0.18,180,400,0.45,0.18,30,16.667,7.5,2,1,0,2026-12-03",
+    ]  # fmt: skip
+    (d / "comparison_party.csv").write_text(head + "\n".join(rows) + "\n")
+
+
+def test_the_comparison_has_no_party_mix_without_its_file(tmp_path):
+    _write_comparison(tmp_path)
+    assert forecast.build_comparison(tmp_path)["parties"] is None
+
+
+def test_the_comparison_reads_the_statewide_party_mix(tmp_path):
+    _write_comparison(tmp_path)
+    _write_party(tmp_path)
+    p = forecast.build_comparison(tmp_path)["parties"]
+    assert p["as_of"] == "2026-12-03"
+    assert [r["label"] for r in p["rows"]] == ["Democrats", "Republicans", "Unaffiliated and other"]
+    dem = p["rows"][0]
+    assert (dem["ballots_central"], dem["actual_ballots"], dem["error_ballots"]) == (540, 560, -20)
+    assert dem["share_central"] == pytest.approx(51.4286)
+    assert dem["actual_share"] == pytest.approx(56.0)
+    assert dem["error_share_pts"] == -4.571
+    assert p["county_mae"] == {"model": 2.2, "gg22": 2, "gg18": 3}
+
+
+@needs_model
+def test_the_forecast_page_shows_the_party_mix(tmp_path, monkeypatch):
+    _write_comparison(tmp_path)
+    _write_party(tmp_path)
+    c = forecast.build_comparison(tmp_path)
+    monkeypatch.setattr(forecast, "build_comparison", lambda model_dir=None: c)
+    text = " ".join(TestClient(create_app()).get("/turnout/forecast/").text.split())
+    assert "The party mix" in text
+    assert "democrats to cast 51.4% of ballots" in text
+    assert '<td class="num">\u22124.6</td>' in text  # the Democratic share's miss
 
 
 @needs_model
@@ -199,6 +256,9 @@ def test_the_forecast_page_shows_the_comparison_when_it_has_been_run():
     assert f"{c['actual']['ballots']:,.0f}" in text
     assert "certified count, as of" in text
     assert "How the ballots were cast" in text
+    if c["parties"]:
+        assert "The party mix" in text
+        assert "unaffiliated and other to cast" in " ".join(text.split())
     assert "/downloads/turnout_model/gg26/comparison_county.csv" in text
     assert text.index("How the forecast did") < text.index("The short version")
 

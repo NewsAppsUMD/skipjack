@@ -139,6 +139,57 @@
     <li><strong>Same-day registration on election day.</strong> The model expected
         {{ ballots(k.same_day.projected) }} new registrants; the Board reported {{ ballots(k.same_day.actual) }}.</li>
 </ul>
+{% if k.parties %}
+{% set pm = k.parties %}
+<h3 style="font-size:1.05rem">The party mix</h3>
+<p>The Board's official turnout by party and county, as of {{ pm.as_of|day_label }}, splits the ballots by
+    registered party. The central forecast expected {% for x in pm.rows %}{{ x.label|lower }} to cast
+    {{ m.p(x.share_central, 1) }} of ballots{% if not loop.last %}, {% endif %}{% endfor %}; they cast
+    {% for x in pm.rows %}{{ m.p(x.actual_share, 1) }}{% if not loop.last %}, {% endif %}{% endfor %}.
+    Across the counties' party groups the forecast's shares missed by {{ "%.1f"|format(pm.county_mae.model) }}
+    points on average; each county's 2022 mix would have missed by {{ "%.1f"|format(pm.county_mae.gg22) }} and its
+    2018 mix by {{ "%.1f"|format(pm.county_mae.gg18) }}.</p>
+<div class="overflow-auto">
+<table>
+    <thead>
+        <tr>
+            <th>Party</th>
+            <th class="num">Central forecast</th>
+            <th class="num">Certified count</th>
+            <th class="num">Miss</th>
+            <th class="num">Forecast share</th>
+            <th class="num">Actual share</th>
+            <th class="num">Miss, points</th>
+            <th class="num">2022 share</th>
+            <th class="num">2018 share</th>
+            <th class="num">Forecast rate</th>
+            <th class="num">Actual rate</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for x in pm.rows %}
+        <tr>
+            <td>{{ x.label }}</td>
+            <td class="num">{{ ballots(x.ballots_central) }}</td>
+            <td class="num">{{ ballots(x.actual_ballots) }}</td>
+            <td class="num">{{ x.error_ballots|signed }}</td>
+            <td class="num">{{ m.p(x.share_central, 1) }}</td>
+            <td class="num">{{ m.p(x.actual_share, 1) }}</td>
+            <td class="num">{{ x.error_share_pts|signed(1) }}</td>
+            <td class="num">{{ m.p(x.share_gg22, 1) }}</td>
+            <td class="num">{{ m.p(x.share_gg18, 1) }}</td>
+            <td class="num">{{ m.p(x.rate_central, 1) }}</td>
+            <td class="num">{{ m.p(x.actual_rate, 1) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<p><small>Shares are of each group's county ballots summed statewide; the forecast's cells are the means of its
+    draws, so they sum to within a few ballots of the statewide forecast. Rates divide by the projected active
+    registration (forecast) and by the eligible voters the Board's sheet prints for the party (actual). The
+    unaffiliated-and-other group joins the sheet's Unaffiliated, Other Parties, Green and Working Class blocks.</small></p>
+{% endif %}
 <p><small>Everything below this point is the forecast as published before election day, unchanged.</small></p>
 {% else %}
 <div class="callout">

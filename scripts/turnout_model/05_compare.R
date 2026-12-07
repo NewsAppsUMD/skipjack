@@ -2,15 +2,17 @@
 #
 #   Rscript scripts/turnout_model/05_compare.R     (from the repo root, after make build-db)
 #
-# Reads the forecast as committed (forecast_statewide.csv, forecast_county.csv, mode_split.csv,
-# same_day_registration.csv) and the board's certified GG26 turnout reports in skipjack.db (the
-# county canvass, the mail-in report and the eligible active voters), and writes
-# comparison_statewide.csv, comparison_county.csv and comparison_inputs.csv to
-# data/turnout_model/gg26, each with provenance. It writes no forecast file. Errors are forecast
+# Reads the forecast as committed (forecast_statewide.csv, forecast_county.csv,
+# forecast_county_party.csv, mode_split.csv, same_day_registration.csv) and the board's certified
+# GG26 turnout reports in skipjack.db (the county canvass, the official turnout by party and
+# county, the mail-in report and the eligible active voters), and writes
+# comparison_statewide.csv, comparison_county.csv, comparison_party.csv and comparison_inputs.csv
+# to data/turnout_model/gg26, each with provenance. It writes no forecast file. Errors are forecast
 # minus actual. Ballots cast are the canvass total, the four modes (early voting, election day,
 # mail and provisional ballots cast), as the model's training elections count them. Forecast
 # rates divide by the forecast's projected active registration; actual rates divide by the
-# board's certified count of eligible active voters.
+# board's certified count of eligible active voters. The party groups are the model's: DEM, REP
+# and OTH (every other party plus unaffiliated), by registered party.
 
 source("scripts/turnout_model/R/bootstrap.R")
 
@@ -43,6 +45,21 @@ latest_county <- function(con, family, measures) {
   d
 }
 
+# The official turnout sheet's county rows for every party block at its latest as_of: ballots
+# (its four modes summed) and eligible voters per county x party group.
+latest_party <- function(con) {
+  d <- db_query(con, "
+    SELECT county, party, measure, value, as_of, source_id FROM turnout_counts
+    WHERE election = 'GG26' AND family = 'official-turnout' AND geography = 'county'
+      AND category = 'ALL' AND party != 'ALL'
+      AND as_of = (SELECT MAX(as_of) FROM turnout_counts
+                   WHERE election = 'GG26' AND family = 'official-turnout' AND geography = 'county')")
+  if (!nrow(d)) stop("no GG26 official-turnout county rows in skipjack.db")
+  check_counties(d$county, "GG26 official-turnout")
+  stopifnot(length(unique(d$as_of)) == 1, setequal(unique(d$measure), c(MODES, "eligible")))
+  d
+}
+
 wide <- function(d) {
   d |> select(county, measure, value) |> pivot_wider(names_from = measure, values_from = value)
 }
@@ -66,6 +83,8 @@ main <- function() {
 
   # --- actuals ---------------------------------------------------------------------------
   canvass <- latest_county(con, "county-canvass", c(MODES, "total"))
+  sheet <- latest_party(con)
+  sheet_all <- latest_county(con, "official-turnout", c(MODES, "eligible"))
   elig <- latest_county(con, "eligible-active", "active")
   mail <- latest_county(con, "mail-voting", c("received", "accepted"))
   sd <- latest_county(con, "same-day", "new-election-day")
@@ -182,6 +201,87 @@ main <- function() {
   )
   county_out <- bind_rows(county, state_row[names(county)]) |> mutate(actual_as_of = as_of)
 
+  # --- party mix ------------------------------------------------------------------------
+  # The official turnout sheet by party and county, its parties grouped as the model's. Its
+  # statewide block (party ALL) must be the canvass's ballots and the certified eligible
+  # actives in every county, so the party figures share the denominators used above.
+  sa <- wide(sheet_all)
+  sa_chk <- sa |> mutate(sheet_ballots = rowSums(across(all_of(MODES)))) |>
+    inner_join(act, by = "county")
+  checks <- c(checks,
+              check(sa_chk$sheet_ballots == sa_chk$actual_ballots,
+                    "party_sheet_ballots_equal_the_canvass_by_county"),
+              check(sa_chk$eligible == sa_chk$actual_eligible,
+                    "party_sheet_eligible_equals_the_eligible_actives_by_county"))
+  party_act <- sheet |>
+    mutate(party_group = party_group(party),
+           kind = ifelse(measure == "eligible", "actual_eligible", "actual_ballots")) |>
+    group_by(county, party_group, kind) |>
+    summarise(value = sum(value), .groups = "drop") |>
+    pivot_wider(names_from = kind, values_from = value)
+  stopifnot(nrow(party_act) == 72)
+  checks <- c(checks,
+              check(sum(party_act$actual_ballots) == a_b, "party_ballots_sum_to_statewide_ballots"),
+              check(sum(party_act$actual_eligible) == a_e, "party_eligible_sums_to_statewide_eligible"))
+  sheet_as_of <- unique(sheet$as_of)
+
+  fcp <- read_out("forecast_county_party.csv")
+  fcp_col <- function(scenario, col, name) {
+    d <- fcp[fcp$scenario == scenario, c("county", "party_group", col)]
+    stopifnot(nrow(d) == 72)
+    stats::setNames(d, c("county", "party_group", name))
+  }
+  by_cp <- c("county", "party_group")
+  party_cells <- fcp_col("central", "active", "active_forecast") |>
+    inner_join(fcp_col("low", "ballots_mean", "ballots_low"), by = by_cp) |>
+    inner_join(fcp_col("central", "ballots_mean", "ballots_central"), by = by_cp) |>
+    inner_join(fcp_col("high", "ballots_mean", "ballots_high"), by = by_cp) |>
+    inner_join(fcp_col("actual_GG22", "ballots_mean", "ballots_gg22"), by = by_cp) |>
+    inner_join(fcp_col("actual_GG18", "ballots_mean", "ballots_gg18"), by = by_cp) |>
+    inner_join(party_act, by = by_cp)
+  stopifnot(nrow(party_cells) == 72)
+  # The forecast's county-party cells are rounded draws' means: they need not add to the county
+  # file's means exactly, so the statewide row sums the cells, as the shares do.
+  party_state <- party_cells |> group_by(party_group) |>
+    summarise(across(-county, sum), .groups = "drop") |> mutate(county = STATE)
+  party <- bind_rows(party_cells, party_state) |>
+    group_by(county) |>
+    mutate(share_central = ballots_central / sum(ballots_central),
+           share_gg22 = ballots_gg22 / sum(ballots_gg22),
+           share_gg18 = ballots_gg18 / sum(ballots_gg18),
+           actual_share = actual_ballots / sum(actual_ballots)) |>
+    ungroup() |>
+    mutate(
+      rate_central = ballots_central / active_forecast,
+      actual_rate = actual_ballots / actual_eligible,
+      error_ballots = ballots_central - actual_ballots,
+      error_pct = round(100 * error_ballots / actual_ballots, 3),
+      error_pts = round(100 * (rate_central - actual_rate), 3),
+      error_share_pts = round(100 * (share_central - actual_share), 3),
+      error_share_pts_gg22 = round(100 * (share_gg22 - actual_share), 3),
+      error_share_pts_gg18 = round(100 * (share_gg18 - actual_share), 3),
+      across(c(share_central, share_gg22, share_gg18, actual_share, rate_central, actual_rate),
+             function(x) round(x, 6)),
+      actual_as_of = sheet_as_of
+    ) |>
+    select(county, party_group, active_forecast, ballots_low, ballots_central, ballots_high,
+           rate_central, share_central, ballots_gg22, share_gg22, ballots_gg18, share_gg18,
+           actual_ballots, actual_eligible, actual_rate, actual_share,
+           error_ballots, error_pct, error_pts, error_share_pts, error_share_pts_gg22,
+           error_share_pts_gg18, actual_as_of)
+  party <- party[order(party$county == STATE, party$county,
+                       match(party$party_group, PARTY_GROUPS)), ]
+  stopifnot(nrow(party) == 75, !anyNA(party))
+  pc <- party[party$county != STATE, ]
+  party_mae <- function(col) round(mean(abs(pc[[col]])), 3)
+  statewide <- statewide |>
+    mutate(
+      party_share_mae_pts = party_mae("error_share_pts"),
+      party_share_mae_pts_gg22 = party_mae("error_share_pts_gg22"),
+      party_share_mae_pts_gg18 = party_mae("error_share_pts_gg18")
+    )
+  ps <- party[party$county == STATE, ]
+
   # --- the inputs the forecast projected ---------------------------------------------------
   # mode_split.csv splits the central forecast's ballots into the four modes; its mail column is
   # the projection of counted mail the forecast was built on.
@@ -239,15 +339,17 @@ main <- function() {
     certified = TRUE,
     forecast_run_date = p_sw$run_date,
     actual_as_of = list(county_canvass = as_of, eligible_active = eligible_as_of,
+                        official_turnout = sheet_as_of,
                         mail_voting = unique(mail$as_of), same_day = unique(sd$as_of)),
     mail_error_definition = mail_error_definition,
     error_definition = "forecast minus actual; error_pts in percentage points of the turnout rate, error_pct in percent of the actual count",
     denominators = sprintf("forecast rates divide by the forecast's projected active registration; actual rates divide by the board's certified count of eligible active voters (as of %s)", eligible_as_of),
+    party_groups = "the model's: DEM, REP and OTH, every other party (Green, Working Class, Other Parties) plus unaffiliated, by registered party; the actual figures are the board's official turnout by party and county, its four modes summed",
     ballots_cast = "the certified county canvass total: early voting, election day, vote-by-mail and provisional ballots cast, the count the model was trained on (ballots counted, after rejected mail and provisional ballots, are fewer)"
   )
   srcs <- list(
-    "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
-    "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: county-canvass (early-voting, election-day, vote-by-mail, provisional, total), eligible-active (active), mail-voting (received, accepted), same-day (new-election-day)",
+    "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, forecast_county_party.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
+    "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: county-canvass (early-voting, election-day, vote-by-mail, provisional, total), official-turnout (every party block: early-voting, election-day, vote-by-mail, provisional, eligible), eligible-active (active), mail-voting (received, accepted), same-day (new-election-day)",
     "skipjack.db results_county, GG26, votes for governor by county (a check that no county has more votes than ballots cast)"
   )
   out <- function(df, name, description, ids) {
@@ -258,11 +360,14 @@ main <- function() {
                      extra = extra)
   }
   out(statewide, "comparison_statewide.csv",
-      "The low, central and high forecasts of statewide ballots cast against the certified count: errors, whether the count fell inside each scenario's 90% interval and the headline range, its position between the low and high means (0 = low, 1 = high), and the counties' mean absolute error in points for the central forecast and for each county's 2022 and 2018 rate.",
-      ids_of(canvass, elig))
+      "The low, central and high forecasts of statewide ballots cast against the certified count: errors, whether the count fell inside each scenario's 90% interval and the headline range, its position between the low and high means (0 = low, 1 = high), the counties' mean absolute error in points for the central forecast and for each county's 2022 and 2018 rate, and the county x party cells' mean absolute error in points of party share (party_share_mae_pts, against each county's 2022 and 2018 shares beside it).",
+      ids_of(canvass, elig, sheet))
   out(county_out, "comparison_county.csv",
       "Each county's central forecast against the certified count, with the low and high forecasts, the county's 2022 and 2018 rates as naive forecasts, and within_low_high (the count between low's 5th and high's 95th percentile). county = Maryland is the statewide total.",
       ids_of(canvass, elig))
+  out(party, "comparison_party.csv",
+      "Each county's and the state's ballots by party group (DEM, REP, OTH) in the central forecast (forecast_county_party.csv; low and high beside it) against the board's official turnout by party and county: ballots, the turnout rate (forecast over projected active registration, actual over the sheet's eligible voters), each party group's share of the county's ballots, and the 2022 and 2018 shares as naive forecasts of the mix. county = Maryland sums the counties.",
+      ids_of(sheet, sheet_all))
   out(inputs, "comparison_inputs.csv",
       "The central forecast's ballots by mode (mode_split.csv) against the certified county canvass: mail (a projection of counted mail, with the certified mail-in report's ballots received and accepted beside it), early voting, election day and provisional; and election-day same-day new registrants against the board's last same-day report. county = Maryland is the statewide total.",
       ids_of(canvass, mail, sd))
@@ -275,6 +380,10 @@ main <- function() {
   message(sprintf("county MAE %.2f points (2022 rates %.2f, 2018 rates %.2f); %d of 24 inside low-high",
                   cen$county_mae_pts, cen$county_mae_pts_gg22, cen$county_mae_pts_gg18,
                   cen$counties_within_low_high))
+  message(sprintf("party share (central - certified, points): %s; county x party MAE %.2f (2022 shares %.2f, 2018 shares %.2f)",
+                  paste(sprintf("%s %+.2f", ps$party_group, ps$error_share_pts), collapse = ", "),
+                  party_mae("error_share_pts"), party_mae("error_share_pts_gg22"),
+                  party_mae("error_share_pts_gg18")))
   message(sprintf("modes (projected - certified): mail %+d, early %+d, election day %+d, provisional %+d",
                   as.integer(st_in$mail_error), as.integer(st_in$early_error),
                   as.integer(st_in$election_day_error), as.integer(st_in$provisional_error)))

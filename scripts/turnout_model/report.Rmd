@@ -80,6 +80,7 @@ if (has_cmp) {
   cmp_sw <- rd(gg26("comparison_statewide.csv"))
   cmp_cty <- rd(gg26("comparison_county.csv"))
   cmp_in <- rd(gg26("comparison_inputs.csv"))
+  cmp_pty <- rd(gg26("comparison_party.csv"))
   p_cmp <- fromJSON(gg26("comparison_statewide_provenance.json"), simplifyVector = FALSE)
 }
 cf <- rd(gg26("composition_factors.csv"))
@@ -295,8 +296,55 @@ cat(paste0(
   num(abs(ci$mail_error)), " (", sprintf("%.1f%%", abs(ci$mail_error_pct)), ") too ", hl(ci$mail_error),
   ". The forecast projected ", num(ci$sdr_ed_projected),
   " same-day new registrants on election day; the board's last same-day report, from ", fdate(ci$same_day_as_of),
-  ", has ", num(ci$sdr_ed_actual), ".\n\nThe party mix is not compared here: the board's certified turnout by party ",
-  "has not been posted. The rest of this report is the forecast as written before election day.\n\n"))
+  ", has ", num(ci$sdr_ed_actual), ".\n\n"))
+```
+
+```{r cmp-party, results = "asis", eval = has_cmp}
+cp <- cmp_pty[cmp_pty$county == STATE, ]
+cp <- cp[match(PARTY_GROUPS, cp$party_group), ]
+stopifnot(nrow(cmp_pty) == 75, sum(cp$actual_ballots) == ck$actual_ballots,
+          sum(cp$actual_eligible) == ck$actual_eligible)
+party_names <- c(DEM = "Democrats", REP = "Republicans", OTH = "Other voters (unaffiliated and minor parties)")
+cpd <- cp[cp$party_group == "DEM", ]
+# Which past mixes came closer to the Democratic share than the forecast did.
+closer <- c("2022's", "2018's")[abs(c(cpd$error_share_pts_gg22, cpd$error_share_pts_gg18)) <
+                                  abs(cpd$error_share_pts)]
+cat(paste0(
+  "### The party mix {#how-the-forecast-did-party}\n\nThe board's official turnout by party and county, as of ",
+  fdate(cp$actual_as_of[1]), ", splits the certified ballots by registered party: it agrees with the canvass ",
+  "and with the certified eligible actives in every county. Democrats cast ", pct(cpd$actual_share), " of ballots; ",
+  "the central forecast had ", pct(cpd$share_central), ", ", sprintf("%.1f", abs(cpd$error_share_pts)), " points too ",
+  hl(cpd$error_share_pts), ". Republicans cast ", pct(cp$actual_share[2]), " (forecast ", pct(cp$share_central[2]),
+  ") and other voters ", pct(cp$actual_share[3]), " (forecast ", pct(cp$share_central[3]), "). ",
+  "Statewide, 2022's mix had ", pct(cpd$share_gg22), " Democratic and 2018's ", pct(cpd$share_gg18), "; ",
+  if (length(closer)) paste0(join(closer), if (length(closer) == 2) " mixes both" else " mix",
+                             " came closer to the Democratic share than the forecast. ")
+  else "the forecast came closer to the Democratic share than either. ",
+  "By turnout rate, the forecast was ",
+  join(paste0(sprintf("%.1f", abs(cp$error_pts)), " points too ", hl(cp$error_pts), " for ",
+              c("Democrats", "Republicans", "other voters"),
+              " (", pct(cp$rate_central), " of projected active registration against ", pct(cp$actual_rate), ")")),
+  ". Across the 72 county and party cells the forecast's shares missed by ",
+  sprintf("%.2f", ck$party_share_mae_pts), " points on average, against ", sprintf("%.2f", ck$party_share_mae_pts_gg22),
+  " for each county's 2022 mix and ", sprintf("%.2f", ck$party_share_mae_pts_gg18), " for its 2018 mix.\n\n"))
+print(kable(tibble(
+  Party = unname(party_names[cp$party_group]),
+  `Central forecast` = num(cp$ballots_central),
+  `Certified count` = num(cp$actual_ballots),
+  `Error, ballots` = signed(cp$error_ballots),
+  `Forecast share` = pct(cp$share_central),
+  `Actual share` = pct(cp$actual_share),
+  `Error, points` = pts(cp$error_share_pts),
+  `2022 share` = pct(cp$share_gg22),
+  `2018 share` = pct(cp$share_gg18),
+  `Forecast rate` = pct(cp$rate_central),
+  `Actual rate` = pct(cp$actual_rate)),
+  align = c("l", rep("r", 10)),
+  caption = paste0("The central forecast's ballots by party group against the board's official turnout by party (",
+                   "its cells summed, so ", num(sum(cp$ballots_central)), " against the statewide forecast's ",
+                   num(ck$forecast_ballots), "). Rates divide by projected active registration (forecast) and by the ",
+                   "sheet's eligible voters by party (actual).")))
+cat("\n\nThe rest of this report is the forecast as written before election day.\n\n")
 ```
 
 ## What kind of model this is
@@ -630,8 +678,14 @@ poll_rows <- um |> transmute(
   Electorate = paste0(pollster, " likely voters, ", fdate(field_start, FALSE), " to ", fdate(field_end), " (n = ", sample_size, ", unweighted)"),
   Democrats = pct(dem_share_lv, 0), Republicans = pct(rep_share_lv, 0),
   `Other (unaffiliated and minor)` = pct(una_share_lv, 0))
+cert_row <- if (has_cmp) {
+  cs <- cmp_pty[cmp_pty$county == STATE, ]
+  sh <- function(g) pct(cs$actual_share[cs$party_group == g])
+  tibble(Electorate = paste0("2026 certified (added after the election, ", fdate(cs$actual_as_of[1]), ")"),
+         Democrats = sh("DEM"), Republicans = sh("REP"), `Other (unaffiliated and minor)` = sh("OTH"))
+}
 kable(bind_rows(mix_row("2026 low", "low"), mix_row("2026 central", "central"), mix_row("2026 high", "high"),
-                mix_row("2022 actual", "actual_GG22"), mix_row("2018 actual", "actual_GG18"), poll_rows),
+                cert_row, mix_row("2022 actual", "actual_GG22"), mix_row("2018 actual", "actual_GG18"), poll_rows),
       align = c("l", "r", "r", "r"),
       caption = "Share of ballots cast by party group. Forecast and actual shares use registered party; the poll's shares are as its release reports them.")
 ```
@@ -893,7 +947,10 @@ md <- c(
            sprintf("%.2f", ck$county_mae_pts), " points on average, against ", sprintf("%.2f", ck$county_mae_pts_gg22),
            " for each county's 2022 rate and ", sprintf("%.2f", ck$county_mae_pts_gg18), " for its 2018 rate. Mail ballots: ",
            num(ci$mail_projected), " projected, ", num(ci$mail_cast), " cast; election day ",
-           num(ci$election_day_projected), " projected, ", num(ci$election_day_actual), " cast."),
+           num(ci$election_day_projected), " projected, ", num(ci$election_day_actual), " cast. Party mix (board's ",
+           "official turnout by party): Democrats ", pct(cpd$actual_share), " of ballots against ", pct(cpd$share_central),
+           " forecast, Republicans ", pct(cp$actual_share[2]), " against ", pct(cp$share_central[2]), ", other ",
+           pct(cp$actual_share[3]), " against ", pct(cp$share_central[3]), "."),
     ""
   ),
   "## Ballots already cast",

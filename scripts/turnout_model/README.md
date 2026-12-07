@@ -170,10 +170,11 @@ After adding a dependency to `DESCRIPTION`, run `renv::snapshot()` here and comm
   spread from low to central to high is the level uncertainty. Seeded and deterministic.
 
 - `05_compare.R` compares the forecast with the board's certified count of the election. It
-  reads `forecast_statewide.csv`, `forecast_county.csv`, `mode_split.csv` and
-  `same_day_registration.csv` as committed, and the latest GG26 county rows of the
-  `county-canvass`, `eligible-active`, `mail-voting` and `same-day` families in `skipjack.db`.
-  It writes three files to `data/turnout_model/gg26/`, each with provenance (the forecast's run
+  reads `forecast_statewide.csv`, `forecast_county.csv`, `forecast_county_party.csv`,
+  `mode_split.csv` and `same_day_registration.csv` as committed, and the latest GG26 county rows
+  of the `county-canvass`, `official-turnout` (every party block), `eligible-active`,
+  `mail-voting` and `same-day` families in `skipjack.db`.
+  It writes four files to `data/turnout_model/gg26/`, each with provenance (the forecast's run
   date, the as-of date of each report, `certified: true`):
   - `comparison_statewide.csv`: one row each for low, central and high. The forecast's ballots,
     its 5th and 95th percentiles and its rate on active registration; the actual ballots, the
@@ -184,13 +185,26 @@ After adding a dependency to `DESCRIPTION`, run `renv::snapshot()` here and comm
     (0 = low, 1 = high), with `position_central` beside it; the counties' unweighted mean
     absolute error in points for the central forecast (`county_mae_pts`) and for each county's
     2022 and 2018 rate used as a forecast (`county_mae_pts_gg22`, `county_mae_pts_gg18`); and
-    `counties_within_low_high`.
+    `counties_within_low_high`; and the county x party cells' mean absolute error in points of
+    party share for the central forecast and for each county's 2022 and 2018 mix
+    (`party_share_mae_pts`, `party_share_mae_pts_gg22`, `party_share_mae_pts_gg18`).
   - `comparison_county.csv`: one row per county. The forecast's active registration, the low,
     central and high ballots, `range_low` and `range_high` (low's 5th and high's 95th
     percentile), the central rate and the county's 2022 and 2018 rates; the actual ballots,
     eligible count and rate; the central forecast's error in ballots, percent and points; the
     error in points of the 2022 and 2018 rates; and `within_low_high`, whether the count fell
     between `range_low` and `range_high`.
+  - `comparison_party.csv`: one row per county and party group (DEM, REP, OTH), then the
+    three statewide rows (`county = Maryland`, the counties summed). The central forecast's
+    ballots (`forecast_county_party.csv`, low and high beside it), active registration, rate
+    and share of the county's ballots, and the 2022 and 2018 ballots and shares; against the
+    board's official turnout by party and county (its four modes summed, its Green, Working
+    Class, Other Parties and Unaffiliated blocks joined as OTH): ballots, the sheet's eligible
+    voters, the rate and the share; and the errors in ballots, percent, points of rate and
+    points of share (`error_share_pts`, with the 2022 and 2018 shares' beside it). 05 checks
+    that the sheet's statewide block equals the canvass's ballots and the certified eligible
+    actives in every county. The county x party cells are the forecast draws' means, so the
+    statewide rows sum to within a few ballots of `forecast_statewide.csv`.
   - `comparison_inputs.csv`: the central forecast's ballots by mode (`mode_split.csv`) against
     the certified canvass: `early_*`, `election_day_*`, `provisional_*` (projected, actual,
     error) and mail. The mail projection is received ballots times 2022's ratio of certified

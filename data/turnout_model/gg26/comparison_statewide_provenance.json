@@ -1,14 +1,14 @@
 {
   "file": "data/turnout_model/gg26/comparison_statewide.csv",
-  "description": "The low, central and high forecasts of statewide ballots cast against the certified count: errors, whether the count fell inside each scenario's 90% interval and the headline range, its position between the low and high means (0 = low, 1 = high), and the counties' mean absolute error in points for the central forecast and for each county's 2022 and 2018 rate.",
+  "description": "The low, central and high forecasts of statewide ballots cast against the certified count: errors, whether the count fell inside each scenario's 90% interval and the headline range, its position between the low and high means (0 = low, 1 = high), the counties' mean absolute error in points for the central forecast and for each county's 2022 and 2018 rate, and the county x party cells' mean absolute error in points of party share (party_share_mae_pts, against each county's 2022 and 2018 shares beside it).",
   "generated_by": "scripts/turnout_model/05_compare.R",
-  "run_date": "2026-12-06T14:27:16-0500",
+  "run_date": "2026-12-07T07:11:55-0500",
   "sources": [
-    "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
-    "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: county-canvass (early-voting, election-day, vote-by-mail, provisional, total), eligible-active (active), mail-voting (received, accepted), same-day (new-election-day)",
+    "data/turnout_model/gg26/forecast_statewide.csv, forecast_county.csv, forecast_county_party.csv, mode_split.csv, same_day_registration.csv (as committed; not rewritten)",
+    "skipjack.db turnout_counts, election GG26, county rows at each family's latest as_of: county-canvass (early-voting, election-day, vote-by-mail, provisional, total), official-turnout (every party block: early-voting, election-day, vote-by-mail, provisional, eligible), eligible-active (active), mail-voting (received, accepted), same-day (new-election-day)",
     "skipjack.db results_county, GG26, votes for governor by county (a check that no county has more votes than ballots cast)"
   ],
-  "source_ids": ["sbe-turnout-gg26-county-canvass-county-20261203-161d44bf6201", "sbe-turnout-gg26-eligible-active-county-20261018-dbfff2b394a6"],
+  "source_ids": ["sbe-turnout-gg26-county-canvass-county-20261203-161d44bf6201", "sbe-turnout-gg26-eligible-active-county-20261018-dbfff2b394a6", "sbe-turnout-gg26-official-turnout-county-20261203-298db20af8e6"],
   "checks_passed": [
     "forecast_run_on_or_before_election_day",
     "canvass_modes_sum_to_the_county_total",
@@ -16,6 +16,10 @@
     "actual_ballots_between_zero_and_eligible",
     "certified_governor_votes_not_above_ballots_cast",
     "county_actuals_sum_to_statewide",
+    "party_sheet_ballots_equal_the_canvass_by_county",
+    "party_sheet_eligible_equals_the_eligible_actives_by_county",
+    "party_ballots_sum_to_statewide_ballots",
+    "party_eligible_sums_to_statewide_eligible",
     "mail_received_not_below_the_forecast_day_count",
     "modes_sum_to_statewide_ballots_cast",
     "election_day_same_day_registrants_present"
@@ -26,11 +30,13 @@
   "actual_as_of": {
     "county_canvass": "2026-12-03",
     "eligible_active": "2026-10-18",
+    "official_turnout": "2026-12-03",
     "mail_voting": "2026-12-03",
     "same_day": "2026-11-03"
   },
   "mail_error_definition": "mail_error is mail_projected minus mail_cast, the mail-in ballots cast in the board's certified county canvass (canvass_as_of). mail_projected (mode_split.csv mail) is ballots received when the forecast ran times 2022's ratio of certified vote-by-mail to received, so it projects the canvass's vote-by-mail. mail_received and mail_accepted are from the board's certified mail-in report (mail_as_of). Statewide, projected minus cast is 50,130, projected minus received 50,043 and projected minus accepted 52,393.",
   "error_definition": "forecast minus actual; error_pts in percentage points of the turnout rate, error_pct in percent of the actual count",
   "denominators": "forecast rates divide by the forecast's projected active registration; actual rates divide by the board's certified count of eligible active voters (as of 2026-10-18)",
+  "party_groups": "the model's: DEM, REP and OTH, every other party (Green, Working Class, Other Parties) plus unaffiliated, by registered party; the actual figures are the board's official turnout by party and county, its four modes summed",
   "ballots_cast": "the certified county canvass total: early voting, election day, vote-by-mail and provisional ballots cast, the count the model was trained on (ballots counted, after rejected mail and provisional ballots, are fewer)"
 }

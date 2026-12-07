@@ -12,7 +12,7 @@ The range to quote is 2,060,722 to 2,553,256 ballots cast (low's 5th to high's 9
 
 ## Against the certified count
 
-The board certified 2,295,318 ballots cast (as of December 3, 2026), 53.46% of its 4,293,322 eligible active voters. The central forecast was 35,547 ballots (1.5%) too high; the count is inside the range to quote. County rates missed by 1.84 points on average, against 2.95 for each county's 2022 rate and 5.12 for its 2018 rate. Mail ballots: 560,543 projected, 510,413 cast; election day 1,093,167 projected, 1,092,299 cast.
+The board certified 2,295,318 ballots cast (as of December 3, 2026), 53.46% of its 4,293,322 eligible active voters. The central forecast was 35,547 ballots (1.5%) too high; the count is inside the range to quote. County rates missed by 1.84 points on average, against 2.95 for each county's 2022 rate and 5.12 for its 2018 rate. Mail ballots: 560,543 projected, 510,413 cast; election day 1,093,167 projected, 1,092,299 cast. Party mix (board's official turnout by party): Democrats 57.4% of ballots against 53.9% forecast, Republicans 24.4% against 26.2%, other 18.2% against 19.9%.
 
 ## Ballots already cast
 

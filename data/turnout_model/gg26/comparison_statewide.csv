@@ -1,4 +1,4 @@
-scenario,forecast_ballots,forecast_q05,forecast_q95,forecast_rate_active,actual_ballots,actual_eligible,actual_rate,error_ballots,error_pct,error_pts,within_interval,within_headline_range,position,position_central,county_mae_pts,county_mae_pts_gg22,county_mae_pts_gg18,counties_within_low_high,actual_as_of
-low,2102288,2060722,2143646,0.48873,2295318,4293322,0.534625,-193030,-8.41,-4.59,FALSE,TRUE,0.4694,0.5559,1.837,2.95,5.118,24,2026-12-03
-central,2330865,2289592,2371828,0.541868,2295318,4293322,0.534625,35547,1.549,0.724,TRUE,TRUE,0.4694,0.5559,1.837,2.95,5.118,24,2026-12-03
-high,2513478,2473047,2553256,0.584321,2295318,4293322,0.534625,218160,9.505,4.97,FALSE,TRUE,0.4694,0.5559,1.837,2.95,5.118,24,2026-12-03
+scenario,forecast_ballots,forecast_q05,forecast_q95,forecast_rate_active,actual_ballots,actual_eligible,actual_rate,error_ballots,error_pct,error_pts,within_interval,within_headline_range,position,position_central,county_mae_pts,county_mae_pts_gg22,county_mae_pts_gg18,counties_within_low_high,actual_as_of,party_share_mae_pts,party_share_mae_pts_gg22,party_share_mae_pts_gg18
+low,2102288,2060722,2143646,0.48873,2295318,4293322,0.534625,-193030,-8.41,-4.59,FALSE,TRUE,0.4694,0.5559,1.837,2.95,5.118,24,2026-12-03,2.156,2.027,2.966
+central,2330865,2289592,2371828,0.541868,2295318,4293322,0.534625,35547,1.549,0.724,TRUE,TRUE,0.4694,0.5559,1.837,2.95,5.118,24,2026-12-03,2.156,2.027,2.966
+high,2513478,2473047,2553256,0.584321,2295318,4293322,0.534625,218160,9.505,4.97,FALSE,TRUE,0.4694,0.5559,1.837,2.95,5.118,24,2026-12-03,2.156,2.027,2.966

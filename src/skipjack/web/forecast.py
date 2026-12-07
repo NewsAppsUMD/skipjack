@@ -118,6 +118,7 @@ def build_comparison(model_dir: Path = MODEL_DIR) -> dict | None:
     ]
     inputs = next(r for r in _rows("comparison_inputs.csv", model_dir) if r["county"] == STATEWIDE)
     return {
+        "parties": _comparison_parties(model_dir, c),
         "as_of": c["actual_as_of"],
         "actual": {
             "ballots": _num(c["actual_ballots"]),
@@ -159,6 +160,43 @@ def build_comparison(model_dir: Path = MODEL_DIR) -> dict | None:
             "actual": _num(inputs["sdr_ed_actual"]),
             "error": _num(inputs["sdr_ed_error"]),
             "as_of": inputs["same_day_as_of"],
+        },
+    }
+
+
+def _comparison_parties(model_dir: Path, central: dict) -> dict | None:
+    """The statewide party mix against the board's official turnout by party (comparison_party.csv),
+    with the county x party cells' mean miss in share; None when the file is not there."""
+    if not (model_dir / "comparison_party.csv").is_file():
+        return None
+    rows = {
+        r["party_group"]: r
+        for r in _rows("comparison_party.csv", model_dir)
+        if r["county"] == STATEWIDE
+    }
+    return {
+        "as_of": next(iter(rows.values()))["actual_as_of"],
+        "rows": [
+            {
+                "label": label,
+                "ballots_central": _num(rows[key]["ballots_central"]),
+                "actual_ballots": _num(rows[key]["actual_ballots"]),
+                "error_ballots": _num(rows[key]["error_ballots"]),
+                "share_central": _pct(rows[key]["share_central"]),
+                "actual_share": _pct(rows[key]["actual_share"]),
+                "share_gg22": _pct(rows[key]["share_gg22"]),
+                "share_gg18": _pct(rows[key]["share_gg18"]),
+                "error_share_pts": _num(rows[key]["error_share_pts"]),
+                "rate_central": _pct(rows[key]["rate_central"]),
+                "actual_rate": _pct(rows[key]["actual_rate"]),
+                "error_pts": _num(rows[key]["error_pts"]),
+            }
+            for key, label in PARTIES
+        ],
+        "county_mae": {
+            "model": _num(central["party_share_mae_pts"]),
+            "gg22": _num(central["party_share_mae_pts_gg22"]),
+            "gg18": _num(central["party_share_mae_pts_gg18"]),
         },
     }
 

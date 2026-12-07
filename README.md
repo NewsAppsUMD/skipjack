@@ -377,8 +377,9 @@ post-election snapshots. The target refuses to run once
 `data/turnout_model/gg26/comparison_statewide.csv` exists, unless `FORCE=1` is passed.
 `make turnout-compare` (after `make build-db`) runs
 `scripts/turnout_model/05_compare.R`, which sets the committed forecast against the board's
-certified 2026 general turnout reports (ballots cast in the county canvass, by mode, and the
-certified eligible active voters) and writes `comparison_statewide.csv`, `comparison_county.csv` and
+certified 2026 general turnout reports (ballots cast in the county canvass, by mode; the
+certified eligible active voters; and the official turnout by party and county, for the party
+mix) and writes `comparison_statewide.csv`, `comparison_county.csv`, `comparison_party.csv` and
 `comparison_inputs.csv` to `data/turnout_model/gg26/`, then knits the report.
 
 ## Publishing
