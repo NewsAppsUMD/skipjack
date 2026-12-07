@@ -1,0 +1,841 @@
+as_of,election,family,geography,county,district,category,party,measure,value
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,ALL,election-day,14340
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,ALL,early-voting,3598
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,ALL,vote-by-mail,3704
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,ALL,provisional,627
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,ALL,eligible,44679
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,ALL,election-day,109595
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,ALL,early-voting,63279
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,ALL,vote-by-mail,55734
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,ALL,provisional,7534
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,ALL,eligible,419214
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,ALL,election-day,87252
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,ALL,early-voting,33388
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,ALL,vote-by-mail,39427
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,ALL,provisional,14794
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,ALL,eligible,410056
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,ALL,election-day,147570
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,ALL,early-voting,78634
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,ALL,vote-by-mail,73127
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,ALL,provisional,11465
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,ALL,eligible,585870
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,ALL,election-day,17940
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,ALL,early-voting,13479
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,ALL,vote-by-mail,8335
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,ALL,provisional,819
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,ALL,eligible,70346
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,ALL,election-day,7257
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,ALL,early-voting,3099
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,ALL,vote-by-mail,1405
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,ALL,provisional,173
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,ALL,eligible,22857
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,ALL,election-day,41521
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,ALL,early-voting,18497
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,ALL,vote-by-mail,13887
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,ALL,provisional,1240
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,ALL,eligible,130502
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,ALL,election-day,19903
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,ALL,early-voting,9564
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,ALL,vote-by-mail,5836
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,ALL,provisional,766
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,ALL,eligible,73853
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,ALL,election-day,34343
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,ALL,early-voting,22260
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,ALL,vote-by-mail,11925
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,ALL,provisional,2597
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,ALL,eligible,130463
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,ALL,election-day,7664
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,ALL,early-voting,3335
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,ALL,vote-by-mail,2097
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,ALL,provisional,169
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,ALL,eligible,24238
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,ALL,election-day,61280
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,ALL,early-voting,28642
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,ALL,vote-by-mail,25043
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,ALL,provisional,3040
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,ALL,eligible,207859
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,ALL,election-day,6573
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,ALL,early-voting,2774
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,ALL,vote-by-mail,1602
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,ALL,provisional,138
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,ALL,eligible,21065
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,ALL,election-day,59370
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,ALL,early-voting,33338
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,ALL,vote-by-mail,18093
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,ALL,provisional,1971
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,ALL,eligible,198340
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,ALL,election-day,67256
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,ALL,early-voting,38859
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,ALL,vote-by-mail,32346
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,ALL,provisional,3961
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,ALL,eligible,240658
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,ALL,election-day,4605
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,ALL,early-voting,2556
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,ALL,vote-by-mail,1652
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,ALL,provisional,210
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,ALL,eligible,14362
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,ALL,election-day,172006
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,ALL,early-voting,93187
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,ALL,vote-by-mail,110802
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,ALL,provisional,16005
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,ALL,eligible,700314
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,ALL,election-day,128206
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,ALL,early-voting,96768
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,ALL,vote-by-mail,69684
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,ALL,provisional,17750
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,ALL,eligible,621380
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,ALL,election-day,12682
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,ALL,early-voting,8060
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,ALL,vote-by-mail,3730
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,ALL,provisional,561
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,ALL,eligible,41780
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,ALL,election-day,20476
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,ALL,early-voting,14326
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,ALL,vote-by-mail,7149
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,ALL,provisional,1046
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,ALL,eligible,78879
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,ALL,election-day,4294
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,ALL,early-voting,1983
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,ALL,vote-by-mail,1071
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,ALL,provisional,355
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,ALL,eligible,14662
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,ALL,election-day,7799
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,ALL,early-voting,6920
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,ALL,vote-by-mail,3836
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,ALL,provisional,318
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,ALL,eligible,28892
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,ALL,election-day,27242
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,ALL,early-voting,13110
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,ALL,vote-by-mail,9555
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,ALL,provisional,1076
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,ALL,eligible,101311
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,ALL,election-day,18308
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,ALL,early-voting,9635
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,ALL,vote-by-mail,5774
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,ALL,provisional,1085
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,ALL,eligible,67216
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,ALL,election-day,14817
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,ALL,early-voting,5102
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,ALL,vote-by-mail,4599
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,ALL,provisional,513
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,ALL,eligible,44526
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,DEM,election-day,3089
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,DEM,early-voting,1126
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,DEM,vote-by-mail,1773
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,DEM,provisional,268
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,DEM,eligible,10683
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,DEM,election-day,42862
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,DEM,early-voting,31602
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,DEM,vote-by-mail,33301
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,DEM,provisional,4006
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,DEM,eligible,173128
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,DEM,election-day,68934
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,DEM,early-voting,29193
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,DEM,vote-by-mail,34272
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,DEM,provisional,11531
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,DEM,eligible,299356
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,DEM,election-day,76651
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,DEM,early-voting,48512
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,DEM,vote-by-mail,50147
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,DEM,provisional,7395
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,DEM,eligible,307840
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,DEM,election-day,5381
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,DEM,early-voting,4829
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,DEM,vote-by-mail,4528
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,DEM,provisional,326
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,DEM,eligible,23178
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,DEM,election-day,1515
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,DEM,early-voting,950
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,DEM,vote-by-mail,667
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,DEM,provisional,57
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,DEM,eligible,5822
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,DEM,election-day,8751
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,DEM,early-voting,5627
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,DEM,vote-by-mail,6799
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,DEM,provisional,458
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,DEM,eligible,32827
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,DEM,election-day,4485
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,DEM,early-voting,2675
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,DEM,vote-by-mail,2633
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,DEM,provisional,315
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,DEM,eligible,18662
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,DEM,election-day,20696
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,DEM,early-voting,16025
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,DEM,vote-by-mail,8788
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,DEM,provisional,1840
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,DEM,eligible,78030
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,DEM,election-day,2271
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,DEM,early-voting,1406
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,DEM,vote-by-mail,1241
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,DEM,provisional,89
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,DEM,eligible,9350
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,DEM,election-day,22020
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,DEM,early-voting,13382
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,DEM,vote-by-mail,15469
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,DEM,provisional,1644
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,DEM,eligible,79427
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,DEM,election-day,788
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,DEM,early-voting,578
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,DEM,vote-by-mail,654
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,DEM,provisional,34
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,DEM,eligible,3362
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,DEM,election-day,17231
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,DEM,early-voting,12846
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,DEM,vote-by-mail,9516
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,DEM,provisional,911
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,DEM,eligible,64554
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,DEM,election-day,34201
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,DEM,early-voting,24446
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,DEM,vote-by-mail,21809
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,DEM,provisional,2424
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,DEM,eligible,123760
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,DEM,election-day,1329
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,DEM,early-voting,1359
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,DEM,vote-by-mail,1022
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,DEM,provisional,108
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,DEM,eligible,5557
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,DEM,election-day,104249
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,DEM,early-voting,66237
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,DEM,vote-by-mail,81831
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,DEM,provisional,10596
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,DEM,eligible,405684
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,DEM,election-day,97977
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,DEM,early-voting,83208
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,DEM,vote-by-mail,59532
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,DEM,provisional,13709
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,DEM,eligible,452688
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,DEM,election-day,2782
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,DEM,early-voting,2502
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,DEM,vote-by-mail,1864
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,DEM,provisional,195
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,DEM,eligible,11126
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,DEM,election-day,5553
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,DEM,early-voting,5154
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,DEM,vote-by-mail,3876
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,DEM,provisional,460
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,DEM,eligible,24978
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,DEM,election-day,1344
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,DEM,early-voting,684
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,DEM,vote-by-mail,549
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,DEM,provisional,243
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,DEM,eligible,5260
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,DEM,election-day,2266
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,DEM,early-voting,2836
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,DEM,vote-by-mail,2134
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,DEM,provisional,148
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,DEM,eligible,10466
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,DEM,election-day,7089
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,DEM,early-voting,4602
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,DEM,vote-by-mail,5090
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,DEM,provisional,512
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,DEM,eligible,29978
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,DEM,election-day,6047
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,DEM,early-voting,4367
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,DEM,vote-by-mail,3318
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,DEM,provisional,598
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,DEM,eligible,25557
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,DEM,election-day,3920
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,DEM,early-voting,1679
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,DEM,vote-by-mail,2309
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,DEM,provisional,217
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,DEM,eligible,13386
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,REP,election-day,9157
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,REP,early-voting,1973
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,REP,vote-by-mail,1380
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,REP,provisional,162
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,REP,eligible,23507
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,REP,election-day,40937
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,REP,early-voting,20459
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,REP,vote-by-mail,10690
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,REP,provisional,1607
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,REP,eligible,127445
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,REP,election-day,5323
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,REP,early-voting,1102
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,REP,vote-by-mail,1466
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,REP,provisional,576
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,REP,eligible,29355
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,REP,election-day,42737
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,REP,early-voting,19836
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,REP,vote-by-mail,11975
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,REP,provisional,1687
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,REP,eligible,138572
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,REP,election-day,8735
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,REP,early-voting,6384
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,REP,vote-by-mail,2175
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,REP,provisional,268
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,REP,eligible,28817
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,REP,election-day,4455
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,REP,early-voting,1763
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,REP,vote-by-mail,495
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,REP,provisional,77
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,REP,eligible,11357
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,REP,election-day,24159
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,REP,early-voting,9851
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,REP,vote-by-mail,4471
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,REP,provisional,467
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,REP,eligible,63733
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,REP,election-day,11831
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,REP,early-voting,5495
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,REP,vote-by-mail,2103
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,REP,provisional,278
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,REP,eligible,35768
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,REP,election-day,7326
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,REP,early-voting,3423
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,REP,vote-by-mail,1450
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,REP,provisional,244
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,REP,eligible,23142
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,REP,election-day,4241
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,REP,early-voting,1519
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,REP,vote-by-mail,601
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,REP,provisional,41
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,REP,eligible,9778
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,REP,election-day,24486
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,REP,early-voting,9576
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,REP,vote-by-mail,4637
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,REP,provisional,535
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,REP,eligible,67920
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,REP,election-day,5095
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,REP,early-voting,1924
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,REP,vote-by-mail,724
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,REP,provisional,83
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,REP,eligible,14018
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,REP,election-day,30004
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,REP,early-voting,15332
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,REP,vote-by-mail,5101
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,REP,provisional,568
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,REP,eligible,82467
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,REP,election-day,15475
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,REP,early-voting,6700
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,REP,vote-by-mail,3966
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,REP,provisional,493
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,REP,eligible,46522
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,REP,election-day,2473
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,REP,early-voting,823
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,REP,vote-by-mail,373
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,REP,provisional,66
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,REP,eligible,5561
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,REP,election-day,26095
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,REP,early-voting,10095
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,REP,vote-by-mail,9143
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,REP,provisional,1617
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,REP,eligible,97610
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,REP,election-day,8097
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,REP,early-voting,3601
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,REP,vote-by-mail,2719
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,REP,provisional,737
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,REP,eligible,40703
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,REP,election-day,7338
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,REP,early-voting,4367
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,REP,vote-by-mail,1157
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,REP,provisional,214
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,REP,eligible,20610
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,REP,election-day,10642
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,REP,early-voting,6882
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,REP,vote-by-mail,1952
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,REP,provisional,310
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,REP,eligible,33340
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,REP,election-day,2374
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,REP,early-voting,1084
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,REP,vote-by-mail,363
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,REP,provisional,52
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,REP,eligible,6335
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,REP,election-day,3914
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,REP,early-voting,3071
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,REP,vote-by-mail,974
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,REP,provisional,87
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,REP,eligible,11659
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,REP,election-day,14889
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,REP,early-voting,6490
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,REP,vote-by-mail,2714
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,REP,provisional,293
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,REP,eligible,44071
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,REP,election-day,8642
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,REP,early-voting,3804
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,REP,vote-by-mail,1535
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,REP,provisional,185
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,REP,eligible,24221
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,REP,election-day,8278
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,REP,early-voting,2642
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,REP,vote-by-mail,1517
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,REP,provisional,188
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,REP,eligible,20553
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,WCP,election-day,13
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,WCP,early-voting,6
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,WCP,vote-by-mail,3
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,WCP,eligible,110
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,WCP,election-day,57
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,WCP,early-voting,23
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,WCP,vote-by-mail,33
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,WCP,provisional,8
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,WCP,eligible,462
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,WCP,election-day,113
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,WCP,early-voting,32
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,WCP,vote-by-mail,38
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,WCP,provisional,39
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,WCP,eligible,874
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,WCP,election-day,111
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,WCP,early-voting,29
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,WCP,vote-by-mail,29
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,WCP,provisional,17
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,WCP,eligible,802
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,WCP,election-day,17
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,WCP,early-voting,4
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,WCP,vote-by-mail,4
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,WCP,eligible,73
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,WCP,election-day,2
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,WCP,early-voting,2
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,WCP,vote-by-mail,2
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,WCP,eligible,42
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,WCP,election-day,22
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,WCP,early-voting,4
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,WCP,vote-by-mail,6
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,WCP,eligible,137
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,WCP,election-day,19
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,WCP,early-voting,2
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,WCP,vote-by-mail,2
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,WCP,provisional,1
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,WCP,eligible,130
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,WCP,election-day,23
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,WCP,early-voting,9
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,WCP,vote-by-mail,9
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,WCP,provisional,3
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,WCP,eligible,161
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,WCP,election-day,7
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,WCP,early-voting,1
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,WCP,vote-by-mail,2
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,WCP,eligible,39
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,WCP,election-day,36
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,WCP,early-voting,7
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,WCP,vote-by-mail,18
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,WCP,provisional,7
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,WCP,eligible,220
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,WCP,election-day,4
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,WCP,early-voting,1
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,WCP,vote-by-mail,1
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,WCP,eligible,23
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,WCP,election-day,31
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,WCP,early-voting,18
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,WCP,vote-by-mail,9
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,WCP,provisional,3
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,WCP,eligible,257
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,WCP,election-day,35
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,WCP,early-voting,13
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,WCP,vote-by-mail,11
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,WCP,provisional,5
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,WCP,eligible,169
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,WCP,election-day,3
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,WCP,early-voting,1
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,WCP,vote-by-mail,0
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,WCP,eligible,18
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,WCP,election-day,94
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,WCP,early-voting,36
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,WCP,vote-by-mail,43
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,WCP,provisional,17
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,WCP,eligible,561
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,WCP,election-day,125
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,WCP,early-voting,43
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,WCP,vote-by-mail,47
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,WCP,provisional,34
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,WCP,eligible,788
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,WCP,election-day,10
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,WCP,early-voting,1
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,WCP,vote-by-mail,4
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,WCP,eligible,46
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,WCP,election-day,18
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,WCP,early-voting,6
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,WCP,vote-by-mail,2
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,WCP,provisional,1
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,WCP,eligible,93
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,WCP,election-day,1
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,WCP,early-voting,1
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,WCP,vote-by-mail,0
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,WCP,provisional,1
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,WCP,eligible,26
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,WCP,election-day,7
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,WCP,early-voting,2
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,WCP,vote-by-mail,1
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,WCP,eligible,25
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,WCP,election-day,22
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,WCP,early-voting,6
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,WCP,vote-by-mail,9
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,WCP,provisional,3
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,WCP,eligible,167
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,WCP,election-day,19
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,WCP,early-voting,8
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,WCP,vote-by-mail,1
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,WCP,provisional,2
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,WCP,eligible,133
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,WCP,election-day,7
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,WCP,early-voting,1
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,WCP,vote-by-mail,4
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,WCP,provisional,0
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,WCP,eligible,46
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,OTH,election-day,126
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,OTH,early-voting,34
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,OTH,vote-by-mail,33
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,OTH,provisional,6
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,OTH,eligible,707
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,OTH,election-day,1307
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,OTH,early-voting,449
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,OTH,vote-by-mail,529
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,OTH,provisional,106
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,OTH,eligible,6467
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,OTH,election-day,809
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,OTH,early-voting,201
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,OTH,vote-by-mail,168
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,OTH,provisional,289
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,OTH,eligible,6801
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,OTH,election-day,1879
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,OTH,early-voting,722
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,OTH,vote-by-mail,494
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,OTH,provisional,141
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,OTH,eligible,9692
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,OTH,election-day,225
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,OTH,early-voting,125
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,OTH,vote-by-mail,68
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,OTH,provisional,6
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,OTH,eligible,1078
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,OTH,election-day,76
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,OTH,early-voting,21
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,OTH,vote-by-mail,11
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,OTH,provisional,5
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,OTH,eligible,360
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,OTH,election-day,503
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,OTH,early-voting,180
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,OTH,vote-by-mail,103
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,OTH,provisional,14
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,OTH,eligible,1932
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,OTH,election-day,254
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,OTH,early-voting,83
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,OTH,vote-by-mail,59
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,OTH,provisional,8
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,OTH,eligible,1240
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,OTH,election-day,270
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,OTH,early-voting,145
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,OTH,vote-by-mail,63
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,OTH,provisional,47
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,OTH,eligible,1611
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,OTH,election-day,81
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,OTH,early-voting,26
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,OTH,vote-by-mail,14
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,OTH,provisional,5
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,OTH,eligible,392
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,OTH,election-day,614
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,OTH,early-voting,179
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,OTH,vote-by-mail,147
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,OTH,provisional,32
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,OTH,eligible,2705
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,OTH,election-day,53
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,OTH,early-voting,26
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,OTH,vote-by-mail,8
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,OTH,provisional,3
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,OTH,eligible,277
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,OTH,election-day,754
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,OTH,early-voting,321
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,OTH,vote-by-mail,138
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,OTH,provisional,43
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,OTH,eligible,3272
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,OTH,election-day,740
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,OTH,early-voting,298
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,OTH,vote-by-mail,160
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,OTH,provisional,47
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,OTH,eligible,3268
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,OTH,election-day,50
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,OTH,early-voting,16
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,OTH,vote-by-mail,7
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,OTH,provisional,1
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,OTH,eligible,197
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,OTH,election-day,1729
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,OTH,early-voting,590
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,OTH,vote-by-mail,568
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,OTH,provisional,202
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,OTH,eligible,9184
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,OTH,election-day,1517
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,OTH,early-voting,739
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,OTH,vote-by-mail,367
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,OTH,provisional,204
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,OTH,eligible,13377
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,OTH,election-day,156
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,OTH,early-voting,69
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,OTH,vote-by-mail,25
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,OTH,provisional,12
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,OTH,eligible,573
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,OTH,election-day,251
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,OTH,early-voting,97
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,OTH,vote-by-mail,54
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,OTH,provisional,7
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,OTH,eligible,1163
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,OTH,election-day,38
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,OTH,early-voting,13
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,OTH,vote-by-mail,15
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,OTH,provisional,6
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,OTH,eligible,228
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,OTH,election-day,99
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,OTH,early-voting,55
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,OTH,vote-by-mail,24
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,OTH,provisional,3
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,OTH,eligible,408
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,OTH,election-day,274
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,OTH,early-voting,111
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,OTH,vote-by-mail,73
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,OTH,provisional,10
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,OTH,eligible,1536
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,OTH,election-day,244
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,OTH,early-voting,97
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,OTH,vote-by-mail,42
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,OTH,provisional,14
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,OTH,eligible,1204
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,OTH,election-day,182
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,OTH,early-voting,61
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,OTH,vote-by-mail,53
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,OTH,provisional,8
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,OTH,eligible,747
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,UNA,election-day,1947
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,UNA,early-voting,456
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,UNA,vote-by-mail,511
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,UNA,provisional,191
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,UNA,eligible,9603
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,UNA,election-day,24332
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,UNA,early-voting,10701
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,UNA,vote-by-mail,11122
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,UNA,provisional,1797
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,UNA,eligible,111152
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,UNA,election-day,11920
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,UNA,early-voting,2825
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,UNA,vote-by-mail,3423
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,UNA,provisional,2324
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,UNA,eligible,72759
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,UNA,election-day,26041
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,UNA,early-voting,9496
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,UNA,vote-by-mail,10410
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,UNA,provisional,2201
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,UNA,eligible,128107
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,UNA,election-day,3562
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,UNA,early-voting,2133
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,UNA,vote-by-mail,1557
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,UNA,provisional,217
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,UNA,eligible,17130
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,UNA,election-day,1200
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,UNA,early-voting,361
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,UNA,vote-by-mail,229
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,UNA,provisional,34
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,UNA,eligible,5241
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,UNA,election-day,8051
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,UNA,early-voting,2826
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,UNA,vote-by-mail,2498
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,UNA,provisional,300
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,UNA,eligible,31719
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,UNA,election-day,3303
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,UNA,early-voting,1305
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,UNA,vote-by-mail,1035
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,UNA,provisional,164
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,UNA,eligible,17964
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,UNA,election-day,5991
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,UNA,early-voting,2640
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,UNA,vote-by-mail,1609
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,UNA,provisional,459
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,UNA,eligible,27361
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,UNA,election-day,1059
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,UNA,early-voting,380
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,UNA,vote-by-mail,238
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,UNA,provisional,32
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,UNA,eligible,4654
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,UNA,election-day,14076
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,UNA,early-voting,5480
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,UNA,vote-by-mail,4738
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,UNA,provisional,814
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,UNA,eligible,57296
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,UNA,election-day,629
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,UNA,early-voting,244
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,UNA,vote-by-mail,213
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,UNA,provisional,17
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,UNA,eligible,3361
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,UNA,election-day,11311
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,UNA,early-voting,4806
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,UNA,vote-by-mail,3313
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,UNA,provisional,443
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,UNA,eligible,47576
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,UNA,election-day,16739
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,UNA,early-voting,7376
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,UNA,vote-by-mail,6369
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,UNA,provisional,986
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,UNA,eligible,66591
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,UNA,election-day,746
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,UNA,early-voting,356
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,UNA,vote-by-mail,249
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,UNA,provisional,34
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,UNA,eligible,3013
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,UNA,election-day,39639
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,UNA,early-voting,16168
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,UNA,vote-by-mail,19108
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,UNA,provisional,3537
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,UNA,eligible,186198
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,UNA,election-day,20362
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,UNA,early-voting,9122
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,UNA,vote-by-mail,6954
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,UNA,provisional,3043
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,UNA,eligible,112945
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,UNA,election-day,2380
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,UNA,early-voting,1118
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,UNA,vote-by-mail,677
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,UNA,provisional,139
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,UNA,eligible,9377
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,UNA,election-day,4003
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,UNA,early-voting,2179
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,UNA,vote-by-mail,1262
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,UNA,provisional,265
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,UNA,eligible,19230
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,UNA,election-day,532
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,UNA,early-voting,201
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,UNA,vote-by-mail,142
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,UNA,provisional,53
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,UNA,eligible,2788
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,UNA,election-day,1510
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,UNA,early-voting,952
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,UNA,vote-by-mail,701
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,UNA,provisional,79
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,UNA,eligible,6312
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,UNA,election-day,4940
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,UNA,early-voting,1886
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,UNA,vote-by-mail,1661
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,UNA,provisional,254
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,UNA,eligible,25420
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,UNA,election-day,3331
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,UNA,early-voting,1348
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,UNA,vote-by-mail,876
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,UNA,provisional,286
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,UNA,eligible,16005
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,UNA,election-day,2424
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,UNA,early-voting,713
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,UNA,vote-by-mail,713
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,UNA,provisional,100
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,UNA,eligible,9746
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,GRN,election-day,8
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,GRN,early-voting,3
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,GRN,vote-by-mail,4
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,GRN,provisional,0
+2026-12-03,GG26,official-turnout,county,Allegany,"",ALL,GRN,eligible,69
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,GRN,election-day,100
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,GRN,early-voting,45
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,GRN,vote-by-mail,59
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,GRN,provisional,10
+2026-12-03,GG26,official-turnout,county,Anne Arundel,"",ALL,GRN,eligible,560
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,GRN,election-day,153
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,GRN,early-voting,35
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,GRN,vote-by-mail,60
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,GRN,provisional,35
+2026-12-03,GG26,official-turnout,county,Baltimore City,"",ALL,GRN,eligible,911
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,GRN,election-day,151
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,GRN,early-voting,39
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,GRN,vote-by-mail,72
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,GRN,provisional,24
+2026-12-03,GG26,official-turnout,county,Baltimore County,"",ALL,GRN,eligible,857
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,GRN,election-day,20
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,GRN,early-voting,4
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,GRN,vote-by-mail,3
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,GRN,provisional,2
+2026-12-03,GG26,official-turnout,county,Calvert,"",ALL,GRN,eligible,70
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,GRN,election-day,9
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,GRN,early-voting,2
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,GRN,vote-by-mail,1
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,GRN,provisional,0
+2026-12-03,GG26,official-turnout,county,Caroline,"",ALL,GRN,eligible,35
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,GRN,election-day,35
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,GRN,early-voting,9
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,GRN,vote-by-mail,10
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,GRN,provisional,1
+2026-12-03,GG26,official-turnout,county,Carroll,"",ALL,GRN,eligible,154
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,GRN,election-day,11
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,GRN,early-voting,4
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,GRN,vote-by-mail,4
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,GRN,provisional,0
+2026-12-03,GG26,official-turnout,county,Cecil,"",ALL,GRN,eligible,89
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,GRN,election-day,37
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,GRN,early-voting,18
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,GRN,vote-by-mail,6
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,GRN,provisional,4
+2026-12-03,GG26,official-turnout,county,Charles,"",ALL,GRN,eligible,158
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,GRN,election-day,5
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,GRN,early-voting,3
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,GRN,vote-by-mail,1
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,GRN,provisional,2
+2026-12-03,GG26,official-turnout,county,Dorchester,"",ALL,GRN,eligible,25
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,GRN,election-day,48
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,GRN,early-voting,18
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,GRN,vote-by-mail,34
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,GRN,provisional,8
+2026-12-03,GG26,official-turnout,county,Frederick,"",ALL,GRN,eligible,291
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,GRN,election-day,4
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,GRN,early-voting,1
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,GRN,vote-by-mail,2
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,GRN,provisional,1
+2026-12-03,GG26,official-turnout,county,Garrett,"",ALL,GRN,eligible,24
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,GRN,election-day,39
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,GRN,early-voting,15
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,GRN,vote-by-mail,16
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,GRN,provisional,3
+2026-12-03,GG26,official-turnout,county,Harford,"",ALL,GRN,eligible,214
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,GRN,election-day,66
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,GRN,early-voting,26
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,GRN,vote-by-mail,31
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,GRN,provisional,6
+2026-12-03,GG26,official-turnout,county,Howard,"",ALL,GRN,eligible,348
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,GRN,election-day,4
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,GRN,early-voting,1
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,GRN,vote-by-mail,1
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,GRN,provisional,1
+2026-12-03,GG26,official-turnout,county,Kent,"",ALL,GRN,eligible,16
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,GRN,election-day,200
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,GRN,early-voting,61
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,GRN,vote-by-mail,109
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,GRN,provisional,36
+2026-12-03,GG26,official-turnout,county,Montgomery,"",ALL,GRN,eligible,1077
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,GRN,election-day,128
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,GRN,early-voting,55
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,GRN,vote-by-mail,65
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,GRN,provisional,23
+2026-12-03,GG26,official-turnout,county,Prince George's,"",ALL,GRN,eligible,879
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,GRN,election-day,16
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,GRN,early-voting,3
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,GRN,vote-by-mail,3
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,GRN,provisional,1
+2026-12-03,GG26,official-turnout,county,Queen Anne's,"",ALL,GRN,eligible,48
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,GRN,election-day,9
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,GRN,early-voting,8
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,GRN,vote-by-mail,3
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,GRN,provisional,3
+2026-12-03,GG26,official-turnout,county,St. Mary's,"",ALL,GRN,eligible,75
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,GRN,election-day,5
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,GRN,early-voting,0
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,GRN,vote-by-mail,2
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,GRN,provisional,0
+2026-12-03,GG26,official-turnout,county,Somerset,"",ALL,GRN,eligible,25
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,GRN,election-day,3
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,GRN,early-voting,4
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,GRN,vote-by-mail,2
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,GRN,provisional,1
+2026-12-03,GG26,official-turnout,county,Talbot,"",ALL,GRN,eligible,22
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,GRN,election-day,28
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,GRN,early-voting,15
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,GRN,vote-by-mail,8
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,GRN,provisional,4
+2026-12-03,GG26,official-turnout,county,Washington,"",ALL,GRN,eligible,139
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,GRN,election-day,25
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,GRN,early-voting,11
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,GRN,vote-by-mail,2
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,GRN,provisional,0
+2026-12-03,GG26,official-turnout,county,Wicomico,"",ALL,GRN,eligible,96
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,GRN,election-day,6
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,GRN,early-voting,6
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,GRN,vote-by-mail,3
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,GRN,provisional,0
+2026-12-03,GG26,official-turnout,county,Worcester,"",ALL,GRN,eligible,48

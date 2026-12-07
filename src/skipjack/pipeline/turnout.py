@@ -128,9 +128,10 @@ def _gg26_files() -> list[FamilyFile]:
             f"{base}/2026-general_election_night_unofficial_turnout.pdf",
         ),
         # the certified reports, posted by 2026-12-05 under GP26's names. The press room
-        # links the three by-party workbooks, but on 2026-12-05 their URLs answered the
-        # site's HTML page, so the fetch skips them until they are posted (only their pdf
-        # prints were up, which the parse does not read)
+        # links the three by-party workbooks, but through 2026-12-07 their URLs answered
+        # the site's HTML page, so the fetch skips them until they are posted. Their pdf
+        # prints are up: the county one is read (a workbook, once posted, wins its
+        # snapshot); the district prints split their headers across pages and are not
         *(
             FamilyFile("official-turnout", geography, "xlsx", f"{base}/Official by Party and {stem}.xlsx")
             for geography, stem in (
@@ -139,6 +140,7 @@ def _gg26_files() -> list[FamilyFile]:
                 ("legislative", "Legislative"),
             )
         ),
+        FamilyFile("official-turnout", "county", "pdf", f"{base}/Official by Party and County.pdf"),
         *(
             FamilyFile(family, "county", "pdf", f"{base}/{stem}.pdf")
             for family, stem in (
@@ -846,6 +848,70 @@ def parse_turnout_official_bytes(
     if not published:
         raise TurnoutParseError("the official-turnout workbook has no area rows")
     return as_of, pl.DataFrame(published, schema=TURNOUT_COLUMNS, strict=True)
+
+
+def parse_turnout_official_rows(
+    rows: list[list[str]], text: str, election: str, geography: str
+) -> tuple[str | None, pl.DataFrame]:
+    """One Official Turnout (By Party and County) PDF print as long rows: the same sheet
+    the workbook carries, read through the same block-by-block checks.
+
+    The print's tables hold each block's header, area and TOTAL rows, but the block
+    labels ("Statewide", "Democrat", ...) print above the tables as text, so they are
+    read from the text in order and set before each header row; a print whose labels
+    and headers do not pair up fails. The counts print with commas, the TURNOUT column
+    as a percentage (never stored, as on the workbook). The county print alone: the
+    district prints split their headers across pages.
+    """
+    if geography != "county":
+        raise TurnoutParseError(f"no official-turnout PDF parse for geography {geography!r}")
+    labels = [
+        line.strip() for line in text.splitlines() if _normalize_label(line) in OFFICIAL_BLOCK_CELLS
+    ]
+    headers = [
+        index
+        for index, row in enumerate(rows)
+        if row and _normalize_label(row[0]) in OFFICIAL_AREA_CELLS
+    ]
+    if len(labels) != len(headers):
+        raise TurnoutParseError(
+            f"the official-turnout PDF prints {len(labels)} party block labels "
+            f"and {len(headers)} block headers"
+        )
+    sheet: list[list] = []
+    pending = iter(labels)
+    for index, row in enumerate(rows):
+        if index in headers:
+            sheet.append([next(pending)])
+            sheet.append(list(row))
+            continue
+        sheet.append(
+            [
+                cell.replace(",", "")
+                if position and re.fullmatch(r"[\d,]+", (cell or "").strip())
+                else cell
+                for position, cell in enumerate(row)
+            ]
+        )
+    as_of = pdf_snapshot_date(text)
+    published = _official_sheet_rows("pdf", sheet, election, geography, as_of, set())
+    if not published:
+        raise TurnoutParseError("the official-turnout PDF has no area rows")
+    return as_of, pl.DataFrame(published, schema=TURNOUT_COLUMNS, strict=True)
+
+
+def parse_turnout_official_pdf(
+    path: Path, election: str, geography: str
+) -> tuple[str | None, pl.DataFrame]:
+    """One Official Turnout (By Party and County) PDF, table rows first, its date and
+    block labels from its text."""
+    try:
+        rows, text = pdf_table_rows(path), read_pdf_text(path)
+    except ImportError:  # no PDF reader installed is not a broken PDF
+        raise
+    except Exception as err:  # natural-pdf has no error taxonomy; a broken PDF fails here
+        raise TurnoutParseError(f"could not read the official-turnout PDF ({err})") from err
+    return parse_turnout_official_rows(rows, text, election, geography)
 
 
 def _official_sheet_rows(
@@ -3781,6 +3847,8 @@ def parse_path(
         return parse_sent_returned_bytes(path.read_bytes(), election_code, geography)
     if family == "left-to-count":
         return parse_left_to_count_bytes(path.read_bytes(), election_code, geography)
+    if family == "official-turnout" and path.suffix == ".pdf":
+        return parse_turnout_official_pdf(path, election_code, geography)
     if family == "official-turnout":
         return parse_turnout_official_bytes(path.read_bytes(), election_code, geography)
     if family in ("eligible-active", "eligible-inactive"):

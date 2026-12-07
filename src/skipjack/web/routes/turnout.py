@@ -151,11 +151,14 @@ async def election_geography(request: Request, slug: str, geography: str):
             cert = qt.certified_headline(conn, code)
             if geography == "county":
                 # the county table keeps its fixed columns: its three record families
-                # publish for every certified election, so the page names those days
+                # publish for every certified election, so the page names those days,
+                # and the official turnout sheet's when its eligible and turnout
+                # columns show
                 dates = {
                     f: a
                     for f, a in cert["as_ofs"].items()
-                    if f in ("county-canvass", "votes-accepted", "mail-voting") and a
+                    if f in ("county-canvass", "votes-accepted", "mail-voting", "official-turnout")
+                    and a
                 }
                 rows = qt.certified_county_rows(conn, code, dates)
                 county_maps = turnout_certified_maps(
@@ -207,6 +210,7 @@ async def election_geography(request: Request, slug: str, geography: str):
         # and therefore its three families' days whatever the rows hold.
         show_requests = any(r.get("requests_total") is not None for r in rows)
         show_counted = any(r.get("counted") is not None for r in rows)
+        show_eligible = any(r.get("eligible") is not None for r in rows)
         show_early = any(r.get("early_voting") is not None for r in rows)
         show_mail = any(
             r.get("mail_voting", {}).get("accepted") is not None
@@ -247,6 +251,7 @@ async def election_geography(request: Request, slug: str, geography: str):
             "shown_dates": shown_dates,
             "show_requests": show_requests,
             "show_counted": show_counted,
+            "show_eligible": show_eligible,
             "show_early": show_early,
             "show_mail": show_mail,
             "county_maps": county_maps,

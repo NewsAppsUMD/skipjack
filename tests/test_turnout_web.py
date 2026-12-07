@@ -424,10 +424,10 @@ needs_db = pytest.mark.skipif(not DB_PATH.exists(), reason="skipjack.db not buil
 @needs_db
 def test_turnout_pages_render_the_real_election(monkeypatch):
     """The real GG26 page is its page of record now: the board's certified reports dated
-    2026-12-03, pinned here as the PG24 page's are. Its by-party sheet was not posted on
-    2026-12-05, so the percentage is ballots cast over active and inactive voters, not the
-    board's printed figure. The campaign-time hub (mail-in tiles, early voting, pace) is
-    tested on fixtures, with GG26 in flight."""
+    2026-12-03, pinned here as the PG24 page's are. Its by-party county sheet, read from
+    the pdf print (the workbook is unposted), gives the board's printed percentage and
+    the county page's eligible voters and turnout. The campaign-time hub (mail-in tiles,
+    early voting, pace) is tested on fixtures, with GG26 in flight."""
     from fastapi.testclient import TestClient
 
     from skipjack.pipeline.turnout import ELECTIONS
@@ -448,9 +448,13 @@ def test_turnout_pages_render_the_real_election(monkeypatch):
     assert "510,413" in r.text  # vote by mail
     assert "88,213" in r.text  # provisional
     assert "508,150" in r.text  # mail-in accepted
-    assert "50.1%" in r.text  # cast over active and inactive voters
+    assert "53.5%" in r.text  # the board's printed percentage (53.46%)
     assert "/turnout/gg26/county/" in r.text
-    assert client.get("/turnout/gg26/county/").status_code == 200
+    county = client.get("/turnout/gg26/county/")
+    assert county.status_code == 200
+    assert "Eligible voters" in county.text
+    assert "44,679" in county.text  # Allegany's eligible voters
+    assert "49.8%" in county.text  # Allegany's printed 49.84%
     # the campaign-time legislative page and the unofficial tallies are gone
     assert client.get("/turnout/gg26/legislative/").status_code == 404
     assert "/downloads/turnout/GG26/early-voting" not in r.text
@@ -931,9 +935,41 @@ def test_certified_county_rows_join_the_families(conn):
     [row] = rows
     assert row["county"] == "Allegany"
     assert row["cast"] == 10615 and row["counted"] is None
+    # no official turnout sheet: no eligible voters or percentage
+    assert row["eligible"] is None and row["turnout"] is None
     assert row["mail_voting"]["sent"] == 4027 and row["mail_voting"]["rejected"] == 33
     assert "early_voting_total" not in row
     assert "same_day" not in row
+
+
+def test_certified_county_rows_carry_the_official_sheets_turnout(conn):
+    add(
+        conn,
+        "2026-12-03",
+        [("county", "Allegany", "", "ALL", "ALL", "total", 22269)],
+        family="county-canvass",
+    )
+    add(
+        conn,
+        "2026-12-03",
+        [
+            ("county", "Allegany", "", "ALL", party, m, v)
+            for party, cells in (
+                ("ALL", [(14340, 3598, 3704, 627, 44679)]),
+                ("DEM", [(3089, 1126, 1773, 268, 10683)]),
+            )
+            for m, v in zip(
+                ("election-day", "early-voting", "vote-by-mail", "provisional", "eligible"),
+                cells[0],
+            )
+        ],
+        family="official-turnout",
+    )
+    [row] = turnout.certified_county_rows(
+        conn, "GG26", {"county-canvass": "2026-12-03", "official-turnout": "2026-12-03"}
+    )
+    assert row["eligible"] == 44679  # the county's Statewide row, not a party's
+    assert row["turnout"] == pytest.approx(22269 / 44679)  # the sheet's printed 49.84%
 
 
 @needs_db

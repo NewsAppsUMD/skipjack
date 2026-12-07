@@ -349,8 +349,8 @@ def test_the_first_month_has_no_change_map():
 @pytest.mark.parametrize(
     "url,titles",
     [
-        # certified, without the board's by-party sheet: no turnout map yet
-        ("/turnout/gg26/county/", ["Voted by mail", "Mail ballots rejected"]),
+        # certified, with the board's by-party county sheet (read from its pdf print)
+        ("/turnout/gg26/county/", ["Turnout", "Voted by mail", "Mail ballots rejected"]),
         ("/turnout/pg24/county/", ["Turnout", "Voted by mail", "Mail ballots rejected"]),
     ],
 )

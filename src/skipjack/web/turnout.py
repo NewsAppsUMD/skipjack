@@ -1193,8 +1193,9 @@ def certified_county_rows(
     conn: sqlite3.Connection, election: str, dates: dict[str, str]
 ) -> list[dict]:
     """One sortable row per county for a certified election, joining every published
-    family at that family's own snapshot: ballots by mode, the mail-in figures, and the
-    early-voting/same-day totals."""
+    family at that family's own snapshot: ballots by mode, the mail-in figures, and,
+    where the official turnout sheet is published, its eligible voters and the turnout
+    percentage it gives (its ballots by mode over them)."""
     counties = sorted(
         {
             r[0]
@@ -1229,8 +1230,14 @@ def certified_county_rows(
             else {}
         )
         requests = _family_county(conn, election, "requests", county, dates.get("requests", ""))
+        sheet = (
+            _family_county(conn, election, "official-turnout", county, dates["official-turnout"])
+            if dates.get("official-turnout")
+            else {}
+        )
         if not canvass and not accepted and not mail_voting:
             continue
+        sheet_cast = sum(sheet.get(m) or 0 for m in _MODES)
         out.append(
             {
                 "county": county,
@@ -1238,6 +1245,10 @@ def certified_county_rows(
                 "counted": accepted.get("total"),
                 "by_mode": {m: canvass.get(m) for m in _MODES if m in canvass},
                 "counted_by_mode": {m: accepted.get(m) for m in _MODES if m in accepted},
+                # the official turnout sheet's eligible voters, and its ballots by mode
+                # over them: the board's own county percentage, as on the district pages
+                "eligible": sheet.get("eligible"),
+                "turnout": sheet_cast / sheet["eligible"] if sheet.get("eligible") else None,
                 "mail_voting": {
                     "requests": requests.get("total"),
                     "sent": mail_voting.get("sent"),

@@ -45,7 +45,7 @@
             <th class="num">Mail ballots accepted</th>
             <th class="num">Mail ballots rejected</th>
             {% endif %}
-            {% if geography == "congressional" %}
+            {% if geography == "congressional" or show_eligible %}
             <th class="num">Eligible voters</th>
             <th class="num">Turnout</th>
             {% endif %}
@@ -67,7 +67,7 @@
             <td class="num">{{ m.num(r.mail_voting.get("accepted")) }}</td>
             <td class="num">{{ m.num(r.mail_voting.get("rejected")) }}</td>
             {% endif %}
-            {% if geography == "congressional" %}
+            {% if geography == "congressional" or show_eligible %}
             <td class="num" data-sort="{{ m.sortkey(r.eligible) }}">{{ m.num(r.eligible) }}</td>
             <td class="num" data-sort="{% if r.turnout is none %}{% else %}{{ r.turnout }}{% endif %}">{% if r.turnout is not none %}{{ m.p(r.turnout * 100, 1) }}{% else %}<span class="muted">&mdash;</span>{% endif %}</td>
             {% endif %}
@@ -81,6 +81,10 @@
     same sheet prints for the district; where the sheet prints no eligible voters
     (Undetermined) the column is left blank. The board computes its statewide
     percentage the same way.</p>
+{% elif show_eligible %}
+<p class="note">Eligible voters and turnout come from the board's official turnout
+    sheet (by party and county): turnout is that sheet's ballots by mode over the
+    eligible voters it prints for the county, the board's own county percentage.</p>
 {% endif %}
 {% else %}
 <div class="overflow-auto">

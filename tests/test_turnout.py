@@ -127,6 +127,9 @@ def test_election_config_matches_the_live_press_room():
     assert urls[("eligible-inactive", "county", "xlsx")] == (
         f"{base}/Eligible Inactive Voters - GG26.xlsx"
     )
+    # the by-party workbooks were unposted through 2026-12-07; the county print is read
+    assert urls[("official-turnout", "county", "pdf")] == f"{base}/Official by Party and County.pdf"
+    assert ("official-turnout", "congressional", "pdf") not in urls
 
 
 REQUESTS_TEXT = """
@@ -2044,6 +2047,74 @@ def test_official_turnout_frame_schema():
     }
     assert set(df["geography"]) == {"county"} and set(df["district"]) == {""}
     assert set(df["category"]) == {"ALL"}
+
+
+# The GG26 county print as natural-pdf reads it: each block's header, area and TOTAL rows
+# as table rows of strings, with the block labels printed above the tables as text.
+# Allegany's Democrat row is the real print's; the rest are cut down to two parties.
+OFFICIAL_PDF_HEADER = [
+    "LBE", "Election Day", "Early Voting", "Vote By Mail", "Provisional", "Eligible Voters", "TURNOUT",
+]  # fmt: skip
+OFFICIAL_PDF_ROWS = [
+    OFFICIAL_PDF_HEADER,
+    ["Allegany", "12,246", "3,099", "3,153", "430", "34,190", "55.19%"],
+    ["Worcester", "1,000", "500", "250", "25", "4,000", "44.38%"],
+    ["TOTAL", "13,246", "3,599", "3,403", "455", "38,190", "54.03%"],
+    OFFICIAL_PDF_HEADER,
+    ["Allegany", "3,089", "1,126", "1,773", "268", "10,683", "58.56%"],
+    ["Worcester", "600", "300", "150", "15", "2,500", "42.60%"],
+    ["TOTAL", "3,689", "1,426", "1,923", "283", "13,183", "55.06%"],
+    OFFICIAL_PDF_HEADER,
+    ["Allegany", "9,157", "1,973", "1,380", "162", "23,507", "53.91%"],
+    ["Worcester", "400", "200", "100", "10", "1,500", "47.33%"],
+    ["TOTAL", "9,557", "2,173", "1,480", "172", "25,007", "53.36%"],
+]
+OFFICIAL_PDF_TEXT = (
+    "Official Turnout (By Party and County)\nElection: 2026 Gubernatorial General\n"
+    "Election Date: November 3, 2026\nAs of: December 3, 2026\nStatewide\n"
+    "LBE Election Day Early Voting Vote By Mail Provisional Eligible Voters TURNOUT\n"
+    "Allegany 12,246 3,099 3,153 430 34,190 55.19%\nDemocrat\nRepublican\n"
+)
+
+
+def test_official_turnout_pdf_reads_the_county_print():
+    as_of, df = turnout.parse_turnout_official_rows(
+        OFFICIAL_PDF_ROWS, OFFICIAL_PDF_TEXT, "GG26", "county"
+    )
+    assert as_of == "2026-12-03"
+    assert set(df["party"]) == {"ALL", "DEM", "REP"}
+    assert set(df["family"]) == {"official-turnout"}
+    dem = df.filter((df["party"] == "DEM") & (df["county"] == "Allegany"))
+    assert dict(zip(dem["measure"], dem["value"])) == {
+        "election-day": 3089,
+        "early-voting": 1126,
+        "vote-by-mail": 1773,
+        "provisional": 268,
+        "eligible": 10683,
+    }
+    assert "turnout" not in set(df["measure"])  # the printed percentage is never stored
+
+
+def test_official_turnout_pdf_runs_the_workbook_checks():
+    bad = [r[:] for r in OFFICIAL_PDF_ROWS]
+    bad[3][5] = "38,191"  # a Statewide TOTAL its rows do not sum to
+    with pytest.raises(turnout.TurnoutParseError, match="eligible total"):
+        turnout.parse_turnout_official_rows(bad, OFFICIAL_PDF_TEXT, "GG26", "county")
+    bad = [r[:] for r in OFFICIAL_PDF_ROWS]
+    bad[1][1] = "12,247"  # Statewide no longer the party blocks' sum
+    bad[3][1] = "13,247"
+    with pytest.raises(turnout.TurnoutParseError, match="party blocks"):
+        turnout.parse_turnout_official_rows(bad, OFFICIAL_PDF_TEXT, "GG26", "county")
+
+
+def test_official_turnout_pdf_needs_a_label_per_block():
+    text = OFFICIAL_PDF_TEXT.replace("Republican\n", "")
+    with pytest.raises(turnout.TurnoutParseError, match="2 party block labels and 3"):
+        turnout.parse_turnout_official_rows(OFFICIAL_PDF_ROWS, text, "GG26", "county")
+    with pytest.raises(turnout.TurnoutParseError, match="geography"):
+        turnout.parse_turnout_official_rows(
+            OFFICIAL_PDF_ROWS, OFFICIAL_PDF_TEXT, "GG26", "congressional"
+        )
 
 
 def test_official_turnout_rejects_a_corrupt_workbook():
