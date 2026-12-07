@@ -130,8 +130,8 @@ def _gg26_files() -> list[FamilyFile]:
         # the certified reports, posted by 2026-12-05 under GP26's names. The press room
         # links the three by-party workbooks, but through 2026-12-07 their URLs answered
         # the site's HTML page, so the fetch skips them until they are posted. Their pdf
-        # prints are up: the county one is read (a workbook, once posted, wins its
-        # snapshot); the district prints split their headers across pages and are not
+        # prints are up: the county and congressional ones are read (a workbook, once
+        # posted, wins its snapshot); the legislative print is not
         *(
             FamilyFile("official-turnout", geography, "xlsx", f"{base}/Official by Party and {stem}.xlsx")
             for geography, stem in (
@@ -140,7 +140,10 @@ def _gg26_files() -> list[FamilyFile]:
                 ("legislative", "Legislative"),
             )
         ),
-        FamilyFile("official-turnout", "county", "pdf", f"{base}/Official by Party and County.pdf"),
+        *(
+            FamilyFile("official-turnout", geography, "pdf", f"{base}/Official by Party and {stem}.pdf")
+            for geography, stem in (("county", "County"), ("congressional", "Congressional"))
+        ),
         *(
             FamilyFile(family, "county", "pdf", f"{base}/{stem}.pdf")
             for family, stem in (
@@ -853,18 +856,33 @@ def parse_turnout_official_bytes(
 def parse_turnout_official_rows(
     rows: list[list[str]], text: str, election: str, geography: str
 ) -> tuple[str | None, pl.DataFrame]:
-    """One Official Turnout (By Party and County) PDF print as long rows: the same sheet
-    the workbook carries, read through the same block-by-block checks.
+    """One Official Turnout (By Party and County / Congressional District) PDF print as
+    long rows: the same sheet the workbook carries, read through the same block-by-block
+    checks.
 
     The print's tables hold each block's header, area and TOTAL rows, but the block
     labels ("Statewide", "Democrat", ...) print above the tables as text, so they are
     read from the text in order and set before each header row; a print whose labels
-    and headers do not pair up fails. The counts print with commas, the TURNOUT column
-    as a percentage (never stored, as on the workbook). The county print alone: the
-    district prints split their headers across pages.
+    and headers do not pair up fails. A block that runs onto the next page continues
+    there without a header, and the rows simply follow. The counts print with commas,
+    the TURNOUT column as a percentage (never stored, as on the workbook). The GG26
+    congressional print wraps one block's area header, leaving "CONGRESSIONAL DISTRICT"
+    in the header and "CODE\n01" in the first district's cell; the word goes back up.
+    The legislative print is not read.
     """
-    if geography != "county":
+    if geography not in ("county", "congressional"):
         raise TurnoutParseError(f"no official-turnout PDF parse for geography {geography!r}")
+    rows = [list(row) for row in rows]
+    for index, row in enumerate(rows[:-1]):
+        below = rows[index + 1]
+        if (
+            row
+            and below
+            and _normalize_label(row[0]) == "CONGRESSIONAL DISTRICT"
+            and isinstance(below[0], str)
+            and (wrapped := re.fullmatch(r"CODE\s+(\S+)", below[0].strip()))
+        ):
+            row[0], below[0] = f"{row[0]} CODE", wrapped.group(1)
     labels = [
         line.strip() for line in text.splitlines() if _normalize_label(line) in OFFICIAL_BLOCK_CELLS
     ]

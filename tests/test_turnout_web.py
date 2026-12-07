@@ -426,7 +426,8 @@ def test_turnout_pages_render_the_real_election(monkeypatch):
     """The real GG26 page is its page of record now: the board's certified reports dated
     2026-12-03, pinned here as the PG24 page's are. Its by-party county sheet, read from
     the pdf print (the workbook is unposted), gives the board's printed percentage and
-    the county page's eligible voters and turnout. The campaign-time hub (mail-in tiles,
+    the county page's eligible voters and turnout; its congressional print gives the
+    district page. The campaign-time hub (mail-in tiles,
     early voting, pace) is tested on fixtures, with GG26 in flight."""
     from fastapi.testclient import TestClient
 
@@ -455,6 +456,11 @@ def test_turnout_pages_render_the_real_election(monkeypatch):
     assert "Eligible voters" in county.text
     assert "44,679" in county.text  # Allegany's eligible voters
     assert "49.8%" in county.text  # Allegany's printed 49.84%
+    cd = client.get("/turnout/gg26/congressional/")
+    assert cd.status_code == 200
+    assert "590,497" in cd.text  # District 5's eligible voters
+    assert "56.5%" in cd.text  # District 5's printed 56.52%
+    assert "Undetermined" in cd.text
     # the campaign-time legislative page and the unofficial tallies are gone
     assert client.get("/turnout/gg26/legislative/").status_code == 404
     assert "/downloads/turnout/GG26/early-voting" not in r.text

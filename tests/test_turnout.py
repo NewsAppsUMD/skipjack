@@ -127,9 +127,13 @@ def test_election_config_matches_the_live_press_room():
     assert urls[("eligible-inactive", "county", "xlsx")] == (
         f"{base}/Eligible Inactive Voters - GG26.xlsx"
     )
-    # the by-party workbooks were unposted through 2026-12-07; the county print is read
+    # the by-party workbooks were unposted through 2026-12-07; the county and
+    # congressional prints are read, the legislative one is not
     assert urls[("official-turnout", "county", "pdf")] == f"{base}/Official by Party and County.pdf"
-    assert ("official-turnout", "congressional", "pdf") not in urls
+    assert urls[("official-turnout", "congressional", "pdf")] == (
+        f"{base}/Official by Party and Congressional.pdf"
+    )
+    assert ("official-turnout", "legislative", "pdf") not in urls
 
 
 REQUESTS_TEXT = """
@@ -2113,8 +2117,53 @@ def test_official_turnout_pdf_needs_a_label_per_block():
         turnout.parse_turnout_official_rows(OFFICIAL_PDF_ROWS, text, "GG26", "county")
     with pytest.raises(turnout.TurnoutParseError, match="geography"):
         turnout.parse_turnout_official_rows(
-            OFFICIAL_PDF_ROWS, OFFICIAL_PDF_TEXT, "GG26", "congressional"
+            OFFICIAL_PDF_ROWS, OFFICIAL_PDF_TEXT, "GG26", "legislative"
         )
+
+
+# The GG26 congressional print, cut down to two districts: its Democrat block wraps the
+# area header ("CONGRESSIONAL DISTRICT" above, "CODE\n01" in the first district's cell, as
+# the real print's Other Parties block does) and its Republican block runs onto the next
+# page, where its rows continue with no header.
+_CD_HEADER = [
+    "CONGRESSIONAL DISTRICT CODE", "Election Day", "Early Voting", "Vote By Mail",
+    "Provisional", "Eligible Voters", "TURNOUT",
+]  # fmt: skip
+OFFICIAL_CD_PDF_ROWS = [
+    _CD_HEADER,
+    ["01", "1,500", "500", "300", "60", "4,000", "59.00%"],
+    ["02", "1,000", "400", "200", "40", "3,000", "54.67%"],
+    ["Undetermined", "0", "0", "0", "15", "0", "0.00%"],
+    ["TOTALS", "2,500", "900", "500", "115", "7,000", "57.36%"],
+    ["CONGRESSIONAL DISTRICT", *_CD_HEADER[1:]],
+    ["CODE\n01", "1,000", "300", "200", "40", "2,500", "61.60%"],
+    ["02", "600", "250", "150", "25", "1,800", "56.94%"],
+    ["Undetermined", "0", "0", "0", "10", "0", "0.00%"],
+    ["TOTALS", "1,600", "550", "350", "75", "4,300", "59.88%"],
+    _CD_HEADER,
+    ["01", "500", "200", "100", "20", "1,500", "54.67%"],
+    # the next page
+    ["02", "400", "150", "50", "15", "1,200", "51.25%"],
+    ["Undetermined", "0", "0", "0", "5", "0", "0.00%"],
+    ["TOTALS", "900", "350", "150", "40", "2,700", "53.15%"],
+]
+OFFICIAL_CD_PDF_TEXT = (
+    "Official Turnout (By Party and Congressional District)\n"
+    "Election Date: November 3, 2026\nAs of: December 3, 2026\nStatewide\nDemocrat\nRepublican\n"
+)
+
+
+def test_official_turnout_pdf_reads_the_congressional_print():
+    as_of, df = turnout.parse_turnout_official_rows(
+        OFFICIAL_CD_PDF_ROWS, OFFICIAL_CD_PDF_TEXT, "GG26", "congressional"
+    )
+    assert as_of == "2026-12-03"
+    assert set(df["district"]) == {"01", "02", "Undetermined"}  # "CODE" is not a district
+    assert set(df["county"]) == {""}
+    dem = df.filter((df["party"] == "DEM") & (df["district"] == "01"))
+    assert dict(zip(dem["measure"], dem["value"]))["eligible"] == 2500
+    rep = df.filter((df["party"] == "REP") & (df["district"] == "02"))
+    assert dict(zip(rep["measure"], rep["value"]))["election-day"] == 400  # past the page break
 
 
 def test_official_turnout_rejects_a_corrupt_workbook():
