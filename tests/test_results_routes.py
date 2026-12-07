@@ -610,7 +610,9 @@ def test_trends_county_page_draws_each_section_with_a_table_twin(history_client)
     assert "2022, Governor" in ticket and "Sheriff: Dem share 37.5%, 2.5 points below the Democratic ticket" in ticket  # fmt: skip
     assert 'role="group" aria-label="2022, Governor:' in ticket and 'role="img"' not in ticket
     assert "Presidential years have no county offices on the ballot." in ticket
-    assert html.count('<div class="trend-scroll"><svg') == 5  # every full-width figure scrolls
+    assert (
+        html.count('<div class="trend-scroll"><svg') == 8
+    )  # every full-width figure scrolls, the three vote-method filters among them
     ballots = html[html.index('id="ballots"') : html.index('id="primaries"')]
     assert (
         'class="trend-col trend-col-pres"' in ballots and ">101<" in ballots

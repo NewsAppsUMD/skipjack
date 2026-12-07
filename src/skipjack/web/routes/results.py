@@ -1,7 +1,8 @@
 """The /results/ section: county-level results from the State Board's results CSVs.
 
-Route order matters: ``/county/`` and ``/county/{county_slug}/`` (a county's results over
-time, ``results_trends``) are registered before ``/{slug}/``, since ``_code`` 404s a slug that
+Route order matters: ``/county/``, ``/county/{county_slug}/`` (a county's results over
+time, ``results_trends``) and ``/methods/`` (votes by how they were cast, ``vote_methods``)
+are registered before ``/{slug}/``, since ``_code`` 404s a slug that
 is not an election; and ``/{slug}/county/...`` before ``/{slug}/{contest_slug}/`` so the
 county pages are never read as a contest. No contest slug can be "county" either (they all
 end in a party-file suffix, see ``results.contest_slug``).
@@ -20,7 +21,7 @@ from skipjack.pipeline.results import COUNTY_CODES, RESULTS_ELECTIONS
 from skipjack.web import results as qr
 from skipjack.web import results_trends, results_trends_plot
 from skipjack.web import results_unofficial as qu
-from skipjack.web import incumbents, statewide_csv, ticket
+from skipjack.web import incumbents, statewide_csv, ticket, vote_methods
 from skipjack.web.db import get_db
 from skipjack.web.maps import question_map, results_map, trends_shift_map
 
@@ -189,6 +190,21 @@ async def trends_index(request: Request):
     )
 
 
+@router.get("/methods/")
+async def methods(request: Request):
+    with get_db() as conn:
+        page = vote_methods.page(conn)
+        if page is None:
+            raise HTTPException(status_code=404)
+        sources = source_links(conn, vote_methods.source_ids(conn), with_election=True)
+        data_page = RESULTS_ELECTIONS[page["elections"][-1]["code"]].base_url
+    return _render(
+        request,
+        "results_methods.html",
+        {"page": page, "sources": sources, "data_page": data_page, "unofficial": None},
+    )
+
+
 @router.get("/county/{county_slug}/")
 async def trends_county(request: Request, county_slug: str):
     with get_db() as conn:
@@ -197,11 +213,12 @@ async def trends_county(request: Request, county_slug: str):
             raise HTTPException(status_code=404)
         sources = source_links(conn, trends["source_ids"], with_election=True)
         context = _trends_context(conn, trends["generals"])
+        methods = vote_methods.county_figures(conn, county_slug)
     plots = results_trends_plot.county_plots(trends)
     return _render(
         request,
         "results_county_trends.html",
-        {"trends": trends, "plots": plots, "sources": sources, **context},
+        {"trends": trends, "plots": plots, "sources": sources, "methods": methods, **context},
     )
 
 

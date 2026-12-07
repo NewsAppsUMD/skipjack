@@ -1,0 +1,168 @@
+{# How the votes for the top of the ticket were cast, drawn from web/vote_methods.py's layouts.
+   Every figure is laid out once per filter (all generals, president, governor); the first is
+   shown and static/vote_methods.js adds the filter buttons and switches every figure under a
+   [data-methods] root together. Without the script the full timeline stays, with no buttons.
+   Import with context. #}
+{% import "_results.html" as r with context %}
+
+{% macro legend(methods) -%}
+<ul class="trend-legend" aria-hidden="true">
+    {% for m in methods %}<li><span class="trend-key method-key-{{ m.key }}"></span>{{ m.label }}</li>{% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro filter_slot(filters) -%}
+<div class="method-filter" data-method-filter hidden role="group" aria-label="Which general elections">
+    {% for key, label in filters %}<button type="button" data-filter="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro columns(cols) -%}
+{% for col in cols %}{% for s in col %}<rect x="{{ s.x }}" y="{{ s.y }}" width="{{ s.w }}" height="{{ s.h }}" class="method-seg method-{{ s.method }}"><title>{{ s.title }}</title></rect>{% if s.label %}<text x="{{ s.label.x }}" y="{{ s.label.y }}" class="method-share method-share-{{ s.method }}">{{ s.label.text }}</text>{% endif %}{% endfor %}{% endfor %}
+{%- endmacro %}
+
+{% macro big_svg(p, label) -%}
+<div class="trend-scroll"><svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="group" aria-label="{{ label }}">
+    {% for tk in p.y_ticks %}
+    <line x1="{{ p.left }}" y1="{{ tk.y }}" x2="{{ p.right }}" y2="{{ tk.y }}" class="{{ 'trend-zero' if loop.first else 'trend-grid-line' }}"></line>
+    <text x="{{ p.left - 8 }}" y="{{ tk.y + 4 }}" class="trend-tick trend-tick-end">{{ tk.label }}</text>
+    {% endfor %}
+    {{ columns(p.columns) }}
+    {% for lb in p.end_labels %}<text x="{{ lb.x }}" y="{{ lb.y }}" class="method-end">{{ lb.text }}</text>{% endfor %}
+    {% for tk in p.x_ticks %}<text x="{{ tk.x }}" y="{{ p.year_y }}" class="trend-tick method-year">{{ tk.year }}</text><text x="{{ tk.x }}" y="{{ p.race_y }}" class="trend-tick method-race">{{ tk.race }}</text>{% endfor %}
+</svg></div>
+{%- endmacro %}
+
+{# A place's large figure under each filter, with its table behind a disclosure. #}
+{% macro figure(f, label) -%}
+<figure class="trend method-figure">
+    {{ legend(f.methods) }}
+    {% for v in f.variants %}
+    <div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
+        {% if v.plot %}{{ big_svg(v.plot, label ~ ", " ~ v.label|lower) }}{% else %}<p class="muted">No {{ v.label|lower }} results on file.</p>{% endif %}
+    </div>
+    {% endfor %}
+    <figcaption class="note">Share of the votes cast for president or governor, by how they
+        were cast. Maryland began early voting in 2010. Hover over a column for its count.</figcaption>
+    <details class="trend-table"><summary>Table</summary>
+    {{ table(f, label) }}
+    </details>
+</figure>
+{%- endmacro %}
+
+{% macro table(f, label) -%}
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">{{ label }}</caption>
+    <thead>
+        <tr>
+            <th scope="col">Year</th>
+            <th scope="col">Contest</th>
+            {% for m in f.methods %}<th scope="col" class="num">{{ m.label }}</th>{% endfor %}
+            <th scope="col" class="num">Votes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in f.table %}
+        <tr>
+            <th scope="row">{{ row.year }}</th>
+            <td>{{ row.race|capitalize }}</td>
+            {% for c in row.cells %}<td class="num">{{ "%.1f"|format(c.share) }}% <span class="muted">({{ r.votes(c.votes) }})</span></td>{% endfor %}
+            <td class="num">{{ r.votes(row.total) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{# One county's small multiple under each filter, linked to its results-over-time page. #}
+{% macro small(s) -%}
+<a class="method-small" href="{{ base }}/results/county/{{ s.slug }}/#methods">
+    <h3>{{ s.name }}{% if s.latest and s.latest.differs %} <span class="method-flag" title="{{ s.latest.gap_text }} points from the state's mix in {{ page.latest_year }}">gap {{ s.latest.gap_text }}</span>{% endif %}</h3>
+    {% for v in s.variants %}
+    <div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
+        {% if v.plot %}{% set p = v.plot %}
+        <p class="sub">Election day {{ p.from_share }} in {{ p.from_year }}, {{ p.to_share }} in {{ p.to_year }}</p>
+        <svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ s.name }}: election day {{ p.from_share }} of the votes in {{ p.from_year }}, {{ p.to_share }} in {{ p.to_year }}">{{ columns(p.columns) }}</svg>
+        {% else %}<p class="sub muted">No results on file.</p>{% endif %}
+    </div>
+    {% endfor %}
+</a>
+{%- endmacro %}
+
+{# Where the counties differ from the state: per election, a lead, a dot chart with a row per
+   county (largest gap first, the ones past the threshold banded) and its table. The newest
+   election shows; static/vote_methods.js reveals the election picker. #}
+{% macro differ_svg(e) -%}{% set p = e.plot %}
+<div class="trend-scroll"><svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="group" class="method-differ" aria-label="Each county's share of votes by method minus the state's, {{ e.label }}">
+    <text x="{{ p.label_x }}" y="14" class="trend-tick trend-tick-end">County</text>
+    <text x="{{ p.gap_x }}" y="14" class="trend-tick trend-tick-end">Gap</text>
+    <text x="{{ p.left }}" y="14" class="trend-tick method-axis-note method-axis-start">&larr; fewer of its votes than the state</text>
+    <text x="{{ p.right }}" y="14" class="trend-tick trend-tick-end method-axis-note">more than the state &rarr;</text>
+    {% for r in p.rows if r.differs %}<rect x="0" y="{{ r.band_y }}" width="{{ p.width }}" height="{{ p.row_h }}" class="method-band"></rect>{% endfor %}
+    {% for tk in p.ticks %}
+    <line x1="{{ tk.x }}" y1="{{ p.top - 6 }}" x2="{{ tk.x }}" y2="{{ p.bottom }}" class="{{ 'trend-zero' if tk.zero else 'trend-grid-line' }}"></line>
+    <text x="{{ tk.x }}" y="{{ p.top - 10 }}" class="trend-tick">{{ tk.label }}</text>
+    {% endfor %}
+    {% for r in p.rows %}
+    <a href="{{ base }}/results/county/{{ r.slug }}/#methods"><text x="{{ p.label_x }}" y="{{ r.y + 4 }}" class="trend-label{% if r.differs %} method-differs{% endif %}">{{ r.name }}</text></a>
+    <text x="{{ p.gap_x }}" y="{{ r.y + 4 }}" class="trend-tick trend-tick-end{% if r.differs %} method-differs{% endif %}">{{ r.gap }}</text>
+    <line x1="{{ p.left }}" y1="{{ r.y }}" x2="{{ p.right }}" y2="{{ r.y }}" class="method-row-rule"></line>
+    {% for d in r.dots %}<circle cx="{{ d.x }}" cy="{{ r.y }}" r="5" class="method-dot method-{{ d.method }}"><title>{{ d.title }}</title></circle>{% endfor %}
+    {% endfor %}
+</svg></div>
+{%- endmacro %}
+
+{% macro differ_table(e, d) -%}
+<div class="overflow-auto">
+<table class="results-table compact" data-sortable>
+    <caption class="sr-only">Each county's share of votes by method minus the state's, {{ e.label }}, in points</caption>
+    <thead>
+        <tr>
+            <th scope="col">County</th>
+            <th scope="col" class="num">Gap</th>
+            {% for m in d.methods %}<th scope="col" class="num">{{ m.label }}</th>{% endfor %}
+            <th scope="col" class="num">Average gap since {{ d.average_from }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in e.rows %}
+        <tr>
+            <th scope="row"><a href="{{ base }}/results/county/{{ r.slug }}/#methods">{{ r.name }}</a></th>
+            <td class="num" data-sort="{{ r.gap|round(2) }}">{{ r.gap_text }}</td>
+            {% for m in r.methods %}<td class="num" data-sort="{{ m.diff|round(2) }}">{{ r.diffs[loop.index0] }}</td>{% endfor %}
+            <td class="num"{% if r.average is not none %} data-sort="{{ r.average|round(2) }}"{% endif %}>{{ r.average_text if r.average_text is not none else "—" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{% macro differ(d) -%}
+<div data-elections>
+<label class="method-picker" data-election-picker hidden>Election
+    <select>
+        {% for e in d.elections %}<option value="{{ e.key }}">{{ e.year }} {{ e.race }}</option>{% endfor %}
+    </select>
+</label>
+{% for e in d.elections %}
+<div data-election="{{ e.key }}"{% if not loop.first %} hidden{% endif %}>
+    <p class="trend-lead">{{ e.lead }}</p>
+    <figure class="trend method-figure">
+        {{ legend(d.methods) }}
+        {{ differ_svg(e) }}
+        <figcaption class="note">Each dot is a method's share of the county's votes for
+            {{ "president" if e.race == "president" else "governor" }} minus its share of the
+            state's, in points. The gap is how many points of the county's votes would have to
+            change method for its mix to match the state's; counties {{ d.threshold }} or more
+            apart are shaded. Hover over a dot for the shares.</figcaption>
+        <details class="trend-table"><summary>Table</summary>
+        {{ differ_table(e, d) }}
+        </details>
+    </figure>
+</div>
+{% endfor %}
+</div>
+{%- endmacro %}

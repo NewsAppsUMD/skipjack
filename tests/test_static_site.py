@@ -184,6 +184,7 @@ def test_page_urls_include_every_results_page_per_election():
             for c in contest_slugs(conn, e["code"]):
                 assert f"{base}{c}/" in urls
         assert "/results/county/" in urls
+        assert "/results/methods/" in urls
         for slug in results_trends.county_slugs(conn):
             assert f"/results/county/{slug}/" in urls
 

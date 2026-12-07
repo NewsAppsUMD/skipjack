@@ -3,6 +3,7 @@
 {% import "_macros.html" as m with context %}
 {% import "_results_trends.html" as t with context %}
 {% import "_unofficial.html" as u with context %}
+{% import "_vote_methods.html" as vm with context %}
 {% block title %}{{ trends.county }}: results over time{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ base }}/static/charts.css">
@@ -27,6 +28,7 @@
     <a href="#county">{{ t.level_label("county", "County", trends) }}</a>
     <a href="#ticket">Against the ticket</a>
     <a href="#ballots">Ballots cast</a>
+    {% if methods %}<a href="#methods">How votes were cast</a>{% endif %}
     <a href="#primaries">Primaries</a>
     <a href="#disagreements">Disagreements</a>
     <a href="#winners">Winners</a>
@@ -62,6 +64,17 @@
 {{ t.ballots_cast(trends, plots) }}
 </section>
 
+{% if methods %}
+<section aria-labelledby="methods" data-methods>
+<h2 id="methods">How votes were cast</h2>
+<p>{{ trends.county|possessive }} votes for president or governor on election day, during early
+    voting, by mail or on a provisional ballot. <a href="{{ base }}/results/methods/">Every county
+    and the state</a>.</p>
+{{ vm.filter_slot(methods.filters) }}
+{{ vm.figure(methods, "How " ~ trends.county|possessive ~ " votes for president or governor were cast, by general election") }}
+</section>
+{% endif %}
+
 <section aria-labelledby="primaries">
 <h2 id="primaries">Primaries</h2>
 {{ t.primaries(trends, plots) }}
@@ -83,4 +96,8 @@
     ballot and may miss a redraw that kept the same numbers.</p>
 {{ r.source_strip(sources, data_page, "this page") }}
 </div>
+{% endblock %}
+
+{% block scripts %}
+{% if methods %}<script type="module" src="{{ base }}/static/vote_methods.js"></script>{% endif %}
 {% endblock %}

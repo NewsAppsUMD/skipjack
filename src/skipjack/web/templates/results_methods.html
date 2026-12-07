@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "_results.html" as r with context %}
+{% import "_vote_methods.html" as vm with context %}
+{% block title %}How Marylanders vote{% endblock %}
+
+{% block content %}
+<div class="viz-root" data-methods>
+{{ r.breadcrumb(none, [("How Marylanders vote", none)]) }}
+<h1>How Marylanders vote</h1>
+<p class="secondary">Votes for president and governor by how they were cast, on election day,
+    during early voting, by mail or on a provisional ballot, in every general election from
+    {{ page.first_year }} to {{ page.last_year }}.</p>
+
+{{ vm.filter_slot(page.filters) }}
+
+<section aria-labelledby="statewide">
+<h2 id="statewide">Statewide</h2>
+{{ vm.figure(page.state, "How Maryland's votes for president or governor were cast, by general election") }}
+</section>
+
+<section aria-labelledby="differ">
+<h2 id="differ">Where counties differ</h2>
+<p>How far each county's mix of methods is from the state's. Pick an election to compare.</p>
+{{ vm.differ(page.differ) }}
+</section>
+
+<section aria-labelledby="counties">
+<h2 id="counties">By county</h2>
+<p>Each county's votes for president or governor, the same way. Select a county for its
+    results over time, where its chart has the counts. A county marked with its gap was
+    {{ page.differ.threshold }} or more points from the state's mix in {{ page.latest_year }}.</p>
+{{ vm.legend(page.methods) }}
+<div class="method-smalls">
+    {% for s in page.smalls %}{{ vm.small(s) }}{% endfor %}
+</div>
+</section>
+
+<section aria-labelledby="notes">
+<h2 id="notes">How to read this</h2>
+<ul>
+    <li>The shares are of the votes cast for president or governor, the first contest on the
+        ballot. A voter who skipped it is not counted, so the shares can differ a little from
+        the board's turnout reports.</li>
+    <li>Mail includes every canvass of mail-in ballots: the board's files count them in two or
+        three batches, which are added together here. The board called them absentee ballots
+        until 2020.</li>
+    <li>Maryland began early voting in 2010. The 2020 general was held largely by mail during
+        the pandemic.</li>
+    <li>Statewide figures are the county figures added up. Only certified results are shown.</li>
+    <li>The gap between a county and the state is half the sum of the differences in share
+        across the four methods, ignoring their sign: the share of the county's votes that would
+        have to change method for its mix to match the state's. The large counties sit close
+        to the state's mix partly because they make up much of it.</li>
+</ul>
+</section>
+
+{{ r.source_strip(sources, data_page, "this page") }}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ base }}/static/vote_methods.js"></script>
+{% endblock %}

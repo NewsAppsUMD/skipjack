@@ -32,6 +32,7 @@ from skipjack.web.db import get_db
 from skipjack.web.downloads import SQLITE_NAME, download_files, results_published
 from skipjack.web.paths import DATA_DIR, PROJECT_ROOT, STATIC_DIR
 from skipjack.web.results_trends import county_slugs
+from skipjack.web import vote_methods
 from skipjack.web.results_unofficial import contest_slugs_for, county_slugs_for, site_elections
 from skipjack.web import results as qr
 from skipjack.web import statewide_csv
@@ -98,6 +99,8 @@ def results_urls(conn: sqlite3.Connection) -> list[str]:
         urls += [f"{base}{c}/" for c in contest_slugs_for(conn, e["code"])]
     if urls:
         urls.append("/results/county/")
+        if vote_methods.load(conn) is not None:
+            urls.append("/results/methods/")
         urls += [f"/results/county/{c}/" for c in county_slugs(conn)]
     return urls
 

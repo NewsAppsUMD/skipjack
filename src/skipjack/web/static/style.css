@@ -456,3 +456,45 @@ nav.breadcrumb { display: block; }
 .trend figcaption { margin-top: 0.4rem; }
 .trend-winners dt { font-weight: 600; margin-top: 0.5rem; }
 .trend-winners dd { margin-left: 0; }
+
+/* The vote-method figures (templates/_vote_methods.html, web/vote_methods.py). Four method
+   hues off the party colours, validated as a set on white; the dark shares on green and amber,
+   white on violet, for contrast. */
+.method-election_day, .method-key-election_day { fill: #6a4ce2; background: #6a4ce2; }
+.method-early, .method-key-early { fill: #1baf7a; background: #1baf7a; }
+.method-mail, .method-key-mail { fill: #c27f17; background: #c27f17; }
+.method-provisional, .method-key-provisional { fill: #b4b2a9; background: #b4b2a9; }
+.method-seg { stroke: none; }
+.method-share { font-size: 11px; font-weight: 600; text-anchor: middle; pointer-events: none;
+                font-variant-numeric: tabular-nums; fill: #0b0b0b; }
+.method-share-election_day { fill: #ffffff; }
+.method-end { font-size: 12px; fill: #0b0b0b; }
+.method-race { fill: #898781; }
+.method-figure svg rect:hover { stroke: #0b0b0b; stroke-width: 1.5; }
+.method-filter { display: inline-flex; width: auto; margin: 0 0 1rem; border: 1px solid #c3c2b7; border-radius: 6px; overflow: hidden; }
+.method-filter[hidden] { display: none; }
+.method-filter button { margin: 0; border: 0; border-radius: 0; padding: 0.3rem 0.9rem; font-size: 0.9rem;
+                        background: #ffffff; color: #1B3A4B; width: auto; flex: none; }
+.method-filter button + button { border-left: 1px solid #c3c2b7; }
+.method-filter button[aria-pressed="true"] { background: #1B3A4B; color: #ffffff; }
+.method-smalls { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem 0.75rem;
+                 margin-bottom: 1.5rem; }
+.method-small { display: block; padding: 0.4rem; border-radius: 6px; text-decoration: none; color: inherit; }
+.method-small:hover, .method-small:focus { background: #efece4; }
+.method-small h3 { font-size: 0.95rem; margin: 0; }
+.method-small .sub { font-size: 0.8rem; color: #52514e; margin: 0 0 0.25rem; }
+.method-small svg { display: block; width: 100%; height: auto; }
+/* where counties differ: a dot per method on a county row, shaded rows past the threshold */
+.method-dot { stroke: #ffffff; stroke-width: 1.5; }
+.method-dot:hover { stroke: #0b0b0b; }
+.method-band { fill: #efece4; }
+.method-row-rule { stroke: #e1e0d9; stroke-width: 1; stroke-dasharray: 2 3; }
+.method-differs { font-weight: 600; }
+.method-axis-note { fill: #898781; }
+.method-axis-start { text-anchor: start; }
+.method-differ a:hover .trend-label { text-decoration: underline; }
+.method-picker { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; margin: 0 0 0.75rem; }
+.method-picker[hidden] { display: none; }
+.method-picker select { width: auto; margin: 0; padding: 0.25rem 2rem 0.25rem 0.6rem; }
+.method-flag { font-size: 0.7rem; font-weight: 400; color: #52514e; background: #efece4; border-radius: 4px;
+               padding: 0.05rem 0.35rem; margin-left: 0.25rem; white-space: nowrap; vertical-align: 1px; }
