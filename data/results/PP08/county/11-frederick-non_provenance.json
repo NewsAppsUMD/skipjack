@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-PP08-county-11-non",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Frederick_County_NonPartisan_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Frederick results (non)",
+  "fetch_date": "2026-12-07T14:42:53+00:00",
+  "parse_date": "2026-12-07T14:43:18+00:00",
+  "sha256_original": "9eaa4d232ab56498dc3d8e194cd4a073f0bf8039f09e691c5860ae35a579ef9f",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "county",
+  "notes": "PP08 Frederick county results (non), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 12,
+    "row_totals": "ok",
+    "statewide_check": "n/a: State_Legislative_Districts_NonPartisan_2008_Primary.csv carries no statewide rows"
+  }
+}

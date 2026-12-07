@@ -745,3 +745,25 @@ def test_cli_results_parse_takes_the_questions_level(monkeypatch):
     monkeypatch.setattr(results, "results_parse", fake_parse)
     cli.main(["results-parse", "--election", "PG24", "--level", "questions"])
     assert seen["level"] == "questions"
+
+
+PG08 = results.RESULTS_ELECTIONS["PG08"]
+PG08_COUNTY_HEAD = (
+    '"County","Question Number","How it Runs?","Winner","Election Night Votes",'
+    '"Election Night Votes Against","Absentees Votes","Absentees Votes Against",'
+    '"Provisional Votes","Provisional Votes Against","2nd Absentees Votes",'
+    '"2nd Absentees Votes Against","Total Votes","Total Votes Against"\n'
+)
+
+
+def test_a_blank_total_over_zero_vote_types_reads_as_zero():
+    # Baltimore_Questions_County_2008.csv: question B is all zeros but a blank Total Votes Against
+    row = '"04","B","County","","0","0","0","0","0","0","0","0","0",""\n'
+    frame = results.read_questions(
+        (PG08_COUNTY_HEAD + row).encode(), PG08, "Baltimore County"
+    ).frame
+    assert (frame["total_votes"][0], frame["total_against"][0]) == (0, 0)
+    # a blank total over votes is still refused
+    votes = '"04","A","County","","5","3","0","0","0","0","0","0","5",""\n'
+    with pytest.raises(results.ResultsParseError, match="blank Total Votes Against"):
+        results.read_questions((PG08_COUNTY_HEAD + votes).encode(), PG08, "Baltimore County")

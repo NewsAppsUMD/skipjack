@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-PG08-question-17",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Prince_Georges_Questions_County_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Prince George's ballot questions",
+  "fetch_date": "2026-12-07T14:42:44+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "2a1ecb724bec5ab164494fc91f1c5fdd5966788bd0e7043b2908acb6d96dee5e",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "county",
+  "notes": "PG08 Prince George's ballot questions (county), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 9,
+    "row_totals": "ok",
+    "statewide_check": "n/a: the board posted no statewide question breakdown for 2008"
+  }
+}

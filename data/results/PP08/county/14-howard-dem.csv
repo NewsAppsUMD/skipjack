@@ -1,0 +1,84 @@
+election,county,party_file,office,district,candidate,party,winner,write_in,election_night_votes,absentees_votes,provisional_votes,absentees_2_votes,total_votes
+PP08,Howard,dem,President - Vice Pres,"",Joe Biden,DEM,0,0,123,3,1,2,129
+PP08,Howard,dem,President - Vice Pres,"",Hillary Clinton,DEM,0,0,16854,736,461,79,18130
+PP08,Howard,dem,President - Vice Pres,"",Christopher J. Dodd,DEM,0,0,27,0,1,0,28
+PP08,Howard,dem,President - Vice Pres,"",John Edwards,DEM,0,0,367,50,10,0,427
+PP08,Howard,dem,President - Vice Pres,"",Mike Gravel,DEM,0,0,32,4,1,0,37
+PP08,Howard,dem,President - Vice Pres,"",Dennis J. Kucinich,DEM,0,0,60,2,1,0,63
+PP08,Howard,dem,President - Vice Pres,"",Barack Obama,DEM,1,0,24812,1028,1181,153,27174
+PP08,Howard,dem,President - Vice Pres,"",Bill Richardson,DEM,0,0,122,11,3,1,137
+PP08,Howard,dem,President - Vice Pres,"",Uncommitted To Any Presidential Candidate,DEM,0,0,406,15,3,1,425
+PP08,Howard,dem,President - Vice Pres,03,Joe Biden,DEM,0,0,37,0,1,1,39
+PP08,Howard,dem,President - Vice Pres,03,Hillary Clinton,DEM,0,0,4819,205,133,26,5183
+PP08,Howard,dem,President - Vice Pres,03,Christopher J. Dodd,DEM,0,0,6,0,0,0,6
+PP08,Howard,dem,President - Vice Pres,03,John Edwards,DEM,0,0,104,12,3,0,119
+PP08,Howard,dem,President - Vice Pres,03,Mike Gravel,DEM,0,0,10,1,1,0,12
+PP08,Howard,dem,President - Vice Pres,03,Dennis J. Kucinich,DEM,0,0,21,0,0,0,21
+PP08,Howard,dem,President - Vice Pres,03,Barack Obama,DEM,1,0,8025,282,374,45,8726
+PP08,Howard,dem,President - Vice Pres,03,Bill Richardson,DEM,0,0,37,3,0,0,40
+PP08,Howard,dem,President - Vice Pres,03,Uncommitted To Any Presidential Candidate,DEM,0,0,95,4,1,0,100
+PP08,Howard,dem,President - Vice Pres,07,Joe Biden,DEM,0,0,86,3,0,1,90
+PP08,Howard,dem,President - Vice Pres,07,Hillary Clinton,DEM,0,0,12035,531,328,53,12947
+PP08,Howard,dem,President - Vice Pres,07,Christopher J. Dodd,DEM,0,0,21,0,1,0,22
+PP08,Howard,dem,President - Vice Pres,07,John Edwards,DEM,0,0,263,38,7,0,308
+PP08,Howard,dem,President - Vice Pres,07,Mike Gravel,DEM,0,0,22,3,0,0,25
+PP08,Howard,dem,President - Vice Pres,07,Dennis J. Kucinich,DEM,0,0,39,2,1,0,42
+PP08,Howard,dem,President - Vice Pres,07,Barack Obama,DEM,1,0,16787,746,807,108,18448
+PP08,Howard,dem,President - Vice Pres,07,Bill Richardson,DEM,0,0,85,8,3,1,97
+PP08,Howard,dem,President - Vice Pres,07,Uncommitted To Any Presidential Candidate,DEM,0,0,311,11,2,1,325
+PP08,Howard,dem,U.S. Congress,03,John M. Rea,DEM,0,0,1307,28,94,8,1437
+PP08,Howard,dem,U.S. Congress,03,John P. Sarbanes,DEM,1,0,10249,418,340,40,11047
+PP08,Howard,dem,U.S. Congress,07,Elijah Cummings,DEM,1,0,22174,1046,859,136,24215
+PP08,Howard,dem,U.S. Congress,07,Charles Ulysses Smith,DEM,0,0,3657,130,121,8,3916
+PP08,Howard,dem,Judge Circuit Court,05,Tim McCrone,DEM,1,0,30465,1284,1164,160,33073
+PP08,Howard,dem,Female DEM Del/Alt,03,Madonna Norwood Brennan,DEM,0,0,436,21,13,2,472
+PP08,Howard,dem,Female DEM Del/Alt,03,Danelle Avery Buchman,DEM,0,0,442,23,12,4,481
+PP08,Howard,dem,Female DEM Del/Alt,03,Lyn Farrow,DEM,1,0,6768,239,280,28,7315
+PP08,Howard,dem,Female DEM Del/Alt,03,Lisa Lopez Friedman,DEM,1,0,6875,243,296,24,7438
+PP08,Howard,dem,Female DEM Del/Alt,03,Kate M. Furek,DEM,0,0,435,18,13,2,468
+PP08,Howard,dem,Female DEM Del/Alt,03,Sandy Hillman,DEM,1,0,4382,184,123,20,4709
+PP08,Howard,dem,Female DEM Del/Alt,03,Penny McCrimmon,DEM,0,0,6664,238,274,24,7200
+PP08,Howard,dem,Female DEM Del/Alt,03,Maggie McIntosh,DEM,1,0,4197,180,110,20,4507
+PP08,Howard,dem,Female DEM Del/Alt,03,Ellen O. Moyer,DEM,0,0,3888,168,103,19,4178
+PP08,Howard,dem,Female DEM Del/Alt,03,Shane Pendergrass,DEM,0,0,4686,208,113,22,5029
+PP08,Howard,dem,Female DEM Del/Alt,03,Laura Perkins,DEM,0,0,481,27,15,1,524
+PP08,Howard,dem,Female DEM Del/Alt,03,Cynthia M. Saunders,DEM,0,0,248,11,8,1,268
+PP08,Howard,dem,Female DEM Del/Alt,03,Jen Terrasa,DEM,0,0,6850,253,282,27,7412
+PP08,Howard,dem,Female DEM Del/Alt,07,Sandra Bisbey,DEM,0,0,783,47,20,4,854
+PP08,Howard,dem,Female DEM Del/Alt,07,Stephanie E. Farquhar,DEM,1,0,14840,658,657,99,16254
+PP08,Howard,dem,Female DEM Del/Alt,07,Carole Fisher,DEM,0,0,11444,526,310,49,12329
+PP08,Howard,dem,Female DEM Del/Alt,07,Lisa Gladden,DEM,1,0,14954,669,655,93,16371
+PP08,Howard,dem,Female DEM Del/Alt,07,Sheila I. Hill,DEM,0,0,10917,493,280,46,11736
+PP08,Howard,dem,Female DEM Del/Alt,07,Helen L. Holton,DEM,0,0,14385,635,634,93,15747
+PP08,Howard,dem,Female DEM Del/Alt,07,Adrienne A. Jones,DEM,0,0,10635,484,268,42,11429
+PP08,Howard,dem,Female DEM Del/Alt,07,Verna Jones,DEM,1,0,14287,642,641,91,15661
+PP08,Howard,dem,Female DEM Del/Alt,07,Kristen M. Neville,DEM,0,0,814,48,13,4,879
+PP08,Howard,dem,Female DEM Del/Alt,07,Deanna Peel,DEM,0,0,1425,104,40,10,1579
+PP08,Howard,dem,Female DEM Del/Alt,07,Catherine Pugh,DEM,1,0,10663,493,273,48,11477
+PP08,Howard,dem,Male DEM Del,03,Brian S. Bailey,DEM,0,0,511,23,16,2,552
+PP08,Howard,dem,Male DEM Del,03,Arthur M. Brown,DEM,0,0,344,12,4,1,361
+PP08,Howard,dem,Male DEM Del,03,Jon S. Cardin,DEM,0,0,428,13,9,4,454
+PP08,Howard,dem,Male DEM Del,03,Dan Clements,DEM,1,0,7132,245,296,26,7699
+PP08,Howard,dem,Male DEM Del,03,Deva Angel Dwarka,DEM,0,0,111,5,3,0,119
+PP08,Howard,dem,Male DEM Del,03,C. Vernon Gray,DEM,0,0,1001,33,18,2,1054
+PP08,Howard,dem,Male DEM Del,03,Jon M. Laria,DEM,1,0,4335,180,110,19,4644
+PP08,Howard,dem,Male DEM Del,03,Noel Levy,DEM,0,0,315,6,7,0,328
+PP08,Howard,dem,Male DEM Del,03,Al Liebeskind,DEM,0,0,324,20,8,2,354
+PP08,Howard,dem,Male DEM Del,03,David A. Marker,DEM,1,0,6851,237,276,25,7389
+PP08,Howard,dem,Male DEM Del,03,Patrick T. O'Malley,DEM,0,0,251,9,11,1,272
+PP08,Howard,dem,Male DEM Del,03,Ian Pfeiffer,DEM,0,0,95,4,1,0,100
+PP08,Howard,dem,Male DEM Del,03,Wayne L. Rogers,DEM,0,0,4008,181,111,17,4317
+PP08,Howard,dem,Male DEM Del,03,C. A. Cory Ruppersberger,DEM,0,0,3670,172,98,18,3958
+PP08,Howard,dem,Male DEM Del,03,Robert Yochem,DEM,0,0,5882,230,268,24,6404
+PP08,Howard,dem,Male DEM Del,07,Curt Anderson,DEM,0,0,14753,640,648,94,16135
+PP08,Howard,dem,Male DEM Del,07,Frank M. Conaway,DEM,0,0,1236,63,34,5,1338
+PP08,Howard,dem,Male DEM Del,07,Robert W. Curran,DEM,0,0,714,40,16,4,774
+PP08,Howard,dem,Male DEM Del,07,Anwer J. Hasan,DEM,0,0,10502,472,270,49,11293
+PP08,Howard,dem,Male DEM Del,07,Bill Marker,DEM,0,0,448,28,8,4,488
+PP08,Howard,dem,Male DEM Del,07,Nathaniel J. McFadden,DEM,1,0,14694,632,636,91,16053
+PP08,Howard,dem,Male DEM Del,07,James Mellicant,DEM,0,0,894,69,21,6,990
+PP08,Howard,dem,Male DEM Del,07,"Keiffer J. Mitchell, Jr.",DEM,1,0,14435,626,626,83,15770
+PP08,Howard,dem,Male DEM Del,07,John V. Murphy,DEM,0,0,549,15,15,1,580
+PP08,Howard,dem,Male DEM Del,07,H. Alexander Robinson,DEM,0,0,10499,468,277,43,11287
+PP08,Howard,dem,Male DEM Del,07,Jonathan Weinstein,DEM,0,0,542,27,10,3,582
+PP08,Howard,dem,Male DEM Del,07,Bernard C. Jack Young,DEM,1,0,10206,468,270,41,10985

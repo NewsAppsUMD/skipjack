@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-24-dem",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Worcester_By_Precinct_Democratic_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Worcester results by precinct (dem)",
+  "fetch_date": "2026-12-07T14:43:11+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "a169ffb212b3053242bf3357019878c761dd9128e128568f80dd2f049ba535cb",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Worcester results by precinct (dem), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 486,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Worcester_County_Democratic_2008_Primary.csv's 27 rows (4 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-24-dem",
+      "sha256": "c563a0530b49f6d81903129c2cb8de26643eae9dd535ea0502d51ffc02802de0"
+    }
+  }
+}

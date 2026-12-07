@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-10-dem",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Dorchester_By_Precinct_Democratic_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Dorchester results by precinct (dem)",
+  "fetch_date": "2026-12-07T14:43:03+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "04b7b5218dee62d596e7a24f2e6cd8cd2715333d9db8a59c78db203c2bf1d96f",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Dorchester results by precinct (dem), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 837,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Dorchester_County_Democratic_2008_Primary.csv's 27 rows (4 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-10-dem",
+      "sha256": "2ee21948adbe913fadc1255532e5213a96dc68a80589ac34ef8bcb2f34de1bb1"
+    }
+  }
+}

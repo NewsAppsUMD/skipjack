@@ -10,6 +10,7 @@ snapshots (whose history columns carry the State Board's own dates) appears here
 from __future__ import annotations
 
 PRIMARIES = [
+    "2008-02-12",
     "2010-09-14",
     "2012-04-03",
     "2014-06-24",
@@ -22,6 +23,7 @@ PRIMARIES = [
 ]
 
 GENERALS = [
+    "2008-11-04",
     "2010-11-02",
     "2012-11-06",
     "2014-11-04",

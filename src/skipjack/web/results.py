@@ -92,8 +92,10 @@ LOCAL_OFFICES = (
     # presidential-primary convention delegates and alternates (by congressional district,
     # not the legislature's House of Delegates)
     "Democratic Delegates",
+    "Female DEM Del",  # 2008, beside "Female DEM Del/Alt"
     "Female DEM Del/Alt",
     "Female Delegates",
+    "Male DEM Del",  # 2008, beside "Male DEM Del/Alt"
     "Male DEM Del/Alt",
     "Male Delegates",
     "REP Alternates",

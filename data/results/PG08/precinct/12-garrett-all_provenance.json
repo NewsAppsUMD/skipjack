@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-precinct-12-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Garrett_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Garrett results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:40+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "4209234f202de8511836df0fcef3657b0865e6026a534aa9ba161f97167dd137",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Garrett results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 627,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Garrett_County_2008_General.csv's 33 rows (4 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-12-all",
+      "sha256": "f64a9346be72dce4c2d7e22ebae7cad6626baf06760070e6375e47ca32989c0d"
+    }
+  }
+}

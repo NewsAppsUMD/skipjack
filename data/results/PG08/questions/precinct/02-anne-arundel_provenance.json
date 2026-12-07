@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-02",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Anne_Arundel_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Anne Arundel ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:45+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "5cdc88bace8956453a88fa85f8f1799e6256fa91bf9f50391b738c00a5d0bd5d",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Anne Arundel ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 756,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Anne_Arundel_Questions_County_2008.csv's 4 rows (4 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-02",
+      "sha256": "e5a2c9a6f02d45918d47c608dc547a2f84c0dca1f6fb3d41353bc0a14e5f4596"
+    }
+  }
+}

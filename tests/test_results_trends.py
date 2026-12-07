@@ -622,7 +622,7 @@ def test_real_every_county_builds(real):
                     assert len(pts) == len(t["primaries"])
 
 
-def test_real_allegany_governor_spans_2010_to_2026(real):
+def test_real_allegany_governor_spans_2010_to_2026_and_generals_start_2008(real):
     t = results_trends.county_trends(real, "allegany")
     gov = _series(t, "state", "governor")
     certified = [p for p in gov["general"] if p and not p["unofficial"]]
@@ -632,7 +632,7 @@ def test_real_allegany_governor_spans_2010_to_2026(real):
     house = _series(t, "federal", "us_house-6")
     assert house["breaks"] == [2012, 2022]
     years = [e["year"] for e in t["generals"]]
-    assert years[0] == 2010 and years == sorted(years)
+    assert years[0] == 2008 and years == sorted(years)
 
 
 def test_real_lettered_districts_join_their_series_and_keep_no_false_break(real):

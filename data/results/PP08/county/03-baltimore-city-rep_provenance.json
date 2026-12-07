@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-PP08-county-03-rep",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Baltimore_City_County_Republican_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Baltimore City results (rep)",
+  "fetch_date": "2026-12-07T14:42:50+00:00",
+  "parse_date": "2026-12-07T14:43:18+00:00",
+  "sha256_original": "076014052a2d5b8e8c197397efebc287f1e43a8a73ce2b48347805391ec79a7e",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "county",
+  "notes": "PP08 Baltimore City county results (rep), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 173,
+    "row_totals": "ok",
+    "statewide_check": "ok: 369 statewide rows (369 for, 0 against) match State_Legislative_Districts_Republican_2008_Primary.csv on election-night votes (the SBE's district files for 2010-2018 carry election-day votes only)"
+  }
+}

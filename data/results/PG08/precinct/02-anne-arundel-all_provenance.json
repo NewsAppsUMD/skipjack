@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-precinct-02-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Anne_Arundel_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Anne Arundel results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:37+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "1e0f865a78042b8e17c9471fd6dd2b44001a71bd15bfe2e8e5d2ae62d77205e4",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Anne Arundel results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 6332,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Anne_Arundel_County_2008_General.csv's 45 rows (9 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-02-all",
+      "sha256": "4643aa504af670d01f9534be7f39f40b7d3abe26d647fddc8aed8b99c65b3447"
+    }
+  }
+}

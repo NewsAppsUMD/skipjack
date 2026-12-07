@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-24",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Worcester_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Worcester ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:48+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "9d6b14f5b99f4057e35b86a3395888e6025e8c8e245773caeea68e07145af5f1",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Worcester ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 36,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Worcester_Questions_County_2008.csv's 2 rows (2 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-24",
+      "sha256": "dd3817a13f9fa889a2b3a08c0f20a3f5752d0c82ab09503c7ca48ffd01008120"
+    }
+  }
+}

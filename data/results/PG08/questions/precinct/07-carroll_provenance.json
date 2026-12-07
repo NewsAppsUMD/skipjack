@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-07",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Carroll_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Carroll ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:46+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "80dc222399881673a69516cc248d3485a14cb2d88af10985e991fdd63e469f3c",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Carroll ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 92,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Carroll_Questions_County_2008.csv's 2 rows (2 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-07",
+      "sha256": "2a3b84564cf41461adc3eac40115693c40f043fe2b70772aa7558c6f3c97ffce"
+    }
+  }
+}

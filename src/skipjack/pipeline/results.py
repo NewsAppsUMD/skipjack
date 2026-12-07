@@ -107,6 +107,8 @@ VOTE_TYPES_ARCHIVE = [
     ("2nd Absentees", "absentees_2"),
 ]
 VOTE_TYPES_2010_GENERAL = VOTE_TYPES_ARCHIVE + [("3rd Absentees", "absentees_3")]
+# 2008 has no early voting (Maryland began it in 2010); otherwise the archive's labels
+VOTE_TYPES_2008 = [vt for vt in VOTE_TYPES_ARCHIVE if vt[1] != "early"]
 
 # 2010-2020 files are named by county, not number. Most are the county name with underscores;
 # the irregular ones follow the SBE's own links (Baltimore City's files read
@@ -118,6 +120,12 @@ COUNTY_FILE_STEMS = {code: name.replace(" ", "_") for code, name in COUNTY_CODES
     "19": "St._Marys",
 }
 PARTY_FILES_NAMED = {"dem": "Democratic", "rep": "Republican", "non": "NonPartisan"}
+# Files the board links under a name that breaks its own pattern: (election code, county code,
+# role, party file) -> the linked name. The server ignores case, so the regular name would also
+# answer, but the provenance keeps the board's own link.
+FILE_NAME_OVERRIDES: dict[tuple[str, str, str, str], str] = {
+    ("PP08", "01", "precinct", "non"): "Allegany_by_precinct_NonPartisan_2008_Primary.csv",
+}
 
 PARTY_FILES = {"dem": "Democratic", "rep": "Republican", "non": "Non-Partisan"}
 # the SBE's own spelling of the non-partisan breakdown file
@@ -146,6 +154,32 @@ PRECINCT_ID_COLUMNS = [
 STATEWIDE_CHECK_EXCEPTIONS: dict[tuple[str, str, str, str, str], tuple[int, int]] = {
     ("PG12", "President - Vice Pres", "", "Other Write-Ins", "BOT"): (7245, 7247),
     ("GG10", "U.S. Senator", "", "Other Write-Ins", "BOT"): (1359, 1361),
+    # PG08: State_Legislative_Districts_2008_General.csv is short of the county files on every
+    # statewide contest (Obama by 472, McCain by 168, each judge by about 400; Keyes, a write-in,
+    # is one over) and in the 5th and 8th congressional districts, nowhere else: some precincts
+    # in those two districts look to be missing from it. The county and precinct files agree
+    # with each other, and no one precinct or pair accounts for the gap; recorded, not
+    # corrected.
+    ("PG08", "President - Vice Pres", "", "Barack Obama", "DEM"): (1470995, 1470523),
+    ("PG08", "President - Vice Pres", "", "John McCain", "REP"): (882106, 881938),
+    ("PG08", "President - Vice Pres", "", "Cynthia McKinney", "GRN"): (4333, 4331),
+    ("PG08", "President - Vice Pres", "", "Bob Barr", "LIB"): (9023, 9020),
+    ("PG08", "President - Vice Pres", "", "Ralph Nader", "IND"): (13508, 13505),
+    ("PG08", "President - Vice Pres", "", "Chuck Baldwin", "CON"): (3470, 3469),
+    ("PG08", "President - Vice Pres", "", "Alan Keyes", "UNF"): (98, 99),
+    ("PG08", "U.S. Congress", "05", "Steny H. Hoyer", "DEM"): (230617, 230204),
+    ("PG08", "U.S. Congress", "05", "Collins Bailey", "REP"): (75211, 75106),
+    ("PG08", "U.S. Congress", "05", "Darlene H. Nicholas", "LIB"): (7117, 7110),
+    ("PG08", "U.S. Congress", "08", "Chris Van Hollen", "DEM"): (197956, 197885),
+    ("PG08", "U.S. Congress", "08", "Steve Hudson", "REP"): (58591, 58585),
+    ("PG08", "U.S. Congress", "08", "Gordon Clark", "GRN"): (5905, 5902),
+    ("PG08", "Judge Spec Appeal at Lg", "", "Deborah Eyler", "BOT"): (1589113, 1588750),
+    ("PG08", "Judge Spec Appeal at Lg", "", "Robert A. Zarnoch", "BOT"): (1524876, 1524462),
+}
+# The same for the AGAINST rows of a retention contest, on the votes against.
+STATEWIDE_AGAINST_CHECK_EXCEPTIONS: dict[tuple[str, str, str, str, str], tuple[int, int]] = {
+    ("PG08", "Judge Spec Appeal at Lg", "", "Deborah Eyler", "BOT"): (251938, 251906),
+    ("PG08", "Judge Spec Appeal at Lg", "", "Robert A. Zarnoch", "BOT"): (299548, 299512),
 }
 
 # County files in which the SBE's printed Total Votes is not the sum of the vote types on some
@@ -201,6 +235,9 @@ PRECINCT_CHECK_EXCEPTIONS: dict[tuple[str, ...], tuple[int, int]] = {
     # Leonard Delozier (DEM) for County Council President, one election-night vote fewer by
     # precinct.
     ("GG10", "Harford", "all", "Pres County Council", "", "Joseph Leonard Delozier", "DEM", "election_night_votes"): (432, 433),
+    # Caroline_By_Precinct_2008_General.csv against Caroline_County_2008_General.csv: Alan
+    # Keyes, a presidential write-in, one election-night vote more by precinct.
+    ("PG08", "Caroline", "all", "President - Vice Pres", "", "Alan Keyes", "UNF", "election_night_votes"): (4, 3),
 }  # fmt: skip
 # Contests a county file also prints by congressional district, as more rows of the same office
 # with the district's number ("01".."08") beside the statewide rows (district blank), while the
@@ -208,6 +245,11 @@ PRECINCT_CHECK_EXCEPTIONS: dict[tuple[str, ...], tuple[int, int]] = {
 # split the presidential primary by congressional district (the delegates were allocated by
 # district). Those rows are checked against the precinct rows summed by their Cong column.
 CONGRESSIONAL_BREAKDOWN_CONTESTS: set[tuple[str, str]] = {("PP12", "President - Vice Pres")}
+# The same split where the precinct files carry no Cong column to sum by: PP08's county files
+# print the presidential primary by congressional district too, but its precinct files (like
+# all before 2012) have no district codes. Those district rows are left out of the precinct
+# check (the blank-district rows are still checked); the written files keep them.
+CONGRESSIONAL_BREAKDOWN_UNCHECKED: set[tuple[str, str]] = {("PP08", "President - Vice Pres")}
 # Ballot-question figures the board's own files disagree on: (election code, county or
 # "statewide", question, how it runs, column) -> (what the parts sum to, what the whole says).
 # How it runs is part of the key as it is of the check's: a county can print a "1" State and a
@@ -299,6 +341,13 @@ def _election(
         )
         e.check = "legislative" if year == 2010 else "congressional"
         e.check_votes = "election_night"
+    elif year == 2008:
+        # 2010's layout without early voting, which Maryland began in 2010; the statewide rows
+        # come from the State_Legislative_Districts files, as in 2010
+        e.layout = "named"
+        e.vote_types = list(VOTE_TYPES_2008)
+        e.check = "legislative"
+        e.check_votes = "election_night"
     else:
         raise ValueError(f"{code}: no results layout rule for {year}")
     return e
@@ -328,6 +377,8 @@ RESULTS_ELECTIONS: dict[str, ResultsElection] = {
         _election("PP12", 2012, "primary", "2012 presidential primary", "2012-04-03"),
         _election("GG10", 2010, "general", "2010 gubernatorial general election", "2010-11-02"),
         _election("GP10", 2010, "primary", "2010 gubernatorial primary", "2010-09-14"),
+        _election("PG08", 2008, "general", "2008 presidential general election", "2008-11-04"),
+        _election("PP08", 2008, "primary", "2008 presidential primary", "2008-02-12"),
     ]
 }
 
@@ -407,6 +458,8 @@ class ResultsFile:
         if self.role == "question-check":
             return f"Questions_State_Congressional_Districts_{e.year}.csv"
         stem = COUNTY_FILE_STEMS[cc]
+        if (e.code, cc, self.role, self.party_file) in FILE_NAME_OVERRIDES:
+            return FILE_NAME_OVERRIDES[(e.code, cc, self.role, self.party_file)]
         if self.role == "precinct":
             if e.kind == "general":
                 return f"{stem}_By_Precinct_{e.year}_General.csv"
@@ -1034,6 +1087,11 @@ def read_questions(
                     sums[side] = (sums[side] or 0) + v
         for side, column in totals:
             printed = _int(r[column], who, column) if column in r else None
+            if printed is None and named and side != "third" and sums[side] == 0:
+                # a named file's blank total over vote types that are all 0 or blank reads as 0,
+                # as a blank vote-type cell does (Baltimore County's 2008 question B, every
+                # cell 0 but a blank Total Votes Against)
+                printed = 0
             if printed is None and not precinct and side != "third":
                 raise ResultsParseError(f"{who}: blank {column}")
             # a county file's blank Total 3rd option must mean no third choice; a precinct
@@ -1205,6 +1263,15 @@ def _compare_statewide(
         if key not in sums:
             continue  # an AGAINST row for a contest no county file carries is not checked
         if sums_against.get(key, 0) != total:
+            listed = STATEWIDE_AGAINST_CHECK_EXCEPTIONS.get((election.code, *key))
+            if listed == (sums_against.get(key, 0), total):
+                contest = f"{key[0]} {key[1]}".rstrip()
+                exceptions.append(
+                    f"{contest} / {key[2]} ({key[3]}) votes against: counties "
+                    f"{sums_against.get(key, 0)}, statewide row {total}"
+                )
+                compared_against += 1
+                continue
             raise ResultsParseError(
                 f"{where}: {key[0]} {key[1]} / {key[2]}: counties' votes against sum to "
                 f"{sums_against.get(key, 0)}, statewide AGAINST row is {total}"
@@ -1681,7 +1748,13 @@ def _check_precinct_county(
     """One county and party file's precinct rows, summed by office, district, candidate and
     party, against its county file (PRECINCT_CHECK_EXCEPTIONS aside); a contest the county
     file also prints by congressional district (CONGRESSIONAL_BREAKDOWN_CONTESTS) is checked
-    by district too, on the precincts' Cong column."""
+    by district too, on the precincts' Cong column. CONGRESSIONAL_BREAKDOWN_UNCHECKED offices'
+    district rows are left out, having no Cong column to be checked on."""
+    for code, office in CONGRESSIONAL_BREAKDOWN_UNCHECKED:
+        if code == election.code:
+            county_frame = county_frame.filter(
+                (pl.col("office") != office) | pl.col("district").fill_null("").eq("")
+            )
     return _check_sums(
         f"{election.code} {county} {party_file} precincts",
         ["office", "district", "candidate", "party"],

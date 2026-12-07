@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-16",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Montgomery_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Montgomery ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:47+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "0069f55bb4ef43d98b672eb5df7b21ec1d8ed1cc40dda06e151ac5dc166e430a",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Montgomery ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 980,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Montgomery_Questions_County_2008.csv's 4 rows (4 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-16",
+      "sha256": "fbfa859bde19e0e7e87b761f550203612c85d74fbfd07dc421d7ff2989ee6366"
+    }
+  }
+}

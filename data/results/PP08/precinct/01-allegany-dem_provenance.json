@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-01-dem",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Allegany_By_Precinct_Democratic_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Allegany results by precinct (dem)",
+  "fetch_date": "2026-12-07T14:42:58+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "b3f348e5534c6103885f6b68076b92f1ca7be6ca7bde4fa0844233df40b85d71",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Allegany results by precinct (dem), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 1296,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Allegany_County_Democratic_2008_Primary.csv's 36 rows (4 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-01-dem",
+      "sha256": "059745454cd47b3bed2daf4ef106ac88642b7f039051e53a794d9f1025e62e0d"
+    }
+  }
+}

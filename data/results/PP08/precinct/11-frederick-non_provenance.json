@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-11-non",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Frederick_By_Precinct_NonPartisan_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Frederick results by precinct (non)",
+  "fetch_date": "2026-12-07T14:43:04+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "132ac0e00a6924f7dc47574158224d8f63076d2c4ca185ba2db1335fd55a1a0d",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Frederick results by precinct (non), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 792,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Frederick_County_NonPartisan_2008_Primary.csv's 12 rows (1 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-11-non",
+      "sha256": "9eaa4d232ab56498dc3d8e194cd4a073f0bf8039f09e691c5860ae35a579ef9f"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-01",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Allegany_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Allegany ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:45+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "3548d0c4001c96f3d61ee28f8413d0ac80154682f8d8dcc6a56786637119f98b",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Allegany ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 72,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Allegany_Questions_County_2008.csv's 2 rows (2 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-01",
+      "sha256": "0dd754324f927e1afe084592bca42cb87bb766fa7764a9683d5cb0d62c2a3dea"
+    }
+  }
+}

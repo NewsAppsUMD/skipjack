@@ -1,0 +1,27 @@
+{
+  "source_id": "sbe-results-PG08-precinct-06-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Caroline_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Caroline results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:38+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "8d78f6746fbcfc9d1627e36213985dc61e83dcfab8332d71268f6ccd7e3720a3",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Caroline results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 248,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Caroline_County_2008_General.csv's 31 rows (4 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only); the board's own files disagree on President - Vice Pres / Alan Keyes (UNF) election_night_votes: precincts 4, county file 3 (listed in PRECINCT_CHECK_EXCEPTIONS, recorded, not corrected)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-06-all",
+      "sha256": "89c6ea1e8f14962c04ed037f96dd6daffe4756d808eec5b4ae461fff5956c18e"
+    },
+    "county_check_exceptions": [
+      "President - Vice Pres / Alan Keyes (UNF) election_night_votes: precincts 4, county file 3"
+    ]
+  }
+}

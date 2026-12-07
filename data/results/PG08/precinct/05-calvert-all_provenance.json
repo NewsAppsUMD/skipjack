@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-precinct-05-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Calvert_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Calvert results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:37+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "f34b66ae1c89709aca541317141f546e3a86ca059c5493dc45de9d65719ae3ad",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Calvert results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 897,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Calvert_County_2008_General.csv's 39 rows (6 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-05-all",
+      "sha256": "00684d8d180f6ec77a55e51c395be2cb09291faa738f40e09e83178925e84438"
+    }
+  }
+}

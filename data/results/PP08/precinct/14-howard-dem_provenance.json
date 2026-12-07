@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-14-dem",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Howard_By_Precinct_Democratic_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Howard results by precinct (dem)",
+  "fetch_date": "2026-12-07T14:43:06+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "6d717901928494232910d77781b3b35e13ae11842f0b4b10c2181ff6687c73b1",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Howard results by precinct (dem), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 4005,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Howard_County_Democratic_2008_Primary.csv's 65 rows (8 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-14-dem",
+      "sha256": "08010efae0f3a2dfa0d4abedc1f828738e89b57477de0fb5c8b701a73d6da267"
+    }
+  }
+}

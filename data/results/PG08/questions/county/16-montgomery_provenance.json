@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-PG08-question-16",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Montgomery_Questions_County_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Montgomery ballot questions",
+  "fetch_date": "2026-12-07T14:42:44+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "fbfa859bde19e0e7e87b761f550203612c85d74fbfd07dc421d7ff2989ee6366",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "county",
+  "notes": "PG08 Montgomery ballot questions (county), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 4,
+    "row_totals": "ok",
+    "statewide_check": "n/a: the board posted no statewide question breakdown for 2008"
+  }
+}

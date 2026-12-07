@@ -57,7 +57,7 @@ def read_named(*args):
 def test_registry():
     assert set(results.RESULTS_ELECTIONS) == {
         "GP22", "GG22", "PP24", "PG24", "GP26", "GG26", "PG20", "PP20",
-        "GP10", "GG10", "PP12", "PG12", "GP14", "GG14", "PP16", "PG16", "GP18", "GG18",
+        "PP08", "PG08", "GP10", "GG10", "PP12", "PG12", "GP14", "GG14", "PP16", "PG16", "GP18", "GG18",
     }  # fmt: skip
     assert all(e.published for e in results.RESULTS_ELECTIONS.values())
     named = {c for c, e in results.RESULTS_ELECTIONS.items() if e.layout == "named"}
@@ -1076,6 +1076,7 @@ def check_csv(head: str, rows: list[str]) -> bytes:
 
 def test_registry_named_archive_elections():
     days = {
+        "PP08": "2008-02-12", "PG08": "2008-11-04",
         "GP10": "2010-09-14", "GG10": "2010-11-02", "PP12": "2012-04-03", "PG12": "2012-11-06",
         "GP14": "2014-06-24", "GG14": "2014-11-04", "PP16": "2016-04-26", "PG16": "2016-11-08",
         "GP18": "2018-06-26", "GG18": "2018-11-06",
@@ -1098,6 +1099,10 @@ def test_registry_named_archive_elections():
     assert [lab for lab, _ in GG10.vote_types][-1] == "3rd Absentees"
     assert [lab for lab, _ in GG14.vote_types] == ARCHIVE_TYPES
     assert GG10.check == "legislative" and GP10.check == "legislative"
+    # 2008: no early voting (Maryland began it in 2010), and 2010's legislative districts files
+    for code in ("PG08", "PP08"):
+        e = results.RESULTS_ELECTIONS[code]
+        assert [s for _, s in e.vote_types] == stems[1:] and e.check == "legislative"
     assert GG14.check == "congressional" and GP14.check == "congressional"
     assert GG18.check == "congressional"
     assert PG20.check == "all_state" and PP20.check == "none"
@@ -1108,13 +1113,14 @@ def test_registry_named_archive_elections():
     for code in ("PG20", "PP20", "GP22", "GG22", "PP24", "PG24", "GP26", "GG26"):
         assert results.RESULTS_ELECTIONS[code].check_votes == "total", code
     assert list(results.RESULTS_ELECTIONS)[:2] == ["GP26", "GG26"]
-    assert list(results.RESULTS_ELECTIONS)[-2:] == ["GG10", "GP10"]
+    assert list(results.RESULTS_ELECTIONS)[-2:] == ["PG08", "PP08"]
 
 
 def test_election_rejects_a_year_with_no_layout_rule():
     assert results._election("GG22", 2022, "general", "x", "2022-11-08").layout == "coded"
     assert results._election("GG10", 2010, "general", "x", "2010-11-02").layout == "named"
-    for year in (2008, 2009, 2021):
+    assert results._election("PG08", 2008, "general", "x", "2008-11-04").layout == "named"
+    for year in (2006, 2009, 2021):
         with pytest.raises(ValueError, match=f"no results layout rule for {year}"):
             results._election("XX", year, "general", "x", f"{year}-11-04")
 
@@ -1618,10 +1624,31 @@ PG12_STATE_ROWS = [
 ]
 
 
-def test_statewide_check_exceptions_are_exactly_the_two_listed_pairs():
+def test_statewide_check_exceptions_are_exactly_the_listed_pairs():
     assert results.STATEWIDE_CHECK_EXCEPTIONS == {
         ("PG12", "President - Vice Pres", "", "Other Write-Ins", "BOT"): (7245, 7247),
         ("GG10", "U.S. Senator", "", "Other Write-Ins", "BOT"): (1359, 1361),
+        # PG08's State_Legislative_Districts file is short on the statewide contests and in the
+        # 5th and 8th congressional districts
+        ("PG08", "President - Vice Pres", "", "Barack Obama", "DEM"): (1470995, 1470523),
+        ("PG08", "President - Vice Pres", "", "John McCain", "REP"): (882106, 881938),
+        ("PG08", "President - Vice Pres", "", "Cynthia McKinney", "GRN"): (4333, 4331),
+        ("PG08", "President - Vice Pres", "", "Bob Barr", "LIB"): (9023, 9020),
+        ("PG08", "President - Vice Pres", "", "Ralph Nader", "IND"): (13508, 13505),
+        ("PG08", "President - Vice Pres", "", "Chuck Baldwin", "CON"): (3470, 3469),
+        ("PG08", "President - Vice Pres", "", "Alan Keyes", "UNF"): (98, 99),
+        ("PG08", "U.S. Congress", "05", "Steny H. Hoyer", "DEM"): (230617, 230204),
+        ("PG08", "U.S. Congress", "05", "Collins Bailey", "REP"): (75211, 75106),
+        ("PG08", "U.S. Congress", "05", "Darlene H. Nicholas", "LIB"): (7117, 7110),
+        ("PG08", "U.S. Congress", "08", "Chris Van Hollen", "DEM"): (197956, 197885),
+        ("PG08", "U.S. Congress", "08", "Steve Hudson", "REP"): (58591, 58585),
+        ("PG08", "U.S. Congress", "08", "Gordon Clark", "GRN"): (5905, 5902),
+        ("PG08", "Judge Spec Appeal at Lg", "", "Deborah Eyler", "BOT"): (1589113, 1588750),
+        ("PG08", "Judge Spec Appeal at Lg", "", "Robert A. Zarnoch", "BOT"): (1524876, 1524462),
+    }
+    assert results.STATEWIDE_AGAINST_CHECK_EXCEPTIONS == {
+        ("PG08", "Judge Spec Appeal at Lg", "", "Deborah Eyler", "BOT"): (251938, 251906),
+        ("PG08", "Judge Spec Appeal at Lg", "", "Robert A. Zarnoch", "BOT"): (299548, 299512),
     }
     state = check_csv(CONG_2012_HEAD, PG12_STATE_ROWS + [PG12_WRITE_INS_STATE])
     frames = _pg12_frames()
@@ -1962,3 +1989,28 @@ def test_question_titles_must_name_the_certified_questions(tmp_path):
         results.with_question_titles(_question_frame(["A", "B"]), titles, "here")
     with pytest.raises(results.ResultsParseError, match=r"titled questions \['A'\] not in"):
         results.with_question_titles(_question_frame([]), titles, "here")
+
+
+def test_a_listed_file_name_override_is_the_boards_own_link():
+    pp08 = results.RESULTS_ELECTIONS["PP08"]
+    names = {(f.county_code, f.role, f.party_file): f.file_name for f in results.files_for(pp08)}
+    assert names[("01", "precinct", "non")] == "Allegany_by_precinct_NonPartisan_2008_Primary.csv"
+    assert names[("01", "precinct", "dem")] == "Allegany_By_Precinct_Democratic_2008_Primary.csv"
+
+
+def test_a_listed_against_mismatch_is_accepted_and_no_other():
+    pg08 = results.RESULTS_ELECTIONS["PG08"]
+    key = ("Judge Spec Appeal at Lg", "", "Deborah Eyler", "BOT")
+    frame = pl.DataFrame(
+        {
+            "office": [key[0]], "district": [key[1]], "candidate": [key[2]], "party": [key[3]],
+            "election_night_votes": [1589113], "election_night_against": [251938],
+        }
+    )  # fmt: skip
+    check = results._compare_statewide(pg08, "PG08", [frame], {key: 1588750}, {key: 251906})
+    assert check.exceptions[-1] == (
+        "Judge Spec Appeal at Lg / Deborah Eyler (BOT) votes against: counties 251938, "
+        "statewide row 251906"
+    )
+    with pytest.raises(results.ResultsParseError, match="votes against sum to 251938"):
+        results._compare_statewide(pg08, "PG08", [frame], {key: 1588750}, {key: 251905})

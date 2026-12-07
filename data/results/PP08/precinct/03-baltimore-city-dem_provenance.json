@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-03-dem",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Baltimore_City_By_Precinct_Democratic_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Baltimore City results by precinct (dem)",
+  "fetch_date": "2026-12-07T14:42:59+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "ce80329838c61c9631bbf84748a2186b3e0081a9549ffc6debc30f5889e1e492",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Baltimore City results by precinct (dem), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 12385,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Baltimore_City_County_Democratic_2008_Primary.csv's 92 rows (11 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-03-dem",
+      "sha256": "2cda8a757fa189c662a8703423d72a7455dfa183fd394c6dc85e31536bae4083"
+    }
+  }
+}

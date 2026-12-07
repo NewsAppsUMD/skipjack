@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-precinct-17-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Prince_Georges_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Prince George's results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:40+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "958f32075f07a70f599e2a026f709ac90643d8bbacce11e81883ac03e42ea5ab",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Prince George's results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 8617,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Prince_Georges_County_2008_General.csv's 51 rows (7 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-17-all",
+      "sha256": "440f3d9cf47ef649b0e80f81d0ff0fec979f0f41ce6c5d2f7f0b0ccc9e419a80"
+    }
+  }
+}

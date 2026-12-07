@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-13-rep",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Harford_By_Precinct_Republican_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Harford results by precinct (rep)",
+  "fetch_date": "2026-12-07T14:43:06+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "0199f85fa97e0fb0c191477a23092993f35a709ab35df33d045ab1a18e9ac3a6",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Harford results by precinct (rep), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 4138,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Harford_County_Republican_2008_Primary.csv's 147 rows (11 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-13-rep",
+      "sha256": "05428802b11897edef3301d10276009fb5d7260b1cac9ff79eb58a48fefa9dbd"
+    }
+  }
+}

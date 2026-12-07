@@ -551,7 +551,7 @@ def test_trends_routes_are_not_read_as_an_election(client):
 
 def test_results_pages_link_to_the_trends(client):
     assert 'href="/results/county/"' in client.get("/results/").text
-    assert "County files start with the 2010 elections." in client.get("/results/").text
+    assert "County files start with the 2008 elections." in client.get("/results/").text
     county = client.get("/results/pg24/county/allegany/").text
     assert 'href="/results/county/allegany/">results over time</a>' in county
 

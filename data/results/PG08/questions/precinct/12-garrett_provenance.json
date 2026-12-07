@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-12",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Garrett_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Garrett ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:47+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "933f3b46bfe03fcf575769701640aa433304badcfc40b1c0198ff0a2d76a9b77",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Garrett ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 55,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Garrett_Questions_County_2008.csv's 3 rows (3 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-12",
+      "sha256": "f204127e4c257789837bff3f3fddcebf90835fb6a059943557d61cc7e59f0d77"
+    }
+  }
+}

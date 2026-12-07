@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-04",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Baltimore_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Baltimore County ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:46+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "08d9592566ed14caea10bebb722aa3511c1da4e14b4414f1e7979e90445e29d2",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Baltimore County ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 2847,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Baltimore_Questions_County_2008.csv's 13 rows (13 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-04",
+      "sha256": "29350fba46125446144978f7efe7b06698d544d8f9651380ead407c9c67ba61e"
+    }
+  }
+}

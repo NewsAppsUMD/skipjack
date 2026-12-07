@@ -486,7 +486,7 @@ def trends_shift_map(rows: list[dict]) -> dict:
     one general or none is hatched. Each county links to its results-over-time page."""
     values = {r["county"]: r["shift"] for r in rows}
     return county_map(
-        "trends-shift", "Shift in the top-of-ticket margin since 2010", values,
+        "trends-shift", "Shift in the top-of-ticket margin since 2008", values,
         party_margin(list(values.values())), fmt_shift,
         caption="change in the Democratic minus Republican margin for president or governor, "
         "first general to latest, in points. Select a county for its results over time.",

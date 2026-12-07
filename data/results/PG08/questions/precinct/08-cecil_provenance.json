@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-08",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Cecil_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Cecil ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:47+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "593f3b301594a8a02f743a9ba64a039cf95f565813cecd64e9fdf7999879c6c4",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Cecil ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 38,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Cecil_Questions_County_2008.csv's 2 rows (2 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-08",
+      "sha256": "30272864950a2f24150dc192d123a17199a383071a062fcdbd4acc2e88cfa739"
+    }
+  }
+}

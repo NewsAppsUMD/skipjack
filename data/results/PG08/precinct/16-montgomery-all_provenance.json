@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-precinct-16-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Montgomery_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Montgomery results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:40+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "f241fa659ddf26136e1c25cd1a9e0cc2d2ece4c47951e76e2c218ff0d655e03b",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Montgomery results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 10762,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Montgomery_County_2008_General.csv's 55 rows (9 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-16-all",
+      "sha256": "e5fd922ec33050253ef0a974a1923631ccaab760b5ea3da3bc45e32780f47c81"
+    }
+  }
+}

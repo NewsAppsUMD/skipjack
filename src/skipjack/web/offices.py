@@ -139,8 +139,10 @@ OFFICE_NAMES: dict[str, str] = {
     "REP Cent Committee": "party",
     # presidential-primary convention delegates and alternates
     "Democratic Delegates": "convention",
+    "Female DEM Del": "convention",  # 2008, beside "Female DEM Del/Alt"
     "Female DEM Del/Alt": "convention",
     "Female Delegates": "convention",
+    "Male DEM Del": "convention",  # 2008, beside "Male DEM Del/Alt"
     "Male DEM Del/Alt": "convention",
     "Male Delegates": "convention",
     "REP Alternates": "convention",
@@ -166,7 +168,7 @@ LEVELS = ("federal", "state", "county")
 LEVEL_LABELS = {"federal": "Federal", "state": "State", "county": "County"}
 
 # District maps: the election years each districted office's map took effect. The 2002 maps
-# (drawn after the 2000 census) cover the earliest elections in the archive, 2010. Maryland
+# (drawn after the 2000 census) cover the earliest elections in the archive, 2008 and 2010. Maryland
 # redrew the congressional map in 2011 (first used 2012) and again in 2022 (court-ordered),
 # and the legislative map in 2012 (first used 2014) and 2022.
 ERAS: dict[str, tuple[int, ...]] = {
@@ -194,7 +196,7 @@ def era(key: str, year: int) -> int | None:
     """The first election year of the district map in force for `year`.
 
     None when the office has no map table in ERAS (a county office, or one elected at
-    large). Every election in the archive (2010 on) falls under a listed map, so for a
+    large). Every election in the archive (2008 on) falls under a listed map, so for a
     districted office None would only mean a `year` before 2002.
     """
     starts = [s for s in ERAS.get(key, ()) if s <= year]

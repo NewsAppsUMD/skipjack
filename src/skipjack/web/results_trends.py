@@ -1,4 +1,4 @@
-"""A county's results over time: every election since 2010 on one page's worth of data.
+"""A county's results over time: every election since 2008 on one page's worth of data.
 
 Design: docs/plans/2026-11-07-results-trends-design.md. Everything here is built from the
 county pages of ``skipjack.web.results`` (certified) and ``skipjack.web.results_unofficial``

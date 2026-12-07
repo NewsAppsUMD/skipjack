@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-PP08-county-21-non",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Talbot_County_NonPartisan_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Talbot results (non)",
+  "fetch_date": "2026-12-07T14:42:56+00:00",
+  "parse_date": "2026-12-07T14:43:18+00:00",
+  "sha256_original": "92cabd282b37cabae1119cd81de6bab37cc830673b4c02a326fbceffdaad04d5",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "county",
+  "notes": "PP08 Talbot county results (non), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 6,
+    "row_totals": "ok",
+    "statewide_check": "n/a: State_Legislative_Districts_NonPartisan_2008_Primary.csv carries no statewide rows"
+  }
+}

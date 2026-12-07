@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-14",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Howard_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Howard ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:47+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "c6b1d9524266f1cb096028cb1d23c3bde383847b92f3a033b3755c2b328c917c",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Howard ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 220,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Howard_Questions_County_2008.csv's 2 rows (2 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-14",
+      "sha256": "ff8e2e96d3233b24c1f15818e82185c68a2930a64bdaebaea901c5e339a92004"
+    }
+  }
+}

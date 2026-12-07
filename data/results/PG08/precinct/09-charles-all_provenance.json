@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-precinct-09-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Charles_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Charles results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:39+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "6edcc77e63ba3e164d7828ca65750a96c09bde115bb19aabb6be3a657539b759",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Charles results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 1080,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Charles_County_2008_General.csv's 30 rows (3 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-09-all",
+      "sha256": "508d95437379034024370ff0a14993708c974a53a4026a606b4c3578579cfe79"
+    }
+  }
+}

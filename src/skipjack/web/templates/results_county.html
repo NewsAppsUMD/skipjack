@@ -10,7 +10,7 @@
 {{ u.banner(full=false) }}
 <p class="secondary">{{ election.name.title() }}: every contest on the county's ballot.</p>
 {% if by_precinct %}<p class="secondary"><a href="{{ base }}/results/{{ election.slug }}/county/{{ county|slug }}/precincts/">Results by precinct</a></p>{% endif %}
-<p class="note">How {{ county }} has voted since 2010: <a href="{{ base }}/results/county/{{ county|slug }}/">results over time</a>.</p>
+<p class="note">How {{ county }} has voted since 2008: <a href="{{ base }}/results/county/{{ county|slug }}/">results over time</a>.</p>
 {% if marked %}{{ r.incumbent_note(election) }}{% endif %}
 
 {% if unofficial %}

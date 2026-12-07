@@ -285,7 +285,7 @@
 {% macro level(lv, trends, plots) -%}
 {% set lay = plots.levels[lv.level] %}
 {% if not lv.offices %}
-<p class="muted">No {{ level_label(lv.level, lv.label, trends)|lower }} offices on {{ trends.county|possessive }} ballots since 2010.</p>
+<p class="muted">No {{ level_label(lv.level, lv.label, trends)|lower }} offices on {{ trends.county|possessive }} ballots since 2008.</p>
 {% endif %}
 {% if lay.cards or lay.more %}
 {{ legend([{"css": "trend-key-dem", "text": "Democrat"}, {"css": "trend-key-rep", "text": "Republican"}]) }}
@@ -562,10 +562,10 @@
 {% macro disagreements(trends) -%}
 {% set found = trends.summary.disagreements %}
 {% if not found %}
-<p>Never since 2010: in every statewide contest on file, the candidate who led in
+<p>Never since 2008: in every statewide contest on file, the candidate who led in
     {{ trends.county }} won statewide.</p>
 {% else %}
-<p>{{ found|length }} time{{ "s" if found|length != 1 }} since 2010, {{ trends.county|possessive }}
+<p>{{ found|length }} time{{ "s" if found|length != 1 }} since 2008, {{ trends.county|possessive }}
     voters preferred a candidate who lost statewide.</p>
 <ul>
     {% for d in found %}

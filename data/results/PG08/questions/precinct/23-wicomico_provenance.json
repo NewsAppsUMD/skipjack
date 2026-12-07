@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-question-precinct-23",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Wicomico_Questions_Precinct_2008.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Wicomico ballot questions by precinct",
+  "fetch_date": "2026-12-07T14:42:48+00:00",
+  "parse_date": "2026-12-07T14:46:11+00:00",
+  "sha256_original": "6bcce99632f38bf5624d07fcfd98bc17c2a4a54fbe7f7a71ac05d84b189e236c",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "questions",
+  "geography": "precinct",
+  "notes": "PG08 Wicomico ballot questions (precinct), checked.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 152,
+    "row_totals": "computed: the precinct file prints no total, so the totals are the sums of its vote types",
+    "county_check": "ok: the precincts sum to Wicomico_Questions_County_2008.csv's 4 rows (4 questions) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-question-23",
+      "sha256": "0f12662de9093eeedee15f5d82308c001afc46f38cb97bb7d12eee385b36236b"
+    }
+  }
+}

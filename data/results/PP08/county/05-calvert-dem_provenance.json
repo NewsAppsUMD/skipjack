@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-PP08-county-05-dem",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Calvert_County_Democratic_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Calvert results (dem)",
+  "fetch_date": "2026-12-07T14:42:51+00:00",
+  "parse_date": "2026-12-07T14:43:18+00:00",
+  "sha256_original": "fe85dcab375ae4409d0317a8245293ff17675370ea924a05012864d4b40862e4",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "county",
+  "notes": "PP08 Calvert county results (dem), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 40,
+    "row_totals": "ok",
+    "statewide_check": "ok: 209 statewide rows (209 for, 0 against) match State_Legislative_Districts_Democratic_2008_Primary.csv on election-night votes (the SBE's district files for 2010-2018 carry election-day votes only)"
+  }
+}

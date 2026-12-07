@@ -1,0 +1,20 @@
+{
+  "source_id": "sbe-results-PG08-county-02-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Anne_Arundel_County_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Anne Arundel results (all)",
+  "fetch_date": "2026-12-07T14:42:34+00:00",
+  "parse_date": "2026-12-07T14:44:47+00:00",
+  "sha256_original": "4643aa504af670d01f9534be7f39f40b7d3abe26d647fddc8aed8b99c65b3447",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "county",
+  "notes": "PG08 Anne Arundel county results (all), totals checked per row.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 45,
+    "row_totals": "ok",
+    "statewide_check": "ok: 78 statewide rows (74 for, 4 against) match State_Legislative_Districts_2008_General.csv on election-night votes (the SBE's district files for 2010-2018 carry election-day votes only); the board's own figures disagree on Judge Spec Appeal at Lg / Deborah Eyler (BOT): counties 1589113, statewide row 1588750; Judge Spec Appeal at Lg / Robert A. Zarnoch (BOT): counties 1524876, statewide row 1524462; President - Vice Pres / Alan Keyes (UNF): counties 98, statewide row 99; President - Vice Pres / Barack Obama (DEM): counties 1470995, statewide row 1470523; President - Vice Pres / Bob Barr (LIB): counties 9023, statewide row 9020; President - Vice Pres / Chuck Baldwin (CON): counties 3470, statewide row 3469; President - Vice Pres / Cynthia McKinney (GRN): counties 4333, statewide row 4331; President - Vice Pres / John McCain (REP): counties 882106, statewide row 881938; President - Vice Pres / Ralph Nader (IND): counties 13508, statewide row 13505; U.S. Congress 05 / Collins Bailey (REP): counties 75211, statewide row 75106; U.S. Congress 05 / Darlene H. Nicholas (LIB): counties 7117, statewide row 7110; U.S. Congress 05 / Steny H. Hoyer (DEM): counties 230617, statewide row 230204; U.S. Congress 08 / Chris Van Hollen (DEM): counties 197956, statewide row 197885; U.S. Congress 08 / Gordon Clark (GRN): counties 5905, statewide row 5902; U.S. Congress 08 / Steve Hudson (REP): counties 58591, statewide row 58585; Judge Spec Appeal at Lg / Deborah Eyler (BOT) votes against: counties 251938, statewide row 251906; Judge Spec Appeal at Lg / Robert A. Zarnoch (BOT) votes against: counties 299548, statewide row 299512 (listed in STATEWIDE_CHECK_EXCEPTIONS, recorded, not corrected)"
+  }
+}

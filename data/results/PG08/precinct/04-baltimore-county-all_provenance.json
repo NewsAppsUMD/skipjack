@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-precinct-04-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Baltimore_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Baltimore County results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:37+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "2875bbc0291297241187f9131726d4aa9b28be7d9e849edd542f2801369aa4bd",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Baltimore County results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 7455,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Baltimore_County_2008_General.csv's 51 rows (9 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-04-all",
+      "sha256": "1a9e48a9f2d7947144e06bb6486229fb8f0611b1c9ec566cbf45c8e03f008cf5"
+    }
+  }
+}

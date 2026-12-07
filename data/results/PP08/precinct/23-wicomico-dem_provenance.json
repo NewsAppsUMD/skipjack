@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-23-dem",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Wicomico_By_Precinct_Democratic_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Wicomico results by precinct (dem)",
+  "fetch_date": "2026-12-07T14:43:10+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "9cd53b0d10b273a0a145528bc1a5f89efe7bcb6739b2b9ea76bb037ca1fd166f",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Wicomico results by precinct (dem), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 999,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Wicomico_County_Democratic_2008_Primary.csv's 27 rows (4 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-23-dem",
+      "sha256": "624965f063297a2a9f4a445e1fbb7308174df3df8b1d114ccdd7d82ef926e703"
+    }
+  }
+}

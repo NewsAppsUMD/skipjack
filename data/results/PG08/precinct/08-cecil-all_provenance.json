@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PG08-precinct-08-all",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Cecil_By_Precinct_2008_General.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG08 Cecil results by precinct (all)",
+  "fetch_date": "2026-12-07T14:42:39+00:00",
+  "parse_date": "2026-12-07T14:45:09+00:00",
+  "sha256_original": "5fd95bf2d4b41f5773257de88fabe32a8264bfd77458a8cf0717747b293671a5",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PG08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PG08 Cecil results by precinct (all), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 836,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Cecil_County_2008_General.csv's 44 rows (8 contests) on election_night_votes, election_night_against (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PG08-county-08-all",
+      "sha256": "ce0a1ec44d2fea7f80fa4b0afb7a827a9da2460113ff169f93fc44e0038ee435"
+    }
+  }
+}

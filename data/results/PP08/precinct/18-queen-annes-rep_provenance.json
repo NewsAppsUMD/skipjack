@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-18-rep",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Queen_Annes_By_Precinct_Republican_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Queen Anne's results by precinct (rep)",
+  "fetch_date": "2026-12-07T14:43:08+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "2fb252d4c9e8aad08a902d28deb1fa6d74ee232feef1a35daaa67f2be2980892",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Queen Anne's results by precinct (rep), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 986,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Queen_Annes_County_Republican_2008_Primary.csv's 58 rows (4 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-18-rep",
+      "sha256": "3d3841ba7bf490e70e24b9d7000c0932ff4f52e2fb0962e1389ff5fe866578e8"
+    }
+  }
+}

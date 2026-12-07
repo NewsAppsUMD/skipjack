@@ -1,0 +1,24 @@
+{
+  "source_id": "sbe-results-PP08-precinct-15-dem",
+  "source_url": "https://elections.maryland.gov/elections/archive/2008/election_data/Kent_By_Precinct_Democratic_2008_Primary.csv",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP08 Kent results by precinct (dem)",
+  "fetch_date": "2026-12-07T14:43:06+00:00",
+  "parse_date": "2026-12-07T14:45:56+00:00",
+  "sha256_original": "0aa371cee59534699bf0186ba1f0800d13d4bd84a30c7d887b611ed0a88356f1",
+  "parser_version": "skipjack 0.4.0",
+  "election": "PP08",
+  "family": "results",
+  "geography": "precinct",
+  "notes": "PP08 Kent results by precinct (dem), summed and checked against the county file.",
+  "extraction_method": "csv",
+  "checks": {
+    "rows": 280,
+    "row_totals": "computed: the precinct file prints no total, so total_votes is the sum of its vote types",
+    "county_check": "ok: the precincts sum to Kent_County_Democratic_2008_Primary.csv's 28 rows (5 contests) on election_night_votes (the board's precinct files for 2010-2018 carry election-night votes only)",
+    "county_source": {
+      "source_id": "sbe-results-PP08-county-15-dem",
+      "sha256": "1ad899893f80c861214d40580b0b588cab4386a8bfcd06912b31984172bf8c51"
+    }
+  }
+}
