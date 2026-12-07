@@ -231,12 +231,12 @@ def locator_map(county_list: list[dict], as_of: str) -> dict:
     values = {r["county"]: _margin(r) for r in county_list}
     return county_map(
         "home-margin",
-        "Party margin among active voters",
+        "Registration advantage among active voters",
         values,
         party_margin(list(values.values())),
         fmt_margin,
         link="county_page",
-        caption=f"as of {as_of}. Select a county for its registration trends.",
+        caption=f"Democratic minus Republican share of active registered voters, in points, {as_of}.",
     )
 
 

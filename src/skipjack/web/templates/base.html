@@ -12,45 +12,80 @@
     {% block head %}{% endblock %}
 </head>
 <body>
-    <header class="container">
-        <nav>
-            <ul>
-                <li><a href="{{ base }}/" class="brand"><img class="brand-logo" src="{{ base }}/static/img/skipjack.webp" alt="" width="24" height="24"><strong>Skipjack</strong></a></li>
-            </ul>
-            <ul>
-                <li><a href="{{ base }}/voters/">Voter Registration</a></li>
-                <li><a href="{{ base }}/voters/file/">Voter File</a></li>
-                <li><a href="{{ base }}/voters/young/">Young Voters</a></li>
-                <li>
-                    <details class="dropdown">
-                        <summary>Turnout</summary>
-                        <ul>
-                            <li><a href="{{ base }}/turnout/">Elections</a></li>
-                            <li><a href="{{ base }}/turnout/forecast/">2026 forecast</a></li>
-                        </ul>
-                    </details>
-                </li>
-                <li><a href="{{ base }}/results/">Results</a></li>
-                <li><a href="{{ base }}/data/">Data</a></li>
-                {% if not static_site %}<li><a href="{{ base }}/explorer/">Data Explorer</a></li>{% endif %}
-                <li><a href="{{ base }}/about">About</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="container site-header-row">
+            {% set path = request.url.path if request is defined and request else "" %}
+            <a href="{{ base }}/" class="brand"><img class="brand-logo" src="{{ base }}/static/img/skipjack.webp" alt="" width="54" height="54"><span class="brand-word">Skipjack</span><span class="brand-tag">Exploring Maryland&rsquo;s<br>electorate through data</span></a>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Site">
+                <ul>
+                    <li>
+                        <details class="dropdown">
+                            <summary{% if path.startswith("/voters") %} class="current"{% endif %}>Voters</summary>
+                            <ul>
+                                <li><a href="{{ base }}/voters/">Registration <span class="nav-what">Monthly counts by county and party</span></a></li>
+                                <li><a href="{{ base }}/voters/file/">Voter file <span class="nav-what">Participation by age, party and district. Not official turnout.</span></a></li>
+                                <li><a href="{{ base }}/voters/young/">Young voters <span class="nav-what">Registration and party choice at 18 to 22</span></a></li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li>
+                        <details class="dropdown">
+                            <summary{% if path.startswith("/turnout") %} class="current"{% endif %}>Turnout</summary>
+                            <ul>
+                                <li><a href="{{ base }}/turnout/">Elections <span class="nav-what">Mail-in, early and election-day turnout</span></a></li>
+                                <li><a href="{{ base }}/turnout/forecast/">2026 forecast <span class="nav-what">The turnout model and how it did</span></a></li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li><a href="{{ base }}/results/"{% if path.startswith("/results") %} aria-current="true"{% endif %}>Results</a></li>
+                    <li><a href="{{ base }}/data/"{% if path.startswith("/data") %} aria-current="true"{% endif %}>Data</a></li>
+                    <li><a href="{{ base }}/about"{% if path.startswith("/about") %} aria-current="true"{% endif %}>About</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main class="container">
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="container">
-        <p>
-            <small>
-                A project of Derek Willis, lecturer in data and computational journalism at the <a href="https://merrill.umd.edu/">Philip Merrill College of Journalism</a> at the University of Maryland.
-                Data from the <a href="https://results.elections.maryland.gov">Maryland State Board of Elections</a>.
-                Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>.
-            </small>
-        </p>
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                <small>
+                    A project of Derek Willis, lecturer in data and computational journalism at the <a href="https://merrill.umd.edu/">Philip Merrill College of Journalism</a> at the University of Maryland.
+                    Data from the <a href="https://results.elections.maryland.gov">Maryland State Board of Elections</a>.
+                    Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>.
+                </small>
+            </p>
+        </div>
     </footer>
+    <script>
+    // The phone menu and the nav's dropdowns: Menu shows and hides the links; a dropdown closes
+    // when another opens, on a click elsewhere and on Escape.
+    (function () {
+        document.documentElement.classList.add("js");
+        var toggle = document.querySelector(".menu-toggle"), nav = document.getElementById("site-nav");
+        toggle.addEventListener("click", function () {
+            var open = toggle.getAttribute("aria-expanded") !== "true";
+            toggle.setAttribute("aria-expanded", String(open));
+            nav.classList.toggle("open", open);
+        });
+        var drops = Array.prototype.slice.call(nav.querySelectorAll("details.dropdown"));
+        function close(except) { drops.forEach(function (d) { if (d !== except) d.removeAttribute("open"); }); }
+        drops.forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) close(d); }); });
+        document.addEventListener("click", function (e) { if (!nav.contains(e.target)) close(null); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(null); });
+        // A link to something inside a closed disclosure opens it.
+        function reveal() {
+            var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            for (var node = target; node; node = node.parentElement) if (node.tagName === "DETAILS") node.open = true;
+        }
+        window.addEventListener("hashchange", reveal);
+        reveal();
+    })();
+    </script>
     <script src="{{ base }}/static/sortable.js" defer></script>
     {% block scripts %}{% endblock %}
 </body>

@@ -153,10 +153,50 @@ def _render(request: Request, template: str, context: dict):
     return request.app.state.templates.TemplateResponse(request, template, context)
 
 
+_TOP_OFFICES = ("President", "Governor")
+_PARTY_SHORT = {"DEM": "Dem.", "REP": "Rep."}
+
+
+def _featured(conn: sqlite3.Connection, elections: list[dict]) -> dict | None:
+    """The results front's lead: the newest election and, as a quick reference, the two
+    leading tickets' shares in its top statewide contest (president or governor when the
+    ballot has one, else its first statewide contest; never a retention question)."""
+    if not elections:
+        return None
+    election = elections[0]
+    hub = _queries(election["code"]).hub(conn, election["code"])
+    statewide = next((g for g in hub["groups"] if g["scope"] == "statewide"), None) if hub else None
+    contests = [c for c in statewide["contests"] if not c["has_against"]] if statewide else []
+    top = next(
+        (c for c in contests if c["office"].startswith(_TOP_OFFICES)),
+        contests[0] if contests else None,
+    )
+    contest = None
+    if top is not None:
+        named = [c for c in top["candidates"] if not c["write_in"] and c["share"] is not None]
+        contest = {
+            "slug": top["slug"],
+            "title": top["title"],
+            "tickets": [
+                {
+                    "name": c["name"],
+                    "party": _PARTY_SHORT.get(c["party"], c["party"] or ""),
+                    "css": {"DEM": "dem", "REP": "rep"}.get(c["party"], "other"),
+                    "share": c["share"],
+                }
+                for c in named[:2]
+            ],
+        }
+        if not contest["tickets"]:
+            contest = None
+    return {"election": election, "contest": contest}
+
+
 @router.get("/")
 async def index(request: Request):
     with get_db() as conn:
         elections = qu.site_elections(conn)
+        featured = _featured(conn, elections)
     years: dict[int, dict] = {}
     for e in elections:  # newest first already
         years.setdefault(e["year"], {"year": e["year"], "primary": None, "general": None})
@@ -164,7 +204,9 @@ async def index(request: Request):
     certified = [e for e in elections if not e.get("unofficial")]
     data_page = RESULTS_ELECTIONS[certified[0]["code"]].base_url if certified else ""
     return _render(
-        request, "results_index.html", {"years": list(years.values()), "data_page": data_page}
+        request,
+        "results_index.html",
+        {"years": list(years.values()), "featured": featured, "data_page": data_page},
     )
 
 

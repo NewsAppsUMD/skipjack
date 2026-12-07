@@ -29,6 +29,15 @@ def above_or_below(change: float | None) -> str:
     return "level with" if whole == 0 else f"{whole}% {'above' if change > 0 else 'below'}"
 
 
+def _ahead_or_behind(change: float, bare: bool = False) -> str:
+    """ "3% ahead of" or "4% behind" for a percent change, in whole percents; ``bare`` drops
+    the "of" for a sentence that ends there."""
+    whole = round(abs(change))
+    if whole == 0:
+        return "level" if bare else "level with"
+    return f"{whole}% {'ahead' if change > 0 else 'behind'}" + ("" if bare or change < 0 else " of")
+
+
 def _compared(changes: dict[int, float | None], years: list[int]) -> str:
     """ "3% more than in the same stretch of 2022 and 35% more than in 2018" for the years given."""
     pieces = []
@@ -126,12 +135,46 @@ async def young_voters(request: Request):
         "cutoff_label": data["cutoff_label"],
     }
     gaps = [c["gap_points"] for c in data["counties"] if c["gap_points"] is not None]
+    # the lead's pace block: this year's count, the straight comparison, then the one with the
+    # voters who left put back, which changes how the first reads; the rest are party findings
+    findings = bullets(data)
+    now = next(r for r in data["pace"] if r["year"] == data["year"])
+    compared = _compared(data["changes"], [c for c in data["compare"] if c != data["year"]])
+    pace_lead = {
+        "count": now["window"],
+        "compared": f"Counted straight from the file, that is {compared}." if compared else None,
+        "adjusted": findings[1] if data["adjusted"] else None,
+    }
+    latest = data["parties"][-1]
+    prior, adjusted = data["prior"], data["adjusted"]
+    straight = data["changes"].get(prior) if prior else None
+    reading = None
+    if straight is not None:
+        month = data["snapshot_label"].split()[0]
+        reading = (
+            f"The {month} file puts young registrations {_ahead_or_behind(straight)} the same "
+            f"stretch in {prior}."
+        )
+        if prior in adjusted and adjusted[prior]["change"] is not None:
+            earlier, this = data["shrink_label"].split()[-1], data["snapshot_label"].split()[-1]
+            reading += (
+                f" Adding back voters who disappeared between the {earlier} and {this} files puts "
+                f"this year {_ahead_or_behind(adjusted[prior]['change'], bare=True)}. People who "
+                f"left before {earlier} are still missing."
+            )
+    pace_lead["reading"] = reading
     return request.app.state.templates.TemplateResponse(
         request,
         "young.html",
         {
             "y": data,
-            "bullets": bullets(data),
+            "bullets": findings,
+            "pace_lead": pace_lead,
+            "party_bullets": findings[2 if data["adjusted"] else 1 :],
+            "trend_caption": (
+                f"In {data['year']}, {latest['young']['UNA']:.0f}% of the younger group and "
+                f"{latest['older']['UNA']:.0f}% of the older group were unaffiliated."
+            ),
             "counties": counties,
             "chart": chart,
             "gap_range": (min(gaps), max(gaps), len(gaps)) if gaps else None,
@@ -139,5 +182,6 @@ async def young_voters(request: Request):
             "county_maps": young_maps(data["counties"], data["year"], data["prior"])
             if data["counties"]
             else [],
+            "file_month": data["snapshot_label"],
         },
     )

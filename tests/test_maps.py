@@ -193,7 +193,7 @@ def home_today(monkeypatch):
 def test_home_has_a_locator_map_linking_to_every_county(home_today):
     home_today("2026-09-01")  # before any GG26 snapshot: the registration lead
     html = client.get("/").text
-    assert map_titles(html) == ["Party margin among active voters"]
+    assert map_titles(html) == ["Registration advantage among active voters"]
     assert_outlines_once(html)
     for county in COUNTIES:
         assert f'href="/voters/county/{slugify(county)}/"' in html

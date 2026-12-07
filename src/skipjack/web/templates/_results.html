@@ -79,6 +79,39 @@
 </div>
 {%- endmacro %}
 
+{# A contest's result at a glance: every ticket and the write-ins, votes and share, and the
+   State Board's flag spelled out ("Winner", "Retained") beside the name. The counts by way of
+   voting are candidate_table's, behind the page's own disclosure. #}
+{% macro summary_table(candidates, caption, has_against=false) -%}
+{% set win_label = "Retained" if has_against else "Winner" %}
+{# a ticket is two names on one line: president and vice president, governor and lieutenant #}
+{% set tickets = candidates and " and " in candidates[0].name %}
+<div class="overflow-auto">
+<table class="results-table summary-table">
+    <caption class="sr-only">{{ caption }}</caption>
+    <thead>
+        <tr>
+            <th scope="col">{{ "Ticket" if tickets else "Candidate" }}</th>
+            <th scope="col" class="num">{{ "For" if has_against else "Votes" }}{% if unofficial %} so far{% endif %}</th>
+            {% if has_against %}<th scope="col" class="num">Against</th>{% endif %}
+            <th scope="col" class="num">{{ "Share of for and against" if has_against else "Share" }}{% if unofficial %} so far{% endif %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in candidates %}
+        <tr{% if c.winner %} class="winner"{% endif %}>
+            <th scope="row">{{ c.name }}{% if c.incumbent %} {{ incumbent() }}{% endif %}
+                {% if c.party or c.write_in or c.winner %}<span class="who">{{ c.party|party_name }}{% if c.write_in %}{{ " &middot; "|safe if c.party }}Write-in{% endif %}{% if c.winner %}{{ " &middot; "|safe if c.party or c.write_in }}<span class="win"><span aria-hidden="true">&#10003;</span> {{ win_label }}</span>{% endif %}</span>{% endif %}</th>
+            <td class="num">{{ votes(c.total) }}</td>
+            {% if has_against %}<td class="num">{{ votes(c.against) }}</td>{% endif %}
+            <td class="num">{{ share(c) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
 {# A certified ballot question in one county: For, Against and, only where the board's files
    print one, the third choice, by way of voting; each choice's share of the question's votes. #}
 {% macro question_table(q, caption, vote_types=[], compact=false) -%}
@@ -132,7 +165,8 @@
     {% endif %}
     {% if sources %}
     <details>
-        <summary>The {{ sources|length }} file{{ "s" if sources|length != 1 }} behind {{ what }}</summary>
+        <summary>Sources and methods</summary>
+        <p>The {{ sources|length }} file{{ "s" if sources|length != 1 }} behind {{ what }}:</p>
         <ul>
             {% for s in sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a></li>
             {% endfor %}

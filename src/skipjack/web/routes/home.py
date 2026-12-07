@@ -338,15 +338,21 @@ def _early_sentence(early: dict) -> str:
 
 
 def _registration_lead(summary: dict, locator: dict | None, latest: str | None) -> dict:
+    """The lead outside an election: the registration reference's headline, the reporting
+    month, the Republican share's trend with a caption placing its latest value, the featured
+    figures and the county map."""
     by_key = summary["by_key"]
     return {
         "mode": "registration",
-        "title": f"{month_label(latest)} in registration" if latest else "Registration",
+        "title": "Maryland voter registration",
+        "month": month_label(latest) if latest else None,
+        "since": month_label(summary["first"]) if summary.get("first") else None,
         "as_of": None,
-        "tiles": summary["tiles"],
+        "stats": summary.get("stats"),
+        "chart_note": summary.get("share_notes", {}).get("Republican"),
         "sentences": [by_key[k] for k in ("total", "record") if k in by_key],
         "also": [by_key[k] for k in ("inactive", "counties") if k in by_key],
-        "link": ("/voters/county/", "More trends, by county"),
+        "link": ("/voters/county/", "Statewide trends"),
         "map": locator,
     }
 
@@ -395,7 +401,7 @@ def home_context(conn: sqlite3.Connection, today: date | None = None) -> dict:
     flow = _flow_chart(conn)
 
     now = []
-    if latest_date:
+    if latest_date and lead["mode"] != "registration":  # that lead names its own month
         now.append(f"Registration through {month_label(latest_date)}")
     if unofficial:
         now.append(f"Unofficial count as of {unofficial['as_of']}")

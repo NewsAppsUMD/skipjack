@@ -146,7 +146,7 @@ brings only httpx, polars and python-calamine, and the `pdf` and `web` extras ad
 | `make results-unofficial` | Snapshot and parse the board's running count of the 2026 general (`unofficial-fetch`, `unofficial-parse`) into `data/results_unofficial/`; does nothing once the certified results are published |
 | `make voterfile VOTERFILE_DIR="/path/to/voter files"` | Aggregate a statewide voter file into `data/voter_file/` |
 | `make build-db` | Build `skipjack.db` from everything in `data/` |
-| `make serve` | Run the site with auto-reload, with the Datasette explorer at `/explorer` |
+| `make serve` | Run the site with auto-reload |
 | `make site SITE_BASE=/skipjack` | Render the whole site as static files into `site/` |
 | `make test` | Run the tests |
 | `make turnout-model` | Run the R turnout forecast for the 2026 general and knit its report into `docs/` (see "Turnout model") |
@@ -244,7 +244,7 @@ SBE website ──fetch──▶ archives/          original PDFs; SHA-256 of ea
                            │
                        build-db
                            ▼
-                      skipjack.db ──▶ FastAPI site + Datasette explorer
+                      skipjack.db ──▶ FastAPI site
                            └───────▶ build-site ──▶ site/ ──▶ GitHub Pages
 
 SBE election data pages ──results-fetch──▶ archives/sbe/results/ ──results-parse──▶ data/results/

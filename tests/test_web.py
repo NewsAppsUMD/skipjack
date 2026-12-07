@@ -85,7 +85,7 @@ def test_every_page_carries_the_favicon_and_brand_logo():
     assert '<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">' in html
     assert 'class="brand-logo"' in html
     assert 'src="/static/img/skipjack.webp"' in html
-    assert 'class="hero"' not in html  # the hero belongs to the home page alone
+    assert html.count("skipjack.webp") == 1  # one sailboat, in the masthead
 
 
 def test_the_favicon_assets_derive_from_the_logo():
@@ -99,15 +99,34 @@ def test_the_favicon_assets_derive_from_the_logo():
     assert touch.size == (180, 180)
 
 
-def test_the_home_page_carries_the_hero_logo_and_enlarged_title():
+def test_the_home_page_keeps_one_sailboat_and_leads_with_its_headline():
+    """The design guide: the sailboat stays in the compact masthead, never repeated in a
+    second masthead on the home page, and the page leads with one headline."""
     html = client.get("/").text
-    assert 'class="hero-logo"' in html
-    assert '<img class="hero-logo" src="/static/img/skipjack.webp" width="128" height="128"' in html
-    assert 'class="hero"' in html
-    assert "Navigating the Maryland electorate through data" in html
-    # the nav brand keeps its own size: the hero class comes from the hero div alone
-    assert html.count('class="hero"') == 1
-    assert 'class="hero-now"' in html
+    assert html.count("skipjack.webp") == 1
+    assert (
+        '<img class="brand-logo" src="/static/img/skipjack.webp" alt="" width="54" height="54">'
+        in html
+    )
+    assert 'class="hero' not in html
+    assert html.count("<h1") == 1
+
+
+def test_the_header_groups_the_sections_and_offers_a_phone_menu():
+    html = client.get("/about").text
+    nav = html[html.index('id="site-nav"') : html.index("</header>")]
+    assert nav.index("<summary>Voters</summary>") < nav.index("<summary>Turnout</summary>")
+    voters = nav[nav.index("<summary>Voters</summary>") : nav.index("<summary>Turnout</summary>")]
+    for href in ('href="/voters/"', 'href="/voters/file/"', 'href="/voters/young/"'):
+        assert href in voters
+    turnout = nav[nav.index("<summary>Turnout</summary>") :]
+    assert 'href="/turnout/"' in turnout and 'href="/turnout/forecast/"' in turnout
+    for href in ('href="/results/"', 'href="/data/"', 'href="/about"'):
+        assert href in turnout
+    assert (
+        '<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>'
+        in html
+    )
 
 
 def test_county_pages_link_to_the_results_over_time():

@@ -43,6 +43,28 @@ if (data.party) {
   });
 }
 
+// The lead's chart: the Republican share of active voters, its latest value labelled.
+const repBox = document.getElementById("home-rep");
+const rep = data.share?.series.find((s) => s.name === "Republican");
+if (repBox && rep) {
+  const percentOne = (v) => `${v.toFixed(1)}%`;
+  charts.push({
+    box: repBox,
+    draw: (box) =>
+      renderLineChart(box, {
+        dates: data.share.dates,
+        series: [{ ...rep, color: token("--party-rep") }],
+        format: (v) => `${Math.round(v)}%`,
+        labelFormat: percentOne,
+        height: 250,
+        zero: false,
+        endValues: true,
+        endValueColor: true,
+        ariaLabel: "Republican share of active registered voters, monthly. The caption says where the latest month sits.",
+      }),
+  });
+}
+
 // Each party's share of active voters.
 if (data.share) {
   const COLORS = {

@@ -10,23 +10,62 @@
 
 {% block content %}
 <div class="viz-root">
-<h1>Young voters in {{ y.year }}</h1>
-<p class="secondary">Registration and party choice among Marylanders aged 18 to 22, from the State Board of Elections'
-    statewide voter list as of {{ y.snapshot }}. This page counts registrations, not votes.</p>
+<div class="section-bar">
+    <div><a href="{{ base }}/voters/">Voters</a><span class="sep">/</span><b>Young voters</b></div>
+    <time datetime="{{ y.snapshot }}">{{ y.snapshot|day_label }}</time>
+</div>
+<section class="page-lead">
+    <div class="page-lead-text">
+        <p class="eyebrow">Party affiliation</p>
+        <h1>Party affiliation among young Maryland voters</h1>
+        <p class="intro">Compare first-time registrants ages 18&ndash;22 with those 23 and older, then explore
+            registration pace and county differences.</p>
+    </div>
+    <div class="page-lead-aside">
+        <section class="viz-card" aria-labelledby="trend-title">
+            <h2 id="trend-title">Unaffiliated share by registration year</h2>
+            <p class="sub">First-time Maryland registrations, January 1&ndash;{{ y.cutoff_label }} each year</p>
+            <ul class="legend" id="trend-legend"></ul>
+            <div id="trend-chart"></div>
+            <p class="figure-note">{{ trend_caption }} Affiliation is measured in the {{ y.snapshot_label }} file for
+                every registration year.</p>
+        </section>
+    </div>
+</section>
 
-<div class="callout">
-    <strong>These counts are of people still on the list.</strong>
-    Voters who registered in earlier years and have since moved away, died or been removed are missing, so earlier
-    years look smaller than they were. The
-    <a href="#caveats">measured size of that gap</a> changes how this year compares.
+<div class="split split-sections">
+    <section aria-labelledby="pace-lead">
+        <p class="eyebrow">Registration pace</p>
+        <h2 id="pace-lead">How does {{ y.year }} compare?</h2>
+        <div class="feature-figure">
+            <strong>{{ "{:,}".format(pace_lead.count) }}</strong>
+            <p>Marylanders ages 18&ndash;22 registered for the first time from January 1 through
+                {{ y.cutoff_label }}, {{ y.year }}.</p>
+        </div>
+        {% if pace_lead.reading %}<p>{{ pace_lead.reading }}</p>{% elif pace_lead.compared %}<p>{{ pace_lead.compared }}</p>{% endif %}
+        <p><a href="#pace">Pace by year, and the full-year estimate &darr;</a></p>
+    </section>
+    {% if county_maps %}
+    <section aria-labelledby="county-lead" class="map-plain">
+        <p class="eyebrow">County differences</p>
+        <h2 id="county-lead">Where did registrations grow?</h2>
+        <p>Change in first-time registrations among 18&ndash;22-year-olds, January 1&ndash;{{ y.cutoff_label }}, from
+            {{ y.prior }} to {{ y.year }}. Select a county for its figures.</p>
+        {{ maps.map_defs() }}
+        {{ maps.county_map(county_maps[0]) }}
+    </section>
+    {% endif %}
 </div>
 
-<div class="section-head"><h2>The short version</h2></div>
-<ul class="highlights">
-    {% for b in bullets %}<li>{{ b }}</li>{% endfor %}
-</ul>
+<section class="reading" aria-labelledby="reading-title">
+    <h2 id="reading-title">Reading the voter file</h2>
+    <p class="intro-note">The file records each voter's affiliation in {{ file_month }}. Someone who joined a party after
+        registering appears under that party, which can make older cohorts look less unaffiliated. This page counts
+        registrations, not votes.</p>
+    <p><a href="#caveats">Read the full methodology &rarr;</a></p>
+</section>
 
-<div class="section-head"><h2>Registration pace</h2></div>
+<div class="section-head" id="pace"><h2>Registration pace, year by year</h2></div>
 <p>First-time Maryland registrations by voters aged 18 to 22 when they registered, January 1 through
     {{ y.cutoff_label }} of each year, so every year is measured over the same stretch.</p>
 <div class="overflow-auto">
@@ -53,8 +92,15 @@
     </tbody>
 </table>
 </div>
+<div class="callout">
+    <strong>These counts are of people still on the list.</strong>
+    {% if pace_lead.adjusted %}{{ pace_lead.adjusted }}{% else %}Voters who registered in earlier years
+    and have since moved away, died or been removed are missing, so earlier years look smaller than they
+    were.{% endif %}
+    {% if pace_lead.compared %}{{ pace_lead.compared }}{% endif %}
+</div>
 {% if y.shrink %}
-<h3 style="font-size:1.05rem">Earlier years, with the voters who left put back</h3>
+<h3>Earlier years, with the voters who left put back</h3>
 <p>People leave the list when they move away, die or are removed, so the same registrants are fewer in a later file.
     Two voter lists show how many, for exactly this stretch of the year. Putting those voters back gives a fairer
     comparison, though still a generous one to {{ y.year }}: voters also left before the earlier file was made.</p>
@@ -103,11 +149,13 @@
     off by a few voters out of thousands.</p>
 {% endif %}
 
-<div class="section-head"><h2>The move toward unaffiliated</h2></div>
-<div id="trend-chart"></div>
-<p class="note">{{ y.trend_note }}</p>
+<div class="section-head" id="party"><h2>Party choice</h2></div>
+<ul class="highlights">
+    {% for b in party_bullets %}<li>{{ b }}</li>{% endfor %}
+</ul>
+{% if y.trend_note %}<p>{{ y.trend_note }}</p>{% endif %}
 
-<h3 style="font-size:1.05rem">New registrants, January 1 to {{ y.cutoff_label }}</h3>
+<h3>New registrants, January 1 to {{ y.cutoff_label }}</h3>
 <div class="overflow-auto">
 <table class="year-table">
     <thead>
@@ -128,7 +176,7 @@
 </table>
 </div>
 
-<h3 style="font-size:1.05rem">Everyone registered today, by age today</h3>
+<h3>Everyone registered today, by age today</h3>
 <div class="overflow-auto">
 <table class="year-table">
     <thead>
@@ -150,18 +198,17 @@
     {% if y.left_out.unknown %}and {{ "{:,}".format(y.left_out.unknown) }} whose birth dates imply an age over 115{% endif %}.</p>
 
 {% if y.counties %}
-<div class="section-head"><h2>County differences</h2></div>
+<div class="section-head" id="counties"><h2>All 24 jurisdictions</h2></div>
 <p>Registration pace varies a lot by county. The table compares January 1 to {{ y.cutoff_label }} of {{ y.prior }} and
-    {{ y.year }}. Click a heading to sort. Republican shares are shown only for counties with at least
+    {{ y.year }}. Select a heading to sort. Republican shares are shown only for counties with at least
     {{ y.min_county }} new young registrants in both years.</p>
 {% if gap_range and gap_range[0] > 0 %}
 <p>Among everyone on the rolls today, 18-to-22-year-olds are {{ "%.0f"|format(gap_range[0]) }} to
     {{ "%.0f"|format(gap_range[1]) }} points more unaffiliated than voters 23 and older in every one of Maryland's
     {{ gap_range[2] }} counties.</p>
 {% endif %}
-{% if county_maps %}
-{{ maps.map_defs() }}
-{{ maps.map_group(county_maps, "County map") }}
+{% if county_maps|length > 1 %}
+{% for extra in county_maps[1:] %}{{ maps.county_map(extra) }}{% endfor %}
 {% endif %}
 <div class="overflow-auto">
 <table class="year-table" data-sortable>
@@ -196,7 +243,11 @@
     today.</p>
 {% endif %}
 
-<div class="section-head" id="caveats"><h2>Caveats</h2></div>
+<div class="source-strip">
+    <strong>Source:</strong> Maryland State Board of Elections, statewide voter list, {{ y.snapshot|day_label }}.
+    Party affiliation reflects the {{ y.snapshot_label }} file and may differ from affiliation at registration.
+    <details id="caveats">
+    <summary>Sources and methods</summary>
 <ul>
     <li><strong>This is one snapshot, taken {{ y.snapshot_label }}.</strong> It does not include anyone who registered
         after {{ y.snapshot }}, and the part of the year after {{ y.cutoff_label }} has historically held about half of
@@ -224,11 +275,13 @@
     <li><strong>Small counties are noisy.</strong> A change of a few dozen voters can swing their percentages by 10 or
         20 points, so counties under {{ y.min_county }} new young registrants in either year are not compared.</li>
 </ul>
-<p class="note">The aggregates behind this page are
+<p>The aggregates behind this page are
     <a href="{{ base }}/downloads/voter_file/{{ y.snapshot }}/new_registrants.json">new_registrants.json</a>,
     <a href="{{ base }}/downloads/voter_file/{{ y.snapshot }}/new_registrant_weeks.json">new_registrant_weeks.json</a> and
     <a href="{{ base }}/downloads/voter_file/{{ y.snapshot }}/age_detail_by_party.json">age_detail_by_party.json</a>.
     Counts from 1 to 9 voters are hidden. More on the file is on the <a href="{{ base }}/voters/file/">voter file page</a>.</p>
+    </details>
+</div>
 </div>
 
 <script id="young-data" type="application/json">

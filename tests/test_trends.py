@@ -402,13 +402,17 @@ def test_home_page_highlights_describe_the_latest_report(monkeypatch):
 
     monkeypatch.setattr(home, "_today", lambda: date(2026, 9, 1))  # the registration lead
     html = page("/")
-    assert "November 2026 in registration" in html
+    assert (
+        "<h1>Maryland voter registration</h1>" in html
+        and "Maryland registration &middot; November 2026" in html
+    )
+    assert "Up 18,449 since October" in html
+    assert "At 23.3%, the Republican share is at its lowest in this series." in html
     assert "4,363,177 active registered voters in November 2026" in html
     assert 'id="home-data"' in html
-    assert "Registration through November 2026" in html
     assert "Party share of active voters" in html
-    for label in ("Democratic share", "Republican share", "Unaffiliated share"):
-        assert label in html
+    for figure in ("51.5%", "23.3%", "pts in a year"):
+        assert figure in html
 
 
 @needs_db

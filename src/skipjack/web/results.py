@@ -121,6 +121,28 @@ _OFFICE_SCOPE = (
 )
 PARTY_FILE_ORDER = ("dem", "rep", "non", "all")
 PARTY_LABELS = {"dem": "Democratic", "rep": "Republican", "non": "Nonpartisan", "all": ""}
+# A candidate's party code spelled out, for the codes whose meaning is certain; any other code
+# is shown as the State Board printed it.
+PARTY_NAMES = {
+    "DEM": "Democratic",
+    "REP": "Republican",
+    "GRN": "Green",
+    "LIB": "Libertarian",
+    "WCP": "Working Class",
+    "CON": "Constitution",
+    "IND": "Independent",
+    "BAR": "Bread and Roses",
+    "NLM": "No Labels",
+    "UNA": "Unaffiliated",
+    "NON": "Nonpartisan",
+}
+
+
+def party_name(code: str | None) -> str:
+    """ "Democratic" for "DEM"; an unknown code as it is; "" for none."""
+    return PARTY_NAMES.get(code or "", code or "")
+
+
 OFFICE_TITLES = {
     "President - Vice Pres": "President / Vice President",
     "Appeals Judge MD at Lrg": "Supreme Court of Maryland judges, at large",

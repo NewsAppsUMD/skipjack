@@ -1,4 +1,4 @@
-"""FastAPI application factory with Datasette mount."""
+"""FastAPI application factory."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from fastapi.templating import Jinja2Templates
 
 from skipjack.web.downloads import MOUNTED_ROOTS
 from skipjack.web.dates import day_label, month_label
-from skipjack.web.paths import DATA_DIR, PROJECT_ROOT, STATIC_DIR, TEMPLATES_DIR
+from skipjack.web.paths import DATA_DIR, STATIC_DIR, TEMPLATES_DIR
 from skipjack.web.routes import (
     about,
     compare,
@@ -24,6 +24,7 @@ from skipjack.web.routes import (
     young,
 )
 from skipjack.web.maps import load_shapes
+from skipjack.web.results import party_name
 from skipjack.web.summary import signed
 from skipjack.web.urls import slugify
 
@@ -42,7 +43,7 @@ def configure_templates(
     """Set what every template can see.
 
     base: prefix for internal links ("" on the live server, "/skipjack" for a project site).
-    static_site: True when pages are pre-rendered; hides the live-only Data Explorer.
+    static_site: True when pages are pre-rendered; hides what only a live server can answer.
     db_download: True when the SQLite file is offered for download.
     """
     templates.env.filters["slug"] = slugify
@@ -50,6 +51,7 @@ def configure_templates(
     templates.env.filters["possessive"] = possessive
     templates.env.filters["month_label"] = month_label
     templates.env.filters["day_label"] = day_label
+    templates.env.filters["party_name"] = party_name
     templates.env.globals.update(
         base=base, static_site=static_site, db_download=db_download, county_shapes=load_shapes
     )
@@ -83,30 +85,6 @@ def create_app() -> FastAPI:
     application.include_router(data.router)
     application.include_router(errata.router)
     application.include_router(about.router)
-
-    db_path = PROJECT_ROOT / "skipjack.db"
-    if db_path.exists():
-        try:
-            from datasette.app import Datasette
-
-            dbs = [str(db_path)]
-            cvr_path = PROJECT_ROOT / "skipjack_cvr.db"
-            if cvr_path.exists():
-                dbs.append(str(cvr_path))
-
-            ds = Datasette(
-                dbs,
-                metadata={
-                    "title": "Skipjack Data Explorer",
-                    "description": "Browse and query Maryland elections data",
-                    "license": "CC-BY 4.0",
-                    "source": "Maryland State Board of Elections",
-                    "source_url": "https://results.elections.maryland.gov",
-                },
-            )
-            application.mount("/explorer", ds.app())
-        except Exception:
-            pass
 
     return application
 
