@@ -9,10 +9,12 @@
     max-width: 760px;
 }
 .map-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.county-map figcaption { font-size: 0.95rem; margin-bottom: 0.4rem; }
-.county-map .map-caption { color: #52514e; font-size: 0.85rem; }
+.county-map figcaption { font-size: 0.95rem; margin-bottom: 0.4rem; color: #19384a; }
+.county-map .map-caption { color: #4b6069; font-size: 0.85rem; }
 .county-map svg { display: block; width: 100%; height: auto; }
 .map-county { stroke: #ffffff; stroke-width: 0.9; stroke-linejoin: round; }
+/* a pale county is outlined, so the shoreline and its boundaries stay visible on white */
+.map-county:is(.map-seq-0, .map-green-0, .map-gold-0, .map-div-2, .map-party-2, .map-none) { stroke: #97948b; stroke-width: 0.7; }
 .county-map a:hover .map-county, .county-map a:focus .map-county { stroke: #0b0b0b; stroke-width: 2; }
 .county-map a:focus { outline: none; }
 .map-seq-0 { fill: var(--seq-0); } .map-seq-1 { fill: var(--seq-1); } .map-seq-2 { fill: var(--seq-2); }
@@ -27,7 +29,7 @@
 .map-party-3 { fill: var(--party-3); } .map-party-4 { fill: var(--party-4); }
 .map-none { fill: url(#map-hatch); }
 .map-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; padding: 0;
-              margin: 0.4rem 0 0; font-size: 0.8rem; color: #52514e; }
+              margin: 0.4rem 0 0; font-size: 0.8rem; color: #4b6069; }
 .map-legend li { display: flex; align-items: center; gap: 0.35rem; margin: 0; }
 .map-key { width: 14px; height: 14px; border-radius: 2px; display: inline-block; }
 .map-key.map-seq-0 { background: var(--seq-0); } .map-key.map-seq-1 { background: var(--seq-1); }

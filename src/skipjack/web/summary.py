@@ -62,7 +62,10 @@ def highlights(conn: sqlite3.Connection) -> dict:
     if not dates:
         return {
             "latest": None,
+            "first": None,
             "total": 0,
+            "stats": None,
+            "share_notes": {},
             "sentences": [],
             "by_key": {},
             "records": [],
@@ -206,9 +209,47 @@ def highlights(conn: sqlite3.Connection) -> dict:
             }
         )
 
+    # The home page's featured figures: the total against the month before, and each big
+    # party's share against a year earlier, in points; then where each share sits in the series.
+    prior = change(1)
+    stats = {
+        "total": totals[i],
+        "change": prior[1] if prior else None,
+        "since": month_label(prior[0]).split()[0] if prior else None,
+        "parties": [],
+    }
+    share_notes: dict[str, str] = {}
+    for p in MAJOR:
+        if p not in shares or shares[p][i] is None:
+            continue
+        j = dates.index(year_ago) if year_ago in dates else None
+        then = shares[p][j] if j is not None else None
+        stats["parties"].append(
+            {
+                "name": p,
+                "share": shares[p][i],
+                "points": shares[p][i] - then if then is not None else None,
+            }
+        )
+        known = [(v, d) for v, d in zip(shares[p], dates, strict=True) if v is not None]
+        low, high = min(known), max(known)
+        if len(known) > 24 and shares[p][i] == low[0]:
+            where = "is at its lowest in this series"
+        elif len(known) > 24 and shares[p][i] == high[0]:
+            where = "is at its highest in this series"
+        else:
+            where = (
+                f"sits between a low of {low[0]:.1f}% in {month_label(low[1])} and a high of "
+                f"{high[0]:.1f}% in {month_label(high[1])}"
+            )
+        share_notes[p] = f"At {shares[p][i]:.1f}%, the {p} share {where}."
+
     return {
         "latest": latest,
+        "first": dates[0],
         "total": totals[i],
+        "stats": stats,
+        "share_notes": share_notes,
         "sentences": items,
         "by_key": keyed,
         "records": records,

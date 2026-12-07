@@ -7,33 +7,55 @@
 {% block content %}
 <div class="viz-root">
 {{ r.breadcrumb(election, [(contest.title, none)]) }}
+<p class="eyebrow">{{ "Maryland" if contest.scope == "statewide" else contest.scope_label }}{% if election.election_day %} &middot; {{ election.election_day|day_label }}{% endif %}</p>
 <h1>{{ contest.title }}{% if unofficial %} <span class="tag">unofficial</span>{% endif %}</h1>
 {{ u.banner(full=false) }}
-<p class="secondary">{{ contest.scope_label }}{% if contest.party_label %}, {{ contest.party_label }} primary{% endif %}.
-    {{ election.name.title() }}, {{ contest.counties_reporting }} count{{ 'y' if contest.counties_reporting == 1 else 'ies' }}.
-    Totals are the county results added up{% if not unofficial %}; a check mark is the State Board's {{ "retention result" if contest.has_against else "winner flag" }}{% endif %}.</p>
+{% set tickets = contest.candidates and " and " in contest.candidates[0].name %}
+<p class="deck">Compare each {{ "ticket" if tickets else "candidate" }}'s {{ "statewide " if contest.scope == "statewide" }}vote share, then select a county{{ " on the map" if county_maps }} for local totals.
+    {% if contest.party_label %}{{ contest.party_label }} primary; {% endif %}{{ contest.counties_reporting }} count{{ 'y' if contest.counties_reporting == 1 else 'ies' }}.</p>
 {% if marked %}{{ r.incumbent_note(election) }}{% endif %}
 
-{% set totals_label = "Statewide" if contest.scope == "statewide" else "Totals" %}
+{% set totals_label = "Statewide result" if contest.scope == "statewide" else "Totals" %}
+<div class="ruled{{ ' split' if county_maps }}">
+<section aria-label="{{ totals_label }}">
 <h2>{{ totals_label }}</h2>
-{{ r.candidate_table(contest.candidates, contest.title ~ ", " ~ totals_label|lower ~ " by way of voting", contest.vote_types, contest.has_against) }}
-{% if mail_pair %}
-<p class="note">"{{ mail_pair[0] }}" and "{{ mail_pair[1] }}" are the State Board's two separate
-    counts of mail-in ballots, as labelled in its results files.</p>
-{% endif %}
-
-{% if county_maps %}
-{{ maps.map_defs() }}
-{% for m in county_maps %}{{ maps.county_map(m) }}{% endfor %}
-{% if unofficial %}<p class="note">The map shows the votes counted as of {{ unofficial.as_of }}.
-    Counties still counting mail-in and provisional ballots can shift.</p>{% endif %}
-{% endif %}
-
+{{ r.summary_table(contest.candidates, contest.title ~ ", " ~ totals_label|lower, contest.has_against) }}
 {% if contest.multi_winner and not contest.has_against %}
 <p class="note">This contest elects more than one candidate, so a candidate's share is of the
     votes cast, not of voters.</p>
 {% endif %}
-<h2>By county</h2>
+{% if contest.vote_types %}
+<details class="method-detail">
+    <summary>Votes by voting method</summary>
+    {{ r.candidate_table(contest.candidates, contest.title ~ ", " ~ totals_label|lower ~ " by way of voting", contest.vote_types, contest.has_against) }}
+    {% if mail_pair %}
+    <p class="note">"{{ mail_pair[0] }}" and "{{ mail_pair[1] }}" are the State Board's two separate
+        counts of mail-in ballots, as labelled in its results files.</p>
+    {% endif %}
+</details>
+{% endif %}
+</section>
+
+{% if county_maps %}
+{% set m0 = county_maps[0] %}
+<section aria-labelledby="map-title" class="map-plain">
+<h2 id="map-title">{{ "County margins" if m0.id.startswith("results-margin") else "County shares" }}</h2>
+<p>Select a county to jump to its vote totals. Shading shows {% if m0.id.startswith("results-margin") %}the gap in vote
+    share between the Democratic and Republican {{ "tickets" if tickets else "candidates" }}, in points{% else %}{% set who = m0.title.split(": ", 1) %}the {{ who[0]|lower }} of the county's votes{% if who|length > 1 %} ({{ who[1] }}){% endif %}{% endif %}.</p>
+{{ maps.map_defs() }}
+{% for m in county_maps %}{{ maps.county_map(m) }}{% endfor %}
+{% if unofficial %}<p class="note">The map shows the votes counted as of {{ unofficial.as_of }}. Counties still counting mail-in and provisional ballots can shift.</p>{% endif %}
+</section>
+{% endif %}
+</div>
+
+<div class="table-head ruled">
+    <h2 id="counties">County results</h2>
+    {% if csv_file %}<a href="{{ base }}/downloads/statewide/{{ csv_file }}" download>Download CSV &darr;</a>{% endif %}
+</div>
+<p>Vote counts for {% if contest.counties_reporting == 24 %}all 24 jurisdictions{% else %}{{ contest.counties_reporting }} jurisdiction{{ "s" if contest.counties_reporting != 1 }}{% endif %}.
+    Select a heading to sort; a county's name links to its full ballot.{% if not contest.has_against and not contest.multi_winner %}
+    A dot marks the candidate with the most votes in the county.{% endif %}</p>
 <div class="overflow-auto">
 <table data-sortable class="results-table county-table">
     <caption class="sr-only">{{ contest.title }} by county{% if not contest.has_against and not contest.multi_winner %}; a dot marks the candidate with the most votes in the county, an equals sign a tie{% endif %}</caption>
@@ -62,11 +84,14 @@
 </table>
 </div>
 {% if csv_file %}
-<p class="note">Download this table as <a href="{{ base }}/downloads/statewide/{{ csv_file }}" download><code>{{ csv_file }}</code></a>:
+<p class="note">The download is <a href="{{ base }}/downloads/statewide/{{ csv_file }}" download><code>{{ csv_file }}</code></a>:
     a row per county, a column per candidate on the ballot, write-ins added up as <code>others</code>.{% if unofficial %}
     A blank cell is a count the county has not reported yet.{% endif %}</p>
 {% endif %}
+<p class="page-lead-links"><a href="{{ base }}/results/{{ election.slug }}/">All {{ election.year }} {{ election.kind }} contests &rarr;</a>
+    <a href="{{ base }}/results/{{ election.slug }}/county/">Browse by county &rarr;</a></p>
 
+<p class="note">Totals are the county results added up{% if not unofficial %}; "{{ "Retained" if contest.has_against else "Winner" }}" is the State Board's {{ "retention result" if contest.has_against else "winner flag" }}{% endif %}.</p>
 {{ r.source_strip(sources, data_page, "this contest") }}
 </div>
 {% endblock %}

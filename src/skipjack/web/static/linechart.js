@@ -17,6 +17,12 @@
 //                                 // kind ("primary" or "general") picks the style, color overrides the line color
 //   bridgeGaps: boolean           // optional; draw a line across a missing value inside a
 //                                 // series instead of breaking it (a day with no saved report)
+//   zero: boolean                 // optional, default true; false starts the y axis at a round
+//                                 // number under the lowest value instead of at zero
+//   endValues: boolean            // optional; mark each line's latest point and print its value
+//                                 // beside it, at any width (endLabels needs 560px and wins there)
+//   endValueColor: boolean        // optional; print that value in its line's colour
+//   endFormat: (v) => string      // optional; that value's own format (defaults to labelFormat)
 //   height, endLabels, group, ariaLabel
 // }
 
@@ -74,6 +80,10 @@ export function renderLineChart(container, opts) {
     group = null,
     ariaLabel = "Line chart",
     bridgeGaps = false,
+    zero = true,
+    endValues = false,
+    endValueColor = false,
+    endFormat = null,
   } = opts;
 
   container.replaceChildren();
@@ -81,16 +91,27 @@ export function renderLineChart(container, opts) {
   // Never wider than the box: the smallest grid cards are about 234px inside their padding.
   const width = Math.max(container.clientWidth, 200);
   const labelsOn = endLabels && width >= 560;
-  const m = { top: 10, right: labelsOn ? 180 : 14, bottom: 26, left: 58 };
+  const valuesOn = endValues && !labelsOn;
+  const m = { top: 10, right: labelsOn ? 180 : valuesOn ? 56 : 14, bottom: 26, left: 58 };
   const w = width - m.left - m.right;
   const h = height - m.top - m.bottom;
   const n = dates.length;
 
   const max = Math.max(0, ...series.flatMap((s) => s.values.filter((v) => v != null)));
-  const ticks = niceTicks(max, height < 200 ? 2 : 5);
+  let ticks = niceTicks(max, height < 200 ? 2 : 5);
+  if (!zero) {
+    const present = series.flatMap((s) => s.values.filter((v) => v != null));
+    const min = present.length ? Math.min(...present) : 0;
+    const step = niceTicks(max - min, 4)[1];
+    if (step > 0 && min > step) {
+      ticks = [];
+      for (let v = Math.floor(min / step) * step; v < max + step; v += step) ticks.push(v);
+    }
+  }
+  const yMin = ticks[0];
   const yMax = ticks[ticks.length - 1];
   const x = (i) => m.left + xInset + (n <= 1 ? (w - 2 * xInset) / 2 : (i / (n - 1)) * (w - 2 * xInset));
-  const y = (v) => m.top + h - (v / yMax) * h;
+  const y = (v) => m.top + h - ((v - yMin) / (yMax - yMin)) * h;
 
   const svg = el("svg", {
     width,
@@ -107,7 +128,7 @@ export function renderLineChart(container, opts) {
   const grid = el("g", { class: "lc-grid" }, svg);
   for (const t of ticks) {
     el("line", { x1: m.left, x2: m.left + w, y1: y(t), y2: y(t),
-                 class: t === 0 ? "lc-baseline" : "lc-gridline" }, grid);
+                 class: t === yMin ? "lc-baseline" : "lc-gridline" }, grid);
     const label = el("text", { x: m.left - 8, y: y(t), class: "lc-tick", "text-anchor": "end",
                                "dominant-baseline": "middle" }, grid);
     label.textContent = format(t);
@@ -188,6 +209,25 @@ export function renderLineChart(container, opts) {
       name.textContent = `${it.s.name} `;
       const val = el("tspan", { class: "lc-endvalue" }, t);
       val.textContent = labelFormat(it.s.values[it.last]);
+    }
+  }
+
+  // The latest value alone, beside a dot on the line's last point.
+  if (valuesOn) {
+    const items = series
+      .map((s) => {
+        const last = s.values.findLastIndex((v) => v != null);
+        return last < 0 ? null : { s, last, y0: y(s.values[last]), y: y(s.values[last]) };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.y0 - b.y0);
+    for (let k = 1; k < items.length; k++) items[k].y = Math.max(items[k].y, items[k - 1].y + 14);
+    for (const it of items) {
+      el("circle", { cx: x(it.last), cy: it.y0, r: 3.5, fill: it.s.color, class: "lc-dot" }, svg);
+      const t = el("text", { x: x(it.last) + 8, y: it.y, "dominant-baseline": "middle",
+                             class: "lc-endtext lc-endvalue",
+                             ...(endValueColor ? { style: `fill: ${it.s.color}` } : {}) }, svg);
+      t.textContent = (endFormat ?? labelFormat)(it.s.values[it.last]);
     }
   }
 

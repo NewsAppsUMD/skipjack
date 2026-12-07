@@ -3,46 +3,117 @@
 
 {% block content %}
 <div class="viz-root">
-<h1>Results</h1>
-<p class="secondary">County-level election results for Maryland's primaries and general
-    elections, from the State Board of Elections' results files.</p>
+<h1>Maryland election results</h1>
+<p class="deck">Explore statewide, congressional and legislative contests by election or county{% if years %}, from
+    {{ years[-1].year }} to {{ years[0].year }}{% endif %}.</p>
 
 {% if years %}
-<p>Each election has a page of its statewide, congressional and legislative contests, a page for
-    every contest with a county table and map, and a page for every county with the contests on
-    its ballot. Statewide totals are the county results added up.</p>
-<div class="grid">
-    <article>
-        <h3><a href="{{ base }}/results/county/">By county, over time</a></h3>
-        <p>How each county has voted in every election since 2008: its lean against the state,
-            every office on its ballot, its primaries and its winners.</p>
-        <p><a href="{{ base }}/results/county/" role="button">Results over time</a></p>
-    </article>
-    <article>
-        <h3><a href="{{ base }}/results/methods/">How Marylanders vote</a></h3>
-        <p>Votes for president and governor on election day, during early voting, by mail or on a
-            provisional ballot, statewide and in every county since 2008.</p>
-        <p><a href="{{ base }}/results/methods/" role="button">By voting method</a></p>
-    </article>
-</div>
-{% for y in years %}
-<h2>{{ y.year }}</h2>
-<div class="grid">
-    {% for e in [y.primary, y.general] if e %}
-    <article>
-        <h3><a href="{{ base }}/results/{{ e.slug }}/">{{ e.name.title() }}</a>{% if e.unofficial %} <span class="tag">unofficial, count in progress</span>{% endif %}</h3>
-        <p>{{ e.kind.title() }} election{% if e.election_day %}, {{ e.election_day|day_label }}{% endif %}.</p>
-        <p><a href="{{ base }}/results/{{ e.slug }}/" role="button">Contests</a>
-            <a href="{{ base }}/results/{{ e.slug }}/county/">By county</a></p>
-    </article>
+{% if featured %}
+{% set e = featured.election %}
+<section class="featured" aria-labelledby="featured-title">
+    <div class="featured-text">
+        {% if e.election_day %}<p class="eyebrow">{{ e.election_day|day_label }}</p>{% endif %}
+        <h2 id="featured-title">{{ e.year }} {{ e.kind }} election{% if e.unofficial %} <span class="tag">unofficial, count in progress</span>{% endif %}</h2>
+        <p>Choose a contest for statewide totals and county margins, or choose a county to see the
+            races on its ballot.</p>
+        <p class="page-lead-links">
+            <a href="{{ base }}/results/{{ e.slug }}/" role="button">All {{ e.year }} contests &rarr;</a>
+            <a href="{{ base }}/results/{{ e.slug }}/county/">Browse by county</a>
+        </p>
+    </div>
+    {% if featured.contest %}
+    {% set c = featured.contest %}
+    <div class="featured-aside">
+        <h3>{{ c.title }}</h3>
+        <p class="sub">Statewide vote share{{ " so far" if e.unofficial }} &middot; Top {{ "two tickets" if c.tickets|length == 2 else "ticket" }}</p>
+        <dl class="share-bars">
+            {% for t in c.tickets %}
+            <div>
+                <dt>{{ t.name }}{% if t.party %} &middot; {{ t.party }}{% endif %}</dt>
+                <dd>{{ "%.1f"|format(t.share) }}%</dd>
+                <span class="share-bar" aria-hidden="true"><span class="share-fill {{ t.css }}" style="width: {{ "%.1f"|format(t.share) }}%"></span></span>
+            </div>
+            {% endfor %}
+        </dl>
+        <p class="more"><a href="{{ base }}/results/{{ e.slug }}/{{ c.slug }}/">All candidates and county map &rarr;</a></p>
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+
+<section aria-labelledby="find">
+<h2 id="find">Find an election</h2>
+<div class="year-picker" data-year-picker>
+    <nav class="year-tabs" aria-label="Election year">
+        {% for y in years %}<a href="#y{{ y.year }}">{{ y.year }}</a>{% endfor %}
+    </nav>
+    {% for y in years %}
+    <section class="year-panel" id="y{{ y.year }}" aria-labelledby="y{{ y.year }}-title">
+        <h3 class="year-title" id="y{{ y.year }}-title">{{ y.year }}</h3>
+        <div class="year-elections">
+            {% for e in [y.general, y.primary] if e %}
+            <div>
+                <h4><a href="{{ base }}/results/{{ e.slug }}/">{{ e.name.title() }}</a>{% if e.unofficial %} <span class="tag">unofficial, count in progress</span>{% endif %}</h4>
+                <p class="when">{% if e.election_day %}{{ e.election_day|day_label }}{% else %}{{ e.kind.title() }} election{% endif %}</p>
+                <p class="page-lead-links"><a href="{{ base }}/results/{{ e.slug }}/">Contests &rarr;</a>
+                    <a href="{{ base }}/results/{{ e.slug }}/county/">By county &rarr;</a></p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
     {% endfor %}
 </div>
-{% endfor %}
-<p class="note">Source: the State Board of Elections' results files, from its
+</section>
+
+<section class="ruled" aria-labelledby="over-time">
+<h2 id="over-time">Compare elections over time</h2>
+<div class="year-elections linked">
+    <div>
+        <h4><a href="{{ base }}/results/county/">County voting history &rarr;</a></h4>
+        <p>See how a county voted and how its results compare with Maryland overall.</p>
+    </div>
+    <div>
+        <h4><a href="{{ base }}/results/methods/">Voting methods &rarr;</a></h4>
+        <p>Compare election day, early, mail and provisional votes for president and governor.</p>
+    </div>
+</div>
+</section>
+
+<p class="source-line">Source: the Maryland State Board of Elections' results files, from its
     <a href="{{ data_page }}/" target="_blank" rel="noopener">election data page</a>.
-    County files start with the 2008 elections.</p>
+    County files start with the 2008 elections. Statewide totals are the county results added up.</p>
 {% else %}
 <p>There are no election results on this site yet.</p>
 {% endif %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// The year selector: one year's elections at a time, the chosen year marked. Without this
+// script every year is listed under its own heading and the links jump to it.
+(function () {
+    var picker = document.querySelector("[data-year-picker]");
+    if (!picker) return;
+    var links = Array.prototype.slice.call(picker.querySelectorAll(".year-tabs a"));
+    var panels = Array.prototype.slice.call(picker.querySelectorAll(".year-panel"));
+    if (links.length < 2) return;
+    picker.classList.add("picking");
+    function select(id) {
+        panels.forEach(function (p) { p.hidden = p.id !== id; });
+        links.forEach(function (a) {
+            if (a.hash === "#" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+    }
+    links.forEach(function (a) {
+        a.addEventListener("click", function (e) {
+            e.preventDefault();
+            select(a.hash.slice(1));
+            history.replaceState(null, "", a.hash);
+        });
+    });
+    var wanted = location.hash.slice(1);
+    select(panels.some(function (p) { return p.id === wanted; }) ? wanted : panels[0].id);
+})();
+</script>
 {% endblock %}

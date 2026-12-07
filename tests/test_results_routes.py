@@ -115,7 +115,10 @@ def test_index_lists_elections_newest_first_primary_beside_general(client):
     html = client.get("/results/").text
     assert html.index("2026 Gubernatorial Primary") < html.index("2024 Presidential General")
     assert 'href="/results/gp26/"' in html and 'href="/results/pg24/"' in html
-    assert "<h2>2026</h2>" in html and "<h2>2024</h2>" in html
+    # a year selector over the archive, each year's elections under its own panel
+    assert '<a href="#y2026">2026</a>' in html and '<a href="#y2024">2024</a>' in html
+    assert 'id="y2026-title">2026</h3>' in html and 'id="y2024-title">2024</h3>' in html
+    assert html.index('id="y2026"') < html.index('id="y2024"')
 
 
 def test_index_empty_state(db):
@@ -151,8 +154,8 @@ def test_winner_mark_has_hidden_text_and_follows_the_sbe_flag(client):
     html = client.get("/results/pg24/president-vice-pres-all/").text
     harris = re.search(r"<th scope=\"row\">Harris.*?</th>", html, re.S).group(0)
     trump = re.search(r"<th scope=\"row\">Trump.*?</th>", html, re.S).group(0)
-    assert "winner</span>" in harris and "&#10003;" in harris
-    assert "winner" not in trump  # Trump has more votes; the SBE did not flag him
+    assert "Winner</span>" in harris and '<span aria-hidden="true">&#10003;</span>' in harris
+    assert "inner" not in trump  # Trump has more votes; the SBE did not flag him
 
 
 def test_contest_page_candidates_county_table_and_map(client):
@@ -342,9 +345,9 @@ def test_other_maps_keep_their_links_and_markup(client):
 
 def test_district_contest_is_headed_totals_not_statewide(client):
     senate = client.get("/results/gp26/state-senator-1-dem/").text
-    assert "<h2>Totals</h2>" in senate and "<h2>Statewide</h2>" not in senate
+    assert "<h2>Totals</h2>" in senate and "<h2>Statewide result</h2>" not in senate
     assert "statewide" not in senate.lower()
-    assert "<h2>Statewide</h2>" in client.get("/results/gp26/governor-lt-governor-dem/").text
+    assert "<h2>Statewide result</h2>" in client.get("/results/gp26/governor-lt-governor-dem/").text
 
 
 def test_hub_does_not_call_district_totals_statewide(client, data):

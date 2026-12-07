@@ -21,8 +21,6 @@ _EXTRAS = {
     "uvicorn": "web",
     "jinja2": "web",
     "aiosqlite": "web",
-    "datasette": "web",
-    "datasette_vega": "web",
     "openpyxl": "web",
     "xlrd": "web",
 }

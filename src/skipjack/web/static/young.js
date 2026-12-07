@@ -37,17 +37,23 @@ const markers = [
   { index: data.cutoff_week - 1, kind: "general" },
 ];
 
+// The lead's chart is in the page already (its title, caption and source are text); this
+// fills its legend and draws into it. Green and grey: violet stays the unaffiliated party's
+// colour on charts that compare parties.
 const trendBox = document.getElementById("trend-chart");
-const trend = addCard(trendBox, {
-  title: "Share of new registrants who are unaffiliated",
-  wide: true,
-  legend: [
-    { name: "Aged 18 to 22 when they registered", color: token("--party-una") },
-    { name: "23 and older", color: token("--party-minor") },
-  ],
-});
-trend.sub.textContent =
-  `Registrations from January 1 to ${data.cutoff_label} of each year. Party is each voter's party today, not the party they chose when they registered.`;
+const AGES = [
+  { name: "Ages 18\u201322", short: "18 to 22", color: token("--age-young") },
+  { name: "Ages 23+", short: "23 and older", color: token("--age-older") },
+];
+const trendLegend = document.getElementById("trend-legend");
+for (const item of AGES) {
+  const li = document.createElement("li");
+  const key = document.createElement("span");
+  key.className = "key";
+  key.style.background = item.color;
+  li.append(key, document.createTextNode(item.name));
+  trendLegend.appendChild(li);
+}
 
 let drawn = [];
 function draw() {
@@ -66,23 +72,26 @@ function draw() {
       endLabels: true,
       ariaLabel: "Running total of first-time registrations by 18-to-22-year-olds, week by week, for each election year.",
     }),
-    renderLineChart(trend.chart, {
+    renderLineChart(trendBox, {
       dates: data.years.map(String),
       xLabels: data.years.map((y) => (y % 2 === 0 ? String(y) : "")),
       tipLabel: (i) => `Registered ${data.years[i]}, January 1 to ${data.cutoff_label}`,
       xInset: 12,
       series: [
-        { name: "18 to 22", color: token("--party-una"), values: data.young },
-        { name: "23 and older", color: token("--party-minor"), values: data.older },
+        { name: AGES[0].short, color: AGES[0].color, values: data.young },
+        { name: AGES[1].short, color: AGES[1].color, values: data.older },
       ],
+      zero: false,
+      endValues: true,
+      endValueColor: true,
+      endFormat: percent,
       format: percent,
       labelFormat: percentOne,
       detail: (k, i) => {
         const n = (k === 0 ? data.young_n : data.older_n)[i];
         return n == null ? null : `${full(n)} registrants`;
       },
-      height: 280,
-      endLabels: true,
+      height: 270,
       ariaLabel: "Share of new registrants who are unaffiliated, by age at registration, by year.",
     }),
   ];
@@ -90,3 +99,4 @@ function draw() {
 
 draw();
 redrawOnResize(runningBox, draw);
+redrawOnResize(trendBox.parentElement, draw);

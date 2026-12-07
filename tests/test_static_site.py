@@ -409,7 +409,7 @@ def test_the_young_voters_page_is_published_with_its_script(root_site, project_s
     html = (project_site[0] / "voters" / "young" / "index.html").read_text()
     assert 'src="/skipjack/static/young.js"' in html
     assert 'href="/skipjack/voters/file/county/calvert/"' in html
-    assert "Young Voters" in (root_site[0] / "index.html").read_text()
+    assert 'href="/voters/young/">Young voters' in (root_site[0] / "index.html").read_text()
 
 
 @needs_db
@@ -448,16 +448,6 @@ def test_support_files_for_github_pages(root_site):
 
 
 @needs_db
-def test_static_site_hides_the_live_only_explorer(root_site):
-    out, _ = root_site
-    for page in ("index.html", "voters/index.html", "voters/file/index.html"):
-        html = (out / page).read_text()
-        assert "/explorer/" not in html
-        assert 'href="/data/"' in html
-    assert "Download the files behind every page" in (out / "index.html").read_text()
-
-
-@needs_db
 def test_base_path_prefixes_every_internal_link(project_site):
     out, report = project_site
     assert report.base_path == "/skipjack"
@@ -483,8 +473,10 @@ def test_no_raw_or_personal_files_are_published(root_site):
     out, _ = root_site
     suffixes = {p.suffix for p in out.rglob("*") if p.is_file()}
     # '' is .nojekyll; .webp is the logo in static/img and the brand icons derived for it (.ico, .png).
-    # .gz is a results precinct file (.csv.gz), and only there.
-    assert suffixes <= {".html", ".js", ".css", ".csv", ".json", ".webp", ".ico", ".png", ".gz", ""}
+    # .gz is a results precinct file (.csv.gz), and only there. .woff2 is PT Sans, in static/fonts.
+    assert suffixes <= {
+        ".html", ".js", ".css", ".csv", ".json", ".webp", ".ico", ".png", ".gz", ".woff2", "",
+    }  # fmt: skip
     gzipped = [p.relative_to(out) for p in out.rglob("*.gz")]
     assert all(
         p.name.endswith(".csv.gz") and p.parts[:2] == ("downloads", "results") for p in gzipped
@@ -529,6 +521,3 @@ def test_rebuilding_replaces_the_previous_build_and_restores_the_live_app(tmp_pa
     # The shared app is left exactly as the live server expects it.
     assert app.state.templates.env.globals["base"] == ""
     assert app.state.templates.env.globals["static_site"] is False
-    from fastapi.testclient import TestClient
-
-    assert 'href="/explorer/"' in TestClient(app).get("/").text
