@@ -39,7 +39,9 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   certified turnout percentage (its official turnout sheet's figure, whose printed register moved
   between eras — the 2018, 2022 and 2024 sheets divide by active registration, the 2026 guide by all
   eligible voters), mail-in ballots with their rejection reasons, and provisional outcomes — its certified
-  figures of record only, never the board's unofficial early-voting tallies.
+  figures of record only, never the board's unofficial early-voting tallies. Its county,
+  congressional and legislative pages give each area's eligible voters and turnout from the
+  official turnout sheet, where the board published one at that grain.
   For a running election: the mail-in tracking (requests, sent, received back, accepted in the
   canvass), snapshotted under each report's own as-of date so the trend is visible day by day,
   and, once early voting opens, the board's unofficial early-voting counts by day, party and
@@ -49,9 +51,9 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   its title says the count holds. It is dated by its run date and drops out, like the
   early-voting counts, once the election is certified. GG26 was certified with reports
   dated 2026-12-03. The board linked its by-party turnout workbooks but had not posted them by
-  2026-12-07; their pdf prints are up, and the county and congressional ones are read instead,
-  so the page shows the board's printed percentage (53.46%) and the county and congressional
-  pages each area's eligible voters and turnout. The legislative print is not read.
+  2026-12-07; their pdf prints are up and are read instead, so the page shows the board's
+  printed percentage (53.46%) and the county, congressional and legislative pages each area's
+  eligible voters and turnout.
   The daily snapshot is off, so `make turnout` picks the workbooks up once they are posted
   (a workbook wins its snapshot over the print). Its nightly eight-day snapshots
   keep the dates they were tracked under, so a re-parse names them as they were archived.
@@ -395,8 +397,8 @@ files once a day (fetch, parse, build, test), commits what changed, and pushes �
 starts the Pages workflow itself, because GitHub ignores pushes made by a workflow's own
 token. It has been off since 2026-12-06, after GG26 was certified (`gh workflow disable`; the
 file is unchanged, and `gh workflow enable turnout-daily.yml` turns it back on for the next
-campaign). Still unposted when it was turned off: GG26's by-party turnout workbooks (its county and
-congressional pdf prints are read in their place) and GP26's official-turnout and eligible files. `make turnout` runs the fetching and parsing by hand: commit and push what it
+campaign). Still unposted when it was turned off: GG26's by-party turnout workbooks (their pdf prints
+are read in their place) and GP26's official-turnout and eligible files. `make turnout` runs the fetching and parsing by hand: commit and push what it
 produces, and — because your push is a person's push — `pages.yml` runs on its own.
 
 Pages sites are public, even for a private repository.

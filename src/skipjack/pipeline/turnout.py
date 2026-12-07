@@ -130,8 +130,7 @@ def _gg26_files() -> list[FamilyFile]:
         # the certified reports, posted by 2026-12-05 under GP26's names. The press room
         # links the three by-party workbooks, but through 2026-12-07 their URLs answered
         # the site's HTML page, so the fetch skips them until they are posted. Their pdf
-        # prints are up: the county and congressional ones are read (a workbook, once
-        # posted, wins its snapshot); the legislative print is not
+        # prints are up and are read (a workbook, once posted, wins its snapshot)
         *(
             FamilyFile("official-turnout", geography, "xlsx", f"{base}/Official by Party and {stem}.xlsx")
             for geography, stem in (
@@ -142,7 +141,11 @@ def _gg26_files() -> list[FamilyFile]:
         ),
         *(
             FamilyFile("official-turnout", geography, "pdf", f"{base}/Official by Party and {stem}.pdf")
-            for geography, stem in (("county", "County"), ("congressional", "Congressional"))
+            for geography, stem in (
+                ("county", "County"),
+                ("congressional", "Congressional"),
+                ("legislative", "Legislative"),
+            )
         ),
         *(
             FamilyFile(family, "county", "pdf", f"{base}/{stem}.pdf")
@@ -856,21 +859,24 @@ def parse_turnout_official_bytes(
 def parse_turnout_official_rows(
     rows: list[list[str]], text: str, election: str, geography: str
 ) -> tuple[str | None, pl.DataFrame]:
-    """One Official Turnout (By Party and County / Congressional District) PDF print as
-    long rows: the same sheet the workbook carries, read through the same block-by-block
-    checks.
+    """One Official Turnout (By Party and County / Congressional / Legislative District)
+    PDF print as long rows: the same sheet the workbook carries, read through the same
+    block-by-block checks.
 
     The print's tables hold each block's header, area and TOTAL rows, but the block
     labels ("Statewide", "Democrat", ...) print above the tables as text, so they are
     read from the text in order and set before each header row; a print whose labels
     and headers do not pair up fails. A block that runs onto the next page continues
-    there without a header, and the rows simply follow. The counts print with commas,
+    there without a header, and the rows simply follow, or under its header printed again
+    (the GG26 legislative print's Statewide block): a header that arrives while a block
+    is still open, before its TOTAL(S) row, repeats the block's own and is dropped. It
+    must print the same labels; a block left open by a different header still fails in
+    the sheet's checks. The counts print with commas,
     the TURNOUT column as a percentage (never stored, as on the workbook). The GG26
     congressional print wraps one block's area header, leaving "CONGRESSIONAL DISTRICT"
     in the header and "CODE\n01" in the first district's cell; the word goes back up.
-    The legislative print is not read.
     """
-    if geography not in ("county", "congressional"):
+    if geography not in ("county", "congressional", "legislative"):
         raise TurnoutParseError(f"no official-turnout PDF parse for geography {geography!r}")
     rows = [list(row) for row in rows]
     for index, row in enumerate(rows[:-1]):
@@ -886,11 +892,22 @@ def parse_turnout_official_rows(
     labels = [
         line.strip() for line in text.splitlines() if _normalize_label(line) in OFFICIAL_BLOCK_CELLS
     ]
-    headers = [
-        index
-        for index, row in enumerate(rows)
-        if row and _normalize_label(row[0]) in OFFICIAL_AREA_CELLS
-    ]
+    headers: list[int] = []
+    repeated: set[int] = set()
+    open_header: list | None = None  # the open block's header, until its TOTAL(S) row
+    for index, row in enumerate(rows):
+        first = _normalize_label(row[0]) if row else None
+        if first in OFFICIAL_AREA_CELLS:
+            same = open_header is not None and [_normalize_label(c) for c in row] == [
+                _normalize_label(c) for c in open_header
+            ]
+            if same:
+                repeated.add(index)
+            else:
+                headers.append(index)
+                open_header = row
+        elif first in ("TOTAL", "TOTALS"):
+            open_header = None
     if len(labels) != len(headers):
         raise TurnoutParseError(
             f"the official-turnout PDF prints {len(labels)} party block labels "
@@ -899,6 +916,8 @@ def parse_turnout_official_rows(
     sheet: list[list] = []
     pending = iter(labels)
     for index, row in enumerate(rows):
+        if index in repeated:
+            continue
         if index in headers:
             sheet.append([next(pending)])
             sheet.append(list(row))

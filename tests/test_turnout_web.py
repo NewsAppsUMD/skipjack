@@ -461,8 +461,11 @@ def test_turnout_pages_render_the_real_election(monkeypatch):
     assert "590,497" in cd.text  # District 5's eligible voters
     assert "56.5%" in cd.text  # District 5's printed 56.52%
     assert "Undetermined" in cd.text
-    # the campaign-time legislative page and the unofficial tallies are gone
-    assert client.get("/turnout/gg26/legislative/").status_code == 404
+    # the legislative page reads the by-party sheet's print now, not the unofficial tallies
+    leg = client.get("/turnout/gg26/legislative/")
+    assert leg.status_code == 200
+    assert "30,171" in leg.text and "52.0%" in leg.text  # District 1A's eligible and turnout
+    assert "Early voters, share of eligible actives" not in leg.text
     assert "/downloads/turnout/GG26/early-voting" not in r.text
     assert client.get("/turnout/nope/").status_code == 404
 
@@ -1394,7 +1397,9 @@ def test_district_rows_sum_the_early_voting_counties_per_district(conn):
     assert turnout.district_rows(conn, "GG26", "2026-10-22", early_as_of="2026-10-23") == []
 
 
-def test_the_legislative_page_is_a_running_election_s_only(conn):
+def test_a_certified_legislative_page_needs_the_official_sheet(conn):
+    """A running election's legislative page reads its early-voting tallies; a certified
+    election's reads only its official turnout sheet at that grain."""
     add(
         conn,
         "2026-10-23",
@@ -1412,6 +1417,22 @@ def test_the_legislative_page_is_a_running_election_s_only(conn):
         "GP26",
     )
     assert "legislative" not in turnout.publishable_geographies(conn, "GP26")
+    add(
+        conn,
+        "2026-07-23",
+        [
+            ("legislative", "", "01A", "ALL", "ALL", m, v)
+            for m, v in [("election-day", 100), ("eligible", 300)]
+        ],
+        "ot",
+        "official-turnout",
+        "GP26",
+    )
+    assert "legislative" in turnout.publishable_geographies(conn, "GP26")
+    [row] = turnout.certified_district_rows(
+        conn, "GP26", {"official-turnout": "2026-07-23"}, "legislative"
+    )
+    assert (row["district"], row["eligible"], row["cast"]) == ("District 1A", 300, 100)
 
 
 @needs_db

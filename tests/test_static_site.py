@@ -327,9 +327,8 @@ def test_the_results_pages_and_downloads_are_published(root_site, project_site):
 @needs_db
 def test_the_turnout_geography_pages_are_published_per_grain():
     """Each election's geography subpage is planned only where that grain has figures:
-    GP26 gets its county page only, GG26 a congressional page too (its by-party sheet is
-    read from its county and congressional prints; the workbooks were unposted through
-    2026-12-07), and the 2024 election's certified CD sheet
+    GP26 gets its county page only, GG26 congressional and legislative pages too (its
+    by-party sheet is read from its prints; the workbooks were unposted through 2026-12-07), and the 2024 election's certified CD sheet
     gets a congressional page."""
     urls = page_urls()
     assert "/turnout/gg26/county/" in urls
@@ -338,6 +337,10 @@ def test_the_turnout_geography_pages_are_published_per_grain():
     assert "/turnout/gp26/congressional/" not in urls
     assert "/turnout/pg24/county/" in urls
     assert "/turnout/pg24/congressional/" in urls
+    # the official turnout sheets' legislative grain: GG26's print, the earlier workbooks
+    assert "/turnout/gg26/legislative/" in urls
+    assert "/turnout/pg24/legislative/" in urls
+    assert "/turnout/gp26/legislative/" not in urls
 
 
 @needs_db

@@ -1262,11 +1262,15 @@ def certified_county_rows(
 
 
 def certified_district_rows(
-    conn: sqlite3.Connection, election: str, dates: dict[str, str]
+    conn: sqlite3.Connection,
+    election: str,
+    dates: dict[str, str],
+    geography: str = "congressional",
 ) -> list[dict]:
-    """One sortable row per congressional district for a certified election: the
-    official turnout sheet's ballots by mode and eligible figure, plus the certified
-    envelope counts and counted ballots where a certified report carries the CD grain.
+    """One sortable row per congressional or legislative district for a certified
+    election: the official turnout sheet's ballots by mode and eligible figure, plus the
+    certified envelope counts and counted ballots where a certified report carries the
+    district grain.
 
     Each sheet's modes over its own printed eligible are that district's turnout
     share — the board computes the statewide percentage the same way. The campaign-
@@ -1275,7 +1279,7 @@ def certified_district_rows(
     no eligible voters, prints no percentage.
     """
     wanted = {f: dates[f] for f in CERTIFIED_PAGE_FAMILIES if dates.get(f)}
-    if not (areas := _district_areas(conn, election, wanted)):
+    if not (areas := _district_areas(conn, election, wanted, geography)):
         return []
     out: list[dict] = []
     for label, spellings in sorted(
@@ -1286,7 +1290,7 @@ def certified_district_rows(
                 conn,
                 election,
                 "official-turnout",
-                "congressional",
+                geography,
                 spellings["official-turnout"],
                 wanted["official-turnout"],
             )
@@ -1298,7 +1302,7 @@ def certified_district_rows(
                 conn,
                 election,
                 "votes-accepted",
-                "congressional",
+                geography,
                 spellings["votes-accepted"],
                 wanted["votes-accepted"],
             )
@@ -1310,7 +1314,7 @@ def certified_district_rows(
                 conn,
                 election,
                 "mail-voting",
-                "congressional",
+                geography,
                 spellings["mail-voting"],
                 wanted["mail-voting"],
             )
@@ -1343,8 +1347,7 @@ def publishable_geographies(conn: sqlite3.Connection, election: str) -> list[str
     its figures of record — the campaign-time tallies stay in the archive."""
     certified = election in ELECTIONS and ELECTIONS[election].certified
     out: list[str] = []
-    # the legislative page is a campaign page only: no certified report is read at that grain
-    for geography in ("county", "congressional") if certified else _GEOGRAPHY_FILTERS:
+    for geography in _GEOGRAPHY_FILTERS:
         column = _GEOGRAPHY_FILTERS[geography][0]
         families = {
             r[0]

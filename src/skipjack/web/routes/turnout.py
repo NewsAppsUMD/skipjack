@@ -144,8 +144,6 @@ async def election_geography(request: Request, slug: str, geography: str):
             raise HTTPException(status_code=404)
         geographies = qt.publishable_geographies(conn, code)
         certified = ELECTIONS[code].certified
-        if certified and geography == "legislative":
-            raise HTTPException(status_code=404)
         county_maps: list[dict] = []
         if certified:
             cert = qt.certified_headline(conn, code)
@@ -169,7 +167,7 @@ async def election_geography(request: Request, slug: str, geography: str):
                 dates = {
                     f: a for f, a in cert["as_ofs"].items() if f in qt.CERTIFIED_PAGE_FAMILIES and a
                 }
-                rows = qt.certified_district_rows(conn, code, dates)
+                rows = qt.certified_district_rows(conn, code, dates, geography)
         else:
             headline = qt.headline(conn, code)
             sent_as_of = headline.get("sent-returned", {}).get("as_of")
@@ -223,7 +221,7 @@ async def election_geography(request: Request, slug: str, geography: str):
                 dates.pop("requests", None)
             if not show_early:
                 dates.pop("early-voting", None)
-        elif geography == "congressional":
+        elif geography != "county":
             dates = {
                 f: a
                 for f, a in dates.items()

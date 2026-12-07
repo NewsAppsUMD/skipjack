@@ -127,13 +127,13 @@ def test_election_config_matches_the_live_press_room():
     assert urls[("eligible-inactive", "county", "xlsx")] == (
         f"{base}/Eligible Inactive Voters - GG26.xlsx"
     )
-    # the by-party workbooks were unposted through 2026-12-07; the county and
-    # congressional prints are read, the legislative one is not
-    assert urls[("official-turnout", "county", "pdf")] == f"{base}/Official by Party and County.pdf"
-    assert urls[("official-turnout", "congressional", "pdf")] == (
-        f"{base}/Official by Party and Congressional.pdf"
-    )
-    assert ("official-turnout", "legislative", "pdf") not in urls
+    # the by-party workbooks were unposted through 2026-12-07; their prints are read
+    for geo, stem in (
+        ("county", "County"),
+        ("congressional", "Congressional"),
+        ("legislative", "Legislative"),
+    ):
+        assert urls[("official-turnout", geo, "pdf")] == f"{base}/Official by Party and {stem}.pdf"
 
 
 REQUESTS_TEXT = """
@@ -2117,7 +2117,7 @@ def test_official_turnout_pdf_needs_a_label_per_block():
         turnout.parse_turnout_official_rows(OFFICIAL_PDF_ROWS, text, "GG26", "county")
     with pytest.raises(turnout.TurnoutParseError, match="geography"):
         turnout.parse_turnout_official_rows(
-            OFFICIAL_PDF_ROWS, OFFICIAL_PDF_TEXT, "GG26", "legislative"
+            OFFICIAL_PDF_ROWS, OFFICIAL_PDF_TEXT, "GG26", "councilmanic"
         )
 
 
@@ -2151,6 +2151,47 @@ OFFICIAL_CD_PDF_TEXT = (
     "Official Turnout (By Party and Congressional District)\n"
     "Election Date: November 3, 2026\nAs of: December 3, 2026\nStatewide\nDemocrat\nRepublican\n"
 )
+
+
+def _legislative_rows(statewide_split: list) -> list[list[str]]:
+    """A two-block legislative print whose Statewide block runs onto a second page under
+    `statewide_split`, the header that page prints."""
+    header = [
+        "LEGISLATIVE DISTRICT CODE", "Election Day", "Early Voting", "Vote By Mail",
+        "Provisional", "Eligible Voters", "TURNOUT",
+    ]  # fmt: skip
+    return [
+        header,
+        ["01A", "100", "50", "25", "5", "300", "60.00%"],
+        statewide_split,
+        ["01B", "200", "60", "30", "6", "500", "59.20%"],
+        ["Undetermined", "0", "0", "0", "4", "0", "0.00%"],
+        ["TOTALS", "300", "110", "55", "15", "800", "60.00%"],
+        header,
+        ["01A", "100", "50", "25", "5", "300", "60.00%"],
+        ["01B", "200", "60", "30", "6", "500", "59.20%"],
+        ["Undetermined", "0", "0", "0", "4", "0", "0.00%"],
+        ["TOTALS", "300", "110", "55", "15", "800", "60.00%"],
+    ]
+
+
+_LEG_TEXT = "Official Turnout (By Party and Legislative District)\nAs of: December 3, 2026\nStatewide\nDemocrat\n"
+
+
+def test_official_turnout_pdf_drops_a_header_repeated_inside_a_block():
+    rows = _legislative_rows(_legislative_rows([])[0])
+    as_of, df = turnout.parse_turnout_official_rows(rows, _LEG_TEXT, "GG26", "legislative")
+    assert set(df["district"]) == {"01A", "01B", "Undetermined"}
+    sw = df.filter((df["party"] == "ALL") & (df["district"] == "01B"))
+    assert dict(zip(sw["measure"], sw["value"]))["eligible"] == 500
+
+
+def test_official_turnout_pdf_fails_a_different_header_inside_a_block():
+    other = [*_legislative_rows([])[0][:-1], "SHARE"]
+    with pytest.raises(turnout.TurnoutParseError):
+        turnout.parse_turnout_official_rows(
+            _legislative_rows(other), _LEG_TEXT, "GG26", "legislative"
+        )
 
 
 def test_official_turnout_pdf_reads_the_congressional_print():
