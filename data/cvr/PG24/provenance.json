@@ -1,0 +1,462 @@
+{
+  "source_id": "sbe-cvr-PG24",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG24 cast vote records",
+  "parse_date": "2026-12-11T18:31:04+00:00",
+  "election": "PG24",
+  "family": "cvr",
+  "geography": "county",
+  "extraction_method": "xlsx (python-calamine), read from the zips in place",
+  "notes": "Aggregates of the board's cast vote records; see data/cvr/README.md. reconciliation.csv compares the CVRs with the certified count.",
+  "cards": 4113548,
+  "files": [
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Allegany/01PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "b43cd5cb23b4dda424703ad7cf793d761ca4ea2fbcd21e8a113728180f26b54a",
+      "bytes": 6168096,
+      "county": "Allegany",
+      "cards": 32368
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Anne Arundel/02PG24_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "8351caa122aacb4e9c9862d2150552c20014b081efba800cacc6b269691c94f7",
+      "bytes": 40466920,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Anne Arundel/02PG24_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "44e5fc48fbf9e38bbf967652b639a19c71f24136930cd4cb2ab92a72811c3434",
+      "bytes": 37194284,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Anne Arundel/02PG24_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "b8ab7c22fc85fbf348972e85ce39fb7305986f90dbd4ddd04f8f9ed65279169a",
+      "bytes": 4369716,
+      "county": "Anne Arundel",
+      "cards": 14178
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Anne Arundel/02PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "0d95c24c420850f0b361eca760025d7adc07ee3a2a5413c5bc9f55a8f6dbc954",
+      "bytes": 31654769,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore City/03PG24_CVR_SBE - 1.xlsx",
+      "sha256": "758ed88a59e16bd3f50bfe8991e23462c0a8b5fda14234307e2ab6ed5e248aff",
+      "bytes": 38569085,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore City/03PG24_CVR_SBE - 2.xlsx",
+      "sha256": "fcbde7f48f64270bebcd11f987983f2736705c46f65bece4e245a3d0b2908a7d",
+      "bytes": 40622043,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore City/03PG24_CVR_SBE - 3.xlsx",
+      "sha256": "98ddb58c6388d857e3e4cfd5f74cce050ecbca491ee8f6a7b526b2361c8c6db4",
+      "bytes": 44217873,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore City/03PG24_CVR_SBE - 4.xlsx",
+      "sha256": "83a2d4a5c7043d69f3b90df8ad878cec73dd683a9707258baced65ce175a1de3",
+      "bytes": 24990100,
+      "county": "Baltimore City",
+      "cards": 63661
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore City/03PG24_CVR_SBE.xlsx",
+      "sha256": "6e18a728681405903b183a28d82f866d30317e5e59c7d649c12cd73d712214dd",
+      "bytes": 35481876,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "28affe53f00f434247d91ac2e11e86c2719ffa0b593b45ffe483685c3be091a2",
+      "bytes": 19099097,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "891f58e559c7a3c402a1f6cc88c6b5db1585b8b7200c8a2ccb87974e75ed0919",
+      "bytes": 18557051,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "d9fa7d0aec220faa8ce0a631ff24a566aeb3a39368b5dd65313c14d1a6b00f99",
+      "bytes": 22794189,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "ff7c5e89f7d61fa8dfdb147892c06a03179e5bd5562dd65d9983f291b153ef5d",
+      "bytes": 21784301,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE - 5.xlsx",
+      "sha256": "15e7170989a9e34c69d1109fc04aa42cfcca273f9255938395a1ce331893d531",
+      "bytes": 19413965,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE - 6.xlsx",
+      "sha256": "ba71d02e346585f15647c6a16d7185edf3227a31f3d2d5a20e8aef19195dd06f",
+      "bytes": 20448541,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE - 7.xlsx",
+      "sha256": "e7d5ea8ccb1c61ae040454a800c29541be01ff064e275b77400a349e986e839a",
+      "bytes": 20859102,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE - 8.xlsx",
+      "sha256": "62679f18e06664601a0b9870dccbd5aba36444752d64061226d5c11c6e746c5e",
+      "bytes": 5460291,
+      "county": "Baltimore County",
+      "cards": 32884
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Baltimore County/04PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "01b1d92e9f9f5fa65ba21604bac906feb0e3d9f1113f9f17f684085f9db8a16e",
+      "bytes": 19165608,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Calvert/05PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "e3d9de879a7356c243cd5b877673009f68668562564374feb91c654d4e6baa35",
+      "bytes": 11304284,
+      "county": "Calvert",
+      "cards": 54575
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Caroline/06PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "957f6714e2d1cf8bddb7acdf4f274a22d3c42fd8fbffa8c2e007fd7fc3b039c6",
+      "bytes": 2700858,
+      "county": "Caroline",
+      "cards": 16427
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Carroll/07PG24_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "6454a32fa64ec61174cfe77fba15212282d0e23606561b7f95ef77d69238c8f5",
+      "bytes": 881441,
+      "county": "Carroll",
+      "cards": 3522
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Carroll/07PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "b054db518ebcb0463725d7606202e917cccc11062f543498530c54cb9d5a0d0a",
+      "bytes": 20050025,
+      "county": "Carroll",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Cecil/08PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "c6c3b20efe975626704d99b7c3bd66393d9775177f1d3118cd8a4baf18ae6875",
+      "bytes": 22141373,
+      "county": "Cecil",
+      "cards": 53142
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Charles/09PG24_PROV_CVR_SBE.xlsx",
+      "sha256": "bb59d283537bcf2a87ea254df01fbece1c19cddd5b7a28f81470816874639878",
+      "bytes": 12792567,
+      "county": "Charles",
+      "cards": 92654
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Dorchester/10PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "a8db32af01e6429f94e096d4f67b5fedfa5918795452f000a7127d13611d8de4",
+      "bytes": 2718551,
+      "county": "Dorchester",
+      "cards": 16909
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Frederick/11PG24_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "967bcb4256c36efe44ac7fcdeeb4eb873e7f5fd4599715b67527dabd4e383cda",
+      "bytes": 60445733,
+      "county": "Frederick",
+      "cards": 57282
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Frederick/11PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "074e8b2f890eaabc0bfb9e06bcbd5cd2977d61f9c654d3632d8ca5e2917ef95c",
+      "bytes": 180199430,
+      "county": "Frederick",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Garrett/12PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "167a243c082ae253b09fcfb5fd9376f785280712de30ad61970939ba0cee35ce",
+      "bytes": 4251919,
+      "county": "Garrett",
+      "cards": 15965
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Harford/13PG24_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "296bc14ed808d4d34c8f744396179ef7809b0325f99de797b59c6177ca050873",
+      "bytes": 13498716,
+      "county": "Harford",
+      "cards": 51149
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Harford/13PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "9285e007f068828d9a89690c102df187854804b43e287bf7754362d221b27e45",
+      "bytes": 23630862,
+      "county": "Harford",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Howard/14PG24_PROV_CVR_SBE - 1.xlsx",
+      "sha256": "ec110d23fcafc6a007c71cf3ab25f5ea47ccd19a90e1277629a1a9e044887c09",
+      "bytes": 26000688,
+      "county": "Howard",
+      "cards": 83990
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Howard/14PG24_PROV_CVR_SBE.xlsx",
+      "sha256": "da7a800b4a71c6960b114a214c6ae78d31179fd7f36e2553754a313d58761dce",
+      "bytes": 28252451,
+      "county": "Howard",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Kent/15PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "e23b0127e80434ed672757f9f658238b4ce1bf1d0e7a33f075ea851686f3c5f7",
+      "bytes": 1762434,
+      "county": "Kent",
+      "cards": 11216
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Montgomery/16PG24_Prov CVR_SBE - 1.xlsx",
+      "sha256": "7ee03a18b66a949445b6086173db9d72f154cafa117aa63f51a742303011905b",
+      "bytes": 42617203,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Montgomery/16PG24_Prov CVR_SBE - 2.xlsx",
+      "sha256": "ce6b054463445d93203d5e12c8c7c83831d910e225d35d956059570038fe027d",
+      "bytes": 49981829,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Montgomery/16PG24_Prov CVR_SBE - 3.xlsx",
+      "sha256": "d001c1dc4e5e57013f21b2efca38a09aa346ef6250541d10bca1e931e78f5e1a",
+      "bytes": 46788692,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Montgomery/16PG24_Prov CVR_SBE - 4.xlsx",
+      "sha256": "9ef2bbdb4e5597f377e96d2fbc64a8b8f2e8d84f250619b3aae59e6f40982f0e",
+      "bytes": 57436733,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Montgomery/16PG24_Prov CVR_SBE - 5.xlsx",
+      "sha256": "f8f4163d4f16d5b9efa228439561f9b2137a2023508f4c20c297ff06928c5511",
+      "bytes": 12175661,
+      "county": "Montgomery",
+      "cards": 23829
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Montgomery/16PG24_Prov CVR_SBE.xlsx",
+      "sha256": "5f9d13844799e88ada387c58d06f5aeec594d0727f72e8fdbe19420f2617dbc6",
+      "bytes": 35410076,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "45b0d9d3fbe4add4a84f719b1a728b6af5efbee4581b394140d7a00d5e6f9386",
+      "bytes": 16204862,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "4175caf523d4761b42782b69954bbacc85bb9c27ff7dfcaf60670a1ad597d67f",
+      "bytes": 16806280,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "5bf766975cee6c8a46db70feeca4cd9a8e205a4bf63fb26d685dcbb070cb1336",
+      "bytes": 21168992,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "8c51881932355056e7a9fce473a6e6265ae197323f8b1b9ec27c3cf8523208b9",
+      "bytes": 21306995,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE - 5.xlsx",
+      "sha256": "612f95f15b8f9e651711328766e913fd5ee3092e004b5cc365b9aa1e95e9ff8f",
+      "bytes": 20733703,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE - 6.xlsx",
+      "sha256": "81915fa6893097ccd2a62555d2a1e8352423b012808ccd507a34718393d1e37a",
+      "bytes": 21499074,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE - 7.xlsx",
+      "sha256": "f111d0153212aabdbf7c24b57bf3ae6ef4d0757876cfb8bdbcc0f47faabd885b",
+      "bytes": 22977348,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE - 8.xlsx",
+      "sha256": "bf7db96bfc89ba7d127a319cc8470e961ee1b81aba44a881ca2933d194239947",
+      "bytes": 2699322,
+      "county": "Prince George's",
+      "cards": 12326
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Prince Georges/17PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "f2227dabc121958d53c6639d8b862abfa6b40b9471a4fd74135cf8c242888b54",
+      "bytes": 16208608,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Queen Annes/18PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "7c2eff40a16dc27432becc674772542871b55d4f429c06d492a179c482ca5f61",
+      "bytes": 12942948,
+      "county": "Queen Anne's",
+      "cards": 32618
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Somerset/20PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "ee0072a284f9b967b13e3334ef129859d3ecc04eb389ff65b83043159ee3d08d",
+      "bytes": 1727740,
+      "county": "Somerset",
+      "cards": 10206
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/St Marys/19PG24_PROV_CVR_SBE.xlsx",
+      "sha256": "2f31e942b0333d3091f78a62895dec2d0a2156eb7723a50d9aaa4c31c45323a9",
+      "bytes": 19133590,
+      "county": "St. Mary's",
+      "cards": 59361
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Talbot/21PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "dd165eaa60d0a6b2e196eaa9afdb26e868a05630227afb83d79d3498f151a592",
+      "bytes": 3591512,
+      "county": "Talbot",
+      "cards": 23061
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Washington/22PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "b54c6508a6b9d67df74e5db73345648a5d4fc4cb2d474c9b44171a632f8d2032",
+      "bytes": 24373281,
+      "county": "Washington",
+      "cards": 73828
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Wicomico/23PG24_MIB2_CVR_11-15-24.xlsx",
+      "sha256": "5164c4bd8717f6d3b96c2b2d221cc369e9007b52e4dd83f06f60d33c440c7684",
+      "bytes": 4961041,
+      "county": "Wicomico",
+      "cards": 45342
+    },
+    {
+      "zip": "PG24 CVRs.zip",
+      "member": "PG24 CVRs/Worcester/24PG24_Prov_CVR_SBE.xlsx",
+      "sha256": "baeaf911ff315f746adae841a35584bcc8135bd31bc713592efe90236358fb56",
+      "bytes": 4529659,
+      "county": "Worcester",
+      "cards": 33087
+    }
+  ]
+}

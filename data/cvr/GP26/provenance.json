@@ -1,0 +1,238 @@
+{
+  "source_id": "sbe-cvr-GP26",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GP26 cast vote records",
+  "parse_date": "2026-12-11T18:31:07+00:00",
+  "election": "GP26",
+  "family": "cvr",
+  "geography": "county",
+  "extraction_method": "xlsx (python-calamine), read from the zips in place",
+  "notes": "Aggregates of the board's cast vote records; see data/cvr/README.md. reconciliation.csv compares the CVRs with the certified count.",
+  "cards": 1014920,
+  "files": [
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Allegany/01GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "0375fb827f9d3edadd2269f397d1364e2c7e6fb04b448cdd6e7cc66796272b16",
+      "bytes": 1730083,
+      "county": "Allegany",
+      "cards": 10530
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Anne Arundel/02GP26_PROV_CVR_SBE.xlsx",
+      "sha256": "2f85843e7dfd1856c16a4e24bc779df8cd9b492198acfdf429ba7df5bdf04405",
+      "bytes": 22533146,
+      "county": "Anne Arundel",
+      "cards": 75161
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Baltimore City/03GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "baaab1634ba65dd68d7a3306970ba9a75b3417d5c5a53ce4585c032369a59d73",
+      "bytes": 33957347,
+      "county": "Baltimore City",
+      "cards": 76877
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Baltimore County/04GP26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "ff86f556029a004fffe1c463efea843df99ca7e57a2de4786c5da2980d37b0dc",
+      "bytes": 8445869,
+      "county": "Baltimore County",
+      "cards": 20891
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Baltimore County/04GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "89000ca1d95069cf9b06c18b1f17cbf52d05355de0ebf8c5d9a52df499f7824c",
+      "bytes": 40867003,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Calvert/05GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "8b2ad2c98343df6425355c7b05c2d55fc8f4a726f182997d48af78519dd0b279",
+      "bytes": 3117075,
+      "county": "Calvert",
+      "cards": 16429
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Caroline/06GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "a451a4046209299442388e79f37bbf67cde108133d108645d3ed085ef21e3060",
+      "bytes": 589499,
+      "county": "Caroline",
+      "cards": 4072
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Carroll/07GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "6f6d09cf7773c60e63decacb1b3607a00f940bdcb021501e2d59d48ababc9e8a",
+      "bytes": 5354063,
+      "county": "Carroll",
+      "cards": 25124
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Cecil/08GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "85564c2524411d557aadc25f81bfee50985c970617d8dbfc5df2fb15aa106b1d",
+      "bytes": 3271525,
+      "county": "Cecil",
+      "cards": 12866
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Charles/09GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "c2bfccffe8604218c215b932c6175e050d09076b6d31ba1b08a7b6e645c5cc67",
+      "bytes": 4900338,
+      "county": "Charles",
+      "cards": 25885
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Dorchester/10GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "ef4aafa26919a0435c6c4d984de82a8562bde857e6d596c950505ba3eda5b214",
+      "bytes": 1002818,
+      "county": "Dorchester",
+      "cards": 5940
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Frederick/11GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "4ca44c822f19457bd9644d92d6837ad63c6a3f4ce96fa57472854e7fdae3bc0b",
+      "bytes": 20585338,
+      "county": "Frederick",
+      "cards": 49409
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Garrett/12GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "336c0a5014be730e9d9bbb5592f3c9e500d5f0a97414f0171cb7486d76afd690",
+      "bytes": 803297,
+      "county": "Garrett",
+      "cards": 5071
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Harford/13GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "fae561b9d0cfffc46f50635c0a9c34ddd9c6819d98566dd226d3e5d7bda040a2",
+      "bytes": 13406968,
+      "county": "Harford",
+      "cards": 44543
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Howard/14GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "8bc9819c9a72b6070837e057f603d055ea9d84396987d664ab07cb873df62ae3",
+      "bytes": 11460302,
+      "county": "Howard",
+      "cards": 48905
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Kent/15GP_MIB2_CVR_SBE.xlsx",
+      "sha256": "0316ca021044fe0c053a26c0244c1356e4a97792444c8bebd0d9a91ad897d4cc",
+      "bytes": 517574,
+      "county": "Kent",
+      "cards": 3662
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Montgomery/16GP26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "4285439417c6f1967b870e8d8276beae8e16f92498a8ee8456057bdab30003de",
+      "bytes": 32680105,
+      "county": "Montgomery",
+      "cards": 61147
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Montgomery/16GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "5c5e481f8fbf524fc512ab8eb7fc54ed3ae8fbaf96137c4eb26efc1cb9518ce1",
+      "bytes": 54660121,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Prince George's/17GP26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "c4a87a3baf6e365079b9915251258e69f0fd949d2184e17b08d492b4ef258c2c",
+      "bytes": 33983400,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Prince George's/17GP26_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "8a5a92a2fa2e7e9d1377f330fd9c5d3f167c50db291c42d734f386bb11937db5",
+      "bytes": 18845799,
+      "county": "Prince George's",
+      "cards": 52668
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Prince George's/17GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "6fe102567448404b805b4b9d8394e2d3dd9e163e214ac81cbbfc407ee47d1a0d",
+      "bytes": 35200378,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Queen Anne's/18GP26_PROV_CVR_SBE.xlsx",
+      "sha256": "c47c6f05298826412aea4a5a5a1091e531fdccd9d0cf23f67592e41bf9c36587",
+      "bytes": 1834992,
+      "county": "Queen Anne's",
+      "cards": 8236
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Somerset/20GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "b8e3b807a4d222452ac7b6e8d8df85862e19b90e7d30c2081d631aad139cd78a",
+      "bytes": 548805,
+      "county": "Somerset",
+      "cards": 3402
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/St Mary's/19GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "731f8494a623883426ba51ae607d53b05155ef771f4a4adb0630e7e1725e761d",
+      "bytes": 2674756,
+      "county": "St. Mary's",
+      "cards": 13535
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Talbot/21GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "5d376ffb9229097a899970c5a12d6a1baca7d4d81d10966ad3d0d0563a76b87f",
+      "bytes": 1230181,
+      "county": "Talbot",
+      "cards": 6945
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Washington/22GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "76f5ebe9eba75747948d6c286b98e652b915bfe05e57b124a018f98f3cfb77da",
+      "bytes": 6150593,
+      "county": "Washington",
+      "cards": 21559
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Wicomico/23GP26_Prov_CVR_SBE.xlsx",
+      "sha256": "0c914ded3a81f73e572c5f4b7880ad99f9d0cd1bc9eff9d9c2c17ac5ec0638e5",
+      "bytes": 2833994,
+      "county": "Wicomico",
+      "cards": 12587
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/Primary/Worcester/24GP26_MIB2_CVR_07-07-2026.xlsx",
+      "sha256": "2a3e38d53d44c9a2b066ad3c6ef112ff562a96b7777e97bbe8850aede3249d00",
+      "bytes": 1346626,
+      "county": "Worcester",
+      "cards": 9480
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "source_id": "sbe-cvr-PP24",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP24 cast vote records",
+  "parse_date": "2026-12-11T18:31:01+00:00",
+  "election": "PP24",
+  "family": "cvr",
+  "geography": "county",
+  "extraction_method": "xlsx (python-calamine), read from the zips in place",
+  "notes": "Aggregates of the board's cast vote records; see data/cvr/README.md. reconciliation.csv compares the CVRs with the certified count.",
+  "cards": 1006329,
+  "files": [
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/01_Allegany PP24 CVRs/01PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "c3de2881f4ec54ff6fcde3b6298918de4d522aaf5d818a8154874581ab33d54d",
+      "bytes": 831895,
+      "county": "Allegany",
+      "cards": 10596
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/02_Anne Arundel PP24 CVRs/02PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "803022033871b2f69bfcb8d6bfc3158c9a8e9343ed56ae38557669e9e9c9f417",
+      "bytes": 14819119,
+      "county": "Anne Arundel",
+      "cards": 93566
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/03_Baltimore City PP24 CVRs/03PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "9f6b65eb46a04291de3c32facd08e58d1e765ccf97f38f941e87b0d1eabfa295",
+      "bytes": 18946830,
+      "county": "Baltimore City",
+      "cards": 98232
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/04_Baltimore County PP24 CVRs/04PP24_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "8000d2481d4601b173675701210b268eabb6dd0a0e5b69718c69e8c6290f3e35",
+      "bytes": 5567535,
+      "county": "Baltimore County",
+      "cards": 35910
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/04_Baltimore County PP24 CVRs/04PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "8eeeb5f7884cd99ffe062fe352f8be6e64934ecdf8c3685f05ffb28abd6a9769",
+      "bytes": 15580099,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/05_Calvert PP24 CVRs/05PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "d5011e7a7479242b8aa63f343c6c737fce5f5385f87e4778398ddb6922181893",
+      "bytes": 1841497,
+      "county": "Calvert",
+      "cards": 18851
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/06_Caroline PP24 CVRs/06PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "2a3cc98b41c3d292c47b7716d1727ef572630a0376f4147ec016d39820d03d7d",
+      "bytes": 304849,
+      "county": "Caroline",
+      "cards": 4002
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/07_Carroll PP24 CVRs/07PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "06368cbeba8ee2bf8c2a7579b3ba9727f44c2450b0c1b291876b6aff19ca953e",
+      "bytes": 3574195,
+      "county": "Carroll",
+      "cards": 30987
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/08_Cecil PP24 CVRs/08PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "9da7b90d7c5c914ec9932f54f04021a739c1d99b0419b5765da2f51d58ac8577",
+      "bytes": 2022528,
+      "county": "Cecil",
+      "cards": 18790
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/09_Charles PP24 CVRs/09PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "30cb4b73ee69fbb5e1bf1b98e450f2335d49719e94387226c607d5153109c9b2",
+      "bytes": 2789667,
+      "county": "Charles",
+      "cards": 27548
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/10_Dorchester PP24 CVRs/10PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "1dd85db6282339e1105283504bd1766529d671cce07e896f520f0e8fe611a99d",
+      "bytes": 440237,
+      "county": "Dorchester",
+      "cards": 5280
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/11_Frederick PP24 CVRs/11PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "6f24bd364c923cb118f2a0959254bf0c4324b0ea3a4e6bb59db4d50fcffdf218",
+      "bytes": 5762162,
+      "county": "Frederick",
+      "cards": 50434
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/12_Garrett PP24 CVRs/12PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "b430eddaaa0310c05247a3fd03e4d0187fb8f40c7cdb3cd44efc260cb01413f1",
+      "bytes": 514069,
+      "county": "Garrett",
+      "cards": 5912
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/13_Harford PP24 CVRs/13PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "d0d7701b3fbf43f267b9c9562a3a1a3cacb43d28d20339716891dfa814fbc069",
+      "bytes": 3477055,
+      "county": "Harford",
+      "cards": 43025
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/14_Howard PP24 CVRs/14PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "be483b91cd46f191f4edcae696b0f3ea90108f51bd04e72d4007515765acaf02",
+      "bytes": 6666668,
+      "county": "Howard",
+      "cards": 64723
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/15_Kent PP24 CVRs/15PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "115ee089f8dee969282458fa164b92eec1003e33b537ac846eb74541df90e7a0",
+      "bytes": 279796,
+      "county": "Kent",
+      "cards": 3946
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/16_Montgomery PP24 CVRs/16PP24_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "22dc062f70144f73730d51c9fdffe5a84b495e003ed07aeed0d022e239ff1f5d",
+      "bytes": 18758112,
+      "county": "Montgomery",
+      "cards": 72027
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/16_Montgomery PP24 CVRs/16PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "291f65705d7db7562269b5e15e5508b3a08b6f8b8b4150b9309c42ab81ca064f",
+      "bytes": 26588002,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/17_Prince George's PP24 CVRs/17pp24_Prov_cvr_sbe - 1.xlsx",
+      "sha256": "fde40adaa1ba720a541d40f2b842b7cd909f90bf3cc42cb6adcdcf086416508f",
+      "bytes": 7179686,
+      "county": "Prince George's",
+      "cards": 35244
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/17_Prince George's PP24 CVRs/17pp24_Prov_cvr_sbe.xlsx",
+      "sha256": "980c34c4ac3396b59a614e5296ec8b2642226423ba9917f3c5cba7ee3292ff48",
+      "bytes": 19498322,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/18_Queen Annes PP24 CVRs/18PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "cc5f6e2c8a9f5b5dd90b57023ccac5002e8889532108dd136bc2ef9e34321eeb",
+      "bytes": 708643,
+      "county": "Queen Anne's",
+      "cards": 9575
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/19_St Marys PP24 CVRs/19PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "430c01d79314a4a4025d3db264e91fbcd312c9da5a48c7fc34b5220091c4801a",
+      "bytes": 2325330,
+      "county": "St. Mary's",
+      "cards": 19777
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/20_Somerset PP24 CVRs/20PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "04eb7419d3fe1e14aa107b1292241209aa6046395e8d637910a193748efa7b38",
+      "bytes": 212382,
+      "county": "Somerset",
+      "cards": 2751
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/21_Talbot PP24 CVRs/21PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "6620194359a8e1d9339f085fa700fa61fa1089f871aab9309cb3121651a4b02b",
+      "bytes": 601235,
+      "county": "Talbot",
+      "cards": 7932
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/22_Washington PP24 CVRs/22PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "ac83d95c0ca62c540a270ebbfb872123d044df97170c7fa67d2d96ef0f64ec90",
+      "bytes": 3443247,
+      "county": "Washington",
+      "cards": 24510
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/23_Wicomico PP24 CVRs/23PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "ce094da7d6a14424e1452332cfac88c487ace41285f7670a46a79f8a63a9ab4a",
+      "bytes": 921870,
+      "county": "Wicomico",
+      "cards": 12376
+    },
+    {
+      "zip": "PP24 CVRs.zip",
+      "member": "PP24 CVRs/24_Worcester PP24 CVRs/24PP24_Prov_CVR_SBE.xlsx",
+      "sha256": "9bd989c41e619d8629a1828ba3047c875a361fb2a51c73187e68eb971b6c0955",
+      "bytes": 809837,
+      "county": "Worcester",
+      "cards": 10338
+    }
+  ]
+}

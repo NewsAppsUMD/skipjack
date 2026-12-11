@@ -1,0 +1,542 @@
+{
+  "source_id": "sbe-cvr-GG22",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG22 cast vote records",
+  "parse_date": "2026-12-11T19:32:18+00:00",
+  "election": "GG22",
+  "family": "cvr",
+  "geography": "county",
+  "extraction_method": "xlsx (python-calamine), read from the zips in place",
+  "notes": "Aggregates of the board's cast vote records; see data/cvr/README.md. reconciliation.csv compares the CVRs with the certified count.",
+  "cards": 5185985,
+  "files": [
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/01_Allegany/01GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "705802e0d4ade36d59049dc741385ec6751a28b1a2a2f4aebd1f760ac2759287",
+      "bytes": 21666430,
+      "county": "Allegany",
+      "cards": 44050
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/02_Anne Arundel/02GG22_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "bef4606731fc7b55aa800c7a8b2c989e6f57721e31fc0aa6f86b65a8021ca976",
+      "bytes": 60750429,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/02_Anne Arundel/02GG22_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "e45d2e7c8f59927e90c10ce4595d2ba3aa3ace0aa5f83c5a666aae1e26e9a99a",
+      "bytes": 53759252,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/02_Anne Arundel/02GG22_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "533b0f948906db527a46fca742ad4b709f5b644501e1cbcc763d58addb264570",
+      "bytes": 51622337,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/02_Anne Arundel/02GG22_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "177727927b1f6c4276505a3c5b9740b00bcd373e81085329c85254169a36c164",
+      "bytes": 20720786,
+      "county": "Anne Arundel",
+      "cards": 36598
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/02_Anne Arundel/02GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "043f02ba0c138a5eee2c09b10a5b7c25d08014b63128aad83e0f147c4d3d2922",
+      "bytes": 51344444,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/03_Baltimore City/03GG22_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "27f6d41673a26c3b4c8c4ab9326fa4621d59aeb21af89bcd115f747833365f39",
+      "bytes": 45482288,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/03_Baltimore City/03GG22_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "2869067fdc0f922e4f52b96b04292b0cdf86e6a3773e9717271a0be344a62438",
+      "bytes": 47734652,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/03_Baltimore City/03GG22_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "4e3d4ea78f8cd7f03f2db35169a97e19d672a00d056c1cb809a8452e35529833",
+      "bytes": 46236446,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/03_Baltimore City/03GG22_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "5c37f61fdf78791296fb3444b618ed5a9ed55978b1ac803d28c9347394916cab",
+      "bytes": 16645273,
+      "county": "Baltimore City",
+      "cards": 39021
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/03_Baltimore City/03GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "56ebd4ce5e419918a5a7fd60dc7075366c41336800038c6c287acb4e45a551dc",
+      "bytes": 40208861,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "89d408e23b03c96333f5191200910ec971ec454f8ba424a4596fdac43b8f49f9",
+      "bytes": 44358098,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "cfc7bec4ccf0440f04b61393e226f7992e89fb6416958adb20de17268b6834ee",
+      "bytes": 41877894,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "405428c05f13bde968706649f70f7a1a05400893073f18d5dd080fe9d08964d3",
+      "bytes": 50131807,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "ea91114e0d2b551a9016e09b0a9bf50e91520dc92fd072406ffe7450ce16485c",
+      "bytes": 52487521,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE - 5.xlsx",
+      "sha256": "834e2bd2fc4528d7df78a35e4867f0515d4d08f5c02143dede7b6f6fe5cf4309",
+      "bytes": 48540649,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE - 6.xlsx",
+      "sha256": "5916f3d439486b39230a43c8a66357bd83ca1a9dce5b8e9fcea8d45ec43cff2d",
+      "bytes": 42622394,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE - 7.xlsx",
+      "sha256": "1580184a74d94e8553e667d45df026437daf5bbbeaf53b484c8b503d748bce8e",
+      "bytes": 45420185,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE - 8.xlsx",
+      "sha256": "b8bfde89d26a515cabb1067753edf3a4bc5f2226357747a7ee6a0ceaf6c2f182",
+      "bytes": 13892872,
+      "county": "Baltimore County",
+      "cards": 33118
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/04_Baltimore/04GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "3ca8dd36d0d10acb767129a4287c8cc8417f691e428f49b08a7f40d2a237a655",
+      "bytes": 41854523,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/05_Calvert/05GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "1bd566f5b2262b7fd229fcbb36237d9530223275b6d86ee7b288b5166bcea604",
+      "bytes": 49688363,
+      "county": "Calvert",
+      "cards": 76029
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/06_Caroline/06GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "55004e0de8e8c40034bfc573d62ee0380bf97c0e8e696d58e091e91d2cb3cdbe",
+      "bytes": 8129229,
+      "county": "Caroline",
+      "cards": 10895
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/07_Carroll/07GG22_Prov_CVR_11-18-2022 - SBE.xlsx",
+      "sha256": "8a68e5f5f209c993da9d151abcc31f83eef670c781936c9d80baf0acaa28a86f",
+      "bytes": 113186396,
+      "county": "Carroll",
+      "cards": 72925
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/08_Cecil/08GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "4cc02d935da4b4a4a3d84dda487fbfcc37d787eb4091f68d9bbbee691c98f85e",
+      "bytes": 156922802,
+      "county": "Cecil",
+      "cards": 66799
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/09_Charles/09GG22_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "481ee1dc221ac961525846f8a0e02e03fd815d90f08d8437aee222303ce60dd3",
+      "bytes": 5030289,
+      "county": "Charles",
+      "cards": 10230
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/09_Charles/09GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "5fbe9725d3592a67797c40064c60b11d97a445f7ec9cae07b843926786f4f743",
+      "bytes": 78056553,
+      "county": "Charles",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/10_Dorchester/10GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "42f2198c0ba0414f25399efcb4c6a49bb300def547230dcfb8859b21d22df09a",
+      "bytes": 6090124,
+      "county": "Dorchester",
+      "cards": 11676
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/11_Frederick/11GG22_PROV_CVR_SBE - 1.xlsx",
+      "sha256": "6671ed94bc5e3e4c5fe7d4f4d679f477dcf85899112f7f929d2793c3417ff09d",
+      "bytes": 58813566,
+      "county": "Frederick",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/11_Frederick/11GG22_PROV_CVR_SBE - 2.xlsx",
+      "sha256": "027c16759627f696c54fb23a5b428f887207108c4bc0d70a570c92b26f4eab0f",
+      "bytes": 11023337,
+      "county": "Frederick",
+      "cards": 15561
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/11_Frederick/11GG22_PROV_CVR_SBE.xlsx",
+      "sha256": "fccee38dbb5125ced75f3823fb822b02329a205eca7ed530626b8e0a55a94f27",
+      "bytes": 51955821,
+      "county": "Frederick",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/12_Garrett/12GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "129295c1a6a9b49fdd5cc0b9dbf4633bb20b4c45e6b5da52afcd4bb821e8b20d",
+      "bytes": 7779300,
+      "county": "Garrett",
+      "cards": 22925
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/13_Harford/13GG22_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "5c2640545a04d08cf4c2980528bdaa5f56d7c55764ed85a72e0133f3af131c62",
+      "bytes": 66785147,
+      "county": "Harford",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/13_Harford/13GG22_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "5b4b31ad31e6cf31296afd02eaa7fb18fcfa0eebf240d60ebef8923abfc7c53d",
+      "bytes": 8573297,
+      "county": "Harford",
+      "cards": 8884
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/13_Harford/13GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "a28cfc60a22a1a5adec0df8d29672f8c4d1fa3a2bfb3ac000462476e77124911",
+      "bytes": 64136445,
+      "county": "Harford",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/14_Howard/14GG22_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "cc2e12c9cd7e6e75f0adc4ca5f08588ee283450e5c28dfdf0cf4a0e3beba610a",
+      "bytes": 69839289,
+      "county": "Howard",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/14_Howard/14GG22_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "19fd79f8f822376f7b2b8bbe1872e7bac0bf6cb860631842ec620b617669f956",
+      "bytes": 29489579,
+      "county": "Howard",
+      "cards": 63364
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/14_Howard/14GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "4a3719156f603285a01e7dd6e07588e22f0d8927ec6b825ffbac47e02a5af9eb",
+      "bytes": 54987840,
+      "county": "Howard",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/15_Kent/15GG22_MIB2_CVR_11-18-2022.xlsx",
+      "sha256": "7b3b3ac3c0ffdc03e227ff7d76c0cd0dc601d33cf18631d1c55949abadf9bff7",
+      "bytes": 9465537,
+      "county": "Kent",
+      "cards": 16747
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "21c9de3fe59a798e0447be0888ea68c0da555fddf338d8a801d1f79573a5db0a",
+      "bytes": 58278360,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 10.xlsx",
+      "sha256": "226f07fef55bed92cb2ab15a2849a88c7f818fd0d1ed898455dd21f5777438e1",
+      "bytes": 25849729,
+      "county": "Montgomery",
+      "cards": 39994
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "51bdc3ef5d52583364507104a08b6226e49a5b2422778e68f4f192ceffc3085a",
+      "bytes": 77781611,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "cc9070ad147449404da865eb70a596ed520ff7dd7f64c67e60c7e8b775da1b9d",
+      "bytes": 75730454,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "9711492b73a3c43012fceda464dc4e0a7ea233eeea782daa49e7a6b6a9760920",
+      "bytes": 82393572,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 5.xlsx",
+      "sha256": "5fe4fe3580dbfd3ed329699c00652c8dc8c595939becd18ce4889653b55ab343",
+      "bytes": 74659422,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 6.xlsx",
+      "sha256": "a285cb92789d14278fd728677e310f19e0ea365359be058aa1abcdab9ba36ac0",
+      "bytes": 59385645,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 7.xlsx",
+      "sha256": "fbe2ef1e3933acaa408f4bdcbb3d2d5e1cd91720d1fbaca6570c8d358d157af1",
+      "bytes": 50505454,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 8.xlsx",
+      "sha256": "364a8e284664628a777a9879cf7fcc2a2ed3322fb0fa647b386ae3867e23cf9f",
+      "bytes": 52318769,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE - 9.xlsx",
+      "sha256": "87051e321bb6ba7f53ac24ee56ce0e8358cee4a8a82538a58fedefbacab30e62",
+      "bytes": 56835940,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/16_Montgomery/16GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "54674393537902eaf6ad7db0d64a8e934d6870dae1ff7ece747c27372bb28728",
+      "bytes": 48855876,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 1.xlsx",
+      "sha256": "c637e9ebad6503fdf2563cc0f4bd334ce1e824a2ffd6d4d43c7c138f376a8e6f",
+      "bytes": 56636218,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 2.xlsx",
+      "sha256": "069f1796d263f5db3561bccf493d92a5fcc8c8ed9eb6373e76c9ea60008b468b",
+      "bytes": 50243854,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 3.xlsx",
+      "sha256": "4bb90d9eac019d4d45602b00f6e2266d3838bb373edd182162c95e46cf402731",
+      "bytes": 58113176,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 4.xlsx",
+      "sha256": "4fc8ebe8a6a9ab3c400bf8d3d91c8e14ac97c3a1135fd4d9c796e75813d323c3",
+      "bytes": 49070013,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 5.xlsx",
+      "sha256": "893f42d90c4bc057b76c51886cb8952c5d32985e79628ce9b986c16c290ce6b2",
+      "bytes": 40688811,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 6.xlsx",
+      "sha256": "584e776b6a5ab970b3456e4a456df2c1e6030789470d6752f40f51b96b97ed35",
+      "bytes": 42400099,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 7.xlsx",
+      "sha256": "a3817af2ed060254e6b13edbd2b87d78bc2d4ab9663c517f5ec70be6e92a6aec",
+      "bytes": 47336571,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 8.xlsx",
+      "sha256": "96d2ad4fd23a4a73d44e76c0ad222c334f31c8b48e7552cf37a4a96f48290ac0",
+      "bytes": 48118089,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe - 9.xlsx",
+      "sha256": "5d6ddf683f051bd4ffcfaa0ca5944af7369baf1942bd07175533eca9f7e3c24e",
+      "bytes": 27994735,
+      "county": "Prince George's",
+      "cards": 66721
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/17_Prince George's/17gg22_prov_cvr_sbe.xlsx",
+      "sha256": "4268389702cb7ab746df408724d9cfb51fcc488e7a3b5829a0d1ab7e36395949",
+      "bytes": 53080087,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/18_Queen Anne's/18GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "53f42d48c24fce43fccc3df89f0cae7fe3508fe12d6d56db126785766da19392",
+      "bytes": 30956121,
+      "county": "Queen Anne's",
+      "cards": 46293
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/19_Saint Mary's/19GG22_PROV_CVR_SBE.xlsx",
+      "sha256": "40a4c5da08888a140872ebd377cd5cd773e865a36820a02c7c1c4d4c12b96124",
+      "bytes": 68727658,
+      "county": "St. Mary's",
+      "cards": 76220
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/20_Somerset/20GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "96a7c53b6f0dc9e58bb5217d420bb27da133d54647373581b173e7b9e6ce1868",
+      "bytes": 5402567,
+      "county": "Somerset",
+      "cards": 6958
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/21_Talbot/21GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "782888a43a3b077cfb903d00fef92c9a0f97eb3b30350d8e5877f89e3cf32d65",
+      "bytes": 12937088,
+      "county": "Talbot",
+      "cards": 35786
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/22_Washington/22GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "15416142760d8b91eb5b91921d3675e30600ecbe0db5d85fe6ebe9a389252469",
+      "bytes": 50492809,
+      "county": "Washington",
+      "cards": 98947
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/23_Wicomico/23GG22_PROV_CVR_SBE.xlsx",
+      "sha256": "c09ea95559a2b5d6c9cc53417caf9af49f97ba3925d5a562683904c97757910a",
+      "bytes": 55042561,
+      "county": "Wicomico",
+      "cards": 62055
+    },
+    {
+      "zip": "md_cvr_G22.zip",
+      "member": "2022 General Election/2022 General CVRs/24_Worcester/24GG22_Prov_CVR_SBE.xlsx",
+      "sha256": "44eb039df0366b88d0c3027071f8a8ed57004e7d6bbf594f418fbec2cf8388db",
+      "bytes": 24122531,
+      "county": "Worcester",
+      "cards": 24231
+    }
+  ]
+}

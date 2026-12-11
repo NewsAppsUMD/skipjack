@@ -1,0 +1,518 @@
+county,contest,office,district,contest_party,contest_name,contest_code,vote_for,ballots_with_contest,undervoted_ballots,partial_undervote_ballots,undervote_slots,overvoted_ballots,write_in_marks,votes,undervote_rate,overvote_rate,undervote_slot_rate
+Allegany,Board of Education (500001669),Board of Education,"",,Board of Education,500001669,2,32343,5098,8788,18984,31,65,45575,0.15762,0.00096,0.29348
+Allegany,Council - City of Cumberland (500001658),Cumberland Council,"",,Council - City of Cumberland,500001658,2,8169,972,2456,4400,10,0,11918,0.11899,0.00122,0.26931
+Allegany,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,32368,6434,0,6434,8,0,25926,0.19878,0.00025,0.19878
+Allegany,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,32368,6896,0,6896,7,0,25465,0.21305,0.00022,0.21305
+Allegany,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,32368,6962,0,6962,1,0,25405,0.21509,0.00003,0.21509
+Allegany,"Justice, Supreme Court of Maryland (3) (500015830)",MD Supreme Court,03,,"Justice, Supreme Court of Maryland (3)",500015830,1,32368,6659,0,6659,6,0,25703,0.20573,0.00019,0.20573
+Allegany,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,32265,172,0,172,59,36,31998,0.00533,0.00183,0.00533
+Allegany,Question 1 (5000630),Question 1,"",,Question 1,5000630,1,32368,1946,0,1946,14,0,30408,0.06012,0.00043,0.06012
+Allegany,Representative in Congress (6) (500001636),U.S. Congress,06,,Representative in Congress (6),500001636,1,32317,1830,0,1830,7,27,30453,0.05663,0.00022,0.05663
+Allegany,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,32290,950,0,950,7,26,31307,0.02942,0.00022,0.02942
+Anne Arundel,Board of Education (1) (500001766),Board of Education,001,,Board of Education (1),500001766,1,38620,10734,0,10734,4,210,27672,0.27794,0.0001,0.27794
+Anne Arundel,Board of Education (2) (500001737),Board of Education,002,,Board of Education (2),500001737,1,35868,9380,0,9380,11,401,26076,0.26151,0.00031,0.26151
+Anne Arundel,Board of Education (3) (500001738),Board of Education,003,,Board of Education (3),500001738,1,47358,6622,0,6622,11,76,40649,0.13983,0.00023,0.13983
+Anne Arundel,Board of Education (4) (500001767),Board of Education,004,,Board of Education (4),500001767,1,40266,8195,0,8195,12,90,31969,0.20352,0.0003,0.20352
+Anne Arundel,Board of Education (5) (500001768),Board of Education,005,,Board of Education (5),500001768,1,52554,9503,0,9503,9,85,42957,0.18082,0.00017,0.18082
+Anne Arundel,Board of Education (6) (500001739),Board of Education,006,,Board of Education (6),500001739,1,47419,12312,0,12312,14,93,35000,0.25964,0.0003,0.25964
+Anne Arundel,Board of Education (7) (500001769),Board of Education,007,,Board of Education (7),500001769,1,48475,7994,0,7994,7,103,40371,0.16491,0.00014,0.16491
+Anne Arundel,Judge of the Circuit Court (5) (500001662),Judge Circuit Court,Anne Arundel County Circuit Court 05,,Judge of the Circuit Court (5),500001662,2,313799,69196,75944,214336,441,795,411585,0.22051,0.00141,0.34152
+Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,314175,60135,0,60135,61,0,253979,0.19141,0.00019,0.19141
+Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,314175,64143,0,64143,55,0,249977,0.20416,0.00018,0.20416
+Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,314175,63110,0,63110,15,0,251050,0.20088,0.00005,0.20088
+Anne Arundel,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,312151,2290,0,2290,313,786,308762,0.00734,0.001,0.00734
+Anne Arundel,Question 1 (5000631),Question 1,"",,Question 1,5000631,1,314175,16443,0,16443,109,0,297623,0.05234,0.00035,0.05234
+Anne Arundel,Question A (5000654),Question A,"",,Question A,5000654,1,314175,42964,0,42964,47,0,271164,0.13675,0.00015,0.13675
+Anne Arundel,Question B (5000655),Question B,"",,Question B,5000655,1,314175,36516,0,36516,39,0,277620,0.11623,0.00012,0.11623
+Anne Arundel,Question C (5000656),Question C,"",,Question C,5000656,1,314175,40817,0,40817,82,0,273276,0.12992,0.00026,0.12992
+Anne Arundel,Question D (5000657),Question D,"",,Question D,5000657,1,314175,41021,0,41021,22,0,273132,0.13057,0.00007,0.13057
+Anne Arundel,Representative in Congress (3) (500001633),U.S. Congress,03,,Representative in Congress (3),500001633,1,224077,11563,0,11563,50,120,212344,0.0516,0.00022,0.0516
+Anne Arundel,Representative in Congress (5) (500001635),U.S. Congress,05,,Representative in Congress (5),500001635,1,89650,4188,0,4188,8,69,85385,0.04672,0.00009,0.04672
+Anne Arundel,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,313555,3697,0,3697,91,154,309613,0.01179,0.00029,0.01179
+Baltimore City,Comptroller (500001641),Comptroller,"",,Comptroller,500001641,1,231392,35529,0,35529,31,487,195345,0.15354,0.00013,0.15354
+Baltimore City,Judge of the Circuit Court (8) (500001660),Judge Circuit Court,Baltimore City Circuit Court 08,,Judge of the Circuit Court (8),500001660,7,232932,67112,83361,874245,492,661,752174,0.28812,0.00211,0.53617
+Baltimore City,"Judge, Appellate Court of Maryland (6) (500015823)",Appeals Judge MD,06,,"Judge, Appellate Court of Maryland (6)",500015823,1,233127,57321,0,57321,31,0,175775,0.24588,0.00013,0.24588
+Baltimore City,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,233127,53426,0,53426,46,0,179655,0.22917,0.0002,0.22917
+Baltimore City,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,233127,56838,0,56838,45,0,176244,0.24381,0.00019,0.24381
+Baltimore City,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,233127,56118,0,56118,64,0,176945,0.24072,0.00027,0.24072
+Baltimore City,"Justice, Supreme Court of Maryland (6) (500015833)",MD Supreme Court,06,,"Justice, Supreme Court of Maryland (6)",500015833,1,233127,50909,0,50909,72,0,182146,0.21837,0.00031,0.21837
+Baltimore City,Mayor (500001639),Mayor,"",,Mayor,500001639,1,230992,14254,0,14254,83,439,216216,0.06171,0.00036,0.06171
+Baltimore City,Member of the City Council (1) (500001642),Member City Council,001,,Member of the City Council (1),500001642,1,20391,6232,0,6232,0,46,14113,0.30563,0.0,0.30563
+Baltimore City,Member of the City Council (10) (500001651),Member City Council,010,,Member of the City Council (10),500001651,1,10589,1934,0,1934,1,70,8584,0.18264,0.00009,0.18264
+Baltimore City,Member of the City Council (11) (500001652),Member City Council,011,,Member of the City Council (11),500001652,1,19131,3128,0,3128,2,69,15932,0.1635,0.0001,0.1635
+Baltimore City,Member of the City Council (12) (500001653),Member City Council,012,,Member of the City Council (12),500001653,1,14112,2351,0,2351,1,21,11739,0.1666,0.00007,0.1666
+Baltimore City,Member of the City Council (13) (500001654),Member City Council,013,,Member of the City Council (13),500001654,1,14526,1456,0,1456,4,17,13049,0.10023,0.00028,0.10023
+Baltimore City,Member of the City Council (14) (500001655),Member City Council,014,,Member of the City Council (14),500001655,1,18957,1677,0,1677,10,15,17255,0.08846,0.00053,0.08846
+Baltimore City,Member of the City Council (2) (500001643),Member City Council,002,,Member of the City Council (2),500001643,1,15528,1248,0,1248,3,14,14263,0.08037,0.00019,0.08037
+Baltimore City,Member of the City Council (3) (500001644),Member City Council,003,,Member of the City Council (3),500001644,1,18937,3133,0,3133,0,113,15691,0.16544,0.0,0.16544
+Baltimore City,Member of the City Council (4) (500001645),Member City Council,004,,Member of the City Council (4),500001645,1,18988,2431,0,2431,2,22,16533,0.12803,0.00011,0.12803
+Baltimore City,Member of the City Council (5) (500001646),Member City Council,005,,Member of the City Council (5),500001646,1,18826,2548,0,2548,3,36,16239,0.13534,0.00016,0.13534
+Baltimore City,Member of the City Council (6) (500001647),Member City Council,006,,Member of the City Council (6),500001647,1,16030,2277,0,2277,2,57,13694,0.14205,0.00012,0.14205
+Baltimore City,Member of the City Council (7) (500001648),Member City Council,007,,Member of the City Council (7),500001648,1,16179,1288,0,1288,21,18,14852,0.07961,0.0013,0.07961
+Baltimore City,Member of the City Council (8) (500001649),Member City Council,008,,Member of the City Council (8),500001649,1,16757,2254,0,2254,2,28,14473,0.13451,0.00012,0.13451
+Baltimore City,Member of the City Council (9) (500001650),Member City Council,009,,Member of the City Council (9),500001650,1,11894,2087,0,2087,3,66,9738,0.17547,0.00025,0.17547
+Baltimore City,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,231712,1635,0,1635,738,267,229072,0.00706,0.00318,0.00706
+Baltimore City,President of the City Council (500001640),President City Council,"",,President of the City Council,500001640,1,232403,15233,0,15233,102,142,216926,0.06555,0.00044,0.06555
+Baltimore City,Question 1 (5000632),Question 1,"",,Question 1,5000632,1,233127,15159,0,15159,163,0,217805,0.06502,0.0007,0.06502
+Baltimore City,Question A (5000670),Question A,"",,Question A,5000670,1,233127,17568,0,17568,92,0,215467,0.07536,0.00039,0.07536
+Baltimore City,Question B (5000671),Question B,"",,Question B,5000671,1,233005,15656,0,15656,64,0,217285,0.06719,0.00027,0.06719
+Baltimore City,Question C (5000672),Question C,"",,Question C,5000672,1,230530,17537,0,17537,88,0,212905,0.07607,0.00038,0.07607
+Baltimore City,Question D (5000673),Question D,"",,Question D,5000673,1,230530,16565,0,16565,49,0,213916,0.07186,0.00021,0.07186
+Baltimore City,Question E (5000674),Question E,"",,Question E,5000674,1,230530,22958,0,22958,104,0,207468,0.09959,0.00045,0.09959
+Baltimore City,Question F (80023),Question F,"",,Question F,80023,1,230530,19097,0,19097,116,0,211317,0.08284,0.0005,0.08284
+Baltimore City,Question G (5000676),Question G,"",,Question G,5000676,1,230530,27106,0,27106,71,0,203353,0.11758,0.00031,0.11758
+Baltimore City,Question H (80027),Question H,"",,Question H,80027,1,230530,19640,0,19640,167,0,210723,0.08519,0.00072,0.08519
+Baltimore City,Representative in Congress (2) (500001632),U.S. Congress,02,,Representative in Congress (2),500001632,1,16360,655,0,655,7,4,15694,0.04004,0.00043,0.04004
+Baltimore City,Representative in Congress (7) (500001637),U.S. Congress,07,,Representative in Congress (7),500001637,1,216355,10671,0,10671,106,80,205498,0.04932,0.00049,0.04932
+Baltimore City,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,232823,2942,0,2942,148,61,229672,0.01264,0.00064,0.01264
+Baltimore County,Judge of the Circuit Court (3) (500001659),Judge Circuit Court,Baltimore County Circuit Court 03,,Judge of the Circuit Court (3),500001659,4,416234,112663,137896,799469,452,1634,862025,0.27067,0.00109,0.48018
+Baltimore County,"Judge, Appellate Court of Maryland (2) (500015820)",Appeals Judge MD,02,,"Judge, Appellate Court of Maryland (2)",500015820,1,416667,93330,0,93330,64,0,323273,0.22399,0.00015,0.22399
+Baltimore County,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,416667,82834,0,82834,103,0,333730,0.1988,0.00025,0.1988
+Baltimore County,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,416667,87157,0,87157,67,0,329443,0.20918,0.00016,0.20918
+Baltimore County,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,416667,89551,0,89551,371,0,326745,0.21492,0.00089,0.21492
+Baltimore County,"Justice, Supreme Court of Maryland (2) (500015829)",MD Supreme Court,02,,"Justice, Supreme Court of Maryland (2)",500015829,1,416667,79229,0,79229,119,0,337319,0.19015,0.00029,0.19015
+Baltimore County,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,414167,3301,0,3301,451,616,409799,0.00797,0.00109,0.00797
+Baltimore County,Question 1 (5000633),Question 1,"",,Question 1,5000633,1,416667,24078,0,24078,173,0,392416,0.05779,0.00042,0.05779
+Baltimore County,Question A (5000680),Question A,"",,Question A,5000680,1,416667,51531,0,51531,109,0,365027,0.12367,0.00026,0.12367
+Baltimore County,Question B (5000681),Question B,"",,Question B,5000681,1,416667,51450,0,51450,109,0,365108,0.12348,0.00026,0.12348
+Baltimore County,Question C (5000682),Question C,"",,Question C,5000682,1,416667,46654,0,46654,69,0,369944,0.11197,0.00017,0.11197
+Baltimore County,Question D (5000683),Question D,"",,Question D,5000683,1,416209,42055,0,42055,138,0,374016,0.10104,0.00033,0.10104
+Baltimore County,Question E (5000684),Question E,"",,Question E,5000684,1,416209,39237,0,39237,96,0,376876,0.09427,0.00023,0.09427
+Baltimore County,Question F (5000685),Question F,"",,Question F,5000685,1,416209,37230,0,37230,58,0,378921,0.08945,0.00014,0.08945
+Baltimore County,Question G (5000686),Question G,"",,Question G,5000686,1,416209,36125,0,36125,122,0,379962,0.0868,0.00029,0.0868
+Baltimore County,Question H (5000687),Question H,"",,Question H,5000687,1,416209,35696,0,35696,107,0,380406,0.08576,0.00026,0.08576
+Baltimore County,Question I (5000688),Question I,"",,Question I,5000688,1,416209,46838,0,46838,155,0,369216,0.11253,0.00037,0.11253
+Baltimore County,Question J (5000689),Question J,"",,Question J,5000689,1,416209,44300,0,44300,56,0,371853,0.10644,0.00013,0.10644
+Baltimore County,Question K (5000690),Question K,"",,Question K,5000690,1,416209,43694,0,43694,112,0,372403,0.10498,0.00027,0.10498
+Baltimore County,Question L (5000691),Question L,"",,Question L,5000691,1,416209,46082,0,46082,88,0,370039,0.11072,0.00021,0.11072
+Baltimore County,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,35110,1525,0,1525,5,15,33565,0.04343,0.00014,0.04343
+Baltimore County,Representative in Congress (2) (500001632),U.S. Congress,02,,Representative in Congress (2),500001632,1,290943,9603,0,9603,170,157,281013,0.03301,0.00058,0.03301
+Baltimore County,Representative in Congress (7) (500001637),U.S. Congress,07,,Representative in Congress (7),500001637,1,89994,5925,0,5925,29,50,83990,0.06584,0.00032,0.06584
+Baltimore County,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,415828,5378,0,5378,166,161,410123,0.01293,0.0004,0.01293
+Calvert,Board of Education (1) (500001679),Board of Education,001,,Board of Education (1),500001679,1,54363,8109,0,8109,11,26,46217,0.14916,0.0002,0.14916
+Calvert,Board of Education (2) (500001680),Board of Education,002,,Board of Education (2),500001680,1,54418,7127,0,7127,9,13,47269,0.13097,0.00017,0.13097
+Calvert,Board of Education (3) (500001681),Board of Education,003,,Board of Education (3),500001681,1,54394,7013,0,7013,15,16,47350,0.12893,0.00028,0.12893
+Calvert,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,54575,10595,0,10595,6,0,43974,0.19414,0.00011,0.19414
+Calvert,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,54575,11049,0,11049,18,0,43508,0.20246,0.00033,0.20246
+Calvert,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,54575,11195,0,11195,3,0,43377,0.20513,0.00005,0.20513
+Calvert,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,54289,328,0,328,56,23,53882,0.00604,0.00103,0.00604
+Calvert,Question 1 (5000634),Question 1,"",,Question 1,5000634,1,54575,3079,0,3079,13,0,51483,0.05642,0.00024,0.05642
+Calvert,Representative in Congress (5) (500001635),U.S. Congress,05,,Representative in Congress (5),500001635,1,54489,1993,0,1993,5,10,52481,0.03658,0.00009,0.03658
+Calvert,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,54457,816,0,816,4,7,53630,0.01498,0.00007,0.01498
+Caroline,Board of Education (1) (500001727),Board of Education,001,,Board of Education (1),500001727,1,5244,1106,0,1106,0,25,4113,0.21091,0.0,0.21091
+Caroline,Board of Education (2) (500001728),Board of Education,002,,Board of Education (2),500001728,1,5600,1401,0,1401,1,25,4173,0.25018,0.00018,0.25018
+Caroline,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,16427,2804,0,2804,4,0,13619,0.17069,0.00024,0.17069
+Caroline,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,16427,2664,0,2664,1,0,13762,0.16217,0.00006,0.16217
+Caroline,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,16427,2888,0,2888,3,0,13536,0.17581,0.00018,0.17581
+Caroline,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,16427,2951,0,2951,0,0,13476,0.17964,0.0,0.17964
+Caroline,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,16392,67,0,67,30,19,16276,0.00409,0.00183,0.00409
+Caroline,Question 1 (5000635),Question 1,"",,Question 1,5000635,1,16427,832,0,832,5,0,15590,0.05065,0.0003,0.05065
+Caroline,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,16408,507,0,507,2,6,15893,0.0309,0.00012,0.0309
+Caroline,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,16383,292,0,292,6,11,16074,0.01782,0.00037,0.01782
+Carroll,Board of Education (500001670),Board of Education,"",,Board of Education,500001670,2,103423,14276,16163,44715,67,147,161850,0.13804,0.00065,0.21618
+Carroll,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,103521,20416,0,20416,21,0,83084,0.19722,0.0002,0.19722
+Carroll,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,103521,21566,0,21566,26,0,81929,0.20832,0.00025,0.20832
+Carroll,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,103521,21241,0,21241,14,0,82266,0.20519,0.00014,0.20519
+Carroll,"Justice, Supreme Court of Maryland (3) (500015830)",MD Supreme Court,03,,"Justice, Supreme Court of Maryland (3)",500015830,1,103521,19855,0,19855,28,0,83638,0.1918,0.00027,0.1918
+Carroll,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,102886,817,0,817,53,230,101786,0.00794,0.00052,0.00794
+Carroll,Question 1 (5000636),Question 1,"",,Question 1,5000636,1,103521,4769,0,4769,33,0,98719,0.04607,0.00032,0.04607
+Carroll,Representative in Congress (2) (500001632),U.S. Congress,02,,Representative in Congress (2),500001632,1,91087,3703,0,3703,29,17,87338,0.04065,0.00032,0.04065
+Carroll,Representative in Congress (3) (500001633),U.S. Congress,03,,Representative in Congress (3),500001633,1,12320,707,0,707,1,1,11611,0.05739,0.00008,0.05739
+Carroll,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,103179,1518,0,1518,12,61,101588,0.01471,0.00012,0.01471
+Cecil,Board of Education (1) (500001743),Board of Education,001,,Board of Education (1),500001743,1,52948,12156,0,12156,13,68,40711,0.22958,0.00025,0.22958
+Cecil,Board of Education (2) (500001744),Board of Education,002,,Board of Education (2),500001744,1,52896,14441,0,14441,12,60,38383,0.27301,0.00023,0.27301
+Cecil,County Council (1) (500001656),County Council,001,,County Council (1),500001656,1,53046,3195,0,3195,7,13,49831,0.06023,0.00013,0.06023
+Cecil,County Council (5) (500001657),County Council,005,,County Council (5),500001657,1,53006,3931,0,3931,19,22,49034,0.07416,0.00036,0.07416
+Cecil,County Executive (500001755),County Executive,"",,County Executive,500001755,1,52834,2538,0,2538,4,50,50242,0.04804,0.00008,0.04804
+Cecil,Judge of the Circuit Court (2) (500001661),Judge Circuit Court,Cecil County Circuit Court 02,,Judge of the Circuit Court (2),500001661,1,52751,15671,0,15671,2,107,36971,0.29707,0.00004,0.29707
+Cecil,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,53142,13843,0,13843,4,0,39295,0.26049,0.00008,0.26049
+Cecil,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,53142,12981,0,12981,9,0,40152,0.24427,0.00017,0.24427
+Cecil,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,53142,13793,0,13793,3,0,39346,0.25955,0.00006,0.25955
+Cecil,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,53142,13806,0,13806,6,0,39330,0.25979,0.00011,0.25979
+Cecil,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,52962,240,0,240,79,33,52610,0.00453,0.00149,0.00453
+Cecil,Question 1 (5000637),Question 1,"",,Question 1,5000637,1,53142,4523,0,4523,18,0,48601,0.08511,0.00034,0.08511
+Cecil,Question A (5000692),Question A,"",,Question A,5000692,1,53142,9396,0,9396,6,0,43740,0.17681,0.00011,0.17681
+Cecil,Question B (5000701),Question B,"",,Question B,5000701,1,53142,8986,0,8986,10,0,44146,0.16909,0.00019,0.16909
+Cecil,Question C (5000702),Question C,"",,Question C,5000702,1,53142,7377,0,7377,10,0,45755,0.13882,0.00019,0.13882
+Cecil,Question D (5000703),Question D,"",,Question D,5000703,1,53142,9272,0,9272,7,0,43863,0.17448,0.00013,0.17448
+Cecil,Question E (5000704),Question E,"",,Question E,5000704,1,53142,9491,0,9491,4,0,43647,0.1786,0.00008,0.1786
+Cecil,Question F (5000705),Question F,"",,Question F,5000705,1,53142,10779,0,10779,8,0,42355,0.20283,0.00015,0.20283
+Cecil,Question G (5000706),Question G,"",,Question G,5000706,1,53142,9965,0,9965,1,0,43176,0.18752,0.00002,0.18752
+Cecil,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,53091,2412,0,2412,11,7,50661,0.04543,0.00021,0.04543
+Cecil,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,53040,1260,0,1260,12,18,51750,0.02376,0.00023,0.02376
+Charles,Board of Education At Large (500001770),Board of Ed at Large,"",,Board of Education At Large,500001770,1,92298,10894,0,10894,22,112,81270,0.11803,0.00024,0.11803
+Charles,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,92654,9968,0,9968,10,0,82676,0.10758,0.00011,0.10758
+Charles,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,92654,10623,0,10623,21,0,82010,0.11465,0.00023,0.11465
+Charles,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,92654,10727,0,10727,7,0,81920,0.11577,0.00008,0.11577
+Charles,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,92335,425,0,425,132,136,91642,0.0046,0.00143,0.0046
+Charles,Question 1 (5000638),Question 1,"",,Question 1,5000638,1,92654,3572,0,3572,16,0,89066,0.03855,0.00017,0.03855
+Charles,Question A (5000658),Question A,"",,Question A,5000658,1,92654,5065,0,5065,16,0,87573,0.05467,0.00017,0.05467
+Charles,Representative in Congress (5) (500001635),U.S. Congress,05,,Representative in Congress (5),500001635,1,92490,2369,0,2369,15,63,90043,0.02561,0.00016,0.02561
+Charles,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,92534,847,0,847,17,45,91625,0.00915,0.00018,0.00915
+Dorchester,Board of Education (1) (500001740),Board of Education,001,,Board of Education (1),500001740,1,3902,1025,0,1025,1,18,2858,0.26269,0.00026,0.26269
+Dorchester,Board of Education (3) (500001741),Board of Education,003,,Board of Education (3),500001741,1,3551,898,0,898,0,23,2630,0.25289,0.0,0.25289
+Dorchester,Board of Education (5) (500001742),Board of Education,005,,Board of Education (5),500001742,1,3670,601,0,601,0,7,3062,0.16376,0.0,0.16376
+Dorchester,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,16909,2915,0,2915,2,0,13992,0.17239,0.00012,0.17239
+Dorchester,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,16909,2622,0,2622,2,0,14285,0.15507,0.00012,0.15507
+Dorchester,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,16909,2870,0,2870,5,0,14034,0.16973,0.0003,0.16973
+Dorchester,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,16909,2924,0,2924,1,0,13984,0.17293,0.00006,0.17293
+Dorchester,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,16877,102,0,102,35,12,16728,0.00604,0.00207,0.00604
+Dorchester,Question 1 (5000639),Question 1,"",,Question 1,5000639,1,16909,1048,0,1048,3,0,15858,0.06198,0.00018,0.06198
+Dorchester,Question A (5000693),Question A,"",,Question A,5000693,1,16909,1864,0,1864,0,0,15045,0.11024,0.0,0.11024
+Dorchester,Question B (5000694),Question B,"",,Question B,5000694,1,16909,2238,0,2238,3,0,14668,0.13236,0.00018,0.13236
+Dorchester,Question C (5000695),Question C,"",,Question C,5000695,1,16909,1536,0,1536,10,0,15363,0.09084,0.00059,0.09084
+Dorchester,Question D (5000696),Question D,"",,Question D,5000696,1,16909,1870,0,1870,3,0,15036,0.11059,0.00018,0.11059
+Dorchester,Question E (5000697),Question E,"",,Question E,5000697,1,16909,1618,0,1618,6,0,15285,0.09569,0.00035,0.09569
+Dorchester,Question F (5000698),Question F,"",,Question F,5000698,1,16909,1565,0,1565,1,0,15343,0.09255,0.00006,0.09255
+Dorchester,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,16903,486,0,486,5,11,16401,0.02875,0.0003,0.02875
+Dorchester,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,16870,263,0,263,7,16,16584,0.01559,0.00041,0.01559
+Frederick,Board of Education (500001671),Board of Education,"",,Board of Education,500001671,3,157092,30052,49510,159812,222,3932,306866,0.1913,0.00141,0.3391
+Frederick,Judge of the Circuit Court (6) (500001778),Judge Circuit Court,Frederick County Circuit Court 06,,Judge of the Circuit Court (6),500001778,1,155372,46811,0,46811,12,323,108226,0.30128,0.00008,0.30128
+Frederick,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,157281,36428,0,36428,14,0,120839,0.23161,0.00009,0.23161
+Frederick,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,157281,38271,0,38271,17,0,118993,0.24333,0.00011,0.24333
+Frederick,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,157281,37698,0,37698,10,0,119573,0.23969,0.00006,0.23969
+Frederick,"Justice, Supreme Court of Maryland (3) (500015830)",MD Supreme Court,03,,"Justice, Supreme Court of Maryland (3)",500015830,1,157281,35603,0,35603,32,0,121646,0.22637,0.0002,0.22637
+Frederick,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,156343,1050,0,1050,117,189,154987,0.00672,0.00075,0.00672
+Frederick,Question 1 (5000640),Question 1,"",,Question 1,5000640,1,157281,7517,0,7517,40,0,149724,0.04779,0.00025,0.04779
+Frederick,Question A (5000659),Question A,"",,Question A,5000659,1,157281,16376,0,16376,25,0,140880,0.10412,0.00016,0.10412
+Frederick,Question B (5000660),Question B,"",,Question B,5000660,1,157281,18986,0,18986,19,0,138276,0.12071,0.00012,0.12071
+Frederick,Representative in Congress (6) (500001636),U.S. Congress,06,,Representative in Congress (6),500001636,1,157011,6057,0,6057,15,57,150882,0.03858,0.0001,0.03858
+Frederick,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,156908,2482,0,2482,30,57,154339,0.01582,0.00019,0.01582
+Garrett,Board of Education At Large (500001674),Board of Ed at Large,"",,Board of Education At Large,500001674,2,15935,3305,7289,13899,1,118,17851,0.20741,0.00006,0.43612
+Garrett,Judge of the Circuit Court (4) (500001758),Judge Circuit Court,Garrett County Circuit Court 04,,Judge of the Circuit Court (4),500001758,1,15906,2504,0,2504,0,35,13367,0.15742,0.0,0.15742
+Garrett,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,15965,3681,0,3681,1,0,12283,0.23057,0.00006,0.23057
+Garrett,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,15965,3809,0,3809,3,0,12153,0.23858,0.00019,0.23858
+Garrett,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,15965,3761,0,3761,2,0,12202,0.23558,0.00013,0.23558
+Garrett,"Justice, Supreme Court of Maryland (3) (500015830)",MD Supreme Court,03,,"Justice, Supreme Court of Maryland (3)",500015830,1,15965,3459,0,3459,2,0,12504,0.21666,0.00013,0.21666
+Garrett,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,15933,102,0,102,26,21,15784,0.0064,0.00163,0.0064
+Garrett,Question 1 (5000641),Question 1,"",,Question 1,5000641,1,15965,847,0,847,3,0,15115,0.05305,0.00019,0.05305
+Garrett,Representative in Congress (6) (500001636),U.S. Congress,06,,Representative in Congress (6),500001636,1,15956,576,0,576,3,8,15369,0.0361,0.00019,0.0361
+Garrett,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,15924,459,0,459,4,23,15438,0.02882,0.00025,0.02882
+Harford,Judge of the Circuit Court (3) (500001765),Judge Circuit Court,Harford County Circuit Court 03,,Judge of the Circuit Court (3),500001765,1,149095,38314,0,38314,13,344,110424,0.25698,0.00009,0.25698
+Harford,"Judge, Appellate Court of Maryland (2) (500015820)",Appeals Judge MD,02,,"Judge, Appellate Court of Maryland (2)",500015820,1,151148,29520,0,29520,10,0,121618,0.19531,0.00007,0.19531
+Harford,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,151148,27348,0,27348,24,0,123776,0.18094,0.00016,0.18094
+Harford,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,151148,29112,0,29112,26,0,122010,0.19261,0.00017,0.19261
+Harford,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,151148,28709,0,28709,14,0,122425,0.18994,0.00009,0.18994
+Harford,"Justice, Supreme Court of Maryland (2) (500015829)",MD Supreme Court,02,,"Justice, Supreme Court of Maryland (2)",500015829,1,151148,24640,0,24640,24,0,126484,0.16302,0.00016,0.16302
+Harford,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,150215,890,0,890,168,141,149016,0.00592,0.00112,0.00592
+Harford,Question 1 (5000642),Question 1,"",,Question 1,5000642,1,151148,5541,0,5541,60,0,145547,0.03666,0.0004,0.03666
+Harford,Question A (5000669),Question A,"",,Question A,5000669,1,151148,7381,0,7381,43,0,143724,0.04883,0.00028,0.04883
+Harford,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,150890,5074,0,5074,23,41,145752,0.03363,0.00015,0.03363
+Harford,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,150727,1944,0,1944,25,35,148723,0.0129,0.00017,0.0129
+Howard,Board of Education (1) (500001745),Board of Education,001,,Board of Education (1),500001745,1,35516,4906,0,4906,8,27,30575,0.13813,0.00023,0.13813
+Howard,Board of Education (2) (500001746),Board of Education,002,,Board of Education (2),500001746,1,33984,6955,0,6955,31,59,26939,0.20466,0.00091,0.20466
+Howard,Board of Education (3) (500001747),Board of Education,003,,Board of Education (3),500001747,1,33714,7832,0,7832,2,127,25753,0.23231,0.00006,0.23231
+Howard,Board of Education (4) (500001748),Board of Education,004,,Board of Education (4),500001748,1,37803,5304,0,5304,14,55,32430,0.14031,0.00037,0.14031
+Howard,Board of Education (5) (500001749),Board of Education,005,,Board of Education (5),500001749,1,41699,5024,0,5024,6,46,36623,0.12048,0.00014,0.12048
+Howard,Judge of the Circuit Court (5) (500001663),Judge Circuit Court,Howard County Circuit Court 05,,Judge of the Circuit Court (5),500001663,1,182087,48023,0,48023,11,500,133553,0.26374,0.00006,0.26374
+Howard,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,183989,36506,0,36506,16,0,147467,0.19841,0.00009,0.19841
+Howard,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,183989,38906,0,38906,16,0,145067,0.21146,0.00009,0.21146
+Howard,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,183989,38222,0,38222,9,0,145758,0.20774,0.00005,0.20774
+Howard,"Justice, Supreme Court of Maryland (3) (500015830)",MD Supreme Court,03,,"Justice, Supreme Court of Maryland (3)",500015830,1,183989,35912,0,35912,29,0,148048,0.19519,0.00016,0.19519
+Howard,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,182571,1572,0,1572,126,385,180488,0.00861,0.00069,0.00861
+Howard,Question 1 (5000643),Question 1,"",,Question 1,5000643,1,183989,7641,0,7641,44,0,176304,0.04153,0.00024,0.04153
+Howard,Question A (5000700),Question A,"",,Question A,5000700,1,183989,14517,0,14517,8,0,169464,0.0789,0.00004,0.0789
+Howard,Representative in Congress (3) (500001633),U.S. Congress,03,,Representative in Congress (3),500001633,1,183635,9125,0,9125,34,93,174383,0.04969,0.00019,0.04969
+Howard,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,183688,2159,0,2159,38,78,181413,0.01175,0.00021,0.01175
+Kent,Board of Education (500001672),Board of Education,"",,Board of Education,500001672,2,11205,2044,3530,7618,9,38,14736,0.18242,0.0008,0.33994
+Kent,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,11216,2305,0,2305,0,0,8911,0.20551,0.0,0.20551
+Kent,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,11216,2030,0,2030,2,0,9184,0.18099,0.00018,0.18099
+Kent,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,11216,2210,0,2210,3,0,9003,0.19704,0.00027,0.19704
+Kent,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,11216,2240,0,2240,1,0,8975,0.19971,0.00009,0.19971
+Kent,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,11179,79,0,79,9,24,11067,0.00707,0.00081,0.00707
+Kent,Question 1 (5000644),Question 1,"",,Question 1,5000644,1,11216,505,0,505,1,0,10710,0.04502,0.00009,0.04502
+Kent,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,11210,407,0,407,1,4,10798,0.03631,0.00009,0.03631
+Kent,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,11198,159,0,159,2,8,11029,0.0142,0.00018,0.0142
+Montgomery,Board of Education (2) (500001677),Board of Education,002,,Board of Education (2),500001677,1,521931,119780,0,119780,314,682,401155,0.22949,0.0006,0.22949
+Montgomery,Board of Education (4) (500001678),Board of Education,004,,Board of Education (4),500001678,1,521035,139243,0,139243,182,884,380726,0.26724,0.00035,0.26724
+Montgomery,Board of Education At Large (500001675),Board of Ed at Large,"",,Board of Education At Large,500001675,1,521147,126760,0,126760,309,1105,392973,0.24323,0.00059,0.24323
+Montgomery,Judge of the Circuit Court (6) (500001665),Judge Circuit Court,Montgomery County Circuit Court 06,,Judge of the Circuit Court (6),500001665,4,523328,119700,118314,774360,684,2525,1313691,0.22873,0.00131,0.36992
+Montgomery,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,523824,99165,0,99165,160,0,424499,0.18931,0.00031,0.18931
+Montgomery,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,523824,106036,0,106036,61,0,417727,0.20243,0.00012,0.20243
+Montgomery,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,523824,109455,0,109455,55,0,414314,0.20895,0.0001,0.20895
+Montgomery,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,519833,4063,0,4063,540,1311,513919,0.00782,0.00104,0.00782
+Montgomery,Question 1 (5000645),Question 1,"",,Question 1,5000645,1,523824,32699,0,32699,133,0,490992,0.06242,0.00025,0.06242
+Montgomery,Question A (5000661),Question A,"",,Question A,5000661,1,523824,49174,0,49174,143,0,474507,0.09388,0.00027,0.09388
+Montgomery,Representative in Congress (4) (500001634),U.S. Congress,04,,Representative in Congress (4),500001634,1,16631,1288,0,1288,2,20,15321,0.07745,0.00012,0.07745
+Montgomery,Representative in Congress (6) (500001636),U.S. Congress,06,,Representative in Congress (6),500001636,1,113547,5217,0,5217,34,72,108224,0.04595,0.0003,0.04595
+Montgomery,Representative in Congress (8) (500001638),U.S. Congress,08,,Representative in Congress (8),500001638,1,392783,12943,0,12943,121,190,379529,0.03295,0.00031,0.03295
+Montgomery,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,523201,6804,0,6804,173,185,516039,0.013,0.00033,0.013
+Prince George's,Board of Education (1) (500001729),Board of Education,001,,Board of Education (1),500001729,1,47175,10749,0,10749,22,64,36340,0.22785,0.00047,0.22785
+Prince George's,Board of Education (4) (500001730),Board of Education,004,,Board of Education (4),500001730,1,35619,6019,0,6019,4,111,29485,0.16898,0.00011,0.16898
+Prince George's,Board of Education (5) (500001731),Board of Education,005,,Board of Education (5),500001731,1,65608,8662,0,8662,32,76,56838,0.13203,0.00049,0.13203
+Prince George's,Board of Education (7) (500001732),Board of Education,007,,Board of Education (7),500001732,1,43259,3491,0,3491,34,36,39698,0.0807,0.00079,0.0807
+Prince George's,Board of Education (8) (500001733),Board of Education,008,,Board of Education (8),500001733,1,44616,4507,0,4507,22,52,40035,0.10102,0.00049,0.10102
+Prince George's,County Council At Large (500001788),County Council At Large,"",,County Council At Large,500001788,1,405620,27314,0,27314,90,263,377953,0.06734,0.00022,0.06734
+Prince George's,Judge of the Circuit Court (7) (500001667),Judge Circuit Court,Prince George's County Circuit Court 07,,Judge of the Circuit Court (7),500001667,4,406286,56489,117946,525823,1063,1304,1093765,0.13904,0.00262,0.32355
+Prince George's,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,406493,49912,0,49912,90,0,356491,0.12279,0.00022,0.12279
+Prince George's,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,406493,56006,0,56006,86,0,350401,0.13778,0.00021,0.13778
+Prince George's,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,406493,53314,0,53314,41,0,353138,0.13116,0.0001,0.13116
+Prince George's,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,404910,1882,0,1882,602,565,401861,0.00465,0.00149,0.00465
+Prince George's,Question 1 (5000646),Question 1,"",,Question 1,5000646,1,406493,24832,0,24832,185,0,381476,0.06109,0.00046,0.06109
+Prince George's,Question A (5000662),Question A,"",,Question A,5000662,1,406493,35494,0,35494,96,0,370903,0.08732,0.00024,0.08732
+Prince George's,Question B (5000663),Question B,"",,Question B,5000663,1,406493,34497,0,34497,73,0,371923,0.08486,0.00018,0.08486
+Prince George's,Question C (5000664),Question C,"",,Question C,5000664,1,405825,32105,0,32105,112,0,373608,0.07911,0.00028,0.07911
+Prince George's,Question D (5000665),Question D,"",,Question D,5000665,1,405825,31917,0,31917,78,0,373830,0.07865,0.00019,0.07865
+Prince George's,Question E (5000666),Question E,"",,Question E,5000666,1,405825,38909,0,38909,135,0,366781,0.09588,0.00033,0.09588
+Prince George's,Question F (5000667),Question F,"",,Question F,5000667,1,405825,40567,0,40567,98,0,365160,0.09996,0.00024,0.09996
+Prince George's,Representative in Congress (4) (500001634),U.S. Congress,04,,Representative in Congress (4),500001634,1,267969,12963,0,12963,81,196,254729,0.04837,0.0003,0.04837
+Prince George's,Representative in Congress (5) (500001635),U.S. Congress,05,,Representative in Congress (5),500001635,1,137611,4754,0,4754,30,84,132743,0.03455,0.00022,0.03455
+Prince George's,Representative in Congress (8) (500001638),U.S. Congress,08,,Representative in Congress (8),500001638,1,5,0,0,0,0,0,5,0.0,0.0,0.0
+Prince George's,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,406012,3606,0,3606,204,171,402031,0.00888,0.0005,0.00888
+Queen Anne's,Board of Education (2) (500001760),Board of Education,002,,Board of Education (2),500001760,1,32372,8980,0,8980,16,108,23268,0.2774,0.00049,0.2774
+Queen Anne's,Board of Education (3) (500001682),Board of Education,003,,Board of Education (3),500001682,1,32262,10751,0,10751,7,132,21372,0.33324,0.00022,0.33324
+Queen Anne's,Board of Education (4) (500001683),Board of Education,004,,Board of Education (4),500001683,1,32268,10912,0,10912,1,119,21236,0.33817,0.00003,0.33817
+Queen Anne's,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,32618,7279,0,7279,0,0,25339,0.22316,0.0,0.22316
+Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,32618,6803,0,6803,4,0,25811,0.20857,0.00012,0.20857
+Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,32618,7123,0,7123,3,0,25492,0.21838,0.00009,0.21838
+Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,32618,7198,0,7198,2,0,25418,0.22068,0.00006,0.22068
+Queen Anne's,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,32465,234,0,234,37,58,32136,0.00721,0.00114,0.00721
+Queen Anne's,Question 1 (5000647),Question 1,"",,Question 1,5000647,1,32618,1639,0,1639,10,0,30969,0.05025,0.00031,0.05025
+Queen Anne's,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,32576,1082,0,1082,2,9,31483,0.03321,0.00006,0.03321
+Queen Anne's,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,32538,419,0,419,3,14,32102,0.01288,0.00009,0.01288
+Somerset,Board of Education (2) (500001722),Board of Education,002,,Board of Education (2),500001722,1,1871,499,0,499,0,2,1370,0.2667,0.0,0.2667
+Somerset,Board of Education (4) (500001723),Board of Education,004,,Board of Education (4),500001723,1,2711,293,0,293,1,6,2411,0.10808,0.00037,0.10808
+Somerset,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,10206,1872,0,1872,2,0,8332,0.18342,0.0002,0.18342
+Somerset,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,10206,1487,0,1487,1,0,8718,0.1457,0.0001,0.1457
+Somerset,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,10206,1557,0,1557,3,0,8646,0.15256,0.00029,0.15256
+Somerset,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,10206,1609,0,1609,2,0,8595,0.15765,0.0002,0.15765
+Somerset,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,10174,50,0,50,19,15,10090,0.00491,0.00187,0.00491
+Somerset,Question 1 (5000649),Question 1,"",,Question 1,5000649,1,10206,716,0,716,0,0,9490,0.07015,0.0,0.07015
+Somerset,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,10198,550,0,550,1,1,9646,0.05393,0.0001,0.05393
+Somerset,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,10143,250,0,250,4,15,9874,0.02465,0.00039,0.02465
+St. Mary's,Board of Education (2) (500001720),Board of Education,002,,Board of Education (2),500001720,1,59133,10363,0,10363,5,99,48666,0.17525,0.00008,0.17525
+St. Mary's,Board of Education (4) (500001721),Board of Education,004,,Board of Education (4),500001721,1,59160,9621,0,9621,3,59,49477,0.16263,0.00005,0.16263
+St. Mary's,Board of Education At Large (500001676),Board of Ed at Large,"",,Board of Education At Large,500001676,1,59105,7566,0,7566,10,110,51419,0.12801,0.00017,0.12801
+St. Mary's,Judge of the Circuit Court (7) (500001668),Judge Circuit Court,Saint Mary's County Circuit Court 07,,Judge of the Circuit Court (7),500001668,1,58648,11699,0,11699,5,268,46676,0.19948,0.00009,0.19948
+St. Mary's,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,59361,10674,0,10674,5,0,48682,0.17982,0.00008,0.17982
+St. Mary's,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,59361,11698,0,11698,4,0,47659,0.19707,0.00007,0.19707
+St. Mary's,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,59361,11750,0,11750,1,0,47610,0.19794,0.00002,0.19794
+St. Mary's,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,59065,342,0,342,65,117,58541,0.00579,0.0011,0.00579
+St. Mary's,Question 1 (5000648),Question 1,"",,Question 1,5000648,1,59361,3078,0,3078,14,0,56269,0.05185,0.00024,0.05185
+St. Mary's,Representative in Congress (5) (500001635),U.S. Congress,05,,Representative in Congress (5),500001635,1,59275,2289,0,2289,5,29,56952,0.03862,0.00008,0.03862
+St. Mary's,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,59236,896,0,896,8,29,58303,0.01513,0.00014,0.01513
+Talbot,Board of Education (2) (500001734),Board of Education,002,,Board of Education (2),500001734,1,3539,364,0,364,2,6,3167,0.10285,0.00057,0.10285
+Talbot,Board of Education (5) (500001735),Board of Education,005,,Board of Education (5),500001735,1,3356,460,0,460,2,5,2889,0.13707,0.0006,0.13707
+Talbot,Board of Education (6) (500001736),Board of Education,006,,Board of Education (6),500001736,1,3679,760,0,760,3,10,2906,0.20658,0.00082,0.20658
+Talbot,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,23061,3593,0,3593,4,0,19464,0.1558,0.00017,0.1558
+Talbot,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,23061,3881,0,3881,1,0,19179,0.16829,0.00004,0.16829
+Talbot,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,23061,4215,0,4215,4,0,18842,0.18278,0.00017,0.18278
+Talbot,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,23061,4280,0,4280,4,0,18777,0.18559,0.00017,0.18559
+Talbot,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,22941,211,0,211,20,43,22667,0.0092,0.00087,0.0092
+Talbot,Question 1 (5000650),Question 1,"",,Question 1,5000650,1,23061,862,0,862,8,0,22191,0.03738,0.00035,0.03738
+Talbot,Question A (5000668),Question A,"",,Question A,5000668,1,23061,1520,0,1520,5,0,21536,0.06591,0.00022,0.06591
+Talbot,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,23035,625,0,625,4,6,22400,0.02713,0.00017,0.02713
+Talbot,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,23030,278,0,278,4,8,22740,0.01207,0.00017,0.01207
+Washington,Board of Education (500001673),Board of Education,"",,Board of Education,500001673,4,73789,12980,21828,98640,150,184,195732,0.17591,0.00203,0.3342
+Washington,Council - City of Hagerstown (500001687),Hagerstown Council,"",,Council - City of Hagerstown,500001687,5,15329,2464,6475,28986,29,81,47433,0.16074,0.00189,0.37819
+Washington,Judge of the Circuit Court (4) (500001787),Judge Circuit Court,Washington County Circuit Court 04,,Judge of the Circuit Court (4),500001787,1,73427,19815,0,19815,6,190,53416,0.26986,0.00008,0.26986
+Washington,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,73828,16479,0,16479,11,0,57338,0.22321,0.00015,0.22321
+Washington,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,73828,17730,0,17730,6,0,56092,0.24015,0.00008,0.24015
+Washington,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,73828,17388,0,17388,2,0,56438,0.23552,0.00003,0.23552
+Washington,"Justice, Supreme Court of Maryland (3) (500015830)",MD Supreme Court,03,,"Justice, Supreme Court of Maryland (3)",500015830,1,73828,16106,0,16106,14,0,57708,0.21816,0.00019,0.21816
+Washington,Mayor - City of Hagerstown (500001686),Mayor of Hagerstown,"",,Mayor - City of Hagerstown,500001686,1,14928,2915,0,2915,2,244,11767,0.19527,0.00013,0.19527
+Washington,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,73617,401,0,401,95,129,72992,0.00545,0.00129,0.00545
+Washington,Question 1 (5000651),Question 1,"",,Question 1,5000651,1,73828,5498,0,5498,14,0,68316,0.07447,0.00019,0.07447
+Washington,Representative in Congress (6) (500001636),U.S. Congress,06,,Representative in Congress (6),500001636,1,73739,2845,0,2845,10,50,70834,0.03858,0.00014,0.03858
+Washington,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,73694,1820,0,1820,15,45,71814,0.0247,0.0002,0.0247
+Wicomico,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,45342,6693,0,6693,5,0,38644,0.14761,0.00011,0.14761
+Wicomico,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,45342,6017,0,6017,10,0,39315,0.1327,0.00022,0.1327
+Wicomico,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,45342,6538,0,6538,14,0,38790,0.14419,0.00031,0.14419
+Wicomico,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,45342,6577,0,6577,10,0,38755,0.14505,0.00022,0.14505
+Wicomico,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,45202,192,0,192,73,68,44869,0.00425,0.00161,0.00425
+Wicomico,Question 1 (5000652),Question 1,"",,Question 1,5000652,1,45342,1606,0,1606,15,0,43721,0.03542,0.00033,0.03542
+Wicomico,Question A (5000699),Question A,"",,Question A,5000699,1,45342,2330,0,2330,12,0,43000,0.05139,0.00026,0.05139
+Wicomico,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,45306,1124,0,1124,6,23,44153,0.02481,0.00013,0.02481
+Wicomico,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,45244,653,0,653,9,30,44552,0.01443,0.0002,0.01443
+Worcester,Board of Education (2) (500001724),Board of Education,002,,Board of Education (2),500001724,1,3589,431,0,431,2,2,3154,0.12009,0.00056,0.12009
+Worcester,Board of Education (3) (500001725),Board of Education,003,,Board of Education (3),500001725,1,5307,474,0,474,0,10,4823,0.08932,0.0,0.08932
+Worcester,Board of Education (5) (500001726),Board of Education,005,,Board of Education (5),500001726,1,5168,711,0,711,2,7,4448,0.13758,0.00039,0.13758
+Worcester,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,01,,"Judge, Appellate Court of Maryland (1)",500015831,1,33087,5741,0,5741,5,0,27341,0.17351,0.00015,0.17351
+Worcester,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015822,1,33087,5263,0,5263,0,0,27824,0.15907,0.0,0.15907
+Worcester,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015828,1,33087,5566,0,5566,6,0,27515,0.16822,0.00018,0.16822
+Worcester,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500015832,1,33087,5633,0,5633,1,0,27453,0.17025,0.00003,0.17025
+Worcester,President and Vice President of the United States (500001630),President - Vice Pres,"",,President and Vice President of the United States,500001630,1,32970,166,0,166,40,36,32728,0.00503,0.00121,0.00503
+Worcester,Question 1 (5000653),Question 1,"",,Question 1,5000653,1,33087,1680,0,1680,3,0,31404,0.05078,0.00009,0.05078
+Worcester,Representative in Congress (1) (500001631),U.S. Congress,01,,Representative in Congress (1),500001631,1,33048,1062,0,1062,3,15,31968,0.03214,0.00009,0.03214
+Worcester,U.S. Senator (500001764),U.S. Senator,"",,U.S. Senator,500001764,1,33017,518,0,518,9,23,32467,0.01569,0.00027,0.01569
+Maryland,Board of Education (1) (500001679),Board of Education,,,Board of Education (1),500001679,1,54363,8109,0,8109,11,26,46217,0.14916,0.0002,0.14916
+Maryland,Board of Education (1) (500001727),Board of Education,,,Board of Education (1),500001727,1,5244,1106,0,1106,0,25,4113,0.21091,0.0,0.21091
+Maryland,Board of Education (1) (500001729),Board of Education,,,Board of Education (1),500001729,1,47175,10749,0,10749,22,64,36340,0.22785,0.00047,0.22785
+Maryland,Board of Education (1) (500001740),Board of Education,,,Board of Education (1),500001740,1,3902,1025,0,1025,1,18,2858,0.26269,0.00026,0.26269
+Maryland,Board of Education (1) (500001743),Board of Education,,,Board of Education (1),500001743,1,52948,12156,0,12156,13,68,40711,0.22958,0.00025,0.22958
+Maryland,Board of Education (1) (500001745),Board of Education,,,Board of Education (1),500001745,1,35516,4906,0,4906,8,27,30575,0.13813,0.00023,0.13813
+Maryland,Board of Education (1) (500001766),Board of Education,,,Board of Education (1),500001766,1,38620,10734,0,10734,4,210,27672,0.27794,0.0001,0.27794
+Maryland,Board of Education (2) (500001677),Board of Education,,,Board of Education (2),500001677,1,521931,119780,0,119780,314,682,401155,0.22949,0.0006,0.22949
+Maryland,Board of Education (2) (500001680),Board of Education,,,Board of Education (2),500001680,1,54418,7127,0,7127,9,13,47269,0.13097,0.00017,0.13097
+Maryland,Board of Education (2) (500001720),Board of Education,,,Board of Education (2),500001720,1,59133,10363,0,10363,5,99,48666,0.17525,0.00008,0.17525
+Maryland,Board of Education (2) (500001722),Board of Education,,,Board of Education (2),500001722,1,1871,499,0,499,0,2,1370,0.2667,0.0,0.2667
+Maryland,Board of Education (2) (500001724),Board of Education,,,Board of Education (2),500001724,1,3589,431,0,431,2,2,3154,0.12009,0.00056,0.12009
+Maryland,Board of Education (2) (500001728),Board of Education,,,Board of Education (2),500001728,1,5600,1401,0,1401,1,25,4173,0.25018,0.00018,0.25018
+Maryland,Board of Education (2) (500001734),Board of Education,,,Board of Education (2),500001734,1,3539,364,0,364,2,6,3167,0.10285,0.00057,0.10285
+Maryland,Board of Education (2) (500001737),Board of Education,,,Board of Education (2),500001737,1,35868,9380,0,9380,11,401,26076,0.26151,0.00031,0.26151
+Maryland,Board of Education (2) (500001744),Board of Education,,,Board of Education (2),500001744,1,52896,14441,0,14441,12,60,38383,0.27301,0.00023,0.27301
+Maryland,Board of Education (2) (500001746),Board of Education,,,Board of Education (2),500001746,1,33984,6955,0,6955,31,59,26939,0.20466,0.00091,0.20466
+Maryland,Board of Education (2) (500001760),Board of Education,,,Board of Education (2),500001760,1,32372,8980,0,8980,16,108,23268,0.2774,0.00049,0.2774
+Maryland,Board of Education (3) (500001681),Board of Education,,,Board of Education (3),500001681,1,54394,7013,0,7013,15,16,47350,0.12893,0.00028,0.12893
+Maryland,Board of Education (3) (500001682),Board of Education,,,Board of Education (3),500001682,1,32262,10751,0,10751,7,132,21372,0.33324,0.00022,0.33324
+Maryland,Board of Education (3) (500001725),Board of Education,,,Board of Education (3),500001725,1,5307,474,0,474,0,10,4823,0.08932,0.0,0.08932
+Maryland,Board of Education (3) (500001738),Board of Education,,,Board of Education (3),500001738,1,47358,6622,0,6622,11,76,40649,0.13983,0.00023,0.13983
+Maryland,Board of Education (3) (500001741),Board of Education,,,Board of Education (3),500001741,1,3551,898,0,898,0,23,2630,0.25289,0.0,0.25289
+Maryland,Board of Education (3) (500001747),Board of Education,,,Board of Education (3),500001747,1,33714,7832,0,7832,2,127,25753,0.23231,0.00006,0.23231
+Maryland,Board of Education (4) (500001678),Board of Education,,,Board of Education (4),500001678,1,521035,139243,0,139243,182,884,380726,0.26724,0.00035,0.26724
+Maryland,Board of Education (4) (500001683),Board of Education,,,Board of Education (4),500001683,1,32268,10912,0,10912,1,119,21236,0.33817,0.00003,0.33817
+Maryland,Board of Education (4) (500001721),Board of Education,,,Board of Education (4),500001721,1,59160,9621,0,9621,3,59,49477,0.16263,0.00005,0.16263
+Maryland,Board of Education (4) (500001723),Board of Education,,,Board of Education (4),500001723,1,2711,293,0,293,1,6,2411,0.10808,0.00037,0.10808
+Maryland,Board of Education (4) (500001730),Board of Education,,,Board of Education (4),500001730,1,35619,6019,0,6019,4,111,29485,0.16898,0.00011,0.16898
+Maryland,Board of Education (4) (500001748),Board of Education,,,Board of Education (4),500001748,1,37803,5304,0,5304,14,55,32430,0.14031,0.00037,0.14031
+Maryland,Board of Education (4) (500001767),Board of Education,,,Board of Education (4),500001767,1,40266,8195,0,8195,12,90,31969,0.20352,0.0003,0.20352
+Maryland,Board of Education (5) (500001726),Board of Education,,,Board of Education (5),500001726,1,5168,711,0,711,2,7,4448,0.13758,0.00039,0.13758
+Maryland,Board of Education (5) (500001731),Board of Education,,,Board of Education (5),500001731,1,65608,8662,0,8662,32,76,56838,0.13203,0.00049,0.13203
+Maryland,Board of Education (5) (500001735),Board of Education,,,Board of Education (5),500001735,1,3356,460,0,460,2,5,2889,0.13707,0.0006,0.13707
+Maryland,Board of Education (5) (500001742),Board of Education,,,Board of Education (5),500001742,1,3670,601,0,601,0,7,3062,0.16376,0.0,0.16376
+Maryland,Board of Education (5) (500001749),Board of Education,,,Board of Education (5),500001749,1,41699,5024,0,5024,6,46,36623,0.12048,0.00014,0.12048
+Maryland,Board of Education (5) (500001768),Board of Education,,,Board of Education (5),500001768,1,52554,9503,0,9503,9,85,42957,0.18082,0.00017,0.18082
+Maryland,Board of Education (500001669),Board of Education,,,Board of Education,500001669,2,32343,5098,8788,18984,31,65,45575,0.15762,0.00096,0.29348
+Maryland,Board of Education (500001670),Board of Education,,,Board of Education,500001670,2,103423,14276,16163,44715,67,147,161850,0.13804,0.00065,0.21618
+Maryland,Board of Education (500001671),Board of Education,,,Board of Education,500001671,3,157092,30052,49510,159812,222,3932,306866,0.1913,0.00141,0.3391
+Maryland,Board of Education (500001672),Board of Education,,,Board of Education,500001672,2,11205,2044,3530,7618,9,38,14736,0.18242,0.0008,0.33994
+Maryland,Board of Education (500001673),Board of Education,,,Board of Education,500001673,4,73789,12980,21828,98640,150,184,195732,0.17591,0.00203,0.3342
+Maryland,Board of Education (6) (500001736),Board of Education,,,Board of Education (6),500001736,1,3679,760,0,760,3,10,2906,0.20658,0.00082,0.20658
+Maryland,Board of Education (6) (500001739),Board of Education,,,Board of Education (6),500001739,1,47419,12312,0,12312,14,93,35000,0.25964,0.0003,0.25964
+Maryland,Board of Education (7) (500001732),Board of Education,,,Board of Education (7),500001732,1,43259,3491,0,3491,34,36,39698,0.0807,0.00079,0.0807
+Maryland,Board of Education (7) (500001769),Board of Education,,,Board of Education (7),500001769,1,48475,7994,0,7994,7,103,40371,0.16491,0.00014,0.16491
+Maryland,Board of Education (8) (500001733),Board of Education,,,Board of Education (8),500001733,1,44616,4507,0,4507,22,52,40035,0.10102,0.00049,0.10102
+Maryland,Board of Education At Large (500001674),Board of Ed at Large,,,Board of Education At Large,500001674,2,15935,3305,7289,13899,1,118,17851,0.20741,0.00006,0.43612
+Maryland,Board of Education At Large (500001675),Board of Ed at Large,,,Board of Education At Large,500001675,1,521147,126760,0,126760,309,1105,392973,0.24323,0.00059,0.24323
+Maryland,Board of Education At Large (500001676),Board of Ed at Large,,,Board of Education At Large,500001676,1,59105,7566,0,7566,10,110,51419,0.12801,0.00017,0.12801
+Maryland,Board of Education At Large (500001770),Board of Ed at Large,,,Board of Education At Large,500001770,1,92298,10894,0,10894,22,112,81270,0.11803,0.00024,0.11803
+Maryland,Comptroller (500001641),Comptroller,,,Comptroller,500001641,1,231392,35529,0,35529,31,487,195345,0.15354,0.00013,0.15354
+Maryland,Council - City of Cumberland (500001658),Cumberland Council,,,Council - City of Cumberland,500001658,2,8169,972,2456,4400,10,0,11918,0.11899,0.00122,0.26931
+Maryland,Council - City of Hagerstown (500001687),Hagerstown Council,,,Council - City of Hagerstown,500001687,5,15329,2464,6475,28986,29,81,47433,0.16074,0.00189,0.37819
+Maryland,County Council (1) (500001656),County Council,,,County Council (1),500001656,1,53046,3195,0,3195,7,13,49831,0.06023,0.00013,0.06023
+Maryland,County Council (5) (500001657),County Council,,,County Council (5),500001657,1,53006,3931,0,3931,19,22,49034,0.07416,0.00036,0.07416
+Maryland,County Council At Large (500001788),County Council At Large,,,County Council At Large,500001788,1,405620,27314,0,27314,90,263,377953,0.06734,0.00022,0.06734
+Maryland,County Executive (500001755),County Executive,,,County Executive,500001755,1,52834,2538,0,2538,4,50,50242,0.04804,0.00008,0.04804
+Maryland,Judge of the Circuit Court (2) (500001661),Judge Circuit Court,,,Judge of the Circuit Court (2),500001661,1,52751,15671,0,15671,2,107,36971,0.29707,0.00004,0.29707
+Maryland,Judge of the Circuit Court (3) (500001659),Judge Circuit Court,,,Judge of the Circuit Court (3),500001659,4,416234,112663,137896,799469,452,1634,862025,0.27067,0.00109,0.48018
+Maryland,Judge of the Circuit Court (3) (500001765),Judge Circuit Court,,,Judge of the Circuit Court (3),500001765,1,149095,38314,0,38314,13,344,110424,0.25698,0.00009,0.25698
+Maryland,Judge of the Circuit Court (4) (500001758),Judge Circuit Court,,,Judge of the Circuit Court (4),500001758,1,15906,2504,0,2504,0,35,13367,0.15742,0.0,0.15742
+Maryland,Judge of the Circuit Court (4) (500001787),Judge Circuit Court,,,Judge of the Circuit Court (4),500001787,1,73427,19815,0,19815,6,190,53416,0.26986,0.00008,0.26986
+Maryland,Judge of the Circuit Court (5) (500001662),Judge Circuit Court,,,Judge of the Circuit Court (5),500001662,2,313799,69196,75944,214336,441,795,411585,0.22051,0.00141,0.34152
+Maryland,Judge of the Circuit Court (5) (500001663),Judge Circuit Court,,,Judge of the Circuit Court (5),500001663,1,182087,48023,0,48023,11,500,133553,0.26374,0.00006,0.26374
+Maryland,Judge of the Circuit Court (6) (500001665),Judge Circuit Court,,,Judge of the Circuit Court (6),500001665,4,523328,119700,118314,774360,684,2525,1313691,0.22873,0.00131,0.36992
+Maryland,Judge of the Circuit Court (6) (500001778),Judge Circuit Court,,,Judge of the Circuit Court (6),500001778,1,155372,46811,0,46811,12,323,108226,0.30128,0.00008,0.30128
+Maryland,Judge of the Circuit Court (7) (500001667),Judge Circuit Court,,,Judge of the Circuit Court (7),500001667,4,406286,56489,117946,525823,1063,1304,1093765,0.13904,0.00262,0.32355
+Maryland,Judge of the Circuit Court (7) (500001668),Judge Circuit Court,,,Judge of the Circuit Court (7),500001668,1,58648,11699,0,11699,5,268,46676,0.19948,0.00009,0.19948
+Maryland,Judge of the Circuit Court (8) (500001660),Judge Circuit Court,,,Judge of the Circuit Court (8),500001660,7,232932,67112,83361,874245,492,661,752174,0.28812,0.00211,0.53617
+Maryland,"Judge, Appellate Court of Maryland (1) (500015831)",Appeals Judge MD,,,"Judge, Appellate Court of Maryland (1)",500015831,1,242008,47045,0,47045,26,0,194937,0.19439,0.00011,0.19439
+Maryland,"Judge, Appellate Court of Maryland (2) (500015820)",Appeals Judge MD,,,"Judge, Appellate Court of Maryland (2)",500015820,1,567815,122850,0,122850,74,0,444891,0.21636,0.00013,0.21636
+Maryland,"Judge, Appellate Court of Maryland (6) (500015823)",Appeals Judge MD,,,"Judge, Appellate Court of Maryland (6)",500015823,1,233127,57321,0,57321,31,0,175775,0.24588,0.00013,0.24588
+Maryland,"Judge, Appellate Court of Maryland At Large (500015822)",Appeals Judge MD at Lrg,,,"Judge, Appellate Court of Maryland At Large",500015822,1,3060984,567749,0,567749,606,0,2492629,0.18548,0.0002,0.18548
+Maryland,"Judge, Appellate Court of Maryland At Large (500015828)",Appeals Judge MD at Lrg,,,"Judge, Appellate Court of Maryland At Large",500015828,1,3060984,606600,0,606600,502,0,2453882,0.19817,0.00016,0.19817
+Maryland,"Judge, Appellate Court of Maryland At Large (500015832)",Appeals Judge MD at Lrg,,,"Judge, Appellate Court of Maryland At Large",500015832,1,3060984,606419,0,606419,636,0,2453929,0.19811,0.00021,0.19811
+Maryland,"Justice, Supreme Court of Maryland (2) (500015829)",MD Supreme Court,,,"Justice, Supreme Court of Maryland (2)",500015829,1,567815,103869,0,103869,143,0,463803,0.18293,0.00025,0.18293
+Maryland,"Justice, Supreme Court of Maryland (3) (500015830)",MD Supreme Court,,,"Justice, Supreme Court of Maryland (3)",500015830,1,566952,117594,0,117594,111,0,449247,0.20741,0.0002,0.20741
+Maryland,"Justice, Supreme Court of Maryland (6) (500015833)",MD Supreme Court,,,"Justice, Supreme Court of Maryland (6)",500015833,1,233127,50909,0,50909,72,0,182146,0.21837,0.00031,0.21837
+Maryland,Mayor (500001639),Mayor,,,Mayor,500001639,1,230992,14254,0,14254,83,439,216216,0.06171,0.00036,0.06171
+Maryland,Mayor - City of Hagerstown (500001686),Mayor of Hagerstown,,,Mayor - City of Hagerstown,500001686,1,14928,2915,0,2915,2,244,11767,0.19527,0.00013,0.19527
+Maryland,Member of the City Council (1) (500001642),Member City Council,,,Member of the City Council (1),500001642,1,20391,6232,0,6232,0,46,14113,0.30563,0.0,0.30563
+Maryland,Member of the City Council (10) (500001651),Member City Council,,,Member of the City Council (10),500001651,1,10589,1934,0,1934,1,70,8584,0.18264,0.00009,0.18264
+Maryland,Member of the City Council (11) (500001652),Member City Council,,,Member of the City Council (11),500001652,1,19131,3128,0,3128,2,69,15932,0.1635,0.0001,0.1635
+Maryland,Member of the City Council (12) (500001653),Member City Council,,,Member of the City Council (12),500001653,1,14112,2351,0,2351,1,21,11739,0.1666,0.00007,0.1666
+Maryland,Member of the City Council (13) (500001654),Member City Council,,,Member of the City Council (13),500001654,1,14526,1456,0,1456,4,17,13049,0.10023,0.00028,0.10023
+Maryland,Member of the City Council (14) (500001655),Member City Council,,,Member of the City Council (14),500001655,1,18957,1677,0,1677,10,15,17255,0.08846,0.00053,0.08846
+Maryland,Member of the City Council (2) (500001643),Member City Council,,,Member of the City Council (2),500001643,1,15528,1248,0,1248,3,14,14263,0.08037,0.00019,0.08037
+Maryland,Member of the City Council (3) (500001644),Member City Council,,,Member of the City Council (3),500001644,1,18937,3133,0,3133,0,113,15691,0.16544,0.0,0.16544
+Maryland,Member of the City Council (4) (500001645),Member City Council,,,Member of the City Council (4),500001645,1,18988,2431,0,2431,2,22,16533,0.12803,0.00011,0.12803
+Maryland,Member of the City Council (5) (500001646),Member City Council,,,Member of the City Council (5),500001646,1,18826,2548,0,2548,3,36,16239,0.13534,0.00016,0.13534
+Maryland,Member of the City Council (6) (500001647),Member City Council,,,Member of the City Council (6),500001647,1,16030,2277,0,2277,2,57,13694,0.14205,0.00012,0.14205
+Maryland,Member of the City Council (7) (500001648),Member City Council,,,Member of the City Council (7),500001648,1,16179,1288,0,1288,21,18,14852,0.07961,0.0013,0.07961
+Maryland,Member of the City Council (8) (500001649),Member City Council,,,Member of the City Council (8),500001649,1,16757,2254,0,2254,2,28,14473,0.13451,0.00012,0.13451
+Maryland,Member of the City Council (9) (500001650),Member City Council,,,Member of the City Council (9),500001650,1,11894,2087,0,2087,3,66,9738,0.17547,0.00025,0.17547
+Maryland,President and Vice President of the United States (500001630),President - Vice Pres,,,President and Vice President of the United States,500001630,1,3043454,20611,0,20611,3883,5260,3013700,0.00677,0.00128,0.00677
+Maryland,President of the City Council (500001640),President City Council,,,President of the City Council,500001640,1,232403,15233,0,15233,102,142,216926,0.06555,0.00044,0.06555
+Maryland,Question 1 (5000630),Question 1,,,Question 1,5000630,1,32368,1946,0,1946,14,0,30408,0.06012,0.00043,0.06012
+Maryland,Question 1 (5000631),Question 1,,,Question 1,5000631,1,314175,16443,0,16443,109,0,297623,0.05234,0.00035,0.05234
+Maryland,Question 1 (5000632),Question 1,,,Question 1,5000632,1,233127,15159,0,15159,163,0,217805,0.06502,0.0007,0.06502
+Maryland,Question 1 (5000633),Question 1,,,Question 1,5000633,1,416667,24078,0,24078,173,0,392416,0.05779,0.00042,0.05779
+Maryland,Question 1 (5000634),Question 1,,,Question 1,5000634,1,54575,3079,0,3079,13,0,51483,0.05642,0.00024,0.05642
+Maryland,Question 1 (5000635),Question 1,,,Question 1,5000635,1,16427,832,0,832,5,0,15590,0.05065,0.0003,0.05065
+Maryland,Question 1 (5000636),Question 1,,,Question 1,5000636,1,103521,4769,0,4769,33,0,98719,0.04607,0.00032,0.04607
+Maryland,Question 1 (5000637),Question 1,,,Question 1,5000637,1,53142,4523,0,4523,18,0,48601,0.08511,0.00034,0.08511
+Maryland,Question 1 (5000638),Question 1,,,Question 1,5000638,1,92654,3572,0,3572,16,0,89066,0.03855,0.00017,0.03855
+Maryland,Question 1 (5000639),Question 1,,,Question 1,5000639,1,16909,1048,0,1048,3,0,15858,0.06198,0.00018,0.06198
+Maryland,Question 1 (5000640),Question 1,,,Question 1,5000640,1,157281,7517,0,7517,40,0,149724,0.04779,0.00025,0.04779
+Maryland,Question 1 (5000641),Question 1,,,Question 1,5000641,1,15965,847,0,847,3,0,15115,0.05305,0.00019,0.05305
+Maryland,Question 1 (5000642),Question 1,,,Question 1,5000642,1,151148,5541,0,5541,60,0,145547,0.03666,0.0004,0.03666
+Maryland,Question 1 (5000643),Question 1,,,Question 1,5000643,1,183989,7641,0,7641,44,0,176304,0.04153,0.00024,0.04153
+Maryland,Question 1 (5000644),Question 1,,,Question 1,5000644,1,11216,505,0,505,1,0,10710,0.04502,0.00009,0.04502
+Maryland,Question 1 (5000645),Question 1,,,Question 1,5000645,1,523824,32699,0,32699,133,0,490992,0.06242,0.00025,0.06242
+Maryland,Question 1 (5000646),Question 1,,,Question 1,5000646,1,406493,24832,0,24832,185,0,381476,0.06109,0.00046,0.06109
+Maryland,Question 1 (5000647),Question 1,,,Question 1,5000647,1,32618,1639,0,1639,10,0,30969,0.05025,0.00031,0.05025
+Maryland,Question 1 (5000648),Question 1,,,Question 1,5000648,1,59361,3078,0,3078,14,0,56269,0.05185,0.00024,0.05185
+Maryland,Question 1 (5000649),Question 1,,,Question 1,5000649,1,10206,716,0,716,0,0,9490,0.07015,0.0,0.07015
+Maryland,Question 1 (5000650),Question 1,,,Question 1,5000650,1,23061,862,0,862,8,0,22191,0.03738,0.00035,0.03738
+Maryland,Question 1 (5000651),Question 1,,,Question 1,5000651,1,73828,5498,0,5498,14,0,68316,0.07447,0.00019,0.07447
+Maryland,Question 1 (5000652),Question 1,,,Question 1,5000652,1,45342,1606,0,1606,15,0,43721,0.03542,0.00033,0.03542
+Maryland,Question 1 (5000653),Question 1,,,Question 1,5000653,1,33087,1680,0,1680,3,0,31404,0.05078,0.00009,0.05078
+Maryland,Question A (5000654),Question A,,,Question A,5000654,1,314175,42964,0,42964,47,0,271164,0.13675,0.00015,0.13675
+Maryland,Question A (5000658),Question A,,,Question A,5000658,1,92654,5065,0,5065,16,0,87573,0.05467,0.00017,0.05467
+Maryland,Question A (5000659),Question A,,,Question A,5000659,1,157281,16376,0,16376,25,0,140880,0.10412,0.00016,0.10412
+Maryland,Question A (5000661),Question A,,,Question A,5000661,1,523824,49174,0,49174,143,0,474507,0.09388,0.00027,0.09388
+Maryland,Question A (5000662),Question A,,,Question A,5000662,1,406493,35494,0,35494,96,0,370903,0.08732,0.00024,0.08732
+Maryland,Question A (5000668),Question A,,,Question A,5000668,1,23061,1520,0,1520,5,0,21536,0.06591,0.00022,0.06591
+Maryland,Question A (5000669),Question A,,,Question A,5000669,1,151148,7381,0,7381,43,0,143724,0.04883,0.00028,0.04883
+Maryland,Question A (5000670),Question A,,,Question A,5000670,1,233127,17568,0,17568,92,0,215467,0.07536,0.00039,0.07536
+Maryland,Question A (5000680),Question A,,,Question A,5000680,1,416667,51531,0,51531,109,0,365027,0.12367,0.00026,0.12367
+Maryland,Question A (5000692),Question A,,,Question A,5000692,1,53142,9396,0,9396,6,0,43740,0.17681,0.00011,0.17681
+Maryland,Question A (5000693),Question A,,,Question A,5000693,1,16909,1864,0,1864,0,0,15045,0.11024,0.0,0.11024
+Maryland,Question A (5000699),Question A,,,Question A,5000699,1,45342,2330,0,2330,12,0,43000,0.05139,0.00026,0.05139
+Maryland,Question A (5000700),Question A,,,Question A,5000700,1,183989,14517,0,14517,8,0,169464,0.0789,0.00004,0.0789
+Maryland,Question B (5000655),Question B,,,Question B,5000655,1,314175,36516,0,36516,39,0,277620,0.11623,0.00012,0.11623
+Maryland,Question B (5000660),Question B,,,Question B,5000660,1,157281,18986,0,18986,19,0,138276,0.12071,0.00012,0.12071
+Maryland,Question B (5000663),Question B,,,Question B,5000663,1,406493,34497,0,34497,73,0,371923,0.08486,0.00018,0.08486
+Maryland,Question B (5000671),Question B,,,Question B,5000671,1,233005,15656,0,15656,64,0,217285,0.06719,0.00027,0.06719
+Maryland,Question B (5000681),Question B,,,Question B,5000681,1,416667,51450,0,51450,109,0,365108,0.12348,0.00026,0.12348
+Maryland,Question B (5000694),Question B,,,Question B,5000694,1,16909,2238,0,2238,3,0,14668,0.13236,0.00018,0.13236
+Maryland,Question B (5000701),Question B,,,Question B,5000701,1,53142,8986,0,8986,10,0,44146,0.16909,0.00019,0.16909
+Maryland,Question C (5000656),Question C,,,Question C,5000656,1,314175,40817,0,40817,82,0,273276,0.12992,0.00026,0.12992
+Maryland,Question C (5000664),Question C,,,Question C,5000664,1,405825,32105,0,32105,112,0,373608,0.07911,0.00028,0.07911
+Maryland,Question C (5000672),Question C,,,Question C,5000672,1,230530,17537,0,17537,88,0,212905,0.07607,0.00038,0.07607
+Maryland,Question C (5000682),Question C,,,Question C,5000682,1,416667,46654,0,46654,69,0,369944,0.11197,0.00017,0.11197
+Maryland,Question C (5000695),Question C,,,Question C,5000695,1,16909,1536,0,1536,10,0,15363,0.09084,0.00059,0.09084
+Maryland,Question C (5000702),Question C,,,Question C,5000702,1,53142,7377,0,7377,10,0,45755,0.13882,0.00019,0.13882
+Maryland,Question D (5000657),Question D,,,Question D,5000657,1,314175,41021,0,41021,22,0,273132,0.13057,0.00007,0.13057
+Maryland,Question D (5000665),Question D,,,Question D,5000665,1,405825,31917,0,31917,78,0,373830,0.07865,0.00019,0.07865
+Maryland,Question D (5000673),Question D,,,Question D,5000673,1,230530,16565,0,16565,49,0,213916,0.07186,0.00021,0.07186
+Maryland,Question D (5000683),Question D,,,Question D,5000683,1,416209,42055,0,42055,138,0,374016,0.10104,0.00033,0.10104
+Maryland,Question D (5000696),Question D,,,Question D,5000696,1,16909,1870,0,1870,3,0,15036,0.11059,0.00018,0.11059
+Maryland,Question D (5000703),Question D,,,Question D,5000703,1,53142,9272,0,9272,7,0,43863,0.17448,0.00013,0.17448
+Maryland,Question E (5000666),Question E,,,Question E,5000666,1,405825,38909,0,38909,135,0,366781,0.09588,0.00033,0.09588
+Maryland,Question E (5000674),Question E,,,Question E,5000674,1,230530,22958,0,22958,104,0,207468,0.09959,0.00045,0.09959
+Maryland,Question E (5000684),Question E,,,Question E,5000684,1,416209,39237,0,39237,96,0,376876,0.09427,0.00023,0.09427
+Maryland,Question E (5000697),Question E,,,Question E,5000697,1,16909,1618,0,1618,6,0,15285,0.09569,0.00035,0.09569
+Maryland,Question E (5000704),Question E,,,Question E,5000704,1,53142,9491,0,9491,4,0,43647,0.1786,0.00008,0.1786
+Maryland,Question F (5000667),Question F,,,Question F,5000667,1,405825,40567,0,40567,98,0,365160,0.09996,0.00024,0.09996
+Maryland,Question F (5000685),Question F,,,Question F,5000685,1,416209,37230,0,37230,58,0,378921,0.08945,0.00014,0.08945
+Maryland,Question F (5000698),Question F,,,Question F,5000698,1,16909,1565,0,1565,1,0,15343,0.09255,0.00006,0.09255
+Maryland,Question F (5000705),Question F,,,Question F,5000705,1,53142,10779,0,10779,8,0,42355,0.20283,0.00015,0.20283
+Maryland,Question F (80023),Question F,,,Question F,80023,1,230530,19097,0,19097,116,0,211317,0.08284,0.0005,0.08284
+Maryland,Question G (5000676),Question G,,,Question G,5000676,1,230530,27106,0,27106,71,0,203353,0.11758,0.00031,0.11758
+Maryland,Question G (5000686),Question G,,,Question G,5000686,1,416209,36125,0,36125,122,0,379962,0.0868,0.00029,0.0868
+Maryland,Question G (5000706),Question G,,,Question G,5000706,1,53142,9965,0,9965,1,0,43176,0.18752,0.00002,0.18752
+Maryland,Question H (5000687),Question H,,,Question H,5000687,1,416209,35696,0,35696,107,0,380406,0.08576,0.00026,0.08576
+Maryland,Question H (80027),Question H,,,Question H,80027,1,230530,19640,0,19640,167,0,210723,0.08519,0.00072,0.08519
+Maryland,Question I (5000688),Question I,,,Question I,5000688,1,416209,46838,0,46838,155,0,369216,0.11253,0.00037,0.11253
+Maryland,Question J (5000689),Question J,,,Question J,5000689,1,416209,44300,0,44300,56,0,371853,0.10644,0.00013,0.10644
+Maryland,Question K (5000690),Question K,,,Question K,5000690,1,416209,43694,0,43694,112,0,372403,0.10498,0.00027,0.10498
+Maryland,Question L (5000691),Question L,,,Question L,5000691,1,416209,46082,0,46082,88,0,370039,0.11072,0.00021,0.11072
+Maryland,Representative in Congress (1) (500001631),U.S. Congress,,,Representative in Congress (1),500001631,1,427775,14854,0,14854,63,138,412720,0.03472,0.00015,0.03472
+Maryland,Representative in Congress (2) (500001632),U.S. Congress,,,Representative in Congress (2),500001632,1,398390,13961,0,13961,206,178,384045,0.03504,0.00052,0.03504
+Maryland,Representative in Congress (3) (500001633),U.S. Congress,,,Representative in Congress (3),500001633,1,420032,21395,0,21395,85,214,398338,0.05094,0.0002,0.05094
+Maryland,Representative in Congress (4) (500001634),U.S. Congress,,,Representative in Congress (4),500001634,1,284600,14251,0,14251,83,216,270050,0.05007,0.00029,0.05007
+Maryland,Representative in Congress (5) (500001635),U.S. Congress,,,Representative in Congress (5),500001635,1,433515,15593,0,15593,63,255,417604,0.03597,0.00015,0.03597
+Maryland,Representative in Congress (6) (500001636),U.S. Congress,,,Representative in Congress (6),500001636,1,392570,16525,0,16525,69,214,375762,0.04209,0.00018,0.04209
+Maryland,Representative in Congress (7) (500001637),U.S. Congress,,,Representative in Congress (7),500001637,1,306349,16596,0,16596,135,130,289488,0.05417,0.00044,0.05417
+Maryland,Representative in Congress (8) (500001638),U.S. Congress,,,Representative in Congress (8),500001638,1,392788,12943,0,12943,121,190,379534,0.03295,0.00031,0.03295
+Maryland,U.S. Senator (500001764),U.S. Senator,,,U.S. Senator,500001764,1,3055519,40410,0,40410,998,1281,3012830,0.01323,0.00033,0.01323
