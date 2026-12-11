@@ -1,0 +1,802 @@
+election,county,contest,contest_code,contest_party,candidate,candidate_id,side,office,district,party_file,results_candidate,party,matched_by,cvr_votes,certified_votes
+PG24,Allegany,Board of Education (500001669),500001669,,Crystal M. Bender,10030030.0001030,"",Board of Education,"",all,Crystal M. Bender,NON,name,14876,14876
+PG24,Allegany,Board of Education (500001669),500001669,,Gerry LaFemina,10030030.0002030,"",Board of Education,"",all,Gerry LaFemina,NON,name,4847,4847
+PG24,Allegany,Board of Education (500001669),500001669,,Max Green,10030030.0000430,"",Board of Education,"",all,Max Green,NON,name,13625,13625
+PG24,Allegany,Board of Education (500001669),500001669,,Tammy Fraley,10030030.0000580,"",Board of Education,"",all,Tammy Fraley,NON,name,12227,12227
+PG24,Allegany,Council - City of Cumberland (500001658),500001658,,Brian Richard Lepley,10033033.0001990,"",Cumberland Council,"",all,Brian Richard Lepley,NON,name,3944,3944
+PG24,Allegany,Council - City of Cumberland (500001658),500001658,,D. A. Tinnen,10033033.0002150,"",Cumberland Council,"",all,D. A. Tinnen,NON,name,488,488
+PG24,Allegany,Council - City of Cumberland (500001658),500001658,,Eugene Thomas Frazier,10033033.0000690,"",Cumberland Council,"",all,Eugene Thomas Frazier,NON,name,3683,3683
+PG24,Allegany,Council - City of Cumberland (500001658),500001658,,Laurie Peskin Marchini,10033033.0000460,"",Cumberland Council,"",all,Laurie Peskin Marchini,NON,name,2738,2738
+PG24,Allegany,Council - City of Cumberland (500001658),500001658,,Simeon Leonard Younger,10033033.0002070,"",Cumberland Council,"",all,Simeon Leonard Younger,NON,name,1065,1065
+PG24,Allegany,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,5385,5385
+PG24,Allegany,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,20541,20541
+PG24,Allegany,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,5327,5327
+PG24,Allegany,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,20138,20138
+PG24,Allegany,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,5347,5347
+PG24,Allegany,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,20058,20058
+PG24,Allegany,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,No Matthew J. Fader,10105105.0002459,no,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,5020,5020
+PG24,Allegany,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,Yes Matthew J. Fader,10105105.0002450,yes,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,20683,20683
+PG24,Allegany,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,9231,9231
+PG24,Allegany,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,363,363
+PG24,Allegany,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,130,130
+PG24,Allegany,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,136,136
+PG24,Allegany,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,22138,22141
+PG24,Allegany,Question 1 (5000630),5000630,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,13625,13625
+PG24,Allegany,Question 1 (5000630),5000630,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,16783,16783
+PG24,Allegany,Representative in Congress (6) (500001636),500001636,,April McClain Delaney,10005005.0001590,"",U.S. Congress,06,all,April McClain Delaney,DEM,name,9785,9785
+PG24,Allegany,Representative in Congress (6) (500001636),500001636,,Neil C. Parrott,10005005.0000400,"",U.S. Congress,06,all,Neil C. Parrott,REP,name,20668,20668
+PG24,Allegany,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,7396,7396
+PG24,Allegany,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,21811,21811
+PG24,Allegany,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,2100,2100
+PG24,Anne Arundel,Board of Education (1) (500001766),500001766,,Gloria D. Dent,10056056.0001840,"",Board of Education,001,all,Gloria D. Dent,NON,name,27672,27672
+PG24,Anne Arundel,Board of Education (2) (500001737),500001737,,Robert A. Silkworth,10067067.0000960,"",Board of Education,002,all,Robert A. Silkworth,NON,name,26076,26077
+PG24,Anne Arundel,Board of Education (3) (500001738),500001738,,Chuck Yocum,10080080.0001430,"",Board of Education,003,all,Chuck Yocum,NON,name,19085,19085
+PG24,Anne Arundel,Board of Education (3) (500001738),500001738,,Erica McFarland,10080080.0001270,"",Board of Education,003,all,Erica McFarland,NON,name,21564,21564
+PG24,Anne Arundel,Board of Education (4) (500001767),500001767,,Sarah J. McDermott,10085085.0001560,"",Board of Education,004,all,Sarah J. McDermott,NON,name,21267,21267
+PG24,Anne Arundel,Board of Education (4) (500001767),500001767,,Stephanie Mutchler,10085085.0001780,"",Board of Education,004,all,Stephanie Mutchler,NON,name,10702,10702
+PG24,Anne Arundel,Board of Education (5) (500001768),500001768,,Dana Schallheim,10051051.0000750,"",Board of Education,005,all,Dana Schallheim,NON,name,26293,26293
+PG24,Anne Arundel,Board of Education (5) (500001768),500001768,,LaToya Nkongolo,10051051.0001110,"",Board of Education,005,all,LaToya Nkongolo,NON,name,16664,16664
+PG24,Anne Arundel,Board of Education (6) (500001739),500001739,,Edilene Barros,10058058.0002100,"",Board of Education,006,all,Edilene Barros,NON,name,11785,11785
+PG24,Anne Arundel,Board of Education (6) (500001739),500001739,,Joanna Bache Tobin,10058058.0000840,"",Board of Education,006,all,Joanna Bache Tobin,NON,name,23215,23215
+PG24,Anne Arundel,Board of Education (7) (500001769),500001769,,Dawn Pulliam,10011011.0001070,"",Board of Education,007,all,Dawn Pulliam,NON,name,23158,23158
+PG24,Anne Arundel,Board of Education (7) (500001769),500001769,,Jeremy York,10011011.0001420,"",Board of Education,007,all,Jeremy York,NON,name,17213,17213
+PG24,Anne Arundel,Judge of the Circuit Court (5) (500001662),500001662,,Christine Marie Celeste,10009009.0001230,"",Judge Circuit Court,Anne Arundel County Circuit Court 05,all,Christine Marie Celeste,JUD,name,131296,131296
+PG24,Anne Arundel,Judge of the Circuit Court (5) (500001662),500001662,,Claudia Barber,10009009.0000130,"",Judge Circuit Court,Anne Arundel County Circuit Court 05,all,Claudia Barber,JUD,name,87463,87463
+PG24,Anne Arundel,Judge of the Circuit Court (5) (500001662),500001662,,Ginina A. Jackson-Stevenson,10009009.0001410,"",Judge Circuit Court,Anne Arundel County Circuit Court 05,all,Ginina A. Jackson-Stevenson,JUD,name,88004,88004
+PG24,Anne Arundel,Judge of the Circuit Court (5) (500001662),500001662,,Thomas F. Casey,10009009.0001900,"",Judge Circuit Court,Anne Arundel County Circuit Court 05,all,Thomas F. Casey,JUD,name,104822,104822
+PG24,Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,50163,50163
+PG24,Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,203816,203816
+PG24,Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,54597,54597
+PG24,Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,195380,195380
+PG24,Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,48901,48901
+PG24,Anne Arundel,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,202149,202149
+PG24,Anne Arundel,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,171940,171945
+PG24,Anne Arundel,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,3375,3375
+PG24,Anne Arundel,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,2141,2141
+PG24,Anne Arundel,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,2429,2429
+PG24,Anne Arundel,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,128877,128892
+PG24,Anne Arundel,Question 1 (5000631),5000631,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,80683,80683
+PG24,Anne Arundel,Question 1 (5000631),5000631,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,216940,216940
+PG24,Anne Arundel,Question A (5000654),5000654,,Against the Charter Amendment,80002109.0002520,against,Question A,"",,,,question,111932,111932
+PG24,Anne Arundel,Question A (5000654),5000654,,For the Charter Amendment,80002109.0002510,for,Question A,"",,,,question,159232,159232
+PG24,Anne Arundel,Question B (5000655),5000655,,Against the Charter Amendment,80003110.0002540,against,Question B,"",,,,question,29326,29326
+PG24,Anne Arundel,Question B (5000655),5000655,,For the Charter Amendment,80003110.0002530,for,Question B,"",,,,question,248294,248294
+PG24,Anne Arundel,Question C (5000656),5000656,,Against the Charter Amendment,80004111.0002560,against,Question C,"",,,,question,169971,169971
+PG24,Anne Arundel,Question C (5000656),5000656,,For the Charter Amendment,80004111.0002550,for,Question C,"",,,,question,103305,103305
+PG24,Anne Arundel,Question D (5000657),5000657,,Against the Charter Amendment,80005112.0002580,against,Question D,"",,,,question,25822,25822
+PG24,Anne Arundel,Question D (5000657),5000657,,For the Charter Amendment,80005112.0002570,for,Question D,"",,,,question,247310,247310
+PG24,Anne Arundel,Representative in Congress (3) (500001633),500001633,,Miguel Barajas,10008008.0000120,"",U.S. Congress,03,all,Miguel Barajas,LIB,name,5564,5564
+PG24,Anne Arundel,Representative in Congress (3) (500001633),500001633,,Robert J. Steinberger,10008008.0001380,"",U.S. Congress,03,all,Robert J. Steinberger,REP,name,91920,91920
+PG24,Anne Arundel,Representative in Congress (3) (500001633),500001633,,Sarah Elfreth,10008008.0000710,"",U.S. Congress,03,all,Sarah Elfreth,DEM,name,114860,114860
+PG24,Anne Arundel,Representative in Congress (5) (500001635),500001635,,Michelle Talkington,10014014.0001130,"",U.S. Congress,05,all,Michelle Talkington,REP,name,34664,34664
+PG24,Anne Arundel,Representative in Congress (5) (500001635),500001635,,Steny Hoyer,10014014.0000190,"",U.S. Congress,05,all,Steny Hoyer,DEM,name,50721,50721
+PG24,Anne Arundel,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,137643,137645
+PG24,Anne Arundel,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,164698,164698
+PG24,Anne Arundel,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,7272,7273
+PG24,Baltimore City,Comptroller (500001641),500001641,,Bill Henry,10022022.0000290,"",Comptroller,"",all,Bill Henry,DEM,name,195345,195345
+PG24,Baltimore City,Judge of the Circuit Court (8) (500001660),500001660,,Alan Carl Lazerow,10027027.0001450,"",Judge Circuit Court,Baltimore City Circuit Court 08,all,Alan Carl Lazerow,JUD,name,94445,94445
+PG24,Baltimore City,Judge of the Circuit Court (8) (500001660),500001660,,La Zette C. Ringgold-Kirksey,10027027.0001540,"",Judge Circuit Court,Baltimore City Circuit Court 08,all,La Zette C. Ringgold-Kirksey,JUD,name,98768,98768
+PG24,Baltimore City,Judge of the Circuit Court (8) (500001660),500001660,,"Martin H. Schreiber, II",10027027.0001510,"",Judge Circuit Court,Baltimore City Circuit Court 08,all,"Martin H. Schreiber, II",JUD,name,94703,94703
+PG24,Baltimore City,Judge of the Circuit Court (8) (500001660),500001660,,Nicole K. Barmore,10027027.0001640,"",Judge Circuit Court,Baltimore City Circuit Court 08,all,Nicole K. Barmore,JUD,name,128493,128493
+PG24,Baltimore City,Judge of the Circuit Court (8) (500001660),500001660,,Paul J. Cucuzzella,10027027.0001500,"",Judge Circuit Court,Baltimore City Circuit Court 08,all,Paul J. Cucuzzella,JUD,name,95711,95711
+PG24,Baltimore City,Judge of the Circuit Court (8) (500001660),500001660,,Troy K. Hill,10027027.0001490,"",Judge Circuit Court,Baltimore City Circuit Court 08,all,Troy K. Hill,JUD,name,108472,108472
+PG24,Baltimore City,Judge of the Circuit Court (8) (500001660),500001660,,Yvette Michelle Bryant,10027027.0000360,"",Judge Circuit Court,Baltimore City Circuit Court 08,all,Yvette Michelle Bryant,JUD,name,131582,131582
+PG24,Baltimore City,"Judge, Appellate Court of Maryland (6) (500015823)",500015823,,No Michael W. Reed,10103103.0002389,no,Appeals Judge MD,06,all,Michael W. Reed,JUD,name,24885,24885
+PG24,Baltimore City,"Judge, Appellate Court of Maryland (6) (500015823)",500015823,,Yes Michael W. Reed,10103103.0002380,yes,Appeals Judge MD,06,all,Michael W. Reed,JUD,name,150890,150890
+PG24,Baltimore City,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,25764,25764
+PG24,Baltimore City,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,153891,153891
+PG24,Baltimore City,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,29576,29576
+PG24,Baltimore City,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,146668,146668
+PG24,Baltimore City,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,23267,23267
+PG24,Baltimore City,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,153678,153678
+PG24,Baltimore City,"Justice, Supreme Court of Maryland (6) (500015833)",500015833,,No Shirley M. Watts,10107107.0002489,no,MD Supreme Court,06,all,Shirley M. Watts,JUD,name,19559,19559
+PG24,Baltimore City,"Justice, Supreme Court of Maryland (6) (500015833)",500015833,,Yes Shirley M. Watts,10107107.0002480,yes,MD Supreme Court,06,all,Shirley M. Watts,JUD,name,162587,162587
+PG24,Baltimore City,Mayor (500001639),500001639,,Brandon M. Scott,10006006.0000470,"",Mayor,"",all,Brandon M. Scott,DEM,name,179732,179732
+PG24,Baltimore City,Mayor (500001639),500001639,,Shannon Wright,10006006.0000660,"",Mayor,"",all,Shannon Wright,REP,name,36484,36484
+PG24,Baltimore City,Member of the City Council (1) (500001642),500001642,,Mark Parker,10043043.0000600,"",Member City Council,001,all,Mark Parker,DEM,name,14113,14113
+PG24,Baltimore City,Member of the City Council (10) (500001651),500001651,,Phylicia Porter,10039039.0000540,"",Member City Council,010,all,Phylicia Porter,DEM,name,8584,8584
+PG24,Baltimore City,Member of the City Council (11) (500001652),500001652,,Zac Blanchard,10083083.0001360,"",Member City Council,011,all,Zac Blanchard,DEM,name,15932,15932
+PG24,Baltimore City,Member of the City Council (12) (500001653),500001653,,Jermaine Jones,10035035.0000490,"",Member City Council,012,all,Jermaine Jones,DEM,name,11739,11739
+PG24,Baltimore City,Member of the City Council (13) (500001654),500001654,,Alexander Artis,10034034.0001650,"",Member City Council,013,all,Alexander Artis,REP,name,1220,1220
+PG24,Baltimore City,Member of the City Council (13) (500001654),500001654,,"Antonio ""Tony"" Glover",10034034.0000480,"",Member City Council,013,all,"Antonio ""Tony"" Glover",DEM,name,11829,11829
+PG24,Baltimore City,Member of the City Council (14) (500001655),500001655,,Odette Ramos,10004004.0000300,"",Member City Council,014,all,Odette Ramos,DEM,name,15734,15734
+PG24,Baltimore City,Member of the City Council (14) (500001655),500001655,,Renaud Deaundre Brown,10004004.0000050,"",Member City Council,014,all,Renaud Deaundre Brown,GRN,name,1521,1521
+PG24,Baltimore City,Member of the City Council (2) (500001643),500001643,,Andy Zipay,10054054.0000790,"",Member City Council,002,all,Andy Zipay,REP,name,1739,1739
+PG24,Baltimore City,Member of the City Council (2) (500001643),500001643,,Danielle McCray,10054054.0001000,"",Member City Council,002,all,Danielle McCray,DEM,name,12524,12524
+PG24,Baltimore City,Member of the City Council (3) (500001644),500001644,,Ryan Dorsey,10045045.0000620,"",Member City Council,003,all,Ryan Dorsey,DEM,name,15691,15691
+PG24,Baltimore City,Member of the City Council (4) (500001645),500001645,,Mark Conway,10061061.0000870,"",Member City Council,004,all,Mark Conway,DEM,name,16533,16533
+PG24,Baltimore City,Member of the City Council (5) (500001646),500001646,,"Isaac ""Yitzy"" Schleifer",10040040.0000550,"",Member City Council,005,all,"Isaac ""Yitzy"" Schleifer",DEM,name,16239,16239
+PG24,Baltimore City,Member of the City Council (6) (500001647),500001647,,Sharon Green Middleton,10028028.0000370,"",Member City Council,006,all,Sharon Green Middleton,DEM,name,13694,13694
+PG24,Baltimore City,Member of the City Council (7) (500001648),500001648,,Christopher Michael Anderson,10057057.0000830,"",Member City Council,007,all,Christopher Michael Anderson,REP,name,1257,1257
+PG24,Baltimore City,Member of the City Council (7) (500001648),500001648,,James Torrence,10057057.0000950,"",Member City Council,007,all,James Torrence,DEM,name,13595,13595
+PG24,Baltimore City,Member of the City Council (8) (500001649),500001649,,Paris Gray,10086086.0001610,"",Member City Council,008,all,Paris Gray,DEM,name,14473,14473
+PG24,Baltimore City,Member of the City Council (9) (500001650),500001650,,John T. Bullock,10031031.0000440,"",Member City Council,009,all,John T. Bullock,DEM,name,9738,9738
+PG24,Baltimore City,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,195103,195109
+PG24,Baltimore City,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,1875,1875
+PG24,Baltimore City,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,892,892
+PG24,Baltimore City,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,3220,3222
+PG24,Baltimore City,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,27982,27984
+PG24,Baltimore City,President of the City Council (500001640),500001640,,Emmanuel Digman,10044044.0001200,"",President City Council,"",all,Emmanuel Digman,REP,name,23196,23196
+PG24,Baltimore City,President of the City Council (500001640),500001640,,Zeke Cohen,10044044.0000610,"",President City Council,"",all,Zeke Cohen,DEM,name,193730,193730
+PG24,Baltimore City,Question 1 (5000632),5000632,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,29407,29407
+PG24,Baltimore City,Question 1 (5000632),5000632,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,188398,188398
+PG24,Baltimore City,Question A (5000670),5000670,,Against,80018125.0002900,against,Question A,"",,,,question,34016,34016
+PG24,Baltimore City,Question A (5000670),5000670,,For,80018125.0002890,for,Question A,"",,,,question,181451,181451
+PG24,Baltimore City,Question B (5000671),5000671,,Against,80019126.0002920,against,Question B,"",,,,question,27150,27150
+PG24,Baltimore City,Question B (5000671),5000671,,For,80019126.0002910,for,Question B,"",,,,question,190135,190135
+PG24,Baltimore City,Question C (5000672),5000672,,Against,80020127.0002940,against,Question C,"",,,,question,35702,35702
+PG24,Baltimore City,Question C (5000672),5000672,,For,80020127.0002930,for,Question C,"",,,,question,177203,177203
+PG24,Baltimore City,Question D (5000673),5000673,,Against,80021128.0002960,against,Question D,"",,,,question,29120,29120
+PG24,Baltimore City,Question D (5000673),5000673,,For,80021128.0002950,for,Question D,"",,,,question,184796,184796
+PG24,Baltimore City,Question E (5000674),5000674,,Against the Charter Amendment,80022129.0002980,against,Question E,"",,,,question,45384,45384
+PG24,Baltimore City,Question E (5000674),5000674,,For the Charter Amendment,80022129.0002970,for,Question E,"",,,,question,162084,162084
+PG24,Baltimore City,Question F (80023),80023,,Against the Charter Amendment,80023130.0003000,against,Question F,"",,,,question,84204,84204
+PG24,Baltimore City,Question F (80023),80023,,For the Charter Amendment,80023130.0002990,for,Question F,"",,,,question,127113,127113
+PG24,Baltimore City,Question G (5000676),5000676,,Against the Charter Amendment,80024131.0003020,against,Question G,"",,,,question,48507,48507
+PG24,Baltimore City,Question G (5000676),5000676,,For the Charter Amendment,80024131.0003010,for,Question G,"",,,,question,154846,154846
+PG24,Baltimore City,Question H (80027),80027,,Against the Charter Amendment,80027134.0003080,against,Question H,"",,,,question,132204,132204
+PG24,Baltimore City,Question H (80027),80027,,For the Charter Amendment,80027134.0003070,for,Question H,"",,,,question,78519,78519
+PG24,Baltimore City,Representative in Congress (2) (500001632),500001632,,Jasen Joseph Wunder,10019019.0002260,"",U.S. Congress,02,all,Jasen Joseph Wunder,LIB,name,238,238
+PG24,Baltimore City,Representative in Congress (2) (500001632),500001632,,"John ""Johnny O"" Olszewski, Jr.",10019019.0000240,"",U.S. Congress,02,all,"John ""Johnny O"" Olszewski, Jr.",DEM,name,13409,13409
+PG24,Baltimore City,Representative in Congress (2) (500001632),500001632,,Kim Klacik,10019019.0000800,"",U.S. Congress,02,all,Kim Klacik,REP,name,2047,2047
+PG24,Baltimore City,Representative in Congress (7) (500001637),500001637,,Kweisi Mfume,10024024.0000320,"",U.S. Congress,07,all,Kweisi Mfume,DEM,name,180039,180039
+PG24,Baltimore City,Representative in Congress (7) (500001637),500001637,,Ronald M. Owens-Bey,10024024.0002270,"",U.S. Congress,07,all,Ronald M. Owens-Bey,LIB,name,4624,4624
+PG24,Baltimore City,Representative in Congress (7) (500001637),500001637,,Scott M. Collier,10024024.0000590,"",U.S. Congress,07,all,Scott M. Collier,REP,name,20835,20835
+PG24,Baltimore City,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,183928,183929
+PG24,Baltimore City,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,42087,42088
+PG24,Baltimore City,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,3657,3657
+PG24,Baltimore County,Judge of the Circuit Court (3) (500001659),500001659,,James Rhodes,10078078.0001950,"",Judge Circuit Court,Baltimore County Circuit Court 03,all,James Rhodes,JUD,name,206985,206985
+PG24,Baltimore County,Judge of the Circuit Court (3) (500001659),500001659,,"Marc A. DeSimone, Jr.",10078078.0001960,"",Judge Circuit Court,Baltimore County Circuit Court 03,all,"Marc A. DeSimone, Jr.",JUD,name,199094,199094
+PG24,Baltimore County,Judge of the Circuit Court (3) (500001659),500001659,,Michael S. Barranco,10078078.0001250,"",Judge Circuit Court,Baltimore County Circuit Court 03,all,Michael S. Barranco,JUD,name,216938,216938
+PG24,Baltimore County,Judge of the Circuit Court (3) (500001659),500001659,,Patricia DeMaio,10078078.0001940,"",Judge Circuit Court,Baltimore County Circuit Court 03,all,Patricia DeMaio,JUD,name,239008,239008
+PG24,Baltimore County,"Judge, Appellate Court of Maryland (2) (500015820)",500015820,,No Douglas R. M. Nazarian,10100100.0002359,no,Appeals Judge MD,02,all,Douglas R. M. Nazarian,JUD,name,74234,74234
+PG24,Baltimore County,"Judge, Appellate Court of Maryland (2) (500015820)",500015820,,Yes Douglas R. M. Nazarian,10100100.0002350,yes,Appeals Judge MD,02,all,Douglas R. M. Nazarian,JUD,name,249039,249039
+PG24,Baltimore County,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,64246,64246
+PG24,Baltimore County,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,269484,269484
+PG24,Baltimore County,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,69060,69060
+PG24,Baltimore County,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,260383,260383
+PG24,Baltimore County,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,61489,61489
+PG24,Baltimore County,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,265256,265256
+PG24,Baltimore County,"Justice, Supreme Court of Maryland (2) (500015829)",500015829,,No Angela M. Eaves,10104104.0002449,no,MD Supreme Court,02,all,Angela M. Eaves,JUD,name,64256,64256
+PG24,Baltimore County,"Justice, Supreme Court of Maryland (2) (500015829)",500015829,,Yes Angela M. Eaves,10104104.0002440,yes,MD Supreme Court,02,all,Angela M. Eaves,JUD,name,273063,273063
+PG24,Baltimore County,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,249948,249958
+PG24,Baltimore County,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,3858,3858
+PG24,Baltimore County,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,2239,2240
+PG24,Baltimore County,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,4194,4195
+PG24,Baltimore County,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,149560,149560
+PG24,Baltimore County,Question 1 (5000633),5000633,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,91985,91985
+PG24,Baltimore County,Question 1 (5000633),5000633,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,300431,300431
+PG24,Baltimore County,Question A (5000680),5000680,,Against the Proposed Charter Amendment,80028135.0003100,against,Question A,"",,,,question,140543,140543
+PG24,Baltimore County,Question A (5000680),5000680,,For the Proposed Charter Amendment,80028135.0003090,for,Question A,"",,,,question,224484,224484
+PG24,Baltimore County,Question B (5000681),5000681,,Against the Proposed Charter Amendment,80029136.0003120,against,Question B,"",,,,question,69169,69169
+PG24,Baltimore County,Question B (5000681),5000681,,For the Proposed Charter Amendment,80029136.0003110,for,Question B,"",,,,question,295939,295939
+PG24,Baltimore County,Question C (5000682),5000682,,Against the Proposed Charter Amendment,80030137.0003140,against,Question C,"",,,,question,36975,36975
+PG24,Baltimore County,Question C (5000682),5000682,,For the Proposed Charter Amendment,80030137.0003130,for,Question C,"",,,,question,332969,332969
+PG24,Baltimore County,Question D (5000683),5000683,,Against the Bond Issue,80031138.0003160,against,Question D,"",,,,question,93721,93721
+PG24,Baltimore County,Question D (5000683),5000683,,For the Bond Issue,80031138.0003150,for,Question D,"",,,,question,280295,280295
+PG24,Baltimore County,Question E (5000684),5000684,,Against the Bond Issue,80032139.0003180,against,Question E,"",,,,question,107660,107660
+PG24,Baltimore County,Question E (5000684),5000684,,For the Bond Issue,80032139.0003170,for,Question E,"",,,,question,269216,269216
+PG24,Baltimore County,Question F (5000685),5000685,,Against the Bond Issue,80033140.0003200,against,Question F,"",,,,question,70954,70954
+PG24,Baltimore County,Question F (5000685),5000685,,For the Bond Issue,80033140.0003190,for,Question F,"",,,,question,307967,307967
+PG24,Baltimore County,Question G (5000686),5000686,,Against the Bond Issue,80034141.0003220,against,Question G,"",,,,question,72018,72018
+PG24,Baltimore County,Question G (5000686),5000686,,For the Bond Issue,80034141.0003210,for,Question G,"",,,,question,307944,307944
+PG24,Baltimore County,Question H (5000687),5000687,,Against the Bond Issue,80035142.0003240,against,Question H,"",,,,question,84880,84880
+PG24,Baltimore County,Question H (5000687),5000687,,For the Bond Issue,80035142.0003230,for,Question H,"",,,,question,295526,295526
+PG24,Baltimore County,Question I (5000688),5000688,,Against the Bond Issue,80036143.0003260,against,Question I,"",,,,question,98998,98998
+PG24,Baltimore County,Question I (5000688),5000688,,For the Bond Issue,80036143.0003250,for,Question I,"",,,,question,270218,270218
+PG24,Baltimore County,Question J (5000689),5000689,,Against the Bond Issue,80037144.0003280,against,Question J,"",,,,question,75267,75267
+PG24,Baltimore County,Question J (5000689),5000689,,For the Bond Issue,80037144.0003270,for,Question J,"",,,,question,296586,296586
+PG24,Baltimore County,Question K (5000690),5000690,,Against the Bond Issue,80038145.0003300,against,Question K,"",,,,question,71727,71727
+PG24,Baltimore County,Question K (5000690),5000690,,For the Bond Issue,80038145.0003290,for,Question K,"",,,,question,300676,300676
+PG24,Baltimore County,Question L (5000691),5000691,,Against the Bond Issue,80039146.0003320,against,Question L,"",,,,question,94986,94986
+PG24,Baltimore County,Question L (5000691),5000691,,For the Bond Issue,80039146.0003310,for,Question L,"",,,,question,275053,275053
+PG24,Baltimore County,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,20211,20211
+PG24,Baltimore County,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,12367,12367
+PG24,Baltimore County,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,987,987
+PG24,Baltimore County,Representative in Congress (2) (500001632),500001632,,Jasen Joseph Wunder,10019019.0002260,"",U.S. Congress,02,all,Jasen Joseph Wunder,LIB,name,5873,5873
+PG24,Baltimore County,Representative in Congress (2) (500001632),500001632,,"John ""Johnny O"" Olszewski, Jr.",10019019.0000240,"",U.S. Congress,02,all,"John ""Johnny O"" Olszewski, Jr.",DEM,name,178640,178640
+PG24,Baltimore County,Representative in Congress (2) (500001632),500001632,,Kim Klacik,10019019.0000800,"",U.S. Congress,02,all,Kim Klacik,REP,name,96500,96500
+PG24,Baltimore County,Representative in Congress (7) (500001637),500001637,,Kweisi Mfume,10024024.0000320,"",U.S. Congress,07,all,Kweisi Mfume,DEM,name,52810,52810
+PG24,Baltimore County,Representative in Congress (7) (500001637),500001637,,Ronald M. Owens-Bey,10024024.0002270,"",U.S. Congress,07,all,Ronald M. Owens-Bey,LIB,name,2216,2216
+PG24,Baltimore County,Representative in Congress (7) (500001637),500001637,,Scott M. Collier,10024024.0000590,"",U.S. Congress,07,all,Scott M. Collier,REP,name,28964,28964
+PG24,Baltimore County,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,212583,212585
+PG24,Baltimore County,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,188175,188177
+PG24,Baltimore County,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,9365,9366
+PG24,Calvert,Board of Education (1) (500001679),500001679,,Joseph Marchio,10073073.0001120,"",Board of Education,001,all,Joseph Marchio,NON,name,24198,24198
+PG24,Calvert,Board of Education (1) (500001679),500001679,,Mike Shisler,10073073.0001770,"",Board of Education,001,all,Mike Shisler,NON,name,22019,22019
+PG24,Calvert,Board of Education (2) (500001680),500001680,,Antoine White,10042042.0001020,"",Board of Education,002,all,Antoine White,NON,name,20637,20637
+PG24,Calvert,Board of Education (2) (500001680),500001680,,Paul Harrison,10042042.0000570,"",Board of Education,002,all,Paul Harrison,NON,name,26632,26632
+PG24,Calvert,Board of Education (3) (500001681),500001681,,Jeanette L. Flaim,10052052.0000760,"",Board of Education,003,all,Jeanette L. Flaim,NON,name,20099,20099
+PG24,Calvert,Board of Education (3) (500001681),500001681,,Melissa Goshorn,10052052.0001480,"",Board of Education,003,all,Melissa Goshorn,NON,name,27251,27251
+PG24,Calvert,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,7853,7853
+PG24,Calvert,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,36121,36121
+PG24,Calvert,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,8587,8587
+PG24,Calvert,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,34921,34921
+PG24,Calvert,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,8317,8317
+PG24,Calvert,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,35060,35060
+PG24,Calvert,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,23438,23438
+PG24,Calvert,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,554,554
+PG24,Calvert,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,297,297
+PG24,Calvert,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,232,232
+PG24,Calvert,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,29361,29361
+PG24,Calvert,Question 1 (5000634),5000634,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,17700,17700
+PG24,Calvert,Question 1 (5000634),5000634,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,33783,33783
+PG24,Calvert,Representative in Congress (5) (500001635),500001635,,Michelle Talkington,10014014.0001130,"",U.S. Congress,05,all,Michelle Talkington,REP,name,27868,27868
+PG24,Calvert,Representative in Congress (5) (500001635),500001635,,Steny Hoyer,10014014.0000190,"",U.S. Congress,05,all,Steny Hoyer,DEM,name,24613,24613
+PG24,Calvert,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,18359,18359
+PG24,Calvert,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,33580,33580
+PG24,Calvert,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,1691,1691
+PG24,Caroline,Board of Education (1) (500001727),500001727,,Chrissy Bartz,10101101.0002360,"",Board of Education,001,all,Chrissy Bartz,NON,name,4113,4113
+PG24,Caroline,Board of Education (2) (500001728),500001728,,Stefanie D. Johnson,10094094.0001910,"",Board of Education,002,all,Stefanie D. Johnson,NON,name,4173,4173
+PG24,Caroline,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,2610,2610
+PG24,Caroline,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,11009,11009
+PG24,Caroline,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,2708,2708
+PG24,Caroline,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,11054,11054
+PG24,Caroline,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,2682,2682
+PG24,Caroline,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,10854,10854
+PG24,Caroline,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,2799,2799
+PG24,Caroline,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,10677,10677
+PG24,Caroline,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,4860,4860
+PG24,Caroline,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,180,180
+PG24,Caroline,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,84,84
+PG24,Caroline,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,99,99
+PG24,Caroline,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,11053,11053
+PG24,Caroline,Question 1 (5000635),5000635,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,6290,6290
+PG24,Caroline,Question 1 (5000635),5000635,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,9300,9300
+PG24,Caroline,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,11082,11082
+PG24,Caroline,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,4341,4341
+PG24,Caroline,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,470,470
+PG24,Caroline,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,3790,3790
+PG24,Caroline,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,11534,11536
+PG24,Caroline,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,750,750
+PG24,Carroll,Board of Education (500001670),500001670,,Amanda Jozkowski,10050050.0001090,"",Board of Education,"",all,Amanda Jozkowski,NON,name,40684,40684
+PG24,Carroll,Board of Education (500001670),500001670,,Greg Malveaux,10050050.0001350,"",Board of Education,"",all,Greg Malveaux,NON,name,46848,46848
+PG24,Carroll,Board of Education (500001670),500001670,,Kristen E. Zihmer,10050050.0001280,"",Board of Education,"",all,Kristen E. Zihmer,NON,name,44974,44974
+PG24,Carroll,Board of Education (500001670),500001670,,Muri Lynn Dueppen,10050050.0000740,"",Board of Education,"",all,Muri Lynn Dueppen,NON,name,29344,29344
+PG24,Carroll,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,19632,19632
+PG24,Carroll,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,63452,63452
+PG24,Carroll,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,20089,20089
+PG24,Carroll,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,61840,61840
+PG24,Carroll,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,19871,19871
+PG24,Carroll,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,62395,62395
+PG24,Carroll,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,No Matthew J. Fader,10105105.0002459,no,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,17921,17921
+PG24,Carroll,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,Yes Matthew J. Fader,10105105.0002450,yes,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,65717,65717
+PG24,Carroll,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,36866,36867
+PG24,Carroll,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,1182,1182
+PG24,Carroll,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,845,845
+PG24,Carroll,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,629,629
+PG24,Carroll,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,62264,62273
+PG24,Carroll,Question 1 (5000636),5000636,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,38793,38793
+PG24,Carroll,Question 1 (5000636),5000636,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,59926,59926
+PG24,Carroll,Representative in Congress (2) (500001632),500001632,,Jasen Joseph Wunder,10019019.0002260,"",U.S. Congress,02,all,Jasen Joseph Wunder,LIB,name,2058,2058
+PG24,Carroll,Representative in Congress (2) (500001632),500001632,,"John ""Johnny O"" Olszewski, Jr.",10019019.0000240,"",U.S. Congress,02,all,"John ""Johnny O"" Olszewski, Jr.",DEM,name,31748,31748
+PG24,Carroll,Representative in Congress (2) (500001632),500001632,,Kim Klacik,10019019.0000800,"",U.S. Congress,02,all,Kim Klacik,REP,name,53532,53532
+PG24,Carroll,Representative in Congress (3) (500001633),500001633,,Miguel Barajas,10008008.0000120,"",U.S. Congress,03,all,Miguel Barajas,LIB,name,255,255
+PG24,Carroll,Representative in Congress (3) (500001633),500001633,,Robert J. Steinberger,10008008.0001380,"",U.S. Congress,03,all,Robert J. Steinberger,REP,name,7221,7221
+PG24,Carroll,Representative in Congress (3) (500001633),500001633,,Sarah Elfreth,10008008.0000710,"",U.S. Congress,03,all,Sarah Elfreth,DEM,name,4135,4135
+PG24,Carroll,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,26180,26180
+PG24,Carroll,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,72049,72049
+PG24,Carroll,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,3359,3359
+PG24,Cecil,Board of Education (1) (500001743),500001743,,Dianne Racine Heath,10059059.0000880,"",Board of Education,001,all,Dianne Racine Heath,NON,name,22870,22870
+PG24,Cecil,Board of Education (1) (500001743),500001743,,Sam J. Davis,10059059.0000850,"",Board of Education,001,all,Sam J. Davis,NON,name,17841,17841
+PG24,Cecil,Board of Education (2) (500001744),500001744,,Dita Watson,10060060.0001670,"",Board of Education,002,all,Dita Watson,NON,name,16171,16171
+PG24,Cecil,Board of Education (2) (500001744),500001744,,"Tierney Farlan Davis, Sr.",10060060.0000860,"",Board of Education,002,all,"Tierney Farlan Davis, Sr.",NON,name,22212,22212
+PG24,Cecil,County Council (1) (500001656),500001656,,Bob Meffley,10047047.0000640,"",County Council,001,all,Bob Meffley,REP,name,35053,35053
+PG24,Cecil,County Council (1) (500001656),500001656,,Michelle Ravert,10047047.0002170,"",County Council,001,all,Michelle Ravert,DEM,name,14778,14778
+PG24,Cecil,County Council (5) (500001657),500001657,,Dawn Branch,10021021.0000420,"",County Council,005,all,Dawn Branch,REP,name,34066,34066
+PG24,Cecil,County Council (5) (500001657),500001657,,Russ Melrath,10021021.0000260,"",County Council,005,all,Russ Melrath,DEM,name,14968,14968
+PG24,Cecil,County Executive (500001755),500001755,,Adam Streight,10026026.0001140,"",County Executive,"",all,Adam Streight,REP,name,33588,33588
+PG24,Cecil,County Executive (500001755),500001755,,William Bill Kilby,10026026.0000350,"",County Executive,"",all,William Bill Kilby,DEM,name,16654,16654
+PG24,Cecil,Judge of the Circuit Court (2) (500001661),500001661,,Cameron A. Brown,10084084.0001400,"",Judge Circuit Court,Cecil County Circuit Court 02,all,Cameron A. Brown,JUD,name,36971,36971
+PG24,Cecil,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,7348,7348
+PG24,Cecil,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,31947,31947
+PG24,Cecil,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,7378,7378
+PG24,Cecil,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,32774,32774
+PG24,Cecil,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,7552,7552
+PG24,Cecil,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,31794,31794
+PG24,Cecil,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,7302,7302
+PG24,Cecil,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,32028,32028
+PG24,Cecil,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,17626,17628
+PG24,Cecil,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,536,536
+PG24,Cecil,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,291,291
+PG24,Cecil,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,286,286
+PG24,Cecil,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,33871,33871
+PG24,Cecil,Question 1 (5000637),5000637,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,17350,17350
+PG24,Cecil,Question 1 (5000637),5000637,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,31251,31251
+PG24,Cecil,Question A (5000692),5000692,,Against the Charter Amendment,80040147.0003340,against,Question A,"",,,,question,19819,19819
+PG24,Cecil,Question A (5000692),5000692,,For the Charter Amendment,80040147.0003330,for,Question A,"",,,,question,23921,23921
+PG24,Cecil,Question B (5000701),5000701,,Against the Charter Amendment,80049156.0003520,against,Question B,"",,,,question,20362,20362
+PG24,Cecil,Question B (5000701),5000701,,For the Charter Amendment,80049156.0003510,for,Question B,"",,,,question,23784,23784
+PG24,Cecil,Question C (5000702),5000702,,Against the Charter Amendment,80050157.0003540,against,Question C,"",,,,question,5884,5884
+PG24,Cecil,Question C (5000702),5000702,,For the Charter Amendment,80050157.0003530,for,Question C,"",,,,question,39871,39871
+PG24,Cecil,Question D (5000703),5000703,,Against the Charter Amendment,80051158.0003560,against,Question D,"",,,,question,22974,22974
+PG24,Cecil,Question D (5000703),5000703,,For the Charter Amendment,80051158.0003550,for,Question D,"",,,,question,20889,20889
+PG24,Cecil,Question E (5000704),5000704,,Against the Charter Amendment,80052159.0003580,against,Question E,"",,,,question,19659,19659
+PG24,Cecil,Question E (5000704),5000704,,For the Charter Amendment,80052159.0003570,for,Question E,"",,,,question,23988,23988
+PG24,Cecil,Question F (5000705),5000705,,Against the Charter Amendment,80053160.0003600,against,Question F,"",,,,question,10158,10158
+PG24,Cecil,Question F (5000705),5000705,,For the Charter Amendment,80053160.0003590,for,Question F,"",,,,question,32197,32197
+PG24,Cecil,Question G (5000706),5000706,,Against the Charter Amendment,80054161.0003620,against,Question G,"",,,,question,4826,4826
+PG24,Cecil,Question G (5000706),5000706,,For the Charter Amendment,80054161.0003610,for,Question G,"",,,,question,38350,38350
+PG24,Cecil,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,32647,32647
+PG24,Cecil,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,16171,16171
+PG24,Cecil,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,1843,1843
+PG24,Cecil,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,13390,13392
+PG24,Cecil,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,35557,35557
+PG24,Cecil,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,2803,2803
+PG24,Charles,Board of Education At Large (500001770),500001770,,Letonya Smalls,10016016.0001160,"",Board of Ed at Large,"",all,Letonya Smalls,NON,name,41003,41003
+PG24,Charles,Board of Education At Large (500001770),500001770,,"Michael ""Mike"" Lukas",10016016.0000210,"",Board of Ed at Large,"",all,"Michael ""Mike"" Lukas",NON,name,40267,40267
+PG24,Charles,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,14516,14516
+PG24,Charles,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,68160,68160
+PG24,Charles,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,16704,16704
+PG24,Charles,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,65306,65306
+PG24,Charles,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,13784,13784
+PG24,Charles,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,68136,68136
+PG24,Charles,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,63449,63454
+PG24,Charles,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,887,889
+PG24,Charles,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,334,334
+PG24,Charles,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,828,828
+PG24,Charles,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,26144,26145
+PG24,Charles,Question 1 (5000638),5000638,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,19671,19671
+PG24,Charles,Question 1 (5000638),5000638,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,69395,69395
+PG24,Charles,Question A (5000658),5000658,,Against the Charter,80006113.0002600,against,Question A,"",,,,question,48730,48730
+PG24,Charles,Question A (5000658),5000658,,For the Charter,80006113.0002590,for,Question A,"",,,,question,38843,38843
+PG24,Charles,Representative in Congress (5) (500001635),500001635,,Michelle Talkington,10014014.0001130,"",U.S. Congress,05,all,Michelle Talkington,REP,name,25026,25026
+PG24,Charles,Representative in Congress (5) (500001635),500001635,,Steny Hoyer,10014014.0000190,"",U.S. Congress,05,all,Steny Hoyer,DEM,name,65017,65017
+PG24,Charles,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,57890,57893
+PG24,Charles,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,31940,31941
+PG24,Charles,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,1795,1795
+PG24,Dorchester,Board of Education (1) (500001740),500001740,,Brandy Dawson Cumberland,10069069.0002090,"",Board of Education,001,all,Brandy Dawson Cumberland,NON,name,2858,2858
+PG24,Dorchester,Board of Education (3) (500001741),500001741,,Christine LaMonica,10062062.0001790,"",Board of Education,003,all,Christine LaMonica,NON,name,2630,2630
+PG24,Dorchester,Board of Education (5) (500001742),500001742,,Christopher M. Wheedleton,10032032.0001930,"",Board of Education,005,all,Christopher M. Wheedleton,NON,name,2081,2081
+PG24,Dorchester,Board of Education (5) (500001742),500001742,,Jerome J. Harris,10032032.0000450,"",Board of Education,005,all,Jerome J. Harris,NON,name,981,981
+PG24,Dorchester,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,2830,2830
+PG24,Dorchester,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,11162,11162
+PG24,Dorchester,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,2815,2815
+PG24,Dorchester,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,11470,11470
+PG24,Dorchester,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,2945,2945
+PG24,Dorchester,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,11089,11089
+PG24,Dorchester,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,2867,2867
+PG24,Dorchester,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,11117,11117
+PG24,Dorchester,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,6954,6954
+PG24,Dorchester,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,190,191
+PG24,Dorchester,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,57,57
+PG24,Dorchester,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,138,138
+PG24,Dorchester,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,9389,9390
+PG24,Dorchester,Question 1 (5000639),5000639,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,5140,5140
+PG24,Dorchester,Question 1 (5000639),5000639,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,10718,10718
+PG24,Dorchester,Question A (5000693),5000693,,Against the Charter Amendment,80041148.0003360,against,Question A,"",,,,question,1547,1547
+PG24,Dorchester,Question A (5000693),5000693,,For the Charter Amendment,80041148.0003350,for,Question A,"",,,,question,13498,13498
+PG24,Dorchester,Question B (5000694),5000694,,Against the Charter Amendment,80042149.0003380,against,Question B,"",,,,question,3448,3448
+PG24,Dorchester,Question B (5000694),5000694,,For the Charter Amendment,80042149.0003370,for,Question B,"",,,,question,11220,11220
+PG24,Dorchester,Question C (5000695),5000695,,Against the Charter Amendment,80043150.0003400,against,Question C,"",,,,question,9410,9410
+PG24,Dorchester,Question C (5000695),5000695,,For the Charter Amendment,80043150.0003390,for,Question C,"",,,,question,5953,5953
+PG24,Dorchester,Question D (5000696),5000696,,Against the Charter Amendment,80044151.0003420,against,Question D,"",,,,question,1898,1898
+PG24,Dorchester,Question D (5000696),5000696,,For the Charter Amendment,80044151.0003410,for,Question D,"",,,,question,13138,13138
+PG24,Dorchester,Question E (5000697),5000697,,Against the Charter Amendment,80045152.0003440,against,Question E,"",,,,question,9136,9136
+PG24,Dorchester,Question E (5000697),5000697,,For the Charter Amendment,80045152.0003430,for,Question E,"",,,,question,6149,6149
+PG24,Dorchester,Question F (5000698),5000698,,Against the Charter Amendment,80046153.0003460,against,Question F,"",,,,question,1126,1126
+PG24,Dorchester,Question F (5000698),5000698,,For the Charter Amendment,80046153.0003450,for,Question F,"",,,,question,14217,14217
+PG24,Dorchester,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,9709,9709
+PG24,Dorchester,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,6305,6305
+PG24,Dorchester,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,387,387
+PG24,Dorchester,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,5837,5837
+PG24,Dorchester,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,10113,10113
+PG24,Dorchester,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,634,634
+PG24,Frederick,Board of Education (500001671),500001671,,"Chad King Wilson, Sr.",10072072.0001530,"",Board of Education,"",all,"Chad King Wilson, Sr.",NON,name,48857,48860
+PG24,Frederick,Board of Education (500001671),500001671,,Colt Morningstar Black,10072072.0001100,"",Board of Education,"",all,Colt Morningstar Black,NON,name,53322,53403
+PG24,Frederick,Board of Education (500001671),500001671,,Jaime Kiersten Brennan,10072072.0001390,"",Board of Education,"",all,Jaime Kiersten Brennan,NON,name,55334,55444
+PG24,Frederick,Board of Education (500001671),500001671,,Janie Monier,10072072.0001460,"",Board of Education,"",all,Janie Monier,NON,name,54975,54976
+PG24,Frederick,Board of Education (500001671),500001671,,Josh Bokee,10072072.0001150,"",Board of Education,"",all,Josh Bokee,NON,name,53189,53190
+PG24,Frederick,Board of Education (500001671),500001671,,Veronica D. Lowe,10072072.0002200,"",Board of Education,"",all,Veronica D. Lowe,NON,name,41189,41200
+PG24,Frederick,Judge of the Circuit Court (6) (500001778),500001778,,Joanmarie Raymond Brubaker,10090090.0001700,"",Judge Circuit Court,Frederick County Circuit Court 06,all,Joanmarie Raymond Brubaker,JUD,name,108226,108226
+PG24,Frederick,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,21569,21569
+PG24,Frederick,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,99270,99270
+PG24,Frederick,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,22608,22608
+PG24,Frederick,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,96385,96385
+PG24,Frederick,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,21111,21111
+PG24,Frederick,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,98462,98462
+PG24,Frederick,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,No Matthew J. Fader,10105105.0002459,no,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,23519,23519
+PG24,Frederick,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,Yes Matthew J. Fader,10105105.0002450,yes,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,98127,98127
+PG24,Frederick,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,82405,82409
+PG24,Frederick,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,1494,1494
+PG24,Frederick,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,970,970
+PG24,Frederick,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,1376,1378
+PG24,Frederick,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,68742,68753
+PG24,Frederick,Question 1 (5000640),5000640,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,46937,46937
+PG24,Frederick,Question 1 (5000640),5000640,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,102787,102787
+PG24,Frederick,Question A (5000659),5000659,,Against the Charter Amendment,80007114.0002620,against,Question A,"",,,,question,12524,12524
+PG24,Frederick,Question A (5000659),5000659,,For the Charter Amendment,80007114.0002610,for,Question A,"",,,,question,128356,128356
+PG24,Frederick,Question B (5000660),5000660,,Against the Charter Amendment,80008115.0002640,against,Question B,"",,,,question,28466,28466
+PG24,Frederick,Question B (5000660),5000660,,For the Charter Amendment,80008115.0002630,for,Question B,"",,,,question,109810,109810
+PG24,Frederick,Representative in Congress (6) (500001636),500001636,,April McClain Delaney,10005005.0001590,"",U.S. Congress,06,all,April McClain Delaney,DEM,name,82054,82054
+PG24,Frederick,Representative in Congress (6) (500001636),500001636,,Neil C. Parrott,10005005.0000400,"",U.S. Congress,06,all,Neil C. Parrott,REP,name,68828,68828
+PG24,Frederick,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,66280,66280
+PG24,Frederick,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,83767,83767
+PG24,Frederick,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,4292,4293
+PG24,Garrett,Board of Education At Large (500001674),500001674,,Matthew R. Trezise,10048048.0001570,"",Board of Ed at Large,"",all,Matthew R. Trezise,NON,name,6967,6967
+PG24,Garrett,Board of Education At Large (500001674),500001674,,Tom Woods,10048048.0000650,"",Board of Ed at Large,"",all,Tom Woods,NON,name,10884,10884
+PG24,Garrett,Judge of the Circuit Court (4) (500001758),500001758,,Justin N. Gregory,10075075.0001190,"",Judge Circuit Court,Garrett County Circuit Court 04,all,Justin N. Gregory,JUD,name,13367,13367
+PG24,Garrett,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,2489,2489
+PG24,Garrett,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,9794,9794
+PG24,Garrett,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,2478,2478
+PG24,Garrett,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,9675,9675
+PG24,Garrett,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,2536,2536
+PG24,Garrett,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,9666,9666
+PG24,Garrett,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,No Matthew J. Fader,10105105.0002459,no,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,2096,2096
+PG24,Garrett,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,Yes Matthew J. Fader,10105105.0002450,yes,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,10408,10408
+PG24,Garrett,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,3456,3456
+PG24,Garrett,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,223,223
+PG24,Garrett,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,75,75
+PG24,Garrett,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,48,48
+PG24,Garrett,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,11982,11983
+PG24,Garrett,Question 1 (5000641),5000641,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,8342,8342
+PG24,Garrett,Question 1 (5000641),5000641,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,6773,6773
+PG24,Garrett,Representative in Congress (6) (500001636),500001636,,April McClain Delaney,10005005.0001590,"",U.S. Congress,06,all,April McClain Delaney,DEM,name,3461,3461
+PG24,Garrett,Representative in Congress (6) (500001636),500001636,,Neil C. Parrott,10005005.0000400,"",U.S. Congress,06,all,Neil C. Parrott,REP,name,11908,11908
+PG24,Garrett,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,2423,2423
+PG24,Garrett,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,11966,11966
+PG24,Garrett,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,1049,1049
+PG24,Harford,Judge of the Circuit Court (3) (500001765),500001765,,Alex M. Allman,10079079.0001260,"",Judge Circuit Court,Harford County Circuit Court 03,all,Alex M. Allman,JUD,name,110424,110424
+PG24,Harford,"Judge, Appellate Court of Maryland (2) (500015820)",500015820,,No Douglas R. M. Nazarian,10100100.0002359,no,Appeals Judge MD,02,all,Douglas R. M. Nazarian,JUD,name,29652,29652
+PG24,Harford,"Judge, Appellate Court of Maryland (2) (500015820)",500015820,,Yes Douglas R. M. Nazarian,10100100.0002350,yes,Appeals Judge MD,02,all,Douglas R. M. Nazarian,JUD,name,91966,91966
+PG24,Harford,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,28441,28441
+PG24,Harford,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,95335,95335
+PG24,Harford,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,28943,28943
+PG24,Harford,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,93067,93067
+PG24,Harford,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,28040,28040
+PG24,Harford,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,94385,94385
+PG24,Harford,"Justice, Supreme Court of Maryland (2) (500015829)",500015829,,No Angela M. Eaves,10104104.0002449,no,MD Supreme Court,02,all,Angela M. Eaves,JUD,name,27730,27730
+PG24,Harford,"Justice, Supreme Court of Maryland (2) (500015829)",500015829,,Yes Angela M. Eaves,10104104.0002440,yes,MD Supreme Court,02,all,Angela M. Eaves,JUD,name,98754,98754
+PG24,Harford,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,62452,62453
+PG24,Harford,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,1558,1559
+PG24,Harford,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,1023,1023
+PG24,Harford,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,935,935
+PG24,Harford,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,83048,83050
+PG24,Harford,Question 1 (5000642),5000642,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,48465,48465
+PG24,Harford,Question 1 (5000642),5000642,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,97082,97082
+PG24,Harford,Question A (5000669),5000669,,Against the Charter Amendment,80017124.0002820,against,Question A,"",,,,question,12516,12516
+PG24,Harford,Question A (5000669),5000669,,For the Charter Amendment,80017124.0002810,for,Question A,"",,,,question,131208,131208
+PG24,Harford,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,83858,83858
+PG24,Harford,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,56960,56960
+PG24,Harford,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,4934,4934
+PG24,Harford,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,48108,48108
+PG24,Harford,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,95455,95455
+PG24,Harford,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,5160,5160
+PG24,Howard,Board of Education (1) (500001745),500001745,,Andre Gao,10076076.0001810,"",Board of Education,001,all,Andre Gao,NON,name,14904,14904
+PG24,Howard,Board of Education (1) (500001745),500001745,,Meg Ricks,10076076.0001210,"",Board of Education,001,all,Meg Ricks,NON,name,15671,15671
+PG24,Howard,Board of Education (2) (500001746),500001746,,Antonia Watts,10070070.0001010,"",Board of Education,002,all,Antonia Watts,NON,name,18363,18363
+PG24,Howard,Board of Education (2) (500001746),500001746,,Larry Doyle,10070070.0001850,"",Board of Education,002,all,Larry Doyle,NON,name,8576,8576
+PG24,Howard,Board of Education (3) (500001747),500001747,,Jolene Mosley,10065065.0000930,"",Board of Education,003,all,Jolene Mosley,NON,name,25753,25753
+PG24,Howard,Board of Education (4) (500001748),500001748,,Jen Mallo,10053053.0000780,"",Board of Education,004,all,Jen Mallo,NON,name,16787,16787
+PG24,Howard,Board of Education (4) (500001748),500001748,,Julie Kaplan,10053053.0002220,"",Board of Education,004,all,Julie Kaplan,NON,name,15643,15643
+PG24,Howard,Board of Education (5) (500001749),500001749,,Andrea Chamblee,10025025.0001550,"",Board of Education,005,all,Andrea Chamblee,NON,name,19313,19313
+PG24,Howard,Board of Education (5) (500001749),500001749,,Trent Kittleman,10025025.0000330,"",Board of Education,005,all,Trent Kittleman,NON,name,17310,17310
+PG24,Howard,Judge of the Circuit Court (5) (500001663),500001663,,Lara Weathersbee,10091091.0001740,"",Judge Circuit Court,Howard County Circuit Court 05,all,Lara Weathersbee,JUD,name,133553,133553
+PG24,Howard,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,21213,21213
+PG24,Howard,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,126254,126254
+PG24,Howard,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,23209,23209
+PG24,Howard,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,121858,121858
+PG24,Howard,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,20730,20730
+PG24,Howard,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,125028,125028
+PG24,Howard,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,No Matthew J. Fader,10105105.0002459,no,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,26181,26181
+PG24,Howard,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,Yes Matthew J. Fader,10105105.0002450,yes,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,121867,121867
+PG24,Howard,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,124764,124764
+PG24,Howard,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,1712,1712
+PG24,Howard,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,1246,1246
+PG24,Howard,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,3341,3341
+PG24,Howard,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,49425,49425
+PG24,Howard,Question 1 (5000643),5000643,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,36365,36365
+PG24,Howard,Question 1 (5000643),5000643,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,139939,139939
+PG24,Howard,Question A (5000700),5000700,,Against the Charter Amendment,80048155.0003500,against,Question A,"",,,,question,24403,24403
+PG24,Howard,Question A (5000700),5000700,,For the Charter Amendment,80048155.0003490,for,Question A,"",,,,question,145061,145061
+PG24,Howard,Representative in Congress (3) (500001633),500001633,,Miguel Barajas,10008008.0000120,"",U.S. Congress,03,all,Miguel Barajas,LIB,name,4652,4652
+PG24,Howard,Representative in Congress (3) (500001633),500001633,,Robert J. Steinberger,10008008.0001380,"",U.S. Congress,03,all,Robert J. Steinberger,REP,name,52045,52045
+PG24,Howard,Representative in Congress (3) (500001633),500001633,,Sarah Elfreth,10008008.0000710,"",U.S. Congress,03,all,Sarah Elfreth,DEM,name,117686,117686
+PG24,Howard,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,103163,103163
+PG24,Howard,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,75247,75247
+PG24,Howard,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,3003,3003
+PG24,Kent,Board of Education (500001672),500001672,,Francoise Sullivan,10046046.0000770,"",Board of Education,"",all,Francoise Sullivan,NON,name,3264,3264
+PG24,Kent,Board of Education (500001672),500001672,,John Queen,10046046.0000630,"",Board of Education,"",all,John Queen,NON,name,3445,3445
+PG24,Kent,Board of Education (500001672),500001672,,Laura McKenzie,10046046.0002160,"",Board of Education,"",all,Laura McKenzie,NON,name,5539,5539
+PG24,Kent,Board of Education (500001672),500001672,,Piers Heriz-Smith,10046046.0001220,"",Board of Education,"",all,Piers Heriz-Smith,NON,name,2488,2488
+PG24,Kent,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,1682,1682
+PG24,Kent,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,7229,7229
+PG24,Kent,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,1611,1611
+PG24,Kent,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,7573,7573
+PG24,Kent,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,1685,1685
+PG24,Kent,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,7318,7318
+PG24,Kent,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,1620,1620
+PG24,Kent,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,7355,7355
+PG24,Kent,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,5251,5251
+PG24,Kent,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,114,114
+PG24,Kent,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,60,60
+PG24,Kent,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,82,82
+PG24,Kent,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,5560,5561
+PG24,Kent,Question 1 (5000644),5000644,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,2937,2937
+PG24,Kent,Question 1 (5000644),5000644,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,7773,7773
+PG24,Kent,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,5649,5649
+PG24,Kent,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,4846,4846
+PG24,Kent,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,303,303
+PG24,Kent,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,4340,4340
+PG24,Kent,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,6375,6375
+PG24,Kent,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,314,314
+PG24,Montgomery,Board of Education (2) (500001677),500001677,,Brenda M. Diaz,10097097.0002140,"",Board of Education,002,all,Brenda M. Diaz,NON,name,172546,172546
+PG24,Montgomery,Board of Education (2) (500001677),500001677,,Natalie Zimmerman,10097097.0002210,"",Board of Education,002,all,Natalie Zimmerman,NON,name,228609,228609
+PG24,Montgomery,Board of Education (4) (500001678),500001678,,Laura M. Stewart,10037037.0001750,"",Board of Education,004,all,Laura M. Stewart,NON,name,220679,220679
+PG24,Montgomery,Board of Education (4) (500001678),500001678,,Shebra Evans,10037037.0000520,"",Board of Education,004,all,Shebra Evans,NON,name,160047,160047
+PG24,Montgomery,Board of Education At Large (500001675),500001675,,Lynne Harris,10066066.0000940,"",Board of Ed at Large,"",all,Lynne Harris,NON,name,180421,180421
+PG24,Montgomery,Board of Education At Large (500001675),500001675,,Rita Montoya,10066066.0001820,"",Board of Ed at Large,"",all,Rita Montoya,NON,name,212552,212552
+PG24,Montgomery,Judge of the Circuit Court (6) (500001665),500001665,,J. Bradford McCullough,10082082.0001330,"",Judge Circuit Court,Montgomery County Circuit Court 06,all,J. Bradford McCullough,JUD,name,316332,316332
+PG24,Montgomery,Judge of the Circuit Court (6) (500001665),500001665,,Jennifer S. Fairfax,10082082.0001370,"",Judge Circuit Court,Montgomery County Circuit Court 06,all,Jennifer S. Fairfax,JUD,name,338071,338071
+PG24,Montgomery,Judge of the Circuit Court (6) (500001665),500001665,,Louis M. Leibowitz,10082082.0001320,"",Judge Circuit Court,Montgomery County Circuit Court 06,all,Louis M. Leibowitz,JUD,name,321022,321022
+PG24,Montgomery,Judge of the Circuit Court (6) (500001665),500001665,,Marybeth Ayres,10082082.0001340,"",Judge Circuit Court,Montgomery County Circuit Court 06,all,Marybeth Ayres,JUD,name,338266,338266
+PG24,Montgomery,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No /No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,45563,45563
+PG24,Montgomery,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes /Si Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,378936,378936
+PG24,Montgomery,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No /No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,51853,51853
+PG24,Montgomery,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes /Si Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,365874,365874
+PG24,Montgomery,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No /No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,44322,44322
+PG24,Montgomery,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes /Si Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,369992,369992
+PG24,Montgomery,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,386581,386581
+PG24,Montgomery,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,4276,4276
+PG24,Montgomery,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,2416,2416
+PG24,Montgomery,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,8009,8009
+PG24,Montgomery,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,112637,112637
+PG24,Montgomery,Question 1 (5000645),5000645,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,86641,86641
+PG24,Montgomery,Question 1 (5000645),5000645,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,404351,404351
+PG24,Montgomery,Question A (5000661),5000661,,Against,80009116.0002660,against,Question A,"",,,,question,154588,154588
+PG24,Montgomery,Question A (5000661),5000661,,For,80009116.0002650,for,Question A,"",,,,question,319919,319919
+PG24,Montgomery,Representative in Congress (4) (500001634),500001634,,George McDermott,10017017.0000270,"",U.S. Congress,04,all,George McDermott,REP,name,3033,3033
+PG24,Montgomery,Representative in Congress (4) (500001634),500001634,,Glenn F. Ivey,10017017.0000220,"",U.S. Congress,04,all,Glenn F. Ivey,DEM,name,12288,12288
+PG24,Montgomery,Representative in Congress (6) (500001636),500001636,,April McClain Delaney,10005005.0001590,"",U.S. Congress,06,all,April McClain Delaney,DEM,name,76924,76924
+PG24,Montgomery,Representative in Congress (6) (500001636),500001636,,Neil C. Parrott,10005005.0000400,"",U.S. Congress,06,all,Neil C. Parrott,REP,name,31300,31300
+PG24,Montgomery,Representative in Congress (8) (500001638),500001638,,Cheryl Riley,10023023.0001170,"",U.S. Congress,08,all,Cheryl Riley,REP,name,77819,77819
+PG24,Montgomery,Representative in Congress (8) (500001638),500001638,,Jamie Raskin,10023023.0000310,"",U.S. Congress,08,all,Jamie Raskin,DEM,name,292098,292098
+PG24,Montgomery,Representative in Congress (8) (500001638),500001638,,Nancy Wallace,10023023.0002250,"",U.S. Congress,08,all,Nancy Wallace,GRN,name,9612,9612
+PG24,Montgomery,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,340280,340280
+PG24,Montgomery,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,169303,169303
+PG24,Montgomery,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,6456,6456
+PG24,Prince George's,Board of Education (1) (500001729),500001729,,Donna S. Barriteau,10029029.0003660,"",Board of Education,001,all,Donna S. Barriteau,NON,name,12580,12580
+PG24,Prince George's,Board of Education (1) (500001729),500001729,,Tiffini L. Andorful,10029029.0002010,"",Board of Education,001,all,Tiffini L. Andorful,NON,name,23760,23760
+PG24,Prince George's,Board of Education (4) (500001730),500001730,,Shayla D. Adams-Stafford,10049049.0000720,"",Board of Education,004,all,Shayla D. Adams-Stafford,NON,name,29485,29485
+PG24,Prince George's,Board of Education (5) (500001731),500001731,,Robin Brown,10087087.0001720,"",Board of Education,005,all,Robin Brown,NON,name,32213,32213
+PG24,Prince George's,Board of Education (5) (500001731),500001731,,Zipporah Miller,10087087.0001620,"",Board of Education,005,all,Zipporah Miller,NON,name,24625,24625
+PG24,Prince George's,Board of Education (7) (500001732),500001732,,"Kenneth F. Harris, II",10064064.0000920,"",Board of Education,007,all,"Kenneth F. Harris, II",NON,name,19037,19037
+PG24,Prince George's,Board of Education (7) (500001732),500001732,,Phelton C. Moss,10064064.0001580,"",Board of Education,007,all,Phelton C. Moss,NON,name,20661,20661
+PG24,Prince George's,Board of Education (8) (500001733),500001733,,Angela R. Jones,10055055.0000810,"",Board of Education,008,all,Angela R. Jones,NON,name,20011,20011
+PG24,Prince George's,Board of Education (8) (500001733),500001733,,Zakyia Goins-McCants,10055055.0001660,"",Board of Education,008,all,Zakyia Goins-McCants,NON,name,20024,20024
+PG24,Prince George's,County Council At Large (500001788),500001788,,Jolene Ivey,10108162.0003690,"",County Council At Large,"",all,Jolene Ivey,DEM,name,332406,332406
+PG24,Prince George's,County Council At Large (500001788),500001788,,Michael Riker,10108162.0003700,"",County Council At Large,"",all,Michael Riker,REP,name,45547,45547
+PG24,Prince George's,Judge of the Circuit Court (7) (500001667),500001667,,Cheri Nicole Simpkins,10081081.0001440,"",Judge Circuit Court,Prince George's County Circuit Court 07,all,Cheri Nicole Simpkins,JUD,name,267803,267803
+PG24,Prince George's,Judge of the Circuit Court (7) (500001667),500001667,,Darren Sebastian Johnson,10081081.0001300,"",Judge Circuit Court,Prince George's County Circuit Court 07,all,Darren Sebastian Johnson,JUD,name,261750,261750
+PG24,Prince George's,Judge of the Circuit Court (7) (500001667),500001667,,Donnell Wilfred Turner,10081081.0001310,"",Judge Circuit Court,Prince George's County Circuit Court 07,all,Donnell Wilfred Turner,JUD,name,217786,217786
+PG24,Prince George's,Judge of the Circuit Court (7) (500001667),500001667,,Michael Sheehan,10081081.0002120,"",Judge Circuit Court,Prince George's County Circuit Court 07,all,Michael Sheehan,JUD,name,127711,127711
+PG24,Prince George's,Judge of the Circuit Court (7) (500001667),500001667,,Stenise LaNez Rolle,10081081.0001290,"",Judge Circuit Court,Prince George's County Circuit Court 07,all,Stenise LaNez Rolle,JUD,name,218715,218715
+PG24,Prince George's,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No /No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,39141,39141
+PG24,Prince George's,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes /Si Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,317350,317350
+PG24,Prince George's,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No /No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,48069,48069
+PG24,Prince George's,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes /Si Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,302332,302332
+PG24,Prince George's,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No /No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,37410,37410
+PG24,Prince George's,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes /Si Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,315728,315728
+PG24,Prince George's,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,347024,347038
+PG24,Prince George's,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,3426,3428
+PG24,Prince George's,President and Vice President of the United States (500001630),500001630,,LIB Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,votes,1038,1038
+PG24,Prince George's,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,5369,5369
+PG24,Prince George's,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,45004,45008
+PG24,Prince George's,Question 1 (5000646),5000646,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,46419,46419
+PG24,Prince George's,Question 1 (5000646),5000646,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,335057,335057
+PG24,Prince George's,Question A (5000662),5000662,,Against the Referred Law,80010117.0002680,against,Question A,"",,,,question,69030,69030
+PG24,Prince George's,Question A (5000662),5000662,,For the Referred Law,80010117.0002670,for,Question A,"",,,,question,301873,301873
+PG24,Prince George's,Question B (5000663),5000663,,Against the Referred Law,80011118.0002700,against,Question B,"",,,,question,46492,46492
+PG24,Prince George's,Question B (5000663),5000663,,For the Referred Law,80011118.0002690,for,Question B,"",,,,question,325431,325431
+PG24,Prince George's,Question C (5000664),5000664,,Against the Referred Law,80012119.0002720,against,Question C,"",,,,question,44871,44871
+PG24,Prince George's,Question C (5000664),5000664,,For the Referred Law,80012119.0002710,for,Question C,"",,,,question,328737,328737
+PG24,Prince George's,Question D (5000665),5000665,,Against the Referred Law,80013120.0002740,against,Question D,"",,,,question,39399,39399
+PG24,Prince George's,Question D (5000665),5000665,,For the Referred Law,80013120.0002730,for,Question D,"",,,,question,334431,334431
+PG24,Prince George's,Question E (5000666),5000666,,Against the Referred Law,80014121.0002760,against,Question E,"",,,,question,40597,40597
+PG24,Prince George's,Question E (5000666),5000666,,For the Referred Law,80014121.0002750,for,Question E,"",,,,question,326184,326184
+PG24,Prince George's,Question F (5000667),5000667,,Against the Charter Amendment,80015122.0002780,against,Question F,"",,,,question,45334,45334
+PG24,Prince George's,Question F (5000667),5000667,,For the Charter Amendment,80015122.0002770,for,Question F,"",,,,question,319826,319826
+PG24,Prince George's,Representative in Congress (4) (500001634),500001634,,George McDermott,10017017.0000270,"",U.S. Congress,04,all,George McDermott,REP,name,27421,27421
+PG24,Prince George's,Representative in Congress (4) (500001634),500001634,,Glenn F. Ivey,10017017.0000220,"",U.S. Congress,04,all,Glenn F. Ivey,DEM,name,227308,227308
+PG24,Prince George's,Representative in Congress (5) (500001635),500001635,,Michelle Talkington,10014014.0001130,"",U.S. Congress,05,all,Michelle Talkington,REP,name,14776,14776
+PG24,Prince George's,Representative in Congress (5) (500001635),500001635,,Steny Hoyer,10014014.0000190,"",U.S. Congress,05,all,Steny Hoyer,DEM,name,117967,117967
+PG24,Prince George's,Representative in Congress (8) (500001638),500001638,,Cheryl Riley,10023023.0001170,"",U.S. Congress,08,all,Cheryl Riley,REP,name,2,2
+PG24,Prince George's,Representative in Congress (8) (500001638),500001638,,Jamie Raskin,10023023.0000310,"",U.S. Congress,08,all,Jamie Raskin,DEM,name,3,3
+PG24,Prince George's,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,333015,333021
+PG24,Prince George's,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,64548,64550
+PG24,Prince George's,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,4468,4468
+PG24,Queen Anne's,Board of Education (2) (500001760),500001760,,Mathew Drayer,10020020.0001980,"",Board of Education,002,all,Mathew Drayer,NON,name,13440,13440
+PG24,Queen Anne's,Board of Education (2) (500001760),500001760,,"Richard ""Dick"" Smith",10020020.0000250,"",Board of Education,002,all,"Richard ""Dick"" Smith",NON,name,9828,9828
+PG24,Queen Anne's,Board of Education (3) (500001682),500001682,,Carrie Sutherland,10093093.0001890,"",Board of Education,003,all,Carrie Sutherland,NON,name,21372,21372
+PG24,Queen Anne's,Board of Education (4) (500001683),500001683,,Kendra L. Eichler,10098098.0002180,"",Board of Education,004,all,Kendra L. Eichler,NON,name,21236,21236
+PG24,Queen Anne's,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,4807,4807
+PG24,Queen Anne's,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,20532,20532
+PG24,Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,4888,4888
+PG24,Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,20923,20923
+PG24,Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,5021,5021
+PG24,Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,20471,20471
+PG24,Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,5022,5022
+PG24,Queen Anne's,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,20396,20396
+PG24,Queen Anne's,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,11273,11273
+PG24,Queen Anne's,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,336,336
+PG24,Queen Anne's,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,174,174
+PG24,Queen Anne's,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,153,153
+PG24,Queen Anne's,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,20200,20200
+PG24,Queen Anne's,Question 1 (5000647),5000647,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,11322,11322
+PG24,Queen Anne's,Question 1 (5000647),5000647,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,19647,19647
+PG24,Queen Anne's,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,20362,20362
+PG24,Queen Anne's,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,10141,10141
+PG24,Queen Anne's,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,980,980
+PG24,Queen Anne's,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,8204,8204
+PG24,Queen Anne's,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,22842,22842
+PG24,Queen Anne's,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,1056,1056
+PG24,Somerset,Board of Education (2) (500001722),500001722,,"Alverne ""Chet"" W. Chesterfield",10089089.0001860,"",Board of Education,002,all,"Alverne ""Chet"" W. Chesterfield",NON,name,274,274
+PG24,Somerset,Board of Education (2) (500001722),500001722,,Mary Beth Bozman,10089089.0001690,"",Board of Education,002,all,Mary Beth Bozman,NON,name,1096,1096
+PG24,Somerset,Board of Education (4) (500001723),500001723,,Matthew Warren Lankford,10041041.0000560,"",Board of Education,004,all,Matthew Warren Lankford,NON,name,1437,1437
+PG24,Somerset,Board of Education (4) (500001723),500001723,,"Troy S. Brittingham, Jr.",10041041.0000700,"",Board of Education,004,all,"Troy S. Brittingham, Jr.",NON,name,974,974
+PG24,Somerset,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,2024,2024
+PG24,Somerset,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,6308,6308
+PG24,Somerset,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,1944,1944
+PG24,Somerset,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,6774,6774
+PG24,Somerset,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,2094,2094
+PG24,Somerset,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,6552,6552
+PG24,Somerset,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,1988,1988
+PG24,Somerset,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,6607,6607
+PG24,Somerset,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,4054,4054
+PG24,Somerset,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,114,114
+PG24,Somerset,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,32,32
+PG24,Somerset,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,85,85
+PG24,Somerset,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,5805,5805
+PG24,Somerset,Question 1 (5000649),5000649,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,4027,4027
+PG24,Somerset,Question 1 (5000649),5000649,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,5463,5463
+PG24,Somerset,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,6057,6057
+PG24,Somerset,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,3380,3380
+PG24,Somerset,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,209,209
+PG24,Somerset,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,3368,3368
+PG24,Somerset,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,5953,5953
+PG24,Somerset,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,553,553
+PG24,St. Mary's,Board of Education (2) (500001720),500001720,,Cathy Allen,10015015.0000200,"",Board of Education,002,all,Cathy Allen,NON,name,28426,28426
+PG24,St. Mary's,Board of Education (2) (500001720),500001720,,Elena Brewer,10015015.0002000,"",Board of Education,002,all,Elena Brewer,NON,name,20240,20240
+PG24,St. Mary's,Board of Education (4) (500001721),500001721,,David C. Drys,10013013.0001920,"",Board of Education,004,all,David C. Drys,NON,name,19962,19962
+PG24,St. Mary's,Board of Education (4) (500001721),500001721,,Mary M. Washington,10013013.0000180,"",Board of Education,004,all,Mary M. Washington,NON,name,29515,29515
+PG24,St. Mary's,Board of Education At Large (500001676),500001676,,Brandie M. Edelen,10092092.0002060,"",Board of Ed at Large,"",all,Brandie M. Edelen,NON,name,22218,22218
+PG24,St. Mary's,Board of Education At Large (500001676),500001676,,Josh Guy,10092092.0001870,"",Board of Ed at Large,"",all,Josh Guy,NON,name,29201,29201
+PG24,St. Mary's,Judge of the Circuit Court (7) (500001668),500001668,,Amy Lorenzini,10077077.0001240,"",Judge Circuit Court,Saint Mary's County Circuit Court 07,all,Amy Lorenzini,JUD,name,46676,46676
+PG24,St. Mary's,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,7659,7659
+PG24,St. Mary's,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,41023,41023
+PG24,St. Mary's,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,8382,8382
+PG24,St. Mary's,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,39277,39277
+PG24,St. Mary's,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,7750,7750
+PG24,St. Mary's,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,39860,39860
+PG24,St. Mary's,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,23530,23531
+PG24,St. Mary's,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,669,669
+PG24,St. Mary's,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,409,409
+PG24,St. Mary's,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,351,352
+PG24,St. Mary's,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,33582,33582
+PG24,St. Mary's,Question 1 (5000648),5000648,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,20362,20362
+PG24,St. Mary's,Question 1 (5000648),5000648,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,35907,35907
+PG24,St. Mary's,Representative in Congress (5) (500001635),500001635,,Michelle Talkington,10014014.0001130,"",U.S. Congress,05,all,Michelle Talkington,REP,name,31651,31651
+PG24,St. Mary's,Representative in Congress (5) (500001635),500001635,,Steny Hoyer,10014014.0000190,"",U.S. Congress,05,all,Steny Hoyer,DEM,name,25301,25301
+PG24,St. Mary's,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,18426,18426
+PG24,St. Mary's,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,37471,37471
+PG24,St. Mary's,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,2406,2406
+PG24,Talbot,Board of Education (2) (500001734),500001734,,Ann C. O'Connor,10071071.0002110,"",Board of Education,002,all,Ann C. O'Connor,NON,name,1678,1678
+PG24,Talbot,Board of Education (2) (500001734),500001734,,Candace N. Henry,10071071.0001040,"",Board of Education,002,all,Candace N. Henry,NON,name,1489,1489
+PG24,Talbot,Board of Education (5) (500001735),500001735,,Anna Howie,10088088.0001680,"",Board of Education,005,all,Anna Howie,NON,name,1299,1299
+PG24,Talbot,Board of Education (5) (500001735),500001735,,Karla Wieland-Cherry,10088088.0002020,"",Board of Education,005,all,Karla Wieland-Cherry,NON,name,1590,1590
+PG24,Talbot,Board of Education (6) (500001736),500001736,,Cynthia Marrah Jurrius,10096096.0002080,"",Board of Education,006,all,Cynthia Marrah Jurrius,NON,name,1523,1523
+PG24,Talbot,Board of Education (6) (500001736),500001736,,Kerry Gunshenan,10096096.0002190,"",Board of Education,006,all,Kerry Gunshenan,NON,name,1383,1383
+PG24,Talbot,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,3552,3552
+PG24,Talbot,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,15912,15912
+PG24,Talbot,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,3360,3360
+PG24,Talbot,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,15819,15819
+PG24,Talbot,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,3755,3755
+PG24,Talbot,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,15087,15087
+PG24,Talbot,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,3564,3564
+PG24,Talbot,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,15213,15213
+PG24,Talbot,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,11119,11119
+PG24,Talbot,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,194,194
+PG24,Talbot,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,109,109
+PG24,Talbot,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,120,120
+PG24,Talbot,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,11125,11125
+PG24,Talbot,Question 1 (5000650),5000650,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,7199,7199
+PG24,Talbot,Question 1 (5000650),5000650,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,14992,14992
+PG24,Talbot,Question A (5000668),5000668,,Against the Charter Amendment,80016123.0002800,against,Question A,"",,,,question,10568,10568
+PG24,Talbot,Question A (5000668),5000668,,For the Charter Amendment,80016123.0002790,for,Question A,"",,,,question,10968,10968
+PG24,Talbot,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,11694,11694
+PG24,Talbot,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,10211,10211
+PG24,Talbot,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,495,495
+PG24,Talbot,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,8778,8778
+PG24,Talbot,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,13393,13393
+PG24,Talbot,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,569,569
+PG24,Washington,Board of Education (500001673),500001673,,April Ann Zentmeyer,10036036.0000980,"",Board of Education,"",all,April Ann Zentmeyer,NON,name,26304,26304
+PG24,Washington,Board of Education (500001673),500001673,,Ashley McCusker,10036036.0001800,"",Board of Education,"",all,Ashley McCusker,NON,name,27303,27303
+PG24,Washington,Board of Education (500001673),500001673,,Charles A. Burkett,10036036.0000730,"",Board of Education,"",all,Charles A. Burkett,NON,name,27368,27368
+PG24,Washington,Board of Education (500001673),500001673,,Melissa Williams,10036036.0000500,"",Board of Education,"",all,Melissa Williams,NON,name,22163,22163
+PG24,Washington,Board of Education (500001673),500001673,,Pieter Bickford,10036036.0000680,"",Board of Education,"",all,Pieter Bickford,NON,name,22746,22746
+PG24,Washington,Board of Education (500001673),500001673,,Robin Merchant Spickler,10036036.0001710,"",Board of Education,"",all,Robin Merchant Spickler,NON,name,18868,18868
+PG24,Washington,Board of Education (500001673),500001673,,Stan Stouffer,10036036.0000510,"",Board of Education,"",all,Stan Stouffer,NON,name,23645,23645
+PG24,Washington,Board of Education (500001673),500001673,,Victoria Beachley,10036036.0001080,"",Board of Education,"",all,Victoria Beachley,NON,name,27335,27335
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Caroline Anderson,10018018.0002130,"",Hagerstown Council,"",all,Caroline Anderson,NON,name,4557,4557
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Erika T. Bell,10018018.0001880,"",Hagerstown Council,"",all,Erika T. Bell,NON,name,5412,5412
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Kristin B. Aleshire,10018018.0000340,"",Hagerstown Council,"",all,Kristin B. Aleshire,NON,name,6363,6363
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Mark Bell,10018018.0001520,"",Hagerstown Council,"",all,Mark Bell,NON,name,4373,4373
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Matthew J. Schindler,10018018.0001050,"",Hagerstown Council,"",all,Matthew J. Schindler,NON,name,4199,4199
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,"Peter E. Perini, Sr.",10018018.0000230,"",Hagerstown Council,"",all,"Peter E. Perini, Sr.",NON,name,4046,4046
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Rich Owens,10018018.0002050,"",Hagerstown Council,"",all,Rich Owens,NON,name,3719,3719
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Sean Flaherty,10018018.0001470,"",Hagerstown Council,"",all,Sean Flaherty,NON,name,4394,4394
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Stacy L. Michael,10018018.0001630,"",Hagerstown Council,"",all,Stacy L. Michael,NON,name,3999,3999
+PG24,Washington,Council - City of Hagerstown (500001687),500001687,,Tiara R. Burnett,10018018.0001060,"",Hagerstown Council,"",all,Tiara R. Burnett,NON,name,6371,6371
+PG24,Washington,Judge of the Circuit Court (4) (500001787),500001787,,Kirk C. Downey,10095095.0002040,"",Judge Circuit Court,Washington County Circuit Court 04,all,Kirk C. Downey,JUD,name,53416,53416
+PG24,Washington,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,9352,9352
+PG24,Washington,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,47986,47986
+PG24,Washington,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,9373,9373
+PG24,Washington,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,46719,46719
+PG24,Washington,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,9147,9147
+PG24,Washington,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,47291,47291
+PG24,Washington,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,No Matthew J. Fader,10105105.0002459,no,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,9289,9289
+PG24,Washington,"Justice, Supreme Court of Maryland (3) (500015830)",500015830,,Yes Matthew J. Fader,10105105.0002450,yes,MD Supreme Court,03,all,Matthew J. Fader,JUD,name,48419,48419
+PG24,Washington,Mayor - City of Hagerstown (500001686),500001686,,Bill McIntire,10074074.0001180,"",Mayor of Hagerstown,"",all,Bill McIntire,NON,name,8595,8595
+PG24,Washington,Mayor - City of Hagerstown (500001686),500001686,,Stephen S. Schutte,10074074.0001600,"",Mayor of Hagerstown,"",all,Stephen S. Schutte,NON,name,3172,3174
+PG24,Washington,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,27260,27260
+PG24,Washington,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,810,811
+PG24,Washington,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,363,363
+PG24,Washington,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,513,513
+PG24,Washington,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,44046,44054
+PG24,Washington,Question 1 (5000651),5000651,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,25305,25305
+PG24,Washington,Question 1 (5000651),5000651,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,43011,43011
+PG24,Washington,Representative in Congress (6) (500001636),500001636,,April McClain Delaney,10005005.0001590,"",U.S. Congress,06,all,April McClain Delaney,DEM,name,27564,27564
+PG24,Washington,Representative in Congress (6) (500001636),500001636,,Neil C. Parrott,10005005.0000400,"",U.S. Congress,06,all,Neil C. Parrott,REP,name,43270,43270
+PG24,Washington,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,21488,21488
+PG24,Washington,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,46870,46870
+PG24,Washington,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,3456,3456
+PG24,Wicomico,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,8124,8437
+PG24,Wicomico,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,30520,31325
+PG24,Wicomico,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,7397,7742
+PG24,Wicomico,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,31918,33097
+PG24,Wicomico,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,8348,8758
+PG24,Wicomico,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,30442,31562
+PG24,Wicomico,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,7680,8055
+PG24,Wicomico,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,31075,32218
+PG24,Wicomico,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,20515,21513
+PG24,Wicomico,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,518,544
+PG24,Wicomico,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,202,205
+PG24,Wicomico,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,350,371
+PG24,Wicomico,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,23284,24065
+PG24,Wicomico,Question 1 (5000652),5000652,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,15571,16042
+PG24,Wicomico,Question 1 (5000652),5000652,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,28150,29420
+PG24,Wicomico,Question A (5000699),5000699,,Against the Charter Amendment,80047154.0003480,against,Question A,"",,,,question,23297,23780
+PG24,Wicomico,Question A (5000699),5000699,,For the Charter Amendment,80047154.0003470,for,Question A,"",,,,question,19703,20311
+PG24,Wicomico,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,24346,24946
+PG24,Wicomico,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,18621,19248
+PG24,Wicomico,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,1186,1244
+PG24,Wicomico,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,16340,17163
+PG24,Wicomico,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,26355,27244
+PG24,Wicomico,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,1857,1940
+PG24,Worcester,Board of Education (2) (500001724),500001724,,"Donald C. Smack, Sr.",10068068.0000970,"",Board of Education,002,all,"Donald C. Smack, Sr.",NON,name,2288,2288
+PG24,Worcester,Board of Education (2) (500001724),500001724,,Kaleemah L. Barkley,10068068.0001830,"",Board of Education,002,all,Kaleemah L. Barkley,NON,name,866,866
+PG24,Worcester,Board of Education (3) (500001725),500001725,,Cheryl Middleton,10063063.0001760,"",Board of Education,003,all,Cheryl Middleton,NON,name,2124,2124
+PG24,Worcester,Board of Education (3) (500001725),500001725,,Jon Michael Andes,10063063.0000910,"",Board of Education,003,all,Jon Michael Andes,NON,name,2699,2699
+PG24,Worcester,Board of Education (5) (500001726),500001726,,Dorothy Shelton Leslie,10038038.0001730,"",Board of Education,005,all,Dorothy Shelton Leslie,NON,name,1954,1954
+PG24,Worcester,Board of Education (5) (500001726),500001726,,Elena McComas,10038038.0000530,"",Board of Education,005,all,Elena McComas,NON,name,2494,2494
+PG24,Worcester,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,No Stephen H. Kehoe,10106106.0002469,no,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,5035,5035
+PG24,Worcester,"Judge, Appellate Court of Maryland (1) (500015831)",500015831,,Yes Stephen H. Kehoe,10106106.0002460,yes,Appeals Judge MD,01,all,Stephen H. Kehoe,JUD,name,22306,22306
+PG24,Worcester,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,No Anne K. Albright,10102102.0002379,no,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,4840,4840
+PG24,Worcester,"Judge, Appellate Court of Maryland At Large (500015822)",500015822,,Yes Anne K. Albright,10102102.0002370,yes,Appeals Judge MD at Lrg,"",all,Anne K. Albright,JUD,name,22984,22984
+PG24,Worcester,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,No Kevin F. Arthur,10102102.0002439,no,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,5090,5090
+PG24,Worcester,"Judge, Appellate Court of Maryland At Large (500015828)",500015828,,Yes Kevin F. Arthur,10102102.0002430,yes,Appeals Judge MD at Lrg,"",all,Kevin F. Arthur,JUD,name,22425,22425
+PG24,Worcester,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,No Andrea M. Leahy,10102102.0002479,no,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,4965,4965
+PG24,Worcester,"Judge, Appellate Court of Maryland At Large (500015832)",500015832,,Yes Andrea M. Leahy,10102102.0002470,yes,Appeals Judge MD at Lrg,"",all,Andrea M. Leahy,JUD,name,22488,22488
+PG24,Worcester,President and Vice President of the United States (500001630),500001630,,Harris-Walz,10007007.0003640,"",President - Vice Pres,"",all,Kamala D. Harris and Tim Walz,DEM,name,12431,12431
+PG24,Worcester,President and Vice President of the United States (500001630),500001630,,"Kennedy, Jr.-Shanahan",10007007.0002300,"",President - Vice Pres,"",all,"Robert F. Kennedy, Jr. and Nicole Shanahan",UNA,name,342,342
+PG24,Worcester,President and Vice President of the United States (500001630),500001630,,Oliver-ter Maat,10007007.0002280,"",President - Vice Pres,"",all,Chase Oliver and Mike ter Maat,LIB,name,139,139
+PG24,Worcester,President and Vice President of the United States (500001630),500001630,,Stein-Ware,10007007.0003710,"",President - Vice Pres,"",all,Jill Ellen Stein and Rudolph Ware,GRN,name,184,184
+PG24,Worcester,President and Vice President of the United States (500001630),500001630,,Trump-Vance,10007007.0000670,"",President - Vice Pres,"",all,Donald J. Trump and JD Vance,REP,name,19632,19632
+PG24,Worcester,Question 1 (5000653),5000653,,Against the Constitutional Amendment,80001108.0002500,against,Question 1,"",,,,question,11212,11212
+PG24,Worcester,Question 1 (5000653),5000653,,For the Constitutional Amendment,80001108.0002490,for,Question 1,"",,,,question,20192,20192
+PG24,Worcester,Representative in Congress (1) (500001631),500001631,,Andy Harris,10010010.0000170,"",U.S. Congress,01,all,Andy Harris,REP,name,20141,20141
+PG24,Worcester,Representative in Congress (1) (500001631),500001631,,"Blane H. Miller, III",10010010.0000280,"",U.S. Congress,01,all,"Blane H. Miller, III",DEM,name,11015,11015
+PG24,Worcester,Representative in Congress (1) (500001631),500001631,,Joshua W. O'Brien,10010010.0000140,"",U.S. Congress,01,all,Joshua W. O'Brien,LIB,name,812,812
+PG24,Worcester,U.S. Senator (500001764),500001764,,Angela Alsobrooks,10002002.0000390,"",U.S. Senator,"",all,Angela Alsobrooks,DEM,name,8864,8864
+PG24,Worcester,U.S. Senator (500001764),500001764,,Larry Hogan,10002002.0000380,"",U.S. Senator,"",all,Larry Hogan,REP,name,22358,22358
+PG24,Worcester,U.S. Senator (500001764),500001764,,Mike Scott,10002002.0000110,"",U.S. Senator,"",all,Mike Scott,LIB,name,1245,1245

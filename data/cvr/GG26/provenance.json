@@ -1,0 +1,654 @@
+{
+  "source_id": "sbe-cvr-GG26",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG26 cast vote records",
+  "parse_date": "2026-12-11T18:28:22+00:00",
+  "election": "GG26",
+  "family": "cvr",
+  "geography": "county",
+  "extraction_method": "xlsx (python-calamine), read from the zips in place",
+  "notes": "Aggregates of the board's cast vote records; see data/cvr/README.md. reconciliation.csv compares the CVRs with the certified count.",
+  "cards": 6664405,
+  "files": [
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Allegany/01GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "535b88b03e796132c5103dceb406ed237ecabf33afb7bdeeaa63758559147055",
+      "bytes": 18475971,
+      "county": "Allegany",
+      "cards": 44477
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Anne Arundel/02GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "ec50f086e519c7713a18e6ad60aa0516df919d8332a0912e9fa01873f45db891",
+      "bytes": 44974714,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Anne Arundel/02GG26_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "b2981bd7df2c04430fc0129bd7f292c7e23427c04494b8f65c42d9d6a250c841",
+      "bytes": 51735899,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Anne Arundel/02GG26_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "05f8994249eb6997402bf59f8b165ea7264f9321b643a10af2681d3b220dfff3",
+      "bytes": 42872080,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Anne Arundel/02GG26_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "bd970653f17d474651511d7dfeb3bae217e28706a2ed16c086bd995a151c05cb",
+      "bytes": 27504316,
+      "county": "Anne Arundel",
+      "cards": 71909
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Anne Arundel/02GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "3fe6c66cc7316b30fd1c9fea47bcc9e9c0e3d8ec48bb34f00f36c52987e01d26",
+      "bytes": 39141125,
+      "county": "Anne Arundel",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore City/03GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "9181fe415c8678d86b77d6fa3f9e3c04fe8203e10150b5fbff648632fc6b5f39",
+      "bytes": 41494514,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore City/03GG26_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "aabf9c38337b0c14ceeadc498fdc7182b96488ec135df13c06bda31e11de81ac",
+      "bytes": 41781219,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore City/03GG26_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "1f26676c0795acde9e7c9d2677647ec69c9c77f8c3ce459665f25adc34ac51f8",
+      "bytes": 42947071,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore City/03GG26_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "716dc2d416804ad5836c55918cb012b67de00ff01f94c688fa23fd7616737fae",
+      "bytes": 40981584,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore City/03GG26_Prov_CVR_SBE - 5.xlsx",
+      "sha256": "a972ef0be4193184e90f3558bd2820950d71052c700dd6302196afa83f9fa984",
+      "bytes": 6581001,
+      "county": "Baltimore City",
+      "cards": 21593
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore City/03GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "7107a5cfde2b40c0e727eda1bf874c96cbf4699225fbed4cc8b30af94444dd1a",
+      "bytes": 32606105,
+      "county": "Baltimore City",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 1.xlsx",
+      "sha256": "c717d9c4380356f2686b2719d34840b35c7fd0475edc2f74ab4c4c70ed177a37",
+      "bytes": 46014391,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 10.xlsx",
+      "sha256": "f37feecc9aa42255f971755e4a001d77d95c4b7c0301cdeed4806cf5819dd8ef",
+      "bytes": 39787021,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 11.xlsx",
+      "sha256": "317bb705cb04be3e35405b75f560c7b620584e0156a04268c58b76875c84387e",
+      "bytes": 39732663,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 12.xlsx",
+      "sha256": "bfc0abd8fd63be140b42b5aa7480dd8d46fd37da4746bbf720b00bd3782c3f25",
+      "bytes": 13453095,
+      "county": "Baltimore County",
+      "cards": 41258
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 2.xlsx",
+      "sha256": "c809ca3c414ed4c8432b4170be52f26c63228e6e1acc3271fcfbfe269a602fb6",
+      "bytes": 40444717,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 3.xlsx",
+      "sha256": "a78e70d22bd8cbee76b30c5d01fb3bc6dcfe0bc8e362d2073bd1176215e52acc",
+      "bytes": 43635778,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 4.xlsx",
+      "sha256": "52f3e100057ca5eb8fea3af2b2432e08fd282878399866b6fc28861d6d817ff2",
+      "bytes": 46708114,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 5.xlsx",
+      "sha256": "bb7659712ef0271e6a11d6f49b6405a991a0695e8ea3d1f9c6b62161897537c2",
+      "bytes": 47312421,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 6.xlsx",
+      "sha256": "330f9761c698ec42e65d657e2d2fc92bdb6304f880259a84a1025dddbac1f340",
+      "bytes": 49294167,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 7.xlsx",
+      "sha256": "ff248d696687cb6c2d9f300e7b17d4594e501fd5c16b0254554a52854c49565f",
+      "bytes": 51503548,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 8.xlsx",
+      "sha256": "bec001d2a304c3fe277da5c3174f8b3d6656d99b499e7daa598995ff83526811",
+      "bytes": 50581175,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026 - 9.xlsx",
+      "sha256": "7047c990b671450b2567c092f3f1864ba7d4e8bbd7f2c591b5c2679e6667f161",
+      "bytes": 41917338,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Baltimore County/04GG26_Prov_CVR_SBE-11-19-2026.xlsx",
+      "sha256": "6e77c330883b1a759d53c8c28d0e7730fc7009e26a23b1905ec6c324c834d3d8",
+      "bytes": 40444076,
+      "county": "Baltimore County",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Calvert/05GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "f1ea0fb1da9d5e3bcd932256e3e2b78eb0605edeb779d5b1672b6330b592ac27",
+      "bytes": 66644338,
+      "county": "Calvert",
+      "cards": 81105
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Caroline/06GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "903d5147b6f4c8f95b06ab1a756ec6bf79c24b7ed842d3764052b1685091f5f2",
+      "bytes": 10879802,
+      "county": "Caroline",
+      "cards": 20104
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Carroll/07GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "e9ffb4ea7e51233aac86dbc360f037510801054cd3438014e1052e0fd8a0e44d",
+      "bytes": 39753764,
+      "county": "Carroll",
+      "cards": 50130
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Carroll/07GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "f70c59d28cf0b08e3023818aced04e272e302a9c6c2371f27cf1cb7a27f86482",
+      "bytes": 55832089,
+      "county": "Carroll",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Cecil/08GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "fd0ef71d3aca2c2a8ddab28147c1b2a4ac4c84aa14f81e9ddf0e41b42147ddc9",
+      "bytes": 46126465,
+      "county": "Cecil",
+      "cards": 72108
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Charles/09GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "6feb3c1cb380ceae133fda8896eda054dde0688187d6e040cfb91a1e825e54f8",
+      "bytes": 21711744,
+      "county": "Charles",
+      "cards": 41835
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Charles/09GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "14d95a17c4698be02662b3da42752f796a384ff1d1fdf40d04d106afa2594215",
+      "bytes": 50239951,
+      "county": "Charles",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Dorchester/10GG26_PROV_CVR_SBE.xlsx",
+      "sha256": "f55c23d71fd7dfe04f8ca9d6595545fa64ab5f80b7b0702d1675b26647cddb9d",
+      "bytes": 8994088,
+      "county": "Dorchester",
+      "cards": 26511
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Frederick/11GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "347e250d3aaf223f7044ca20d5c98d84a9a754ff68774816b73601f9f07b771f",
+      "bytes": 47102531,
+      "county": "Frederick",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Frederick/11GG26_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "31ab497256bce8ba5104f549b253f954f1be31790961a866089fc23dd29a679f",
+      "bytes": 18074360,
+      "county": "Frederick",
+      "cards": 35669
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Frederick/11GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "11bdb877f3be8c81c641df3465142568c6dabf46456cc4fd5e80c7c5d85c2c9d",
+      "bytes": 42930398,
+      "county": "Frederick",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Garrett/12GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "20c8ee3571671fa116802394272ac1f47dc59f3df4d39ce3bb2cd05dc2b5c066",
+      "bytes": 10260270,
+      "county": "Garrett",
+      "cards": 22164
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Harford/13GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "e9c880fb240a82caf4c45443c4e04a4ebc08ce6c34cf845f48e653f30ea95732",
+      "bytes": 40352479,
+      "county": "Harford",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Harford/13GG26_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "eb3c6f93e6ca2d8747d0179437fd9ff1af3a063927cd30b7996f6056d18cb5c8",
+      "bytes": 10153084,
+      "county": "Harford",
+      "cards": 25307
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Harford/13GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "396d82af83fa5bc3cf1d98067040f066278bdeb39977147fe852e1f3cf4b66e8",
+      "bytes": 38985486,
+      "county": "Harford",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Howard/14GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "352035fb2a4cf24bb09f95d11f487017a2040f1bef717c4ce539a8698de53842",
+      "bytes": 80229422,
+      "county": "Howard",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Howard/14GG26_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "4d61eeaf48aed3ca59c0ac55cd8f560bc2852eb92887d0302592503a06ab59f7",
+      "bytes": 42202127,
+      "county": "Howard",
+      "cards": 84386
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Howard/14GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "db4827889d44d5bc0494a907a97af5e710bdf7a39ecbd1fd01ede2e9be416f50",
+      "bytes": 58366492,
+      "county": "Howard",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Kent/15GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "fe53fcbe9e3a2a4fb00fe07d4fb4a90005fe9342239faee41ac5c62ba4dcbee5",
+      "bytes": 15198032,
+      "county": "Kent",
+      "cards": 18025
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "68158ae52bdbaa01b31a15d1c72c90fb2e457aecb1dd80794872c7f7f84c4fdc",
+      "bytes": 66782091,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 10.xlsx",
+      "sha256": "3d4a219b0deb9665f3ac11896e5e7a718ad233954e9bbfd163f57546509e379c",
+      "bytes": 68179047,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 11.xlsx",
+      "sha256": "ed5de0c2a641bf6589856ef044fbb50dd85fee075cd020f0f36cc340c02e70e5",
+      "bytes": 50505136,
+      "county": "Montgomery",
+      "cards": 73436
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "db4c002445244515e0eeba8156156b5251c711c82fce06d41ff9e723803a697a",
+      "bytes": 68733141,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "6dee0de02b700b0ba32c3fc07c11fdb2e23027aed8e2a11d5644ea3c8a73c599",
+      "bytes": 94281711,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "71f426292c7920b9efd8dadee31d9197bdb06b66db12301bd679198ff75ba280",
+      "bytes": 91241797,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 5.xlsx",
+      "sha256": "5f709067018e519232af8951708cccc4692e9b664b298c2e301ef8ced97aca38",
+      "bytes": 99773113,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 6.xlsx",
+      "sha256": "5cbf07336d3abce83a846f014ec0015611f8f335da25a832b36813c46e3dc9de",
+      "bytes": 92795167,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 7.xlsx",
+      "sha256": "2cc4ccdca00727d8f552e053cfae94af8c1b6079d204cf34a5e757e260310633",
+      "bytes": 74392699,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 8.xlsx",
+      "sha256": "d06e21986ef52d7692b6b7cdccc932241fa5b381a78d97424530e27afb306e97",
+      "bytes": 57353620,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE - 9.xlsx",
+      "sha256": "dc4edd62c9406ada2020a6c73f65bf968efb1a40ab6322d1f0a712dd3d990874",
+      "bytes": 56398933,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Montgomery/16GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "169db4842a1651427132af1bfb9636c05cb5d91b2f62760b916d70dddf38b173",
+      "bytes": 71943719,
+      "county": "Montgomery",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "611b1474112f5b1fd4d3a4239adcbbd66262eaf0f4419f377b3a6a0bfae00231",
+      "bytes": 71766318,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 10.xlsx",
+      "sha256": "5e6664c893f54e8f9977b977f0eaf908b5b47ef232b8c3fc9955b81392f2e41e",
+      "bytes": 74444703,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 11.xlsx",
+      "sha256": "d8fd1944b8ea73917478ef5cb63216b2633ecdd8ff35c86abd27dccf0da0e47c",
+      "bytes": 61631360,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 12.xlsx",
+      "sha256": "b4c4a2965e3120f606f69c1a0dae0aec41e7b434220a679dbc4f9b4e1fa02670",
+      "bytes": 62035906,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 13.xlsx",
+      "sha256": "9844fb3078e33b803db31edf841ca350a3683bd5980fcb27adabcf4243c27ba9",
+      "bytes": 80613664,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 14.xlsx",
+      "sha256": "85cd31c23791107d801ea4e8bf7359c9f39a1be66ee112c526d27ae70205114e",
+      "bytes": 67419287,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 15.xlsx",
+      "sha256": "7f2253802de5e6f740bc3c50f8bf25dc7a10e51de6d42d192f2aba1fa6617682",
+      "bytes": 29651076,
+      "county": "Prince George's",
+      "cards": 56801
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 2.xlsx",
+      "sha256": "51918b9e1f8b500710bd4acbf2e473660ed9a46015deffbda963328cd6ace8c3",
+      "bytes": 65486700,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 3.xlsx",
+      "sha256": "f4b063d5f7a570c056350902f3e606aaea2b2a5a9a87cc2cc133339377f88839",
+      "bytes": 75128441,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 4.xlsx",
+      "sha256": "1fb363a5cf91a2f46305760880825f92b9fe1721feab03439009d14cc1781a1b",
+      "bytes": 84743138,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 5.xlsx",
+      "sha256": "01e6ed3ac1a2c389d553e29c0a6e5429836a2bf739e3108ad993d121be7869b7",
+      "bytes": 69431459,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 6.xlsx",
+      "sha256": "d5334446bb9da1a42478c692b41d49a1bb3ad8f646369d26c9cc5edaff2199d4",
+      "bytes": 83601914,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 7.xlsx",
+      "sha256": "c11570b9a8141f0e9e66355b7628e4c6526ffb50968ed145786fccfe0ac5886f",
+      "bytes": 70736651,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 8.xlsx",
+      "sha256": "fe589a0db1a99d5f3a72888572ffa5aad093b3a68b3bd0e308980b1420dc2268",
+      "bytes": 76389499,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE - 9.xlsx",
+      "sha256": "c3c7240b56ee5c6439a0e349509f08944e0a81fb8e75b894bab5a98cd4980f4a",
+      "bytes": 81040472,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Prince George's/17GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "760760413b9aca7897355ca73d8ddea8d35fc7cee9137d265dc4ed5cffa7c697",
+      "bytes": 64992922,
+      "county": "Prince George's",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Queen Anne's/18GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "982ae2ae35ff0ab0a59f6fe13ba0b8a7db6331a274f7a897b1acf3edbf744680",
+      "bytes": 26538666,
+      "county": "Queen Anne's",
+      "cards": 50013
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Somerset/20GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "176bbe4c66daf7b117b87ce74d0772d0d7908c2b382c1d81a9915847ded8bb4d",
+      "bytes": 7175717,
+      "county": "Somerset",
+      "cards": 7694
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/St Mary's/19GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "7e96dd607aeff6b3a0f3caa71fcd2756065eb83e49e8cbec769762b45c7f79a0",
+      "bytes": 46135979,
+      "county": "St. Mary's",
+      "cards": 85898
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Talbot/21GG26_Prov_CVR_11-13-2026_SBE.xlsx",
+      "sha256": "70bc22cff1f0ba5baca5c77d0c78dfbb2592b7b7c472c49ce479306aaf23f6bb",
+      "bytes": 16686715,
+      "county": "Talbot",
+      "cards": 37704
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Washington/22GG26_Prov_CVR_SBE - 1.xlsx",
+      "sha256": "0a2b36392c5920bd21ece48d9221955c3e87a979781506caff99e173f6d606e1",
+      "bytes": 1185445,
+      "county": "Washington",
+      "cards": 1763
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Washington/22GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "2501655cc9bde120212623753151b9e05cd4d38eb4350c7c52272aea860acd64",
+      "bytes": 50831276,
+      "county": "Washington",
+      "cards": 99999
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Wicomico/23GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "bf2169baec9bc6cccf402e5f04f270e285bcd74425f93ca1553f57422122b877",
+      "bytes": 40355246,
+      "county": "Wicomico",
+      "cards": 69565
+    },
+    {
+      "zip": "2026.zip",
+      "member": "2026/General/Worcester/24GG26_Prov_CVR_SBE.xlsx",
+      "sha256": "4a02a5f2f73e6d0ab28a755e9abb34772fba9e0928cfda1e55a779b8d7356ba9",
+      "bytes": 23130719,
+      "county": "Worcester",
+      "cards": 25006
+    }
+  ]
+}

@@ -1,0 +1,1296 @@
+county,contest,office,district,contest_party,contest_name,contest_code,vote_for,ballots_with_contest,undervoted_ballots,partial_undervote_ballots,undervote_slots,overvoted_ballots,write_in_marks,votes,undervote_rate,overvote_rate,undervote_slot_rate
+Allegany,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,22230,598,0,598,3,3,21626,0.0269,0.00013,0.0269
+Allegany,Board of Education (500002331),Board of Education,"",,Board of Education,500002331,3,22219,3500,7447,21733,16,34,44842,0.15752,0.00072,0.32604
+Allegany,Clerk of the Circuit Court (500002098),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002098,1,22043,3988,0,3988,2,88,17965,0.18092,0.00009,0.18092
+Allegany,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,22232,902,0,902,3,4,21323,0.04057,0.00013,0.04057
+Allegany,Council - City of Cumberland (500002392),Cumberland Council,"",,Council - City of Cumberland,500002392,2,5558,891,1478,3260,43,0,7770,0.16031,0.00774,0.29327
+Allegany,County Commissioner (500001939),County Commissioner,"",,County Commissioner,500001939,3,22238,477,6551,11031,10,42,55611,0.02145,0.00045,0.16535
+Allegany,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,22225,322,0,322,34,8,21861,0.01449,0.00153,0.01449
+Allegany,House of Delegates (1A) (500001890),House of Delegates,01A,,House of Delegates (1A),500001890,1,4612,346,0,346,0,3,4263,0.07502,0.0,0.07502
+Allegany,House of Delegates (1B) (500001898),House of Delegates,01B,,House of Delegates (1B),500001898,1,15347,353,0,353,2,5,14987,0.023,0.00013,0.023
+Allegany,House of Delegates (1C) (500001891),House of Delegates,01C,,House of Delegates (1C),500001891,1,2259,71,0,71,0,0,2188,0.03143,0.0,0.03143
+Allegany,Judge of the Orphans' Court (500002145),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002145,3,22181,4025,7783,26070,1,113,40357,0.18146,0.00005,0.39178
+Allegany,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,22239,3741,0,3741,3,0,18495,0.16822,0.00013,0.16822
+Allegany,Mayor - City of Cumberland (500002391),Mayor of Cumberland,"",,Mayor - City of Cumberland,500002391,1,5558,695,0,695,1,0,4862,0.12504,0.00018,0.12504
+Allegany,Question 1 (5000707),Question 1,"",,Question 1,5000707,1,22239,2151,0,2151,7,0,20081,0.09672,0.00031,0.09672
+Allegany,Question 2 (5000755),Question 2,"",,Question 2,5000755,1,22238,2174,0,2174,5,0,20059,0.09776,0.00022,0.09776
+Allegany,Question 3 (5000827),Question 3,"",,Question 3,5000827,1,22238,1287,0,1287,8,0,20943,0.05787,0.00036,0.05787
+Allegany,Register of Wills (500002115),Register of Wills,"",,Register of Wills,500002115,1,22071,3950,0,3950,2,81,18038,0.17897,0.00009,0.17897
+Allegany,Representative in Congress (6) (500001796),U.S. Congress,06,,Representative in Congress (6),500001796,1,22218,705,0,705,2,6,21505,0.03173,0.00009,0.03173
+Allegany,Sheriff (500002170),Sheriff,"",,Sheriff,500002170,1,21954,4366,0,4366,1,127,17460,0.19887,0.00005,0.19887
+Allegany,State Senator (1) (500001830),State Senator,01,,State Senator (1),500001830,1,22216,624,0,624,2,14,21576,0.02809,0.00009,0.02809
+Allegany,State's Attorney (500002069),State's Attorney,"",,State's Attorney,500002069,1,22006,4631,0,4631,2,123,17250,0.21044,0.00009,0.21044
+Anne Arundel,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,235761,3373,0,3373,40,50,232298,0.01431,0.00017,0.01431
+Anne Arundel,Clerk of the Circuit Court (500002099),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002099,1,235826,9982,0,9982,36,34,225774,0.04233,0.00015,0.04233
+Anne Arundel,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,235815,5704,0,5704,29,57,230025,0.02419,0.00012,0.02419
+Anne Arundel,County Council (1) (500001952),County Council,001,,County Council (1),500001952,1,28690,941,0,941,5,8,27736,0.0328,0.00017,0.0328
+Anne Arundel,County Council (2) (500001953),County Council,002,,County Council (2),500001953,1,27238,619,0,619,4,8,26607,0.02273,0.00015,0.02273
+Anne Arundel,County Council (3) (500001957),County Council,003,,County Council (3),500001957,1,34937,727,0,727,6,5,34199,0.02081,0.00017,0.02081
+Anne Arundel,County Council (4) (500001956),County Council,004,,County Council (4),500001956,1,30893,807,0,807,3,11,30072,0.02612,0.0001,0.02612
+Anne Arundel,County Council (5) (500001954),County Council,005,,County Council (5),500001954,1,40250,945,0,945,8,8,39289,0.02348,0.0002,0.02348
+Anne Arundel,County Council (6) (500001955),County Council,006,,County Council (6),500001955,1,36925,1198,0,1198,1,30,35696,0.03244,0.00003,0.03244
+Anne Arundel,County Council (7) (500001958),County Council,007,,County Council (7),500001958,1,36766,702,0,702,5,6,36053,0.01909,0.00014,0.01909
+Anne Arundel,County Executive (500001923),County Executive,"",,County Executive,500001923,1,235733,4646,0,4646,41,57,230989,0.01971,0.00017,0.01971
+Anne Arundel,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,235285,2705,0,2705,277,247,232056,0.0115,0.00118,0.0115
+Anne Arundel,House of Delegates (12B) (500001914),House of Delegates,12B,,House of Delegates (12B),500001914,1,12651,347,0,347,1,9,12294,0.02743,0.00008,0.02743
+Anne Arundel,House of Delegates (21) (500001877),House of Delegates,21,,House of Delegates (21),500001877,3,9957,1917,1933,9268,4,71,20520,0.19253,0.0004,0.31027
+Anne Arundel,House of Delegates (30A) (500001876),House of Delegates,30A,,House of Delegates (30A),500001876,2,35830,8373,8502,25248,2,291,46117,0.23369,0.00006,0.35233
+Anne Arundel,House of Delegates (30B) (500001868),House of Delegates,30B,,House of Delegates (30B),500001868,1,19055,303,0,303,5,3,18744,0.0159,0.00026,0.0159
+Anne Arundel,House of Delegates (31) (500001915),House of Delegates,31,,House of Delegates (31),500001915,3,55886,1107,7991,16664,32,44,150854,0.01981,0.00057,0.09939
+Anne Arundel,House of Delegates (32) (500001886),House of Delegates,32,,House of Delegates (32),500001886,3,43068,1213,6025,14229,20,36,114879,0.02816,0.00046,0.11013
+Anne Arundel,House of Delegates (33A) (500001916),House of Delegates,33A,,House of Delegates (33A),500001916,1,16230,2732,0,2732,0,121,13377,0.16833,0.0,0.16833
+Anne Arundel,House of Delegates (33B) (500001917),House of Delegates,33B,,House of Delegates (33B),500001917,1,21619,451,0,451,6,5,21157,0.02086,0.00028,0.02086
+Anne Arundel,House of Delegates (33C) (500001918),House of Delegates,33C,,House of Delegates (33C),500001918,1,20899,477,0,477,0,6,20416,0.02282,0.0,0.02282
+Anne Arundel,Judge of the Circuit Court (5) (500002042),Judge Circuit Court,Anne Arundel County Circuit Court 05,,Judge of the Circuit Court (5),500002042,2,235569,44053,55139,143245,319,524,326731,0.18701,0.00135,0.30404
+Anne Arundel,Judge of the Orphans' Court (500002144),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002144,3,235921,13094,33307,96741,108,117,610581,0.0555,0.00046,0.13669
+Anne Arundel,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,235970,40671,0,40671,32,0,195267,0.17236,0.00014,0.17236
+Anne Arundel,Question 1 (5000708),Question 1,"",,Question 1,5000708,1,235954,16919,0,16919,112,0,218923,0.0717,0.00047,0.0717
+Anne Arundel,Question 2 (5000756),Question 2,"",,Question 2,5000756,1,235935,17422,0,17422,80,0,218433,0.07384,0.00034,0.07384
+Anne Arundel,Question 3 (5000828),Question 3,"",,Question 3,5000828,1,235935,11504,0,11504,104,0,224327,0.04876,0.00044,0.04876
+Anne Arundel,Question A (5000790),Question A,"",,Question A,5000790,1,235935,20258,0,20258,92,0,215585,0.08586,0.00039,0.08586
+Anne Arundel,Question B (5000791),Question B,"",,Question B,5000791,1,235935,29115,0,29115,94,0,206726,0.1234,0.0004,0.1234
+Anne Arundel,Question C (5000792),Question C,"",,Question C,5000792,1,235935,24556,0,24556,55,0,211324,0.10408,0.00023,0.10408
+Anne Arundel,Register of Wills (500002116),Register of Wills,"",,Register of Wills,500002116,1,235825,10225,0,10225,26,31,225543,0.04336,0.00011,0.04336
+Anne Arundel,Representative in Congress (3) (500001801),U.S. Congress,03,,Representative in Congress (3),500001801,1,167411,2807,0,2807,27,76,164501,0.01677,0.00016,0.01677
+Anne Arundel,Representative in Congress (5) (500001802),U.S. Congress,05,,Representative in Congress (5),500001802,1,68064,1311,0,1311,13,74,66666,0.01926,0.00019,0.01926
+Anne Arundel,Sheriff (500002171),Sheriff,"",,Sheriff,500002171,1,235773,9789,0,9789,30,44,225910,0.04152,0.00013,0.04152
+Anne Arundel,State Senator (12) (500001835),State Senator,12,,State Senator (12),500001835,1,12189,2967,0,2967,4,131,9087,0.24342,0.00033,0.24342
+Anne Arundel,State Senator (21) (500001827),State Senator,21,,State Senator (21),500001827,1,9991,264,0,264,0,3,9724,0.02642,0.0,0.02642
+Anne Arundel,State Senator (30) (500001807),State Senator,30,,State Senator (30),500001807,1,55052,1202,0,1202,6,25,53819,0.02183,0.00011,0.02183
+Anne Arundel,State Senator (31) (500001804),State Senator,31,,State Senator (31),500001804,1,55857,1439,0,1439,6,17,54395,0.02576,0.00011,0.02576
+Anne Arundel,State Senator (32) (500001841),State Senator,32,,State Senator (32),500001841,1,43034,1046,0,1046,4,12,41972,0.02431,0.00009,0.02431
+Anne Arundel,State Senator (33) (500001836),State Senator,33,,State Senator (33),500001836,1,59136,1073,0,1073,8,17,58038,0.01814,0.00014,0.01814
+Anne Arundel,State's Attorney (500002068),State's Attorney,"",,State's Attorney,500002068,1,228928,59262,0,59262,27,2044,167595,0.25887,0.00012,0.25887
+Baltimore City,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,174250,2978,0,2978,76,45,171151,0.01709,0.00044,0.01709
+Baltimore City,Board of Education At Large (500002337),Board of Ed at Large,"",,Board of Education At Large,500002337,2,174276,37496,28988,103980,1169,202,242032,0.21515,0.00671,0.29832
+Baltimore City,Clerk of the Circuit Court (500002100),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002100,1,173157,24453,0,24453,9,287,148408,0.14122,0.00005,0.14122
+Baltimore City,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,174259,5442,0,5442,58,50,168709,0.03123,0.00033,0.03123
+Baltimore City,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,174137,2572,0,2572,425,98,171042,0.01477,0.00244,0.01477
+Baltimore City,House of Delegates (40) (500001857),House of Delegates,40,,House of Delegates (40),500001857,3,32760,3218,8370,24933,25,110,73162,0.09823,0.00076,0.25369
+Baltimore City,House of Delegates (41) (500001873),House of Delegates,41,,House of Delegates (41),500001873,3,41649,5331,11235,36332,35,123,88387,0.128,0.00084,0.29078
+Baltimore City,House of Delegates (43A) (500001919),House of Delegates,43A,,House of Delegates (43A),500001919,2,28455,2433,8214,13080,7,55,43761,0.0855,0.00025,0.22984
+Baltimore City,House of Delegates (45) (500001863),House of Delegates,45,,House of Delegates (45),500001863,3,35407,2492,9202,23957,65,82,81987,0.07038,0.00184,0.22554
+Baltimore City,House of Delegates (46) (500001852),House of Delegates,46,,House of Delegates (46),500001852,3,35967,1586,8584,20598,45,68,87100,0.0441,0.00125,0.1909
+Baltimore City,Judge of the Circuit Court (8) (500002049),Judge Circuit Court,Baltimore City Circuit Court 08,,Judge of the Circuit Court (8),500002049,6,174332,39781,54411,443552,462,483,599185,0.22819,0.00265,0.42405
+Baltimore City,Judge of the Orphans' Court (500002147),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002147,3,174290,29141,37765,156814,104,313,365431,0.1672,0.0006,0.29991
+Baltimore City,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,174467,30706,0,30706,39,0,143722,0.176,0.00022,0.176
+Baltimore City,Question 1 (5000709),Question 1,"",,Question 1,5000709,1,174467,13918,0,13918,73,0,160476,0.07977,0.00042,0.07977
+Baltimore City,Question 2 (5000757),Question 2,"",,Question 2,5000757,1,174459,11529,0,11529,72,0,162858,0.06608,0.00041,0.06608
+Baltimore City,Question 3 (5000829),Question 3,"",,Question 3,5000829,1,174459,7859,0,7859,115,0,166485,0.04505,0.00066,0.04505
+Baltimore City,Question A (5000794),Question A,"",,Question A,5000794,1,174459,7449,0,7449,63,0,166947,0.0427,0.00036,0.0427
+Baltimore City,Question B (5000795),Question B,"",,Question B,5000795,1,174459,9157,0,9157,50,0,165252,0.05249,0.00029,0.05249
+Baltimore City,Question C (5000796),Question C,"",,Question C,5000796,1,174459,10620,0,10620,26,0,163813,0.06087,0.00015,0.06087
+Baltimore City,Question D (5000797),Question D,"",,Question D,5000797,1,174459,10301,0,10301,31,0,164127,0.05905,0.00018,0.05905
+Baltimore City,Question E (5000798),Question E,"",,Question E,5000798,1,174459,16372,0,16372,115,0,157972,0.09384,0.00066,0.09384
+Baltimore City,Question F (5000799),Question F,"",,Question F,5000799,1,172662,14649,0,14649,104,0,157909,0.08484,0.0006,0.08484
+Baltimore City,Question G (5000800),Question G,"",,Question G,5000800,1,172662,15804,0,15804,70,0,156788,0.09153,0.00041,0.09153
+Baltimore City,Question H (5000801),Question H,"",,Question H,5000801,1,172662,13896,0,13896,58,0,158708,0.08048,0.00034,0.08048
+Baltimore City,Question I (5000851),Question I,"",,Question I,5000851,1,172662,9325,0,9325,76,0,163261,0.05401,0.00044,0.05401
+Baltimore City,Register of Wills (500002113),Register of Wills,"",,Register of Wills,500002113,1,174005,12466,0,12466,83,106,161350,0.07164,0.00048,0.07164
+Baltimore City,Representative in Congress (2) (500001799),U.S. Congress,02,,Representative in Congress (2),500001799,1,13131,289,0,289,1,7,12834,0.02201,0.00008,0.02201
+Baltimore City,Representative in Congress (7) (500001797),U.S. Congress,07,,Representative in Congress (7),500001797,1,160693,4803,0,4803,54,124,155712,0.02989,0.00034,0.02989
+Baltimore City,Sheriff (500002172),Sheriff,"",,Sheriff,500002172,1,173014,25618,0,25618,14,326,147056,0.14807,0.00008,0.14807
+Baltimore City,State Senator (40) (500001822),State Senator,40,,State Senator (40),500001822,1,32722,1734,0,1734,17,26,30945,0.05299,0.00052,0.05299
+Baltimore City,State Senator (41) (500001818),State Senator,41,,State Senator (41),500001818,1,41264,6039,0,6039,8,104,35113,0.14635,0.00019,0.14635
+Baltimore City,State Senator (43) (500001844),State Senator,43,,State Senator (43),500001844,1,28348,2406,0,2406,4,50,25888,0.08487,0.00014,0.08487
+Baltimore City,State Senator (45) (500001808),State Senator,45,,State Senator (45),500001808,1,35202,3227,0,3227,3,60,31912,0.09167,0.00009,0.09167
+Baltimore City,State Senator (46) (500001824),State Senator,46,,State Senator (46),500001824,1,35798,1214,0,1214,9,35,34540,0.03391,0.00025,0.03391
+Baltimore City,State's Attorney (500002067),State's Attorney,"",,State's Attorney,500002067,1,173225,16890,0,16890,27,356,155952,0.0975,0.00016,0.0975
+Baltimore County,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,310061,5259,0,5259,72,67,304663,0.01696,0.00023,0.01696
+Baltimore County,Board of Education (1) (500002408),Board of Education,001,,Board of Education (1),500002408,1,41934,11409,0,11409,68,48,30409,0.27207,0.00162,0.27207
+Baltimore County,Board of Education (2) (500002409),Board of Education,002,,Board of Education (2),500002409,1,45601,12610,0,12610,8,94,32889,0.27653,0.00018,0.27653
+Baltimore County,Board of Education (3) (500002410),Board of Education,003,,Board of Education (3),500002410,1,54253,15519,0,15519,138,67,38529,0.28605,0.00254,0.28605
+Baltimore County,Board of Education (4) (500002411),Board of Education,004,,Board of Education (4),500002411,1,44509,10975,0,10975,6,97,33431,0.24658,0.00013,0.24658
+Baltimore County,Board of Education (5) (500002412),Board of Education,005,,Board of Education (5),500002412,1,46540,16910,0,16910,3,123,29504,0.36334,0.00006,0.36334
+Baltimore County,Board of Education (6) (500002413),Board of Education,006,,Board of Education (6),500002413,1,41251,10062,0,10062,71,47,31071,0.24392,0.00172,0.24392
+Baltimore County,Board of Education (7) (500002414),Board of Education,007,,Board of Education (7),500002414,1,34107,9706,0,9706,37,72,24292,0.28458,0.00108,0.28458
+Baltimore County,Clerk of the Circuit Court (500002101),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002101,1,310134,14766,0,14766,93,37,295238,0.04761,0.0003,0.04761
+Baltimore County,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,310128,10111,0,10111,47,71,299899,0.0326,0.00015,0.0326
+Baltimore County,County Council (1) (500001964),County Council,001,,County Council (1),500001964,1,30415,743,0,743,21,6,29645,0.02443,0.00069,0.02443
+Baltimore County,County Council (2) (500001961),County Council,002,,County Council (2),500001961,1,33834,2537,0,2537,23,10,31264,0.07498,0.00068,0.07498
+Baltimore County,County Council (3) (500001963),County Council,003,,County Council (3),500001963,1,33331,1128,0,1128,13,6,32184,0.03384,0.00039,0.03384
+Baltimore County,County Council (4) (500001960),County Council,004,,County Council (4),500001960,1,36490,1080,0,1080,14,10,35386,0.0296,0.00038,0.0296
+Baltimore County,County Council (5) (500001962),County Council,005,,County Council (5),500001962,1,44479,907,0,907,16,8,43548,0.02039,0.00036,0.02039
+Baltimore County,County Council (6) (500001965),County Council,006,,County Council (6),500001965,1,33854,1199,0,1199,5,3,32647,0.03542,0.00015,0.03542
+Baltimore County,County Council (7) (500001959),County Council,007,,County Council (7),500001959,1,39936,948,0,948,20,10,38958,0.02374,0.0005,0.02374
+Baltimore County,County Council (8) (500002415),County Council,008,,County Council (8),500002415,1,30982,681,0,681,8,4,30289,0.02198,0.00026,0.02198
+Baltimore County,County Council (9) (500002416),County Council,009,,County Council (9),500002416,1,26710,653,0,653,12,12,26033,0.02445,0.00045,0.02445
+Baltimore County,County Executive (500001924),County Executive,"",,County Executive,500001924,1,309237,9664,0,9664,66,268,299239,0.03125,0.00021,0.03125
+Baltimore County,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,309556,5297,0,5297,465,206,303588,0.01711,0.0015,0.01711
+Baltimore County,House of Delegates (10) (500001870),House of Delegates,10,,House of Delegates (10),500001870,3,47811,7343,10493,41434,25,254,101670,0.15358,0.00052,0.28887
+Baltimore County,House of Delegates (11A) (500001908),House of Delegates,11A,,House of Delegates (11A),500001908,1,14689,1809,0,1809,0,42,12838,0.12315,0.0,0.12315
+Baltimore County,House of Delegates (11B) (500001909),House of Delegates,11B,,House of Delegates (11B),500001909,2,36197,946,13677,15569,26,54,56719,0.02613,0.00072,0.21506
+Baltimore County,House of Delegates (42A) (500001902),House of Delegates,42A,,House of Delegates (42A),500001902,1,21556,636,0,636,1,3,20916,0.0295,0.00005,0.0295
+Baltimore County,House of Delegates (42B) (500001874),House of Delegates,42B,,House of Delegates (42B),500001874,1,15753,353,0,353,6,0,15394,0.02241,0.00038,0.02241
+Baltimore County,House of Delegates (43B) (500001910),House of Delegates,43B,,House of Delegates (43B),500001910,1,14045,2332,0,2332,1,35,11677,0.16604,0.00007,0.16604
+Baltimore County,House of Delegates (44A) (500001871),House of Delegates,44A,,House of Delegates (44A),500001871,1,12627,372,0,372,5,8,12242,0.02946,0.0004,0.02946
+Baltimore County,House of Delegates (44B) (500001889),House of Delegates,44B,,House of Delegates (44B),500001889,2,33714,2532,11070,16134,43,60,51148,0.0751,0.00128,0.23928
+Baltimore County,House of Delegates (6) (500001859),House of Delegates,06,,House of Delegates (6),500001859,3,35692,836,7966,16331,51,47,90545,0.02342,0.00143,0.15252
+Baltimore County,House of Delegates (7A) (500001907),House of Delegates,07A,,House of Delegates (7A),500001907,2,36787,961,6710,8632,25,25,64867,0.02612,0.00068,0.11732
+Baltimore County,House of Delegates (8) (500001896),House of Delegates,08,,House of Delegates (8),500001896,3,40922,1139,7048,16048,39,25,106576,0.02783,0.00095,0.13072
+Baltimore County,Judge of the Circuit Court (3) (500002040),Judge Circuit Court,Baltimore County Circuit Court 03,,Judge of the Circuit Court (3),500002040,5,309973,89063,95526,728032,474,1085,818378,0.28733,0.00153,0.46974
+Baltimore County,Judge of the Orphans' Court (500002146),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002146,3,309498,83004,61730,362014,159,1159,564844,0.26819,0.00051,0.38989
+Baltimore County,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,310343,60922,0,60922,52,0,249369,0.19631,0.00017,0.19631
+Baltimore County,Question 1 (5000710),Question 1,"",,Question 1,5000710,1,310343,31045,0,31045,128,0,279170,0.10003,0.00041,0.10003
+Baltimore County,Question 2 (5000758),Question 2,"",,Question 2,5000758,1,310321,24926,0,24926,131,0,285264,0.08032,0.00042,0.08032
+Baltimore County,Question 3 (5000830),Question 3,"",,Question 3,5000830,1,310321,15275,0,15275,201,0,294845,0.04922,0.00065,0.04922
+Baltimore County,Question A (5000802),Question A,"",,Question A,5000802,1,310321,27470,0,27470,162,0,282689,0.08852,0.00052,0.08852
+Baltimore County,Question B (5000803),Question B,"",,Question B,5000803,1,310321,25756,0,25756,77,0,284488,0.083,0.00025,0.083
+Baltimore County,Question C (5000804),Question C,"",,Question C,5000804,1,310321,32835,0,32835,127,0,277359,0.10581,0.00041,0.10581
+Baltimore County,Question D (5000805),Question D,"",,Question D,5000805,1,310321,32223,0,32223,114,0,277984,0.10384,0.00037,0.10384
+Baltimore County,Question E (5000806),Question E,"",,Question E,5000806,1,310321,29825,0,29825,86,0,280410,0.09611,0.00028,0.09611
+Baltimore County,Question F (5000807),Question F,"",,Question F,5000807,1,310321,24303,0,24303,93,0,285925,0.07832,0.0003,0.07832
+Baltimore County,Question G (5000808),Question G,"",,Question G,5000808,1,310321,22037,0,22037,93,0,288191,0.07101,0.0003,0.07101
+Baltimore County,Question H (5000809),Question H,"",,Question H,5000809,1,310321,26814,0,26814,86,0,283421,0.08641,0.00028,0.08641
+Baltimore County,Question I (5000810),Question I,"",,Question I,5000810,1,310321,25799,0,25799,50,0,284472,0.08314,0.00016,0.08314
+Baltimore County,Question J (5000811),Question J,"",,Question J,5000811,1,310321,26190,0,26190,85,0,284046,0.0844,0.00027,0.0844
+Baltimore County,Question K (5000812),Question K,"",,Question K,5000812,1,310321,28692,0,28692,60,0,281569,0.09246,0.00019,0.09246
+Baltimore County,Question L (5000813),Question L,"",,Question L,5000813,1,310261,21956,0,21956,68,0,288237,0.07077,0.00022,0.07077
+Baltimore County,Question M (5000814),Question M,"",,Question M,5000814,1,310261,21718,0,21718,51,0,288492,0.07,0.00016,0.07
+Baltimore County,Question N (5000815),Question N,"",,Question N,5000815,1,310261,34834,0,34834,75,0,275352,0.11227,0.00024,0.11227
+Baltimore County,Register of Wills (500002114),Register of Wills,"",,Register of Wills,500002114,1,310131,18244,0,18244,69,42,291776,0.05883,0.00022,0.05883
+Baltimore County,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,27102,457,0,457,3,9,26633,0.01686,0.00011,0.01686
+Baltimore County,Representative in Congress (2) (500001799),U.S. Congress,02,,Representative in Congress (2),500001799,1,216933,3334,0,3334,54,70,213475,0.01537,0.00025,0.01537
+Baltimore County,Representative in Congress (7) (500001797),U.S. Congress,07,,Representative in Congress (7),500001797,1,65767,2629,0,2629,13,35,63090,0.03997,0.0002,0.03997
+Baltimore County,Sheriff (500002169),Sheriff,"",,Sheriff,500002169,1,309967,18675,0,18675,70,79,291143,0.06025,0.00023,0.06025
+Baltimore County,State Senator (10) (500001813),State Senator,10,,State Senator (10),500001813,1,47344,7112,0,7112,6,180,40046,0.15022,0.00013,0.15022
+Baltimore County,State Senator (11) (500001819),State Senator,11,,State Senator (11),500001819,1,51003,1498,0,1498,13,12,49480,0.02937,0.00025,0.02937
+Baltimore County,State Senator (42) (500001839),State Senator,42,,State Senator (42),500001839,1,37326,800,0,800,4,2,36520,0.02143,0.00011,0.02143
+Baltimore County,State Senator (43) (500001844),State Senator,43,,State Senator (43),500001844,1,13995,2499,0,2499,1,53,11442,0.17856,0.00007,0.17856
+Baltimore County,State Senator (44) (500001849),State Senator,44,,State Senator (44),500001849,1,45637,8950,0,8950,5,177,36505,0.19611,0.00011,0.19611
+Baltimore County,State Senator (6) (500001834),State Senator,06,,State Senator (6),500001834,1,35637,1093,0,1093,7,16,34521,0.03067,0.0002,0.03067
+Baltimore County,State Senator (7) (500001833),State Senator,07,,State Senator (7),500001833,1,36774,1355,0,1355,6,10,35403,0.03685,0.00016,0.03685
+Baltimore County,State Senator (8) (500001821),State Senator,08,,State Senator (8),500001821,1,40881,1410,0,1410,3,12,39456,0.03449,0.00007,0.03449
+Baltimore County,State's Attorney (500002066),State's Attorney,"",,State's Attorney,500002066,1,303899,73820,0,73820,34,1495,228550,0.24291,0.00011,0.24291
+Calvert,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,40527,669,0,669,4,4,39850,0.01651,0.0001,0.01651
+Calvert,Board of Education At Large (500002340),Board of Ed at Large,"",,Board of Education At Large,500002340,2,40478,7356,5878,20590,50,30,60236,0.18173,0.00124,0.25434
+Calvert,Clerk of the Circuit Court (500002107),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002107,1,39664,13420,0,13420,5,90,26149,0.33834,0.00013,0.33834
+Calvert,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,40531,1518,0,1518,2,2,39009,0.03745,0.00005,0.03745
+Calvert,County Commissioner (1) (500002019),County Commissioner,001,,County Commissioner (1),500002019,1,40494,847,0,847,10,3,39634,0.02092,0.00025,0.02092
+Calvert,County Commissioner (2) (500002018),County Commissioner,002,,County Commissioner (2),500002018,1,39333,13419,0,13419,1,144,25769,0.34116,0.00003,0.34116
+Calvert,County Commissioner (3) (500002020),County Commissioner,003,,County Commissioner (3),500002020,1,40512,1111,0,1111,7,4,39390,0.02742,0.00017,0.02742
+Calvert,County Commissioner At Large (500001946),County Commissioner At Large,"",,County Commissioner At Large,500001946,2,40545,526,8434,9486,42,12,71508,0.01297,0.00104,0.11698
+Calvert,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,40479,668,0,668,35,19,39757,0.0165,0.00086,0.0165
+Calvert,House of Delegates (27B) (500001872),House of Delegates,27B,,House of Delegates (27B),500001872,1,11489,317,0,317,1,0,11171,0.02759,0.00009,0.02759
+Calvert,House of Delegates (27C) (500001894),House of Delegates,27C,,House of Delegates (27C),500001894,1,20338,472,0,472,3,0,19863,0.02321,0.00015,0.02321
+Calvert,House of Delegates (29C) (500001878),House of Delegates,29C,,House of Delegates (29C),500001878,1,8680,234,0,234,0,0,8446,0.02696,0.0,0.02696
+Calvert,Judge of the Orphans' Court (500002152),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002152,3,40547,2436,32520,60810,3,112,60710,0.06008,0.00007,0.49991
+Calvert,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,40556,7852,0,7852,7,0,32697,0.19361,0.00017,0.19361
+Calvert,Question 1 (5000711),Question 1,"",,Question 1,5000711,1,40556,3760,0,3760,27,0,36769,0.09271,0.00067,0.09271
+Calvert,Question 2 (5000759),Question 2,"",,Question 2,5000759,1,40549,2892,0,2892,6,0,37651,0.07132,0.00015,0.07132
+Calvert,Question 3 (5000831),Question 3,"",,Question 3,5000831,1,40549,1868,0,1868,11,0,38670,0.04607,0.00027,0.04607
+Calvert,Register of Wills (500002108),Register of Wills,"",,Register of Wills,500002108,1,40534,1301,0,1301,19,1,39213,0.0321,0.00047,0.0321
+Calvert,Representative in Congress (5) (500001802),U.S. Congress,05,,Representative in Congress (5),500001802,1,40428,823,0,823,2,12,39591,0.02036,0.00005,0.02036
+Calvert,Sheriff (500002166),Sheriff,"",,Sheriff,500002166,1,39559,11823,0,11823,1,96,27639,0.29887,0.00003,0.29887
+Calvert,State Senator (27) (500001842),State Senator,27,,State Senator (27),500001842,1,31841,742,0,742,4,2,31093,0.0233,0.00013,0.0233
+Calvert,State Senator (29) (500001805),State Senator,29,,State Senator (29),500001805,1,8679,162,0,162,0,0,8517,0.01867,0.0,0.01867
+Calvert,State's Attorney (500002060),State's Attorney,"",,State's Attorney,500002060,1,39571,12821,0,12821,1,104,26645,0.324,0.00003,0.324
+Calvert,Treasurer (500002059),Treasurer,"",,Treasurer,500002059,1,39535,12901,0,12901,6,109,26519,0.32632,0.00015,0.32632
+Caroline,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,11916,264,0,264,3,2,11647,0.02216,0.00025,0.02216
+Caroline,Board of Education (3) (500002349),Board of Education,003,,Board of Education (3),500002349,1,3794,582,0,582,5,8,3199,0.1534,0.00132,0.1534
+Caroline,Clerk of the Circuit Court (500002105),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002105,1,11706,2221,0,2221,1,108,9376,0.18973,0.00009,0.18973
+Caroline,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,11915,402,0,402,2,4,11507,0.03374,0.00017,0.03374
+Caroline,County Commissioner (500001938),County Commissioner,"",,County Commissioner,500001938,3,11920,200,5174,10036,0,73,25651,0.01678,0.0,0.28065
+Caroline,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,11910,109,0,109,17,13,11771,0.00915,0.00143,0.00915
+Caroline,House of Delegates (36) (500001869),House of Delegates,36,,House of Delegates (36),500001869,3,4374,72,1104,2135,4,0,10975,0.01646,0.00091,0.1627
+Caroline,House of Delegates (37B) (500001905),House of Delegates,37B,,House of Delegates (37B),500001905,2,7546,203,1469,1875,3,3,13208,0.0269,0.0004,0.12424
+Caroline,Judge of the Orphans' Court (500002151),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002151,3,11901,2302,3656,13634,5,103,21951,0.19343,0.00042,0.38187
+Caroline,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,11922,1823,0,1823,1,0,10098,0.15291,0.00008,0.15291
+Caroline,Question 1 (5000712),Question 1,"",,Question 1,5000712,1,11922,1159,0,1159,2,0,10761,0.09722,0.00017,0.09722
+Caroline,Question 2 (5000760),Question 2,"",,Question 2,5000760,1,11924,1041,0,1041,4,0,10879,0.0873,0.00034,0.0873
+Caroline,Question 3 (5000832),Question 3,"",,Question 3,5000832,1,11924,350,0,350,5,0,11569,0.02935,0.00042,0.02935
+Caroline,Register of Wills (500002109),Register of Wills,"",,Register of Wills,500002109,1,11805,2201,0,2201,0,66,9538,0.18645,0.0,0.18645
+Caroline,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,11912,152,0,152,2,7,11751,0.01276,0.00017,0.01276
+Caroline,Sheriff (500002167),Sheriff,"",,Sheriff,500002167,1,11772,2426,0,2426,1,94,9251,0.20608,0.00008,0.20608
+Caroline,State Senator (36) (500001837),State Senator,36,,State Senator (36),500001837,1,4372,109,0,109,1,0,4262,0.02493,0.00023,0.02493
+Caroline,State Senator (37) (500001815),State Senator,37,,State Senator (37),500001815,1,7544,113,0,113,0,3,7428,0.01498,0.0,0.01498
+Caroline,State's Attorney (500002061),State's Attorney,"",,State's Attorney,500002061,1,11778,2340,0,2340,0,77,9361,0.19868,0.0,0.19868
+Carroll,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,75016,1316,0,1316,6,13,73681,0.01754,0.00008,0.01754
+Carroll,Board of Education (500002330),Board of Education,"",,Board of Education,500002330,3,74994,13014,13487,59699,50,147,164986,0.17353,0.00067,0.26535
+Carroll,Clerk of the Circuit Court (500002106),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002106,1,73540,19063,0,19063,10,530,53937,0.25922,0.00014,0.25922
+Carroll,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,75022,1524,0,1524,9,16,73473,0.02031,0.00012,0.02031
+Carroll,County Commissioner (1) (500002023),County Commissioner,001,,County Commissioner (1),500002023,1,14786,381,0,381,1,3,14401,0.02577,0.00007,0.02577
+Carroll,County Commissioner (2) (500002025),County Commissioner,002,,County Commissioner (2),500002025,1,15309,3669,0,3669,2,126,11512,0.23966,0.00013,0.23966
+Carroll,County Commissioner (3) (500002022),County Commissioner,003,,County Commissioner (3),500002022,1,13387,367,0,367,2,4,13014,0.02741,0.00015,0.02741
+Carroll,County Commissioner (4) (500002024),County Commissioner,004,,County Commissioner (4),500002024,1,14931,3948,0,3948,2,121,10860,0.26442,0.00013,0.26442
+Carroll,County Commissioner (5) (500002021),County Commissioner,005,,County Commissioner (5),500002021,1,15860,313,0,313,0,3,15544,0.01974,0.0,0.01974
+Carroll,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,74878,617,0,617,92,55,74114,0.00824,0.00123,0.00824
+Carroll,House of Delegates (42C) (500001912),House of Delegates,42C,,House of Delegates (42C),500001912,1,19557,366,0,366,3,0,19188,0.01871,0.00015,0.01871
+Carroll,House of Delegates (5) (500001860),House of Delegates,05,,House of Delegates (5),500001860,3,55486,1286,6299,14348,53,43,151908,0.02318,0.00096,0.0862
+Carroll,Judge of the Orphans' Court (500002150),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002150,3,74609,21355,11265,84923,18,582,138268,0.28623,0.00024,0.37941
+Carroll,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,75064,14667,0,14667,9,0,60388,0.19539,0.00012,0.19539
+Carroll,Question 1 (5000713),Question 1,"",,Question 1,5000713,1,75064,5877,0,5877,49,0,69138,0.07829,0.00065,0.07829
+Carroll,Question 2 (5000761),Question 2,"",,Question 2,5000761,1,75065,6000,0,6000,21,0,69044,0.07993,0.00028,0.07993
+Carroll,Question 3 (5000833),Question 3,"",,Question 3,5000833,1,75065,2838,0,2838,29,0,72198,0.03781,0.00039,0.03781
+Carroll,Register of Wills (500002110),Register of Wills,"",,Register of Wills,500002110,1,73875,18353,0,18353,3,408,55111,0.24843,0.00004,0.24843
+Carroll,Representative in Congress (2) (500001799),U.S. Congress,02,,Representative in Congress (2),500001799,1,65995,968,0,968,3,14,65010,0.01467,0.00005,0.01467
+Carroll,Representative in Congress (3) (500001801),U.S. Congress,03,,Representative in Congress (3),500001801,1,8999,176,0,176,1,0,8822,0.01956,0.00011,0.01956
+Carroll,Sheriff (500002168),Sheriff,"",,Sheriff,500002168,1,74913,2707,0,2707,18,36,72152,0.03614,0.00024,0.03614
+Carroll,State Senator (42) (500001839),State Senator,42,,State Senator (42),500001839,1,19557,463,0,463,4,1,19089,0.02367,0.0002,0.02367
+Carroll,State Senator (5) (500001843),State Senator,05,,State Senator (5),500001843,1,55465,1308,0,1308,6,8,54143,0.02358,0.00011,0.02358
+Carroll,State's Attorney (500002062),State's Attorney,"",,State's Attorney,500002062,1,72879,19466,0,19466,7,777,52629,0.2671,0.0001,0.2671
+Cecil,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,36045,676,0,676,6,4,35359,0.01875,0.00017,0.01875
+Cecil,Board of Education (3) (500002329),Board of Education,003,,Board of Education (3),500002329,1,35890,9677,0,9677,23,51,26139,0.26963,0.00064,0.26963
+Cecil,Board of Education (4) (500002328),Board of Education,004,,Board of Education (4),500002328,1,35940,7944,0,7944,11,31,27954,0.22104,0.00031,0.22104
+Cecil,Board of Education (5) (500002327),Board of Education,005,,Board of Education (5),500002327,1,35714,13261,0,13261,3,62,22388,0.37131,0.00008,0.37131
+Cecil,Clerk of the Circuit Court (500002103),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002103,1,36051,1476,0,1476,9,4,34562,0.04094,0.00025,0.04094
+Cecil,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,36047,1120,0,1120,9,4,34914,0.03107,0.00025,0.03107
+Cecil,County Council (2) (500001931),County Council,002,,County Council (2),500001931,1,36030,1272,0,1272,7,4,34747,0.0353,0.00019,0.0353
+Cecil,County Council (3) (500001930),County Council,003,,County Council (3),500001930,1,36010,922,0,922,5,8,35075,0.0256,0.00014,0.0256
+Cecil,County Council (4) (500001932),County Council,004,,County Council (4),500001932,1,35336,9690,0,9690,4,283,25359,0.27422,0.00011,0.27422
+Cecil,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,36019,382,0,382,59,8,35570,0.01061,0.00164,0.01061
+Cecil,House of Delegates (35A) (500001882),House of Delegates,35A,,House of Delegates (35A),500001882,2,2009,66,550,682,1,2,3332,0.03285,0.0005,0.16974
+Cecil,House of Delegates (35B) (500001861),House of Delegates,35B,,House of Delegates (35B),500001861,1,16491,465,0,465,0,3,16023,0.0282,0.0,0.0282
+Cecil,House of Delegates (36) (500001869),House of Delegates,36,,House of Delegates (36),500001869,3,17542,631,3529,8121,25,6,44424,0.03597,0.00143,0.15432
+Cecil,Judge of the Circuit Court (2) (500002393),Judge Circuit Court,Cecil County Circuit Court 02,,Judge of the Circuit Court (2),500002393,1,35707,11657,0,11657,1,109,23940,0.32646,0.00003,0.32646
+Cecil,Judge of the Orphans' Court (500002148),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002148,3,36056,1984,16402,29590,8,132,78422,0.05503,0.00022,0.27356
+Cecil,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,36062,8268,0,8268,6,0,27788,0.22927,0.00017,0.22927
+Cecil,Question 1 (5000714),Question 1,"",,Question 1,5000714,1,36055,3071,0,3071,14,0,32970,0.08518,0.00039,0.08518
+Cecil,Question 2 (5000762),Question 2,"",,Question 2,5000762,1,36046,3176,0,3176,13,0,32857,0.08811,0.00036,0.08811
+Cecil,Question 3 (5000834),Question 3,"",,Question 3,5000834,1,36046,1858,0,1858,14,0,34174,0.05155,0.00039,0.05155
+Cecil,Question A (5000826),Question A,"",,Question A,5000826,1,36046,3908,0,3908,8,0,32130,0.10842,0.00022,0.10842
+Cecil,Register of Wills (500002111),Register of Wills,"",,Register of Wills,500002111,1,35600,9669,0,9669,3,171,25757,0.2716,0.00008,0.2716
+Cecil,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,36020,501,0,501,4,11,35504,0.01391,0.00011,0.01391
+Cecil,Sheriff (500002165),Sheriff,"",,Sheriff,500002165,1,35153,9110,0,9110,2,256,25785,0.25915,0.00006,0.25915
+Cecil,State Senator (35) (500001845),State Senator,35,,State Senator (35),500001845,1,18508,432,0,432,4,5,18067,0.02334,0.00022,0.02334
+Cecil,State Senator (36) (500001837),State Senator,36,,State Senator (36),500001837,1,17535,556,0,556,1,3,16975,0.03171,0.00006,0.03171
+Cecil,State's Attorney (500002063),State's Attorney,"",,State's Attorney,500002063,1,35487,9964,0,9964,2,231,25290,0.28078,0.00006,0.28078
+Charles,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,70957,707,0,707,6,11,70233,0.00996,0.00008,0.00996
+Charles,Board of Education (1) (500002363),Board of Education,001,,Board of Education (1),500002363,2,18938,4950,4342,14242,132,77,23293,0.26138,0.00697,0.37602
+Charles,Board of Education (2) (500002364),Board of Education,002,,Board of Education (2),500002364,2,18313,3217,4041,10475,121,66,25843,0.17567,0.00661,0.286
+Charles,Board of Education (3) (500002365),Board of Education,003,,Board of Education (3),500002365,2,17119,1935,3760,7630,446,35,25681,0.11303,0.02605,0.22285
+Charles,Board of Education (4) (500002366),Board of Education,004,,Board of Education (4),500002366,2,16486,2387,6516,11290,2,105,21573,0.14479,0.00012,0.34241
+Charles,Clerk of the Circuit Court (500002104),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002104,1,70211,9920,0,9920,5,216,60070,0.14129,0.00007,0.14129
+Charles,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,70962,1321,0,1321,9,18,69614,0.01862,0.00013,0.01862
+Charles,County Commissioner (1) (500002016),County Commissioner,001,,County Commissioner (1),500002016,1,18949,528,0,528,8,18,18395,0.02786,0.00042,0.02786
+Charles,County Commissioner (2) (500002015),County Commissioner,002,,County Commissioner (2),500002015,1,18315,373,0,373,3,10,17929,0.02037,0.00016,0.02037
+Charles,County Commissioner (3) (500002014),County Commissioner,003,,County Commissioner (3),500002014,1,17129,391,0,391,5,7,16726,0.02283,0.00029,0.02283
+Charles,County Commissioner (4) (500002017),County Commissioner,004,,County Commissioner (4),500002017,1,16476,706,0,706,16,13,15741,0.04285,0.00097,0.04285
+Charles,County Commissioner President (500001934),Pres County Commission,"",,County Commissioner President,500001934,1,70869,1845,0,1845,11,53,68960,0.02603,0.00016,0.02603
+Charles,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,70920,692,0,692,92,52,70084,0.00976,0.0013,0.00976
+Charles,House of Delegates (27A) (500001892),House of Delegates,27A,,House of Delegates (27A),500001892,1,11428,238,0,238,1,7,11182,0.02083,0.00009,0.02083
+Charles,House of Delegates (28) (500001888),House of Delegates,28,,House of Delegates (28),500001888,3,59552,1172,20888,34993,14,195,143426,0.01968,0.00024,0.19587
+Charles,Judge of the Orphans' Court (500002149),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002149,3,70991,2552,24020,52364,36,167,160334,0.03595,0.00051,0.24587
+Charles,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,70999,7785,0,7785,5,0,63209,0.10965,0.00007,0.10965
+Charles,Question 1 (5000715),Question 1,"",,Question 1,5000715,1,70999,3841,0,3841,31,0,67127,0.0541,0.00044,0.0541
+Charles,Question 2 (5000763),Question 2,"",,Question 2,5000763,1,70835,2714,0,2714,30,0,68091,0.03831,0.00042,0.03831
+Charles,Question 3 (5000835),Question 3,"",,Question 3,5000835,1,70835,1772,0,1772,39,0,69024,0.02502,0.00055,0.02502
+Charles,Register of Wills (500002121),Register of Wills,"",,Register of Wills,500002121,1,70942,1723,0,1723,14,16,69189,0.02429,0.0002,0.02429
+Charles,Representative in Congress (5) (500001802),U.S. Congress,05,,Representative in Congress (5),500001802,1,70699,1296,0,1296,12,94,69297,0.01833,0.00017,0.01833
+Charles,Sheriff (500002164),Sheriff,"",,Sheriff,500002164,1,70279,8632,0,8632,6,196,61445,0.12282,0.00009,0.12282
+Charles,State Senator (27) (500001842),State Senator,27,,State Senator (27),500001842,1,11430,232,0,232,1,4,11193,0.0203,0.00009,0.0203
+Charles,State Senator (28) (500001814),State Senator,28,,State Senator (28),500001814,1,58429,9590,0,9590,4,358,48477,0.16413,0.00007,0.16413
+Charles,State's Attorney (500002064),State's Attorney,"",,State's Attorney,500002064,1,70007,10162,0,10162,5,279,59561,0.14516,0.00007,0.14516
+Dorchester,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,13248,328,0,328,5,3,12912,0.02476,0.00038,0.02476
+Dorchester,Board of Education (2) (500002383),Board of Education,002,,Board of Education (2),500002383,1,1581,464,0,464,0,12,1105,0.29349,0.0,0.29349
+Dorchester,Board of Education (4) (500002382),Board of Education,004,,Board of Education (4),500002382,1,2684,542,0,542,0,6,2136,0.20194,0.0,0.20194
+Dorchester,Clerk of the Circuit Court (500002102),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002102,1,13074,2790,0,2790,0,122,10162,0.2134,0.0,0.2134
+Dorchester,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,13246,435,0,435,3,2,12806,0.03284,0.00023,0.03284
+Dorchester,County Council (1) (500001951),County Council,001,,County Council (1),500001951,1,3141,84,0,84,0,3,3054,0.02674,0.0,0.02674
+Dorchester,County Council (2) (500001949),County Council,002,,County Council (2),500001949,1,1592,202,0,202,1,6,1383,0.12688,0.00063,0.12688
+Dorchester,County Council (3) (500001948),County Council,003,,County Council (3),500001948,1,2946,80,0,80,2,0,2864,0.02716,0.00068,0.02716
+Dorchester,County Council (4) (500001950),County Council,004,,County Council (4),500001950,1,2651,605,0,605,1,30,2015,0.22822,0.00038,0.22822
+Dorchester,County Council (5) (500001947),County Council,005,,County Council (5),500001947,1,2846,88,0,88,1,3,2754,0.03092,0.00035,0.03092
+Dorchester,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,13244,155,0,155,41,4,13044,0.0117,0.0031,0.0117
+Dorchester,House of Delegates (37A) (500001903),House of Delegates,37A,,House of Delegates (37A),500001903,1,4751,937,0,937,1,39,3774,0.19722,0.00021,0.19722
+Dorchester,House of Delegates (37B) (500001905),House of Delegates,37B,,House of Delegates (37B),500001905,2,8417,188,1826,2202,0,2,14630,0.02234,0.0,0.13081
+Dorchester,Judge of the Orphans' Court (1) (500002154),Judge Orphans' Court,001,,Judge of the Orphans' Court (1),500002154,1,4760,968,0,968,1,34,3757,0.20336,0.00021,0.20336
+Dorchester,Judge of the Orphans' Court (2) (500002153),Judge Orphans' Court,002,,Judge of the Orphans' Court (2),500002153,2,8417,389,2062,2840,4,3,13983,0.04622,0.00048,0.16871
+Dorchester,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,13255,2000,0,2000,0,0,11255,0.15089,0.0,0.15089
+Dorchester,Question 1 (5000716),Question 1,"",,Question 1,5000716,1,13255,1166,0,1166,5,0,12084,0.08797,0.00038,0.08797
+Dorchester,Question 2 (5000764),Question 2,"",,Question 2,5000764,1,13255,1334,0,1334,2,0,11919,0.10064,0.00015,0.10064
+Dorchester,Question 3 (5000836),Question 3,"",,Question 3,5000836,1,13255,724,0,724,7,0,12524,0.05462,0.00053,0.05462
+Dorchester,Question A (5000786),Question A,"",,Question A,5000786,1,13256,1185,0,1185,3,0,12068,0.08939,0.00023,0.08939
+Dorchester,Question B (5000787),Question B,"",,Question B,5000787,1,13256,1267,0,1267,5,0,11984,0.09558,0.00038,0.09558
+Dorchester,Question C (5000788),Question C,"",,Question C,5000788,1,13256,1289,0,1289,3,0,11964,0.09724,0.00023,0.09724
+Dorchester,Question D (5000789),Question D,"",,Question D,5000789,1,13256,1079,0,1079,1,0,12176,0.0814,0.00008,0.0814
+Dorchester,Register of Wills (500002112),Register of Wills,"",,Register of Wills,500002112,1,13249,422,0,422,8,2,12817,0.03185,0.0006,0.03185
+Dorchester,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,13238,155,0,155,5,6,13072,0.01171,0.00038,0.01171
+Dorchester,Sheriff (500002163),Sheriff,"",,Sheriff,500002163,1,13239,338,0,338,2,10,12889,0.02553,0.00015,0.02553
+Dorchester,State Senator (37) (500001815),State Senator,37,,State Senator (37),500001815,1,13253,150,0,150,1,1,13101,0.01132,0.00008,0.01132
+Dorchester,State's Attorney (500002065),State's Attorney,"",,State's Attorney,500002065,1,13000,3374,0,3374,2,197,9427,0.25954,0.00015,0.25954
+Frederick,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,117807,1961,0,1961,25,11,115810,0.01665,0.00021,0.01665
+Frederick,Board of Education (500002332),Board of Education,"",,Board of Education,500002332,4,117792,19117,19221,112521,126,133,358010,0.16229,0.00107,0.23881
+Frederick,Clerk of the Circuit Court (500002093),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002093,1,117834,4013,0,4013,19,7,113795,0.03406,0.00016,0.03406
+Frederick,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,117813,3458,0,3458,17,9,114329,0.02935,0.00014,0.02935
+Frederick,County Council (1) (500001979),County Council,001,,County Council (1),500001979,1,27024,984,0,984,4,4,26032,0.03641,0.00015,0.03641
+Frederick,County Council (2) (500001983),County Council,002,,County Council (2),500001983,1,24267,513,0,513,8,5,23741,0.02114,0.00033,0.02114
+Frederick,County Council (3) (500001980),County Council,003,,County Council (3),500001980,1,20145,611,0,611,5,2,19527,0.03033,0.00025,0.03033
+Frederick,County Council (4) (500001982),County Council,004,,County Council (4),500001982,1,23777,732,0,732,3,2,23040,0.03079,0.00013,0.03079
+Frederick,County Council (5) (500001981),County Council,005,,County Council (5),500001981,1,22551,752,0,752,3,0,21796,0.03335,0.00013,0.03335
+Frederick,County Council At Large (500001942),County Council At Large,"",,County Council At Large,500001942,2,117851,2700,13805,19205,97,28,216275,0.02291,0.00082,0.08148
+Frederick,County Executive (500001925),County Executive,"",,County Executive,500001925,1,117664,2757,0,2757,11,40,114856,0.02343,0.00009,0.02343
+Frederick,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,117696,1265,0,1265,81,43,116307,0.01075,0.00069,0.01075
+Frederick,House of Delegates (2A) (500001867),House of Delegates,02A,,House of Delegates (2A),500001867,2,5380,127,640,894,1,0,9864,0.02361,0.00019,0.08309
+Frederick,House of Delegates (3) (500001920),House of Delegates,03,,House of Delegates (3),500001920,3,49942,1227,15785,33090,18,134,116548,0.02457,0.00036,0.22086
+Frederick,House of Delegates (4) (500001901),House of Delegates,04,,House of Delegates (4),500001901,3,60951,1363,5972,14042,93,8,168524,0.02236,0.00153,0.07679
+Frederick,House of Delegates (5) (500001860),House of Delegates,05,,House of Delegates (5),500001860,3,1576,48,159,402,1,1,4322,0.03046,0.00063,0.08503
+Frederick,Judge of the Circuit Court (6) (500002419),Judge Circuit Court,Frederick County Circuit Court 06,,Judge of the Circuit Court (6),500002419,1,116829,32505,0,32505,7,196,84121,0.27823,0.00006,0.27823
+Frederick,Judge of the Orphans' Court (500002140),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002140,3,117857,6947,11484,40086,61,21,313281,0.05894,0.00052,0.11337
+Frederick,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,117874,26258,0,26258,14,0,91602,0.22276,0.00012,0.22276
+Frederick,Question 1 (5000717),Question 1,"",,Question 1,5000717,1,117793,7925,0,7925,47,0,109821,0.06728,0.0004,0.06728
+Frederick,Question 2 (5000765),Question 2,"",,Question 2,5000765,1,117793,9779,0,9779,34,0,107980,0.08302,0.00029,0.08302
+Frederick,Question 3 (5000837),Question 3,"",,Question 3,5000837,1,117793,8038,0,8038,44,0,109711,0.06824,0.00037,0.06824
+Frederick,Question A (5000785),Question A,"",,Question A,5000785,1,117793,7639,0,7639,59,0,110095,0.06485,0.0005,0.06485
+Frederick,Register of Wills (500002122),Register of Wills,"",,Register of Wills,500002122,1,117833,5408,0,5408,5,6,112414,0.0459,0.00004,0.0459
+Frederick,Representative in Congress (6) (500001796),U.S. Congress,06,,Representative in Congress (6),500001796,1,117658,1838,0,1838,17,35,115768,0.01562,0.00014,0.01562
+Frederick,Sheriff (500002155),Sheriff,"",,Sheriff,500002155,1,117765,4619,0,4619,13,30,113103,0.03922,0.00011,0.03922
+Frederick,State Senator (2) (500001817),State Senator,02,,State Senator (2),500001817,1,5376,157,0,157,0,0,5219,0.0292,0.0,0.0292
+Frederick,State Senator (3) (500001831),State Senator,03,,State Senator (3),500001831,1,49906,973,0,973,5,8,48920,0.0195,0.0001,0.0195
+Frederick,State Senator (4) (500001806),State Senator,04,,State Senator (4),500001806,1,60921,1477,0,1477,1,8,59435,0.02424,0.00002,0.02424
+Frederick,State Senator (5) (500001843),State Senator,05,,State Senator (5),500001843,1,1574,30,0,30,0,0,1544,0.01906,0.0,0.01906
+Frederick,State's Attorney (500002073),State's Attorney,"",,State's Attorney,500002073,1,114071,42117,0,42117,10,1124,70820,0.36922,0.00009,0.36922
+Garrett,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,11075,206,0,206,1,3,10865,0.0186,0.00009,0.0186
+Garrett,Board of Education (1) (500002358),Board of Education,001,,Board of Education (1),500002358,1,11006,2925,0,2925,0,35,8046,0.26576,0.0,0.26576
+Garrett,Board of Education (2) (500002357),Board of Education,002,,Board of Education (2),500002357,1,11024,2463,0,2463,0,30,8531,0.22342,0.0,0.22342
+Garrett,Board of Education (3) (500002359),,,,Board of Education (3),500002359,1,10828,10546,0,10546,0,282,0,0.97396,0.0,0.97396
+Garrett,Clerk of the Circuit Court (500002094),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002094,1,11027,1572,0,1572,0,36,9419,0.14256,0.0,0.14256
+Garrett,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,11078,341,0,341,1,2,10734,0.03078,0.00009,0.03078
+Garrett,County Commissioner (1) (500002007),County Commissioner,001,,County Commissioner (1),500002007,1,11053,295,0,295,0,13,10745,0.02669,0.0,0.02669
+Garrett,County Commissioner (2) (500002008),County Commissioner,002,,County Commissioner (2),500002008,1,10952,1861,0,1861,0,86,9005,0.16992,0.0,0.16992
+Garrett,County Commissioner (3) (500002009),County Commissioner,003,,County Commissioner (3),500002009,1,11055,375,0,375,3,14,10663,0.03392,0.00027,0.03392
+Garrett,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,11074,127,0,127,23,4,10920,0.01147,0.00208,0.01147
+Garrett,House of Delegates (1A) (500001890),House of Delegates,01A,,House of Delegates (1A),500001890,1,11066,214,0,214,1,6,10845,0.01934,0.00009,0.01934
+Garrett,Judge of the Orphans' Court (500002139),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002139,3,11065,1975,3379,12065,2,52,21072,0.17849,0.00018,0.36346
+Garrett,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,11082,2008,0,2008,4,0,9070,0.18119,0.00036,0.18119
+Garrett,Question 1 (5000718),Question 1,"",,Question 1,5000718,1,11082,998,0,998,5,0,10079,0.09006,0.00045,0.09006
+Garrett,Question 2 (5000766),Question 2,"",,Question 2,5000766,1,11082,966,0,966,3,0,10113,0.08717,0.00027,0.08717
+Garrett,Question 3 (5000838),Question 3,"",,Question 3,5000838,1,11082,615,0,615,4,0,10463,0.0555,0.00036,0.0555
+Garrett,Register of Wills (500002120),Register of Wills,"",,Register of Wills,500002120,1,11034,1396,0,1396,1,29,9608,0.12652,0.00009,0.12652
+Garrett,Representative in Congress (6) (500001796),U.S. Congress,06,,Representative in Congress (6),500001796,1,11064,163,0,163,7,5,10889,0.01473,0.00063,0.01473
+Garrett,Sheriff (500002156),Sheriff,"",,Sheriff,500002156,1,11023,1457,0,1457,0,30,9536,0.13218,0.0,0.13218
+Garrett,State Senator (1) (500001830),State Senator,01,,State Senator (1),500001830,1,11077,170,0,170,1,2,10904,0.01535,0.00009,0.01535
+Garrett,State's Attorney (500002072),State's Attorney,"",,State's Attorney,500002072,1,11018,1583,0,1583,0,44,9391,0.14367,0.0,0.14367
+Harford,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,112553,1460,0,1460,17,11,111065,0.01297,0.00015,0.01297
+Harford,Board of Education (A) (500002377),Board of Education,A,,Board of Education (A),500002377,1,14690,2432,0,2432,6,18,12234,0.16555,0.00041,0.16555
+Harford,Board of Education (B) (500002376),Board of Education,B,,Board of Education (B),500002376,1,18957,5026,0,5026,16,32,13883,0.26513,0.00084,0.26513
+Harford,Board of Education (C) (500002381),Board of Education,C,,Board of Education (C),500002381,1,19762,2705,0,2705,8,15,17034,0.13688,0.0004,0.13688
+Harford,Board of Education (D) (500002378),Board of Education,D,,Board of Education (D),500002378,1,20971,4118,0,4118,8,28,16817,0.19637,0.00038,0.19637
+Harford,Board of Education (E) (500002379),Board of Education,E,,Board of Education (E),500002379,1,17815,3265,0,3265,6,35,14509,0.18327,0.00034,0.18327
+Harford,Board of Education (F) (500002380),Board of Education,F,,Board of Education (F),500002380,1,19459,3749,0,3749,13,20,15677,0.19266,0.00067,0.19266
+Harford,Clerk of the Circuit Court (500002092),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002092,1,112566,3223,0,3223,10,10,109323,0.02863,0.00009,0.02863
+Harford,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,112568,2993,0,2993,11,20,109544,0.02659,0.0001,0.02659
+Harford,County Council (A) (500001985),County Council,A,,County Council (A),500001985,1,14810,267,0,267,0,3,14540,0.01803,0.0,0.01803
+Harford,County Council (B) (500001991),County Council,B,,County Council (B),500001991,1,19220,501,0,501,1,4,18714,0.02607,0.00005,0.02607
+Harford,County Council (C) (500001984),County Council,C,,County Council (C),500001984,1,19865,433,0,433,6,1,19425,0.0218,0.0003,0.0218
+Harford,County Council (D) (500001995),County Council,D,,County Council (D),500001995,1,21107,486,0,486,4,4,20613,0.02303,0.00019,0.02303
+Harford,County Council (E) (500001993),County Council,E,,County Council (E),500001993,1,17976,462,0,462,0,2,17512,0.0257,0.0,0.0257
+Harford,County Council (F) (500001992),County Council,F,,County Council (F),500001992,1,19582,414,0,414,1,2,19165,0.02114,0.00005,0.02114
+Harford,County Executive (500001926),County Executive,"",,County Executive,500001926,1,112294,2545,0,2545,16,46,109687,0.02266,0.00014,0.02266
+Harford,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,112391,1241,0,1241,200,28,110922,0.01104,0.00178,0.01104
+Harford,House of Delegates (34A) (500001881),House of Delegates,34A,,House of Delegates (34A),500001881,2,32701,633,17645,18911,4,91,46392,0.01936,0.00012,0.28915
+Harford,House of Delegates (34B) (500001883),House of Delegates,34B,,House of Delegates (34B),500001883,1,19883,447,0,447,3,2,19431,0.02248,0.00015,0.02248
+Harford,House of Delegates (35A) (500001882),House of Delegates,35A,,House of Delegates (35A),500001882,2,39295,935,9342,11212,10,7,67351,0.02379,0.00025,0.14266
+Harford,House of Delegates (7B) (500001913),House of Delegates,07B,,House of Delegates (7B),500001913,1,20712,515,0,515,0,0,20197,0.02486,0.0,0.02486
+Harford,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,112653,15731,0,15731,22,0,96900,0.13964,0.0002,0.13964
+Harford,President of the County Council (500001933),Pres County Council,"",,President of the County Council,500001933,1,112451,1872,0,1872,14,26,110539,0.01665,0.00012,0.01665
+Harford,Question 1 (5000719),Question 1,"",,Question 1,5000719,1,112653,8028,0,8028,58,0,104567,0.07126,0.00051,0.07126
+Harford,Question 2 (5000767),Question 2,"",,Question 2,5000767,1,112652,6739,0,6739,31,0,105882,0.05982,0.00028,0.05982
+Harford,Question 3 (5000839),Question 3,"",,Question 3,5000839,1,112652,3578,0,3578,40,0,109034,0.03176,0.00036,0.03176
+Harford,Register of Wills (500002123),Register of Wills,"",,Register of Wills,500002123,1,112553,3900,0,3900,24,3,108626,0.03465,0.00021,0.03465
+Harford,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,112463,1095,0,1095,14,18,111336,0.00974,0.00012,0.00974
+Harford,Sheriff (500002157),Sheriff,"",,Sheriff,500002157,1,112303,2349,0,2349,13,37,109904,0.02092,0.00012,0.02092
+Harford,State Senator (34) (500001838),State Senator,34,,State Senator (34),500001838,1,52529,944,0,944,12,15,51558,0.01797,0.00023,0.01797
+Harford,State Senator (35) (500001845),State Senator,35,,State Senator (35),500001845,1,39275,872,0,872,7,5,38391,0.0222,0.00018,0.0222
+Harford,State Senator (7) (500001833),State Senator,07,,State Senator (7),500001833,1,20709,421,0,421,1,2,20285,0.02033,0.00005,0.02033
+Harford,State's Attorney (500002075),State's Attorney,"",,State's Attorney,500002075,1,108506,26695,0,26695,11,832,80968,0.24602,0.0001,0.24602
+Howard,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,142047,2497,0,2497,21,35,139494,0.01758,0.00015,0.01758
+Howard,Board of Education (500002333),Board of Education,"",,Board of Education,500002333,2,141847,28493,29687,86673,149,350,196373,0.20087,0.00105,0.30552
+Howard,Clerk of the Circuit Court (500002091),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002091,1,140309,28766,0,28766,6,359,111178,0.20502,0.00004,0.20502
+Howard,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,142067,3927,0,3927,19,27,138094,0.02764,0.00013,0.02764
+Howard,County Council (1) (500001987),County Council,001,,County Council (1),500001987,1,26795,5513,0,5513,3,132,21147,0.20575,0.00011,0.20575
+Howard,County Council (2) (500001989),County Council,002,,County Council (2),500001989,1,26167,4000,0,4000,5,70,22092,0.15286,0.00019,0.15286
+Howard,County Council (3) (500001994),County Council,003,,County Council (3),500001994,1,26304,3591,0,3591,2,88,22623,0.13652,0.00008,0.13652
+Howard,County Council (4) (500001988),County Council,004,,County Council (4),500001988,1,28899,4803,0,4803,1,106,23989,0.1662,0.00003,0.1662
+Howard,County Council (5) (500001990),County Council,005,,County Council (5),500001990,1,32229,629,0,629,3,6,31591,0.01952,0.00009,0.01952
+Howard,County Executive (500001927),County Executive,"",,County Executive,500001927,1,140254,16383,0,16383,36,428,123407,0.11681,0.00026,0.11681
+Howard,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,141863,2120,0,2120,118,87,139538,0.01494,0.00083,0.01494
+Howard,House of Delegates (12A) (500001911),House of Delegates,12A,,House of Delegates (12A),500001911,2,37531,1309,13094,15712,3,92,59252,0.03488,0.00008,0.20932
+Howard,House of Delegates (13) (500001865),House of Delegates,13,,House of Delegates (13),500001865,3,53621,1389,17529,36879,23,158,123757,0.0259,0.00043,0.22926
+Howard,House of Delegates (9A) (500001880),House of Delegates,09A,,House of Delegates (9A),500001880,2,32537,791,5240,6822,17,18,58200,0.02431,0.00052,0.10483
+Howard,House of Delegates (9B) (500001887),House of Delegates,09B,,House of Delegates (9B),500001887,1,18128,3450,0,3450,4,96,14578,0.19031,0.00022,0.19031
+Howard,Judge of the Circuit Court (5) (500002052),Judge Circuit Court,Howard County Circuit Court 05,,Judge of the Circuit Court (5),500002052,1,140707,35546,0,35546,13,336,104812,0.25262,0.00009,0.25262
+Howard,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,142198,25988,0,25988,10,0,116200,0.18276,0.00007,0.18276
+Howard,Question 1 (5000720),Question 1,"",,Question 1,5000720,1,142198,8509,0,8509,38,0,133651,0.05984,0.00027,0.05984
+Howard,Question 2 (5000768),Question 2,"",,Question 2,5000768,1,142198,9868,0,9868,26,0,132304,0.0694,0.00018,0.0694
+Howard,Question 3 (5000840),Question 3,"",,Question 3,5000840,1,142198,7121,0,7121,51,0,135026,0.05008,0.00036,0.05008
+Howard,Question A (5000783),Question A,"",,Question A,5000783,1,142186,5454,0,5454,69,0,136663,0.03836,0.00049,0.03836
+Howard,Question B (5000784),Question B,"",,Question B,5000784,1,142186,7450,0,7450,28,0,134708,0.0524,0.0002,0.0524
+Howard,Register of Wills (500002124),Register of Wills,"",,Register of Wills,500002124,1,140355,28480,0,28480,10,317,111548,0.20291,0.00007,0.20291
+Howard,Representative in Congress (3) (500001801),U.S. Congress,03,,Representative in Congress (3),500001801,1,141732,2757,0,2757,27,101,138847,0.01945,0.00019,0.01945
+Howard,Sheriff (500002159),Sheriff,"",,Sheriff,500002159,1,140296,28588,0,28588,7,338,111363,0.20377,0.00005,0.20377
+Howard,State Senator (12) (500001835),State Senator,12,,State Senator (12),500001835,1,36992,5773,0,5773,1,166,31052,0.15606,0.00003,0.15606
+Howard,State Senator (13) (500001811),State Senator,13,,State Senator (13),500001811,1,52786,7902,0,7902,3,228,44653,0.1497,0.00006,0.1497
+Howard,State Senator (9) (500001809),State Senator,09,,State Senator (9),500001809,1,50960,1119,0,1119,3,12,49826,0.02196,0.00006,0.02196
+Howard,State's Attorney (500002074),State's Attorney,"",,State's Attorney,500002074,1,140131,28336,0,28336,7,457,111331,0.20221,0.00005,0.20221
+Kent,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,9008,248,0,248,0,2,8758,0.02753,0.0,0.02753
+Kent,Board of Education (500002334),Board of Education,"",,Board of Education,500002334,3,9000,1887,4137,13166,4,298,13524,0.20967,0.00044,0.48763
+Kent,Clerk of the Circuit Court (500002097),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002097,1,8926,2059,0,2059,2,40,6825,0.23067,0.00022,0.23067
+Kent,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,9010,345,0,345,0,2,8663,0.03829,0.0,0.03829
+Kent,County Commissioner (500001940),County Commissioner,"",,County Commissioner,500001940,3,9010,121,1729,3168,5,13,23834,0.01343,0.00055,0.1172
+Kent,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,9004,111,0,111,18,5,8870,0.01233,0.002,0.01233
+Kent,House of Delegates (36) (500001869),House of Delegates,36,,House of Delegates (36),500001869,3,9012,312,2015,4473,17,5,22507,0.03462,0.00189,0.16545
+Kent,Judge of the Orphans' Court (500002142),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002142,3,9011,628,6393,12029,2,47,14951,0.06969,0.00022,0.44497
+Kent,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,9012,1697,0,1697,0,0,7315,0.1883,0.0,0.1883
+Kent,Question 1 (5000721),Question 1,"",,Question 1,5000721,1,9012,850,0,850,4,0,8158,0.09432,0.00044,0.09432
+Kent,Question 2 (5000769),Question 2,"",,Question 2,5000769,1,9013,848,0,848,2,0,8163,0.09409,0.00022,0.09409
+Kent,Question 3 (5000841),Question 3,"",,Question 3,5000841,1,9013,433,0,433,3,0,8577,0.04804,0.00033,0.04804
+Kent,Register of Wills (500002125),Register of Wills,"",,Register of Wills,500002125,1,8948,1996,0,1996,1,36,6915,0.22307,0.00011,0.22307
+Kent,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,9002,148,0,148,2,3,8849,0.01644,0.00022,0.01644
+Kent,Sheriff (500002158),Sheriff,"",,Sheriff,500002158,1,8938,2645,0,2645,1,66,6226,0.29593,0.00011,0.29593
+Kent,State Senator (36) (500001837),State Senator,36,,State Senator (36),500001837,1,9010,237,0,237,0,1,8772,0.0263,0.0,0.0263
+Kent,State's Attorney (500002076),State's Attorney,"",,State's Attorney,500002076,1,9011,238,0,238,2,0,8771,0.02641,0.00022,0.02641
+Montgomery,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,390848,12121,0,12121,55,109,378563,0.03101,0.00014,0.03101
+Montgomery,Board of Education (1) (500002342),Board of Education,001,,Board of Education (1),500002342,1,385854,114002,0,114002,38,1282,270532,0.29545,0.0001,0.29545
+Montgomery,Board of Education (3) (500002343),Board of Education,003,,Board of Education (3),500002343,1,387038,96903,0,96903,406,880,288849,0.25037,0.00105,0.25037
+Montgomery,Board of Education (5) (500002344),Board of Education,005,,Board of Education (5),500002344,1,386298,118101,0,118101,26,1004,267167,0.30573,0.00007,0.30573
+Montgomery,Board of Education At Large (500002338),Board of Ed at Large,"",,Board of Education At Large,500002338,1,389455,68715,0,68715,462,535,319743,0.17644,0.00119,0.17644
+Montgomery,Clerk of the Circuit Court (500002090),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002090,1,386478,67400,0,67400,26,1095,317957,0.1744,0.00007,0.1744
+Montgomery,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,390859,9554,0,9554,74,111,381120,0.02444,0.00019,0.02444
+Montgomery,County Council (1) (500001974),County Council,001,,County Council (1),500001974,1,68144,3229,0,3229,16,29,64870,0.04738,0.00023,0.04738
+Montgomery,County Council (2) (500001973),County Council,002,,County Council (2),500001973,1,54333,9778,0,9778,9,321,44225,0.17996,0.00017,0.17996
+Montgomery,County Council (3) (500001972),County Council,003,,County Council (3),500001972,1,52415,2481,0,2481,11,31,49892,0.04733,0.00021,0.04733
+Montgomery,County Council (4) (500001971),County Council,004,,County Council (4),500001971,1,57724,7783,0,7783,1,173,49767,0.13483,0.00002,0.13483
+Montgomery,County Council (5) (500001986),County Council,005,,County Council (5),500001986,1,52246,2448,0,2448,11,20,49767,0.04686,0.00021,0.04686
+Montgomery,County Council (6) (500002001),County Council,006,,County Council (6),500002001,1,46656,2556,0,2556,7,46,44047,0.05478,0.00015,0.05478
+Montgomery,County Council (7) (500002002),County Council,007,,County Council (7),500002002,1,57240,2814,0,2814,9,17,54400,0.04916,0.00016,0.04916
+Montgomery,County Council At Large (500001941),County Council At Large,"",,County Council At Large,500001941,4,391063,13386,125523,363687,600,2083,1196082,0.03423,0.00153,0.2325
+Montgomery,County Executive (500001928),County Executive,"",,County Executive,500001928,1,390048,13041,0,13041,68,372,376567,0.03343,0.00017,0.03343
+Montgomery,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,390523,4114,0,4114,615,251,385543,0.01053,0.00157,0.01053
+Montgomery,House of Delegates (14) (500001855),House of Delegates,14,,House of Delegates (14),500001855,3,51807,9187,9078,44125,12,569,110691,0.17733,0.00023,0.28391
+Montgomery,House of Delegates (15) (500001862),House of Delegates,15,,House of Delegates (15),500001862,3,51713,1763,15399,33820,40,294,120905,0.03409,0.00077,0.218
+Montgomery,House of Delegates (16) (500001879),House of Delegates,16,,House of Delegates (16),500001879,3,57939,2312,12852,30114,74,166,143315,0.0399,0.00128,0.17325
+Montgomery,House of Delegates (17) (500001900),House of Delegates,17,,House of Delegates (17),500001900,3,44433,6072,8129,33151,10,222,99896,0.13666,0.00023,0.2487
+Montgomery,House of Delegates (18) (500001906),House of Delegates,18,,House of Delegates (18),500001906,3,48132,6517,6930,32037,17,274,112034,0.1354,0.00035,0.22187
+Montgomery,House of Delegates (19) (500001904),House of Delegates,19,,House of Delegates (19),500001904,3,45520,7381,7541,35603,18,439,100464,0.16215,0.0004,0.26071
+Montgomery,House of Delegates (20) (500001885),House of Delegates,20,,House of Delegates (20),500001885,3,44201,3985,6645,23822,23,166,108546,0.09016,0.00052,0.17965
+Montgomery,House of Delegates (39) (500001856),House of Delegates,39,,House of Delegates (39),500001856,3,40076,5794,8490,32691,19,330,87150,0.14458,0.00047,0.27191
+Montgomery,House of Delegates (9A) (500001880),House of Delegates,09A,,House of Delegates (9A),500001880,2,5959,158,979,1295,6,7,10604,0.02651,0.00101,0.10866
+Montgomery,Judge of the Circuit Court (6) (500002045),Judge Circuit Court,Montgomery County Circuit Court 06,,Judge of the Circuit Court (6),500002045,4,390705,96494,73814,564010,464,1227,995727,0.24697,0.00119,0.36089
+Montgomery,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,391183,75629,0,75629,57,0,315497,0.19333,0.00015,0.19333
+Montgomery,Question 1 (5000722),Question 1,"",,Question 1,5000722,1,391124,35726,0,35726,102,0,355296,0.09134,0.00026,0.09134
+Montgomery,Question 2 (5000770),Question 2,"",,Question 2,5000770,1,391118,31797,0,31797,120,0,359201,0.0813,0.00031,0.0813
+Montgomery,Question 3 (5000842),Question 3,"",,Question 3,5000842,1,391118,25186,0,25186,111,0,365821,0.06439,0.00028,0.06439
+Montgomery,Register of Wills (500002117),Register of Wills,"",,Register of Wills,500002117,1,390655,24353,0,24353,93,129,366080,0.06234,0.00024,0.06234
+Montgomery,Representative in Congress (4) (500001800),U.S. Congress,04,,Representative in Congress (4),500001800,1,11615,338,0,338,6,4,11267,0.0291,0.00052,0.0291
+Montgomery,Representative in Congress (6) (500001796),U.S. Congress,06,,Representative in Congress (6),500001796,1,81202,1563,0,1563,26,48,79565,0.01925,0.00032,0.01925
+Montgomery,Representative in Congress (8) (500001803),U.S. Congress,08,,Representative in Congress (8),500001803,1,297745,3494,0,3494,106,129,294016,0.01173,0.00036,0.01173
+Montgomery,Sheriff (500002161),Sheriff,"",,Sheriff,500002161,1,385942,67683,0,67683,22,1217,317020,0.17537,0.00006,0.17537
+Montgomery,State Senator (14) (500001810),State Senator,14,,State Senator (14),500001810,1,51102,8747,0,8747,2,397,41956,0.17117,0.00004,0.17117
+Montgomery,State Senator (15) (500001812),State Senator,15,,State Senator (15),500001812,1,50560,8619,0,8619,9,443,41489,0.17047,0.00018,0.17047
+Montgomery,State Senator (16) (500001825),State Senator,16,,State Senator (16),500001825,1,57051,8799,0,8799,2,326,47924,0.15423,0.00004,0.15423
+Montgomery,State Senator (17) (500001832),State Senator,17,,State Senator (17),500001832,1,44515,1446,0,1446,6,36,43027,0.03248,0.00013,0.03248
+Montgomery,State Senator (18) (500001828),State Senator,18,,State Senator (18),500001828,1,47566,6569,0,6569,4,210,40783,0.1381,0.00008,0.1381
+Montgomery,State Senator (19) (500001823),State Senator,19,,State Senator (19),500001823,1,44983,6987,0,6987,2,292,37702,0.15533,0.00004,0.15533
+Montgomery,State Senator (20) (500001829),State Senator,20,,State Senator (20),500001829,1,43960,3915,0,3915,2,114,39929,0.08906,0.00005,0.08906
+Montgomery,State Senator (39) (500001816),State Senator,39,,State Senator (39),500001816,1,39519,6028,0,6028,7,235,33249,0.15253,0.00018,0.15253
+Montgomery,State Senator (9) (500001809),State Senator,09,,State Senator (9),500001809,1,5955,202,0,202,0,4,5749,0.03392,0.0,0.03392
+Montgomery,State's Attorney (500002077),State's Attorney,"",,State's Attorney,500002077,1,385905,61494,0,61494,25,1437,322949,0.15935,0.00006,0.15935
+Prince George's,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,311162,7021,0,7021,90,69,303982,0.02256,0.00029,0.02256
+Prince George's,Board of Education (2) (500002347),Board of Education,002,,Board of Education (2),500002347,1,24483,4117,0,4117,158,25,20183,0.16816,0.00645,0.16816
+Prince George's,Board of Education (3) (500002346),Board of Education,003,,Board of Education (3),500002346,1,20906,2758,0,2758,64,19,18065,0.13192,0.00306,0.13192
+Prince George's,Board of Education (6) (500002345),Board of Education,006,,Board of Education (6),500002345,1,36744,4976,0,4976,196,35,31537,0.13542,0.00533,0.13542
+Prince George's,Board of Education (9) (500002348),Board of Education,009,,Board of Education (9),500002348,1,48713,6528,0,6528,87,54,42044,0.13401,0.00179,0.13401
+Prince George's,Clerk of the Circuit Court (500002095),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002095,1,308909,33528,0,33528,39,673,274669,0.10854,0.00013,0.10854
+Prince George's,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,311166,6176,0,6176,137,95,304758,0.01985,0.00044,0.01985
+Prince George's,County Council (1) (500001975),County Council,001,,County Council (1),500001975,1,32947,5244,0,5244,7,75,27621,0.15916,0.00021,0.15916
+Prince George's,County Council (2) (500001968),County Council,002,,County Council (2),500001968,1,18966,2180,0,2180,4,58,16724,0.11494,0.00021,0.11494
+Prince George's,County Council (3) (500001969),County Council,003,,County Council (3),500001969,1,23467,2726,0,2726,6,68,20667,0.11616,0.00026,0.11616
+Prince George's,County Council (4) (500001970),County Council,004,,County Council (4),500001970,1,44774,6884,0,6884,3,183,37704,0.15375,0.00007,0.15375
+Prince George's,County Council (5) (500001977),County Council,005,,County Council (5),500001977,1,30430,2818,0,2818,4,70,27538,0.09261,0.00013,0.09261
+Prince George's,County Council (6) (500001976),County Council,006,,County Council (6),500001976,1,49006,2146,0,2146,38,42,46780,0.04379,0.00078,0.04379
+Prince George's,County Council (7) (500001967),County Council,007,,County Council (7),500001967,1,25988,2664,0,2664,5,139,23180,0.10251,0.00019,0.10251
+Prince George's,County Council (8) (500001978),County Council,008,,County Council (8),500001978,1,32853,2635,0,2635,1,98,30119,0.08021,0.00003,0.08021
+Prince George's,County Council (9) (500001966),County Council,009,,County Council (9),500001966,1,50454,1831,0,1831,21,35,48567,0.03629,0.00042,0.03629
+Prince George's,County Council At Large (500001943),County Council At Large,"",,County Council At Large,500001943,2,310669,23988,87207,135183,86,989,484994,0.07721,0.00028,0.21757
+Prince George's,County Executive (500001929),County Executive,"",,County Executive,500001929,1,276932,31408,0,31408,148,10575,234801,0.11341,0.00053,0.11341
+Prince George's,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,310813,2131,0,2131,925,235,307522,0.00686,0.00298,0.00686
+Prince George's,House of Delegates (21) (500001877),House of Delegates,21,,House of Delegates (21),500001877,3,29889,3844,7341,25086,16,131,64402,0.12861,0.00054,0.27977
+Prince George's,House of Delegates (22) (500001875),House of Delegates,22,,House of Delegates (22),500001875,3,34524,3127,9880,27493,21,130,75886,0.09057,0.00061,0.26545
+Prince George's,House of Delegates (23) (500001921),House of Delegates,23,,House of Delegates (23),500001921,3,59588,1907,13851,28437,54,229,149936,0.032,0.00091,0.15908
+Prince George's,House of Delegates (24) (500001858),House of Delegates,24,,House of Delegates (24),500001858,3,47280,3136,12478,32289,25,141,109335,0.06633,0.00053,0.22764
+Prince George's,House of Delegates (25) (500001899),House of Delegates,25,,House of Delegates (25),500001899,3,50128,2929,12645,32116,37,167,117990,0.05843,0.00074,0.21356
+Prince George's,House of Delegates (26) (500001895),House of Delegates,26,,House of Delegates (26),500001895,3,46339,1171,10646,22233,60,66,116538,0.02527,0.00129,0.15993
+Prince George's,House of Delegates (27A) (500001892),House of Delegates,27A,,House of Delegates (27A),500001892,1,7142,246,0,246,8,6,6882,0.03444,0.00112,0.03444
+Prince George's,House of Delegates (27B) (500001872),House of Delegates,27B,,House of Delegates (27B),500001872,1,10056,506,0,506,4,4,9542,0.05032,0.0004,0.05032
+Prince George's,House of Delegates (47A) (500001866),House of Delegates,47A,,House of Delegates (47A),500001866,2,19777,711,6937,8359,11,38,31135,0.03595,0.00056,0.21133
+Prince George's,House of Delegates (47B) (500001864),House of Delegates,47B,,House of Delegates (47B),500001864,1,6286,727,0,727,5,22,5532,0.11565,0.0008,0.11565
+Prince George's,Judge of the Circuit Court (7) (500002047),Judge Circuit Court,Prince George's County Circuit Court 07,,Judge of the Circuit Court (7),500002047,9,311232,49221,102897,1027911,5934,969,1718802,0.15815,0.01907,0.36697
+Prince George's,Judge of the Orphans' Court (500002143),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002143,3,311062,35401,60763,215586,357,462,716067,0.11381,0.00115,0.23102
+Prince George's,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,311412,45773,0,45773,67,0,265572,0.14699,0.00022,0.14699
+Prince George's,"Justice, Supreme Court of Maryland (4) (500019217)",MD Supreme Court,04,,"Justice, Supreme Court of Maryland (4)",500019217,1,311412,42588,0,42588,119,0,268705,0.13676,0.00038,0.13676
+Prince George's,Question 1 (5000723),Question 1,"",,Question 1,5000723,1,311357,21191,0,21191,133,0,290033,0.06806,0.00043,0.06806
+Prince George's,Question 2 (5000771),Question 2,"",,Question 2,5000771,1,311357,23648,0,23648,122,0,287587,0.07595,0.00039,0.07595
+Prince George's,Question 3 (5000843),Question 3,"",,Question 3,5000843,1,311428,12139,0,12139,246,0,299043,0.03898,0.00079,0.03898
+Prince George's,Question A (5000816),Question A,"",,Question A,5000816,1,311428,16116,0,16116,232,0,295080,0.05175,0.00074,0.05175
+Prince George's,Question B (5000817),Question B,"",,Question B,5000817,1,311428,24029,0,24029,245,0,287154,0.07716,0.00079,0.07716
+Prince George's,Question C (5000818),Question C,"",,Question C,5000818,1,311428,28259,0,28259,133,0,283036,0.09074,0.00043,0.09074
+Prince George's,Question D (5000819),Question D,"",,Question D,5000819,1,311388,18582,0,18582,178,0,292628,0.05967,0.00057,0.05967
+Prince George's,Question E (5000820),Question E,"",,Question E,5000820,1,311388,17514,0,17514,109,0,293765,0.05624,0.00035,0.05624
+Prince George's,Question F (5000821),Question F,"",,Question F,5000821,1,311388,27074,0,27074,152,0,284162,0.08695,0.00049,0.08695
+Prince George's,Question G (5000822),Question G,"",,Question G,5000822,1,311388,25562,0,25562,78,0,285748,0.08209,0.00025,0.08209
+Prince George's,Question H (5000823),Question H,"",,Question H,5000823,1,311388,26480,0,26480,104,0,284804,0.08504,0.00033,0.08504
+Prince George's,Question I (5000824),Question I,"",,Question I,5000824,1,311201,14417,0,14417,132,0,296652,0.04633,0.00042,0.04633
+Prince George's,Question J (5000825),Question J,"",,Question J,5000825,1,311201,15494,0,15494,95,0,295612,0.04979,0.00031,0.04979
+Prince George's,Register of Wills (500002118),Register of Wills,"",,Register of Wills,500002118,1,309704,33332,0,33332,36,443,275893,0.10763,0.00012,0.10763
+Prince George's,Representative in Congress (4) (500001800),U.S. Congress,04,,Representative in Congress (4),500001800,1,200616,3214,0,3214,201,74,197127,0.01602,0.001,0.01602
+Prince George's,Representative in Congress (5) (500001802),U.S. Congress,05,,Representative in Congress (5),500001802,1,109412,4435,0,4435,30,289,104658,0.04053,0.00027,0.04053
+Prince George's,Representative in Congress (8) (500001803),U.S. Congress,08,,Representative in Congress (8),500001803,1,125,122,0,122,0,0,3,0.976,0.0,0.976
+Prince George's,Sheriff (500002160),Sheriff,"",,Sheriff,500002160,1,308185,30630,0,30630,53,780,276722,0.09939,0.00017,0.09939
+Prince George's,State Senator (21) (500001827),State Senator,21,,State Senator (21),500001827,1,29918,1875,0,1875,14,16,28013,0.06267,0.00047,0.06267
+Prince George's,State Senator (22) (500001850),State Senator,22,,State Senator (22),500001850,1,34505,1414,0,1414,13,23,33055,0.04098,0.00038,0.04098
+Prince George's,State Senator (23) (500001826),State Senator,23,,State Senator (23),500001826,1,59368,1699,0,1699,26,65,57578,0.02862,0.00044,0.02862
+Prince George's,State Senator (24) (500001820),State Senator,24,,State Senator (24),500001820,1,46971,3849,0,3849,6,126,42990,0.08194,0.00013,0.08194
+Prince George's,State Senator (25) (500001848),State Senator,25,,State Senator (25),500001848,1,49951,3321,0,3321,5,89,46536,0.06649,0.0001,0.06649
+Prince George's,State Senator (26) (500001846),State Senator,26,,State Senator (26),500001846,1,46011,3402,0,3402,4,120,42485,0.07394,0.00009,0.07394
+Prince George's,State Senator (27) (500001842),State Senator,27,,State Senator (27),500001842,1,17202,565,0,565,2,7,16628,0.03285,0.00012,0.03285
+Prince George's,State Senator (47) (500001847),State Senator,47,,State Senator (47),500001847,1,25928,2503,0,2503,6,81,23338,0.09654,0.00023,0.09654
+Prince George's,State's Attorney (500002071),State's Attorney,"",,State's Attorney,500002071,1,309558,27566,0,27566,39,513,281440,0.08905,0.00013,0.08905
+Queen Anne's,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,24997,560,0,560,3,4,24430,0.0224,0.00012,0.0224
+Queen Anne's,Board of Education (1) (500002355),Board of Education,001,,Board of Education (1),500002355,1,24882,7899,0,7899,9,30,16944,0.31746,0.00036,0.31746
+Queen Anne's,Board of Education At Large (500002339),Board of Ed at Large,"",,Board of Education At Large,500002339,1,24875,6963,0,6963,15,46,17851,0.27992,0.0006,0.27992
+Queen Anne's,Clerk of the Circuit Court (500002096),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002096,1,24762,6613,0,6613,2,120,18027,0.26706,0.00008,0.26706
+Queen Anne's,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,25001,787,0,787,5,4,24205,0.03148,0.0002,0.03148
+Queen Anne's,County Commissioner (1) (500002011),County Commissioner,001,,County Commissioner (1),500002011,1,24597,6847,0,6847,1,177,17572,0.27837,0.00004,0.27837
+Queen Anne's,County Commissioner (2) (500002010),County Commissioner,002,,County Commissioner (2),500002010,1,24999,1143,0,1143,3,6,23847,0.04572,0.00012,0.04572
+Queen Anne's,County Commissioner (3) (500002012),County Commissioner,003,,County Commissioner (3),500002012,1,24929,3078,0,3078,10,38,21803,0.12347,0.0004,0.12347
+Queen Anne's,County Commissioner (4) (500002013),County Commissioner,004,,County Commissioner (4),500002013,1,24663,7166,0,7166,0,161,17336,0.29056,0.0,0.29056
+Queen Anne's,County Commissioner At Large (500001945),County Commissioner At Large,"",,County Commissioner At Large,500001945,1,24988,660,0,660,2,8,24318,0.02641,0.00008,0.02641
+Queen Anne's,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,24964,229,0,229,39,14,24682,0.00917,0.00156,0.00917
+Queen Anne's,House of Delegates (36) (500001869),House of Delegates,36,,House of Delegates (36),500001869,3,25008,454,5442,10920,38,10,63980,0.01815,0.00152,0.14555
+Queen Anne's,Judge of the Orphans' Court (500002141),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002141,3,25007,1567,4436,12557,14,10,62412,0.06266,0.00056,0.16738
+Queen Anne's,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,25009,5528,0,5528,6,0,19475,0.22104,0.00024,0.22104
+Queen Anne's,Question 1 (5000724),Question 1,"",,Question 1,5000724,1,25004,1660,0,1660,14,0,23330,0.06639,0.00056,0.06639
+Queen Anne's,Question 2 (5000772),Question 2,"",,Question 2,5000772,1,25004,2025,0,2025,8,0,22971,0.08099,0.00032,0.08099
+Queen Anne's,Question 3 (5000844),Question 3,"",,Question 3,5000844,1,25004,1091,0,1091,12,0,23901,0.04363,0.00048,0.04363
+Queen Anne's,Register of Wills (500002119),Register of Wills,"",,Register of Wills,500002119,1,24757,6521,0,6521,2,112,18122,0.2634,0.00008,0.2634
+Queen Anne's,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,24969,420,0,420,5,10,24534,0.01682,0.0002,0.01682
+Queen Anne's,Sheriff (500002162),Sheriff,"",,Sheriff,500002162,1,24690,5093,0,5093,0,120,19477,0.20628,0.0,0.20628
+Queen Anne's,State Senator (36) (500001837),State Senator,36,,State Senator (36),500001837,1,24995,787,0,787,0,1,24207,0.03149,0.0,0.03149
+Queen Anne's,State's Attorney (500002070),State's Attorney,"",,State's Attorney,500002070,1,24735,6096,0,6096,3,137,18499,0.24645,0.00012,0.24645
+Somerset,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,7692,161,0,161,0,1,7530,0.02093,0.0,0.02093
+Somerset,Board of Education (1) (500002362),Board of Education,001,,Board of Education (1),500002362,1,996,117,0,117,0,4,875,0.11747,0.0,0.11747
+Somerset,Board of Education (3) (500002360),Board of Education,003,,Board of Education (3),500002360,1,1795,292,0,292,2,8,1493,0.16267,0.00111,0.16267
+Somerset,Board of Education (5) (500002361),Board of Education,005,,Board of Education (5),500002361,1,1485,178,0,178,1,1,1305,0.11987,0.00067,0.11987
+Somerset,Clerk of the Circuit Court (500002089),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002089,1,7586,1796,0,1796,2,55,5733,0.23675,0.00026,0.23675
+Somerset,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,7691,227,0,227,2,1,7461,0.02952,0.00026,0.02952
+Somerset,County Commissioner (1) (500002029),County Commissioner,001,,County Commissioner (1),500002029,1,981,169,0,169,0,14,798,0.17227,0.0,0.17227
+Somerset,County Commissioner (2) (500002027),County Commissioner,002,,County Commissioner (2),500002027,1,1100,348,0,348,0,17,735,0.31636,0.0,0.31636
+Somerset,County Commissioner (3) (500002026),County Commissioner,003,,County Commissioner (3),500002026,1,1766,439,0,439,0,26,1301,0.24858,0.0,0.24858
+Somerset,County Commissioner (4) (500002028),County Commissioner,004,,County Commissioner (4),500002028,1,2240,576,0,576,0,13,1651,0.25714,0.0,0.25714
+Somerset,County Commissioner (5) (500002030),County Commissioner,005,,County Commissioner (5),500002030,1,1489,24,0,24,1,0,1464,0.01612,0.00067,0.01612
+Somerset,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,7693,77,0,77,16,5,7595,0.01001,0.00208,0.01001
+Somerset,House of Delegates (38A) (500001851),House of Delegates,38A,,House of Delegates (38A),500001851,1,7693,321,0,321,0,1,7371,0.04173,0.0,0.04173
+Somerset,Judge of the Orphans' Court (500002137),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002137,3,7647,1882,2517,10387,1,75,12476,0.24611,0.00013,0.45277
+Somerset,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,7694,1217,0,1217,2,0,6475,0.15818,0.00026,0.15818
+Somerset,Question 1 (5000726),Question 1,"",,Question 1,5000726,1,7694,740,0,740,4,0,6950,0.09618,0.00052,0.09618
+Somerset,Question 2 (5000774),Question 2,"",,Question 2,5000774,1,7694,785,0,785,2,0,6907,0.10203,0.00026,0.10203
+Somerset,Question 3 (5000846),Question 3,"",,Question 3,5000846,1,7694,486,0,486,3,0,7205,0.06317,0.00039,0.06317
+Somerset,Register of Wills (500002127),Register of Wills,"",,Register of Wills,500002127,1,7596,1916,0,1916,0,39,5641,0.25224,0.0,0.25224
+Somerset,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,7686,283,0,283,1,0,7402,0.03682,0.00013,0.03682
+Somerset,Sheriff (500002176),Sheriff,"",,Sheriff,500002176,1,7571,1896,0,1896,0,54,5621,0.25043,0.0,0.25043
+Somerset,State Senator (38) (500001840),State Senator,38,,State Senator (38),500001840,1,7691,313,0,313,0,2,7376,0.0407,0.0,0.0407
+Somerset,State's Attorney (500002078),State's Attorney,"",,State's Attorney,500002078,1,7569,1940,0,1940,2,55,5572,0.25631,0.00026,0.25631
+St. Mary's,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,42926,764,0,764,8,10,42144,0.0178,0.00019,0.0178
+St. Mary's,Board of Education (1) (500002356),Board of Education,001,,Board of Education (1),500002356,1,42711,9455,0,9455,17,80,33159,0.22137,0.0004,0.22137
+St. Mary's,Board of Education (3) (500002354),Board of Education,003,,Board of Education (3),500002354,1,42606,12584,0,12584,0,93,29929,0.29536,0.0,0.29536
+St. Mary's,Clerk of the Circuit Court (500002088),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002088,1,42388,10726,0,10726,4,281,31377,0.25304,0.00009,0.25304
+St. Mary's,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,42932,1462,0,1462,6,12,41452,0.03405,0.00014,0.03405
+St. Mary's,County Commissioner (1) (500002006),County Commissioner,001,,County Commissioner (1),500002006,1,42937,913,0,913,2,6,42016,0.02126,0.00005,0.02126
+St. Mary's,County Commissioner (2) (500002004),County Commissioner,002,,County Commissioner (2),500002004,1,42944,959,0,959,2,11,41972,0.02233,0.00005,0.02233
+St. Mary's,County Commissioner (3) (500002005),County Commissioner,003,,County Commissioner (3),500002005,1,42935,1015,0,1015,11,11,41898,0.02364,0.00026,0.02364
+St. Mary's,County Commissioner (4) (500002003),County Commissioner,004,,County Commissioner (4),500002003,1,42887,1085,0,1085,1,35,41766,0.0253,0.00002,0.0253
+St. Mary's,County Commissioner President (500001935),Pres County Commission,"",,County Commissioner President,500001935,1,42927,832,0,832,3,7,42085,0.01938,0.00007,0.01938
+St. Mary's,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,42907,511,0,511,55,21,42320,0.01191,0.00128,0.01191
+St. Mary's,House of Delegates (29A) (500001897),House of Delegates,29A,,House of Delegates (29A),500001897,1,18320,282,0,282,3,2,18033,0.01539,0.00016,0.01539
+St. Mary's,House of Delegates (29B) (500001884),House of Delegates,29B,,House of Delegates (29B),500001884,1,13647,289,0,289,2,4,13352,0.02118,0.00015,0.02118
+St. Mary's,House of Delegates (29C) (500001878),House of Delegates,29C,,House of Delegates (29C),500001878,1,10951,192,0,192,1,7,10751,0.01753,0.00009,0.01753
+St. Mary's,Judge of the Circuit Court (7) (500002048),Judge Circuit Court,Saint Mary's County Circuit Court 07,,Judge of the Circuit Court (7),500002048,1,42606,10773,0,10773,2,152,31679,0.25285,0.00005,0.25285
+St. Mary's,Judge of the Orphans' Court (500002136),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002136,3,42949,2670,22263,50842,21,274,77668,0.06217,0.00049,0.39459
+St. Mary's,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,42954,7990,0,7990,6,0,34958,0.18601,0.00014,0.18601
+St. Mary's,Question 1 (5000725),Question 1,"",,Question 1,5000725,1,42944,2336,0,2336,5,0,40603,0.0544,0.00012,0.0544
+St. Mary's,Question 2 (5000773),Question 2,"",,Question 2,5000773,1,42944,2755,0,2755,4,0,40185,0.06415,0.00009,0.06415
+St. Mary's,Question 3 (5000845),Question 3,"",,Question 3,5000845,1,42944,2276,0,2276,8,0,40660,0.053,0.00019,0.053
+St. Mary's,Register of Wills (500002126),Register of Wills,"",,Register of Wills,500002126,1,42382,11075,0,11075,2,258,31047,0.26131,0.00005,0.26131
+St. Mary's,Representative in Congress (5) (500001802),U.S. Congress,05,,Representative in Congress (5),500001802,1,42803,921,0,921,4,41,41837,0.02152,0.00009,0.02152
+St. Mary's,Sheriff (500002173),Sheriff,"",,Sheriff,500002173,1,42916,1164,0,1164,5,17,41730,0.02712,0.00012,0.02712
+St. Mary's,State Senator (29) (500001805),State Senator,29,,State Senator (29),500001805,1,42933,674,0,674,1,17,42241,0.0157,0.00002,0.0157
+St. Mary's,State's Attorney (500002079),State's Attorney,"",,State's Attorney,500002079,1,42260,9590,0,9590,1,334,32335,0.22693,0.00002,0.22693
+St. Mary's,Treasurer (500002058),Treasurer,"",,Treasurer,500002058,1,42258,10511,0,10511,1,383,31363,0.24873,0.00002,0.24873
+Talbot,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,18846,396,0,396,2,4,18444,0.02101,0.00011,0.02101
+Talbot,Board of Education (1) (500002351),Board of Education,001,,Board of Education (1),500002351,1,1418,513,0,513,0,4,901,0.36178,0.0,0.36178
+Talbot,Board of Education (3) (500002352),Board of Education,003,,Board of Education (3),500002352,1,3004,608,0,608,12,2,2382,0.2024,0.00399,0.2024
+Talbot,Board of Education (4) (500002353),Board of Education,004,,Board of Education (4),500002353,1,2632,250,0,250,1,1,2380,0.09498,0.00038,0.09498
+Talbot,Board of Education (7) (500002350),Board of Education,007,,Board of Education (7),500002350,1,2938,584,0,584,7,1,2346,0.19877,0.00238,0.19877
+Talbot,Clerk of the Circuit Court (500002087),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002087,1,18648,5247,0,5247,1,85,13315,0.28137,0.00005,0.28137
+Talbot,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,18844,627,0,627,3,2,18212,0.03327,0.00016,0.03327
+Talbot,County Council (500001936),County Council,"",,County Council,500001936,5,18852,245,3340,9496,15,13,84676,0.013,0.0008,0.10074
+Talbot,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,18820,261,0,261,24,17,18518,0.01387,0.00128,0.01387
+Talbot,House of Delegates (37B) (500001905),House of Delegates,37B,,House of Delegates (37B),500001905,2,18852,399,2335,3133,4,1,34562,0.02116,0.00021,0.08309
+Talbot,Judge of the Circuit Court (2) (500002394),Judge Circuit Court,Talbot County Circuit Court 02,,Judge of the Circuit Court (2),500002394,1,18745,4419,0,4419,1,33,14292,0.23574,0.00005,0.23574
+Talbot,Judge of the Orphans' Court (500002134),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002134,3,18850,1461,8402,20223,6,79,36230,0.07751,0.00032,0.35761
+Talbot,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,18852,3730,0,3730,1,0,15121,0.19786,0.00005,0.19786
+Talbot,Question 1 (5000727),Question 1,"",,Question 1,5000727,1,18852,1703,0,1703,5,0,17144,0.09034,0.00027,0.09034
+Talbot,Question 2 (5000775),Question 2,"",,Question 2,5000775,1,18852,1633,0,1633,3,0,17216,0.08662,0.00016,0.08662
+Talbot,Question 3 (5000847),Question 3,"",,Question 3,5000847,1,18852,740,0,740,2,0,18110,0.03925,0.00011,0.03925
+Talbot,Register of Wills (500002129),Register of Wills,"",,Register of Wills,500002129,1,18650,4878,0,4878,3,46,13723,0.26155,0.00016,0.26155
+Talbot,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,18835,215,0,215,1,8,18611,0.01141,0.00005,0.01141
+Talbot,Sheriff (500002175),Sheriff,"",,Sheriff,500002175,1,18572,4983,0,4983,1,101,13487,0.26831,0.00005,0.26831
+Talbot,State Senator (37) (500001815),State Senator,37,,State Senator (37),500001815,1,18849,193,0,193,3,0,18653,0.01024,0.00016,0.01024
+Talbot,State's Attorney (500002080),State's Attorney,"",,State's Attorney,500002080,1,18567,5637,0,5637,5,126,12799,0.3036,0.00027,0.3036
+Washington,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,50853,954,0,954,6,6,49887,0.01876,0.00012,0.01876
+Washington,Board of Education (500002335),Board of Education,"",,Board of Education,500002335,3,50853,8312,15650,46303,28,180,105992,0.16345,0.00055,0.30351
+Washington,Clerk of the Circuit Court (500002085),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002085,1,50217,14533,0,14533,3,481,35200,0.2894,0.00006,0.2894
+Washington,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,50859,1700,0,1700,4,10,49145,0.03343,0.00008,0.03343
+Washington,County Commissioner (500001937),County Commissioner,"",,County Commissioner,500001937,5,50881,821,13194,33831,77,196,219993,0.01614,0.00151,0.13298
+Washington,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,50830,564,0,564,54,21,50191,0.0111,0.00106,0.0111
+Washington,House of Delegates (1C) (500001891),House of Delegates,01C,,House of Delegates (1C),500001891,1,12904,300,0,300,2,2,12600,0.02325,0.00015,0.02325
+Washington,House of Delegates (2A) (500001867),House of Delegates,02A,,House of Delegates (2A),500001867,2,27784,654,2936,4244,9,19,51287,0.02354,0.00032,0.07637
+Washington,House of Delegates (2B) (500001853),House of Delegates,02B,,House of Delegates (2B),500001853,1,10167,244,0,244,1,5,9917,0.024,0.0001,0.024
+Washington,Judge of the Orphans' Court (500002135),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002135,3,50881,3069,7242,21006,23,26,131542,0.06032,0.00045,0.13762
+Washington,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,50885,9494,0,9494,2,0,41389,0.18658,0.00004,0.18658
+Washington,Question 1 (5000728),Question 1,"",,Question 1,5000728,1,50885,4592,0,4592,7,0,46286,0.09024,0.00014,0.09024
+Washington,Question 2 (5000776),Question 2,"",,Question 2,5000776,1,50877,4831,0,4831,8,0,46038,0.09495,0.00016,0.09495
+Washington,Question 3 (5000848),Question 3,"",,Question 3,5000848,1,50877,3028,0,3028,8,0,47841,0.05952,0.00016,0.05952
+Washington,Register of Wills (500002128),Register of Wills,"",,Register of Wills,500002128,1,50200,14707,0,14707,0,487,35006,0.29297,0.0,0.29297
+Washington,Representative in Congress (6) (500001796),U.S. Congress,06,,Representative in Congress (6),500001796,1,50780,964,0,964,4,40,49772,0.01898,0.00008,0.01898
+Washington,Sheriff (500002174),Sheriff,"",,Sheriff,500002174,1,50842,3030,0,3030,5,33,47774,0.0596,0.0001,0.0596
+Washington,State Senator (1) (500001830),State Senator,01,,State Senator (1),500001830,1,12900,269,0,269,0,1,12630,0.02085,0.0,0.02085
+Washington,State Senator (2) (500001817),State Senator,02,,State Senator (2),500001817,1,37948,750,0,750,5,17,37176,0.01976,0.00013,0.01976
+Washington,State's Attorney (500002081),State's Attorney,"",,State's Attorney,500002081,1,50012,14427,0,14427,9,579,34997,0.28847,0.00018,0.28847
+Washington,Treasurer (500002057),Treasurer,"",,Treasurer,500002057,1,50065,14253,0,14253,3,604,35205,0.28469,0.00006,0.28469
+Wicomico,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,34771,536,0,536,6,7,34222,0.01542,0.00017,0.01542
+Wicomico,Board of Education (1) (500002372),,,,Board of Education (1),500002372,1,3902,3574,0,3574,0,328,0,0.91594,0.0,0.91594
+Wicomico,Board of Education (2) (500002373),Board of Education,002,,Board of Education (2),500002373,1,6391,1742,0,1742,1,32,4616,0.27257,0.00016,0.27257
+Wicomico,Board of Education (3) (500002375),Board of Education,003,,Board of Education (3),500002375,1,2443,550,0,550,1,17,1875,0.22513,0.00041,0.22513
+Wicomico,Board of Education (4) (500002371),Board of Education,004,,Board of Education (4),500002371,1,4985,1029,0,1029,5,30,3921,0.20642,0.001,0.20642
+Wicomico,Board of Education (5) (500002374),Board of Education,005,,Board of Education (5),500002374,1,5208,1664,0,1664,0,49,3495,0.31951,0.0,0.31951
+Wicomico,Board of Education (6) (500002406),Board of Education,006,,Board of Education (6),500002406,1,6075,1395,0,1395,1,19,4660,0.22963,0.00016,0.22963
+Wicomico,Board of Education (7) (500002407),Board of Education,007,,Board of Education (7),500002407,1,5038,1065,0,1065,1,11,3961,0.21139,0.0002,0.21139
+Wicomico,Clerk of the Circuit Court (500002084),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002084,1,34156,8235,0,8235,9,195,25717,0.2411,0.00026,0.2411
+Wicomico,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,34773,956,0,956,6,9,33802,0.02749,0.00017,0.02749
+Wicomico,County Council (1) (500001999),County Council,001,,County Council (1),500001999,1,4199,764,0,764,2,24,3409,0.18195,0.00048,0.18195
+Wicomico,County Council (2) (500001997),County Council,002,,County Council (2),500001997,1,6490,110,0,110,1,0,6379,0.01695,0.00015,0.01695
+Wicomico,County Council (3) (500002000),County Council,003,,County Council (3),500002000,1,2473,114,0,114,0,2,2357,0.0461,0.0,0.0461
+Wicomico,County Council (4) (500001998),County Council,004,,County Council (4),500001998,1,5031,225,0,225,0,4,4802,0.04472,0.0,0.04472
+Wicomico,County Council (5) (500001996),County Council,005,,County Council (5),500001996,1,5306,104,0,104,0,2,5200,0.0196,0.0,0.0196
+Wicomico,County Council (6) (500002404),County Council,006,,County Council (6),500002404,1,6112,120,0,120,0,2,5990,0.01963,0.0,0.01963
+Wicomico,County Council (7) (500002405),County Council,007,,County Council (7),500002405,1,5065,307,0,307,2,0,4756,0.06061,0.00039,0.06061
+Wicomico,County Executive (500001922),County Executive,"",,County Executive,500001922,1,34747,993,0,993,5,13,33736,0.02858,0.00014,0.02858
+Wicomico,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,34750,472,0,472,83,19,34176,0.01358,0.00239,0.01358
+Wicomico,House of Delegates (37A) (500001903),House of Delegates,37A,,House of Delegates (37A),500001903,1,6950,1270,0,1270,0,59,5621,0.18273,0.0,0.18273
+Wicomico,House of Delegates (37B) (500001905),House of Delegates,37B,,House of Delegates (37B),500001905,2,7224,144,1479,1767,6,1,12668,0.01993,0.00083,0.1223
+Wicomico,House of Delegates (38A) (500001851),House of Delegates,38A,,House of Delegates (38A),500001851,1,1768,42,0,42,0,0,1726,0.02376,0.0,0.02376
+Wicomico,House of Delegates (38B) (500001854),House of Delegates,38B,,House of Delegates (38B),500001854,1,14059,559,0,559,1,1,13498,0.03976,0.00007,0.03976
+Wicomico,House of Delegates (38C) (500001893),House of Delegates,38C,,House of Delegates (38C),500001893,1,4526,795,0,795,1,32,3698,0.17565,0.00022,0.17565
+Wicomico,Judge of the Orphans' Court (500002132),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002132,3,34781,1821,16626,29232,18,107,74950,0.05236,0.00052,0.28015
+Wicomico,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,34785,5295,0,5295,1,0,29489,0.15222,0.00003,0.15222
+Wicomico,Question 1 (5000729),Question 1,"",,Question 1,5000729,1,34785,2689,0,2689,16,0,32080,0.0773,0.00046,0.0773
+Wicomico,Question 2 (5000777),Question 2,"",,Question 2,5000777,1,34785,2661,0,2661,20,0,32104,0.0765,0.00057,0.0765
+Wicomico,Question 3 (5000849),Question 3,"",,Question 3,5000849,1,34785,1867,0,1867,19,0,32899,0.05367,0.00055,0.05367
+Wicomico,Question A (5000779),Question A,"",,Question A,5000779,1,34780,2277,0,2277,12,0,32491,0.06547,0.00035,0.06547
+Wicomico,Question B (5000780),Question B,"",,Question B,5000780,1,34780,3171,0,3171,11,0,31598,0.09117,0.00032,0.09117
+Wicomico,Question C (5000781),Question C,"",,Question C,5000781,1,34780,3561,0,3561,13,0,31206,0.10239,0.00037,0.10239
+Wicomico,Question D (5000782),Question D,"",,Question D,5000782,1,34780,3406,0,3406,5,0,31369,0.09793,0.00014,0.09793
+Wicomico,Register of Wills (500002131),Register of Wills,"",,Register of Wills,500002131,1,34055,8544,0,8544,6,381,25124,0.25089,0.00018,0.25089
+Wicomico,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,34736,573,0,573,5,21,34137,0.0165,0.00014,0.0165
+Wicomico,Sheriff (500002177),Sheriff,"",,Sheriff,500002177,1,34690,1115,0,1115,14,34,33527,0.03214,0.0004,0.03214
+Wicomico,State Senator (37) (500001815),State Senator,37,,State Senator (37),500001815,1,14334,275,0,275,1,2,14056,0.01919,0.00007,0.01919
+Wicomico,State Senator (38) (500001840),State Senator,38,,State Senator (38),500001840,1,20439,643,0,643,9,6,19781,0.03146,0.00044,0.03146
+Wicomico,State's Attorney (500002082),State's Attorney,"",,State's Attorney,500002082,1,33845,8503,0,8503,6,471,24865,0.25123,0.00018,0.25123
+Worcester,Attorney General (500001794),Attorney General,"",,Attorney General,500001794,1,25001,465,0,465,7,5,24524,0.0186,0.00028,0.0186
+Worcester,Board of Education (1) (500002368),Board of Education,001,,Board of Education (1),500002368,1,3098,290,0,290,0,1,2807,0.09361,0.0,0.09361
+Worcester,Board of Education (4) (500002370),Board of Education,004,,Board of Education (4),500002370,1,3463,940,0,940,0,6,2517,0.27144,0.0,0.27144
+Worcester,Board of Education (6) (500002367),Board of Education,006,,Board of Education (6),500002367,1,4203,674,0,674,5,2,3522,0.16036,0.00119,0.16036
+Worcester,Board of Education (7) (500002369),Board of Education,007,,Board of Education (7),500002369,1,3533,1095,0,1095,0,3,2435,0.30993,0.0,0.30993
+Worcester,Clerk of the Circuit Court (500002086),Clerk Circuit Court,"",,Clerk of the Circuit Court,500002086,1,24675,6207,0,6207,1,105,18362,0.25155,0.00004,0.25155
+Worcester,Comptroller (500001793),Comptroller,"",,Comptroller,500001793,1,24998,743,0,743,2,6,24247,0.02972,0.00008,0.02972
+Worcester,County Commissioner (1) (500002034),County Commissioner,001,,County Commissioner (1),500002034,1,2976,828,0,828,0,35,2113,0.27823,0.0,0.27823
+Worcester,County Commissioner (2) (500002033),County Commissioner,002,,County Commissioner (2),500002033,1,2547,534,0,534,0,14,1999,0.20966,0.0,0.20966
+Worcester,County Commissioner (3) (500002032),County Commissioner,003,,County Commissioner (3),500002032,1,3907,786,0,786,0,28,3093,0.20118,0.0,0.20118
+Worcester,County Commissioner (4) (500002037),County Commissioner,004,,County Commissioner (4),500002037,1,3448,633,0,633,0,24,2791,0.18358,0.0,0.18358
+Worcester,County Commissioner (5) (500002036),County Commissioner,005,,County Commissioner (5),500002036,1,4050,69,0,69,1,2,3978,0.01704,0.00025,0.01704
+Worcester,County Commissioner (6) (500002031),County Commissioner,006,,County Commissioner (6),500002031,1,4125,1007,0,1007,0,26,3092,0.24412,0.0,0.24412
+Worcester,County Commissioner (7) (500002035),County Commissioner,007,,County Commissioner (7),500002035,1,3504,877,0,877,1,20,2606,0.25029,0.00029,0.25029
+Worcester,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",,Governor / Lt. Governor,500001791,1,24986,308,0,308,53,10,24615,0.01233,0.00212,0.01233
+Worcester,House of Delegates (38A) (500001851),House of Delegates,38A,,House of Delegates (38A),500001851,1,7965,183,0,183,1,0,7781,0.02298,0.00013,0.02298
+Worcester,House of Delegates (38C) (500001893),House of Delegates,38C,,House of Delegates (38C),500001893,1,16768,4209,0,4209,2,118,12439,0.25101,0.00012,0.25101
+Worcester,Judge of the Circuit Court (1) (500002395),Judge Circuit Court,Worcester County Circuit Court 01,,Judge of the Circuit Court (1),500002395,1,24802,7039,0,7039,0,47,17716,0.28381,0.0,0.28381
+Worcester,Judge of the Orphans' Court (500002133),Judge Orphans' Court,"",,Judge of the Orphans' Court,500002133,3,25001,1156,12799,28126,5,70,46792,0.04624,0.0002,0.375
+Worcester,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",,"Judge, Appellate Court of Maryland At Large",500019218,1,25006,4712,0,4712,4,0,20290,0.18843,0.00016,0.18843
+Worcester,Question 1 (5000730),Question 1,"",,Question 1,5000730,1,25006,2214,0,2214,11,0,22781,0.08854,0.00044,0.08854
+Worcester,Question 2 (5000778),Question 2,"",,Question 2,5000778,1,25006,2461,0,2461,4,0,22541,0.09842,0.00016,0.09842
+Worcester,Question 3 (5000850),Question 3,"",,Question 3,5000850,1,25006,1436,0,1436,10,0,23560,0.05743,0.0004,0.05743
+Worcester,Register of Wills (500002130),Register of Wills,"",,Register of Wills,500002130,1,24713,6340,0,6340,0,92,18281,0.25655,0.0,0.25655
+Worcester,Representative in Congress (1) (500001798),U.S. Congress,01,,Representative in Congress (1),500001798,1,24982,256,0,256,3,11,24712,0.01025,0.00012,0.01025
+Worcester,Sheriff (500002178),Sheriff,"",,Sheriff,500002178,1,24691,6193,0,6193,2,115,18381,0.25082,0.00008,0.25082
+Worcester,State Senator (38) (500001840),State Senator,38,,State Senator (38),500001840,1,24995,327,0,327,6,4,24658,0.01308,0.00024,0.01308
+Worcester,State's Attorney (500002083),State's Attorney,"",,State's Attorney,500002083,1,24593,6295,0,6295,3,143,18152,0.25597,0.00012,0.25597
+Maryland,Attorney General (500001794),Attorney General,,,Attorney General,500001794,1,2289597,45518,0,45518,462,479,2243138,0.01988,0.0002,0.01988
+Maryland,Board of Education (1) (500002342),Board of Education,,,Board of Education (1),500002342,1,385854,114002,0,114002,38,1282,270532,0.29545,0.0001,0.29545
+Maryland,Board of Education (1) (500002351),Board of Education,,,Board of Education (1),500002351,1,1418,513,0,513,0,4,901,0.36178,0.0,0.36178
+Maryland,Board of Education (1) (500002355),Board of Education,,,Board of Education (1),500002355,1,24882,7899,0,7899,9,30,16944,0.31746,0.00036,0.31746
+Maryland,Board of Education (1) (500002356),Board of Education,,,Board of Education (1),500002356,1,42711,9455,0,9455,17,80,33159,0.22137,0.0004,0.22137
+Maryland,Board of Education (1) (500002358),Board of Education,,,Board of Education (1),500002358,1,11006,2925,0,2925,0,35,8046,0.26576,0.0,0.26576
+Maryland,Board of Education (1) (500002362),Board of Education,,,Board of Education (1),500002362,1,996,117,0,117,0,4,875,0.11747,0.0,0.11747
+Maryland,Board of Education (1) (500002363),Board of Education,,,Board of Education (1),500002363,2,18938,4950,4342,14242,132,77,23293,0.26138,0.00697,0.37602
+Maryland,Board of Education (1) (500002368),Board of Education,,,Board of Education (1),500002368,1,3098,290,0,290,0,1,2807,0.09361,0.0,0.09361
+Maryland,Board of Education (1) (500002372),,,,Board of Education (1),500002372,1,3902,3574,0,3574,0,328,0,0.91594,0.0,0.91594
+Maryland,Board of Education (1) (500002408),Board of Education,,,Board of Education (1),500002408,1,41934,11409,0,11409,68,48,30409,0.27207,0.00162,0.27207
+Maryland,Board of Education (2) (500002347),Board of Education,,,Board of Education (2),500002347,1,24483,4117,0,4117,158,25,20183,0.16816,0.00645,0.16816
+Maryland,Board of Education (2) (500002357),Board of Education,,,Board of Education (2),500002357,1,11024,2463,0,2463,0,30,8531,0.22342,0.0,0.22342
+Maryland,Board of Education (2) (500002364),Board of Education,,,Board of Education (2),500002364,2,18313,3217,4041,10475,121,66,25843,0.17567,0.00661,0.286
+Maryland,Board of Education (2) (500002373),Board of Education,,,Board of Education (2),500002373,1,6391,1742,0,1742,1,32,4616,0.27257,0.00016,0.27257
+Maryland,Board of Education (2) (500002383),Board of Education,,,Board of Education (2),500002383,1,1581,464,0,464,0,12,1105,0.29349,0.0,0.29349
+Maryland,Board of Education (2) (500002409),Board of Education,,,Board of Education (2),500002409,1,45601,12610,0,12610,8,94,32889,0.27653,0.00018,0.27653
+Maryland,Board of Education (3) (500002329),Board of Education,,,Board of Education (3),500002329,1,35890,9677,0,9677,23,51,26139,0.26963,0.00064,0.26963
+Maryland,Board of Education (3) (500002343),Board of Education,,,Board of Education (3),500002343,1,387038,96903,0,96903,406,880,288849,0.25037,0.00105,0.25037
+Maryland,Board of Education (3) (500002346),Board of Education,,,Board of Education (3),500002346,1,20906,2758,0,2758,64,19,18065,0.13192,0.00306,0.13192
+Maryland,Board of Education (3) (500002349),Board of Education,,,Board of Education (3),500002349,1,3794,582,0,582,5,8,3199,0.1534,0.00132,0.1534
+Maryland,Board of Education (3) (500002352),Board of Education,,,Board of Education (3),500002352,1,3004,608,0,608,12,2,2382,0.2024,0.00399,0.2024
+Maryland,Board of Education (3) (500002354),Board of Education,,,Board of Education (3),500002354,1,42606,12584,0,12584,0,93,29929,0.29536,0.0,0.29536
+Maryland,Board of Education (3) (500002359),,,,Board of Education (3),500002359,1,10828,10546,0,10546,0,282,0,0.97396,0.0,0.97396
+Maryland,Board of Education (3) (500002360),Board of Education,,,Board of Education (3),500002360,1,1795,292,0,292,2,8,1493,0.16267,0.00111,0.16267
+Maryland,Board of Education (3) (500002365),Board of Education,,,Board of Education (3),500002365,2,17119,1935,3760,7630,446,35,25681,0.11303,0.02605,0.22285
+Maryland,Board of Education (3) (500002375),Board of Education,,,Board of Education (3),500002375,1,2443,550,0,550,1,17,1875,0.22513,0.00041,0.22513
+Maryland,Board of Education (3) (500002410),Board of Education,,,Board of Education (3),500002410,1,54253,15519,0,15519,138,67,38529,0.28605,0.00254,0.28605
+Maryland,Board of Education (4) (500002328),Board of Education,,,Board of Education (4),500002328,1,35940,7944,0,7944,11,31,27954,0.22104,0.00031,0.22104
+Maryland,Board of Education (4) (500002353),Board of Education,,,Board of Education (4),500002353,1,2632,250,0,250,1,1,2380,0.09498,0.00038,0.09498
+Maryland,Board of Education (4) (500002366),Board of Education,,,Board of Education (4),500002366,2,16486,2387,6516,11290,2,105,21573,0.14479,0.00012,0.34241
+Maryland,Board of Education (4) (500002370),Board of Education,,,Board of Education (4),500002370,1,3463,940,0,940,0,6,2517,0.27144,0.0,0.27144
+Maryland,Board of Education (4) (500002371),Board of Education,,,Board of Education (4),500002371,1,4985,1029,0,1029,5,30,3921,0.20642,0.001,0.20642
+Maryland,Board of Education (4) (500002382),Board of Education,,,Board of Education (4),500002382,1,2684,542,0,542,0,6,2136,0.20194,0.0,0.20194
+Maryland,Board of Education (4) (500002411),Board of Education,,,Board of Education (4),500002411,1,44509,10975,0,10975,6,97,33431,0.24658,0.00013,0.24658
+Maryland,Board of Education (5) (500002327),Board of Education,,,Board of Education (5),500002327,1,35714,13261,0,13261,3,62,22388,0.37131,0.00008,0.37131
+Maryland,Board of Education (5) (500002344),Board of Education,,,Board of Education (5),500002344,1,386298,118101,0,118101,26,1004,267167,0.30573,0.00007,0.30573
+Maryland,Board of Education (5) (500002361),Board of Education,,,Board of Education (5),500002361,1,1485,178,0,178,1,1,1305,0.11987,0.00067,0.11987
+Maryland,Board of Education (5) (500002374),Board of Education,,,Board of Education (5),500002374,1,5208,1664,0,1664,0,49,3495,0.31951,0.0,0.31951
+Maryland,Board of Education (5) (500002412),Board of Education,,,Board of Education (5),500002412,1,46540,16910,0,16910,3,123,29504,0.36334,0.00006,0.36334
+Maryland,Board of Education (500002330),Board of Education,,,Board of Education,500002330,3,74994,13014,13487,59699,50,147,164986,0.17353,0.00067,0.26535
+Maryland,Board of Education (500002331),Board of Education,,,Board of Education,500002331,3,22219,3500,7447,21733,16,34,44842,0.15752,0.00072,0.32604
+Maryland,Board of Education (500002332),Board of Education,,,Board of Education,500002332,4,117792,19117,19221,112521,126,133,358010,0.16229,0.00107,0.23881
+Maryland,Board of Education (500002333),Board of Education,,,Board of Education,500002333,2,141847,28493,29687,86673,149,350,196373,0.20087,0.00105,0.30552
+Maryland,Board of Education (500002334),Board of Education,,,Board of Education,500002334,3,9000,1887,4137,13166,4,298,13524,0.20967,0.00044,0.48763
+Maryland,Board of Education (500002335),Board of Education,,,Board of Education,500002335,3,50853,8312,15650,46303,28,180,105992,0.16345,0.00055,0.30351
+Maryland,Board of Education (6) (500002345),Board of Education,,,Board of Education (6),500002345,1,36744,4976,0,4976,196,35,31537,0.13542,0.00533,0.13542
+Maryland,Board of Education (6) (500002367),Board of Education,,,Board of Education (6),500002367,1,4203,674,0,674,5,2,3522,0.16036,0.00119,0.16036
+Maryland,Board of Education (6) (500002406),Board of Education,,,Board of Education (6),500002406,1,6075,1395,0,1395,1,19,4660,0.22963,0.00016,0.22963
+Maryland,Board of Education (6) (500002413),Board of Education,,,Board of Education (6),500002413,1,41251,10062,0,10062,71,47,31071,0.24392,0.00172,0.24392
+Maryland,Board of Education (7) (500002350),Board of Education,,,Board of Education (7),500002350,1,2938,584,0,584,7,1,2346,0.19877,0.00238,0.19877
+Maryland,Board of Education (7) (500002369),Board of Education,,,Board of Education (7),500002369,1,3533,1095,0,1095,0,3,2435,0.30993,0.0,0.30993
+Maryland,Board of Education (7) (500002407),Board of Education,,,Board of Education (7),500002407,1,5038,1065,0,1065,1,11,3961,0.21139,0.0002,0.21139
+Maryland,Board of Education (7) (500002414),Board of Education,,,Board of Education (7),500002414,1,34107,9706,0,9706,37,72,24292,0.28458,0.00108,0.28458
+Maryland,Board of Education (9) (500002348),Board of Education,,,Board of Education (9),500002348,1,48713,6528,0,6528,87,54,42044,0.13401,0.00179,0.13401
+Maryland,Board of Education (A) (500002377),Board of Education,,,Board of Education (A),500002377,1,14690,2432,0,2432,6,18,12234,0.16555,0.00041,0.16555
+Maryland,Board of Education (B) (500002376),Board of Education,,,Board of Education (B),500002376,1,18957,5026,0,5026,16,32,13883,0.26513,0.00084,0.26513
+Maryland,Board of Education (C) (500002381),Board of Education,,,Board of Education (C),500002381,1,19762,2705,0,2705,8,15,17034,0.13688,0.0004,0.13688
+Maryland,Board of Education (D) (500002378),Board of Education,,,Board of Education (D),500002378,1,20971,4118,0,4118,8,28,16817,0.19637,0.00038,0.19637
+Maryland,Board of Education (E) (500002379),Board of Education,,,Board of Education (E),500002379,1,17815,3265,0,3265,6,35,14509,0.18327,0.00034,0.18327
+Maryland,Board of Education (F) (500002380),Board of Education,,,Board of Education (F),500002380,1,19459,3749,0,3749,13,20,15677,0.19266,0.00067,0.19266
+Maryland,Board of Education At Large (500002337),Board of Ed at Large,,,Board of Education At Large,500002337,2,174276,37496,28988,103980,1169,202,242032,0.21515,0.00671,0.29832
+Maryland,Board of Education At Large (500002338),Board of Ed at Large,,,Board of Education At Large,500002338,1,389455,68715,0,68715,462,535,319743,0.17644,0.00119,0.17644
+Maryland,Board of Education At Large (500002339),Board of Ed at Large,,,Board of Education At Large,500002339,1,24875,6963,0,6963,15,46,17851,0.27992,0.0006,0.27992
+Maryland,Board of Education At Large (500002340),Board of Ed at Large,,,Board of Education At Large,500002340,2,40478,7356,5878,20590,50,30,60236,0.18173,0.00124,0.25434
+Maryland,Clerk of the Circuit Court (500002084),Clerk Circuit Court,,,Clerk of the Circuit Court,500002084,1,34156,8235,0,8235,9,195,25717,0.2411,0.00026,0.2411
+Maryland,Clerk of the Circuit Court (500002085),Clerk Circuit Court,,,Clerk of the Circuit Court,500002085,1,50217,14533,0,14533,3,481,35200,0.2894,0.00006,0.2894
+Maryland,Clerk of the Circuit Court (500002086),Clerk Circuit Court,,,Clerk of the Circuit Court,500002086,1,24675,6207,0,6207,1,105,18362,0.25155,0.00004,0.25155
+Maryland,Clerk of the Circuit Court (500002087),Clerk Circuit Court,,,Clerk of the Circuit Court,500002087,1,18648,5247,0,5247,1,85,13315,0.28137,0.00005,0.28137
+Maryland,Clerk of the Circuit Court (500002088),Clerk Circuit Court,,,Clerk of the Circuit Court,500002088,1,42388,10726,0,10726,4,281,31377,0.25304,0.00009,0.25304
+Maryland,Clerk of the Circuit Court (500002089),Clerk Circuit Court,,,Clerk of the Circuit Court,500002089,1,7586,1796,0,1796,2,55,5733,0.23675,0.00026,0.23675
+Maryland,Clerk of the Circuit Court (500002090),Clerk Circuit Court,,,Clerk of the Circuit Court,500002090,1,386478,67400,0,67400,26,1095,317957,0.1744,0.00007,0.1744
+Maryland,Clerk of the Circuit Court (500002091),Clerk Circuit Court,,,Clerk of the Circuit Court,500002091,1,140309,28766,0,28766,6,359,111178,0.20502,0.00004,0.20502
+Maryland,Clerk of the Circuit Court (500002092),Clerk Circuit Court,,,Clerk of the Circuit Court,500002092,1,112566,3223,0,3223,10,10,109323,0.02863,0.00009,0.02863
+Maryland,Clerk of the Circuit Court (500002093),Clerk Circuit Court,,,Clerk of the Circuit Court,500002093,1,117834,4013,0,4013,19,7,113795,0.03406,0.00016,0.03406
+Maryland,Clerk of the Circuit Court (500002094),Clerk Circuit Court,,,Clerk of the Circuit Court,500002094,1,11027,1572,0,1572,0,36,9419,0.14256,0.0,0.14256
+Maryland,Clerk of the Circuit Court (500002095),Clerk Circuit Court,,,Clerk of the Circuit Court,500002095,1,308909,33528,0,33528,39,673,274669,0.10854,0.00013,0.10854
+Maryland,Clerk of the Circuit Court (500002096),Clerk Circuit Court,,,Clerk of the Circuit Court,500002096,1,24762,6613,0,6613,2,120,18027,0.26706,0.00008,0.26706
+Maryland,Clerk of the Circuit Court (500002097),Clerk Circuit Court,,,Clerk of the Circuit Court,500002097,1,8926,2059,0,2059,2,40,6825,0.23067,0.00022,0.23067
+Maryland,Clerk of the Circuit Court (500002098),Clerk Circuit Court,,,Clerk of the Circuit Court,500002098,1,22043,3988,0,3988,2,88,17965,0.18092,0.00009,0.18092
+Maryland,Clerk of the Circuit Court (500002099),Clerk Circuit Court,,,Clerk of the Circuit Court,500002099,1,235826,9982,0,9982,36,34,225774,0.04233,0.00015,0.04233
+Maryland,Clerk of the Circuit Court (500002100),Clerk Circuit Court,,,Clerk of the Circuit Court,500002100,1,173157,24453,0,24453,9,287,148408,0.14122,0.00005,0.14122
+Maryland,Clerk of the Circuit Court (500002101),Clerk Circuit Court,,,Clerk of the Circuit Court,500002101,1,310134,14766,0,14766,93,37,295238,0.04761,0.0003,0.04761
+Maryland,Clerk of the Circuit Court (500002102),Clerk Circuit Court,,,Clerk of the Circuit Court,500002102,1,13074,2790,0,2790,0,122,10162,0.2134,0.0,0.2134
+Maryland,Clerk of the Circuit Court (500002103),Clerk Circuit Court,,,Clerk of the Circuit Court,500002103,1,36051,1476,0,1476,9,4,34562,0.04094,0.00025,0.04094
+Maryland,Clerk of the Circuit Court (500002104),Clerk Circuit Court,,,Clerk of the Circuit Court,500002104,1,70211,9920,0,9920,5,216,60070,0.14129,0.00007,0.14129
+Maryland,Clerk of the Circuit Court (500002105),Clerk Circuit Court,,,Clerk of the Circuit Court,500002105,1,11706,2221,0,2221,1,108,9376,0.18973,0.00009,0.18973
+Maryland,Clerk of the Circuit Court (500002106),Clerk Circuit Court,,,Clerk of the Circuit Court,500002106,1,73540,19063,0,19063,10,530,53937,0.25922,0.00014,0.25922
+Maryland,Clerk of the Circuit Court (500002107),Clerk Circuit Court,,,Clerk of the Circuit Court,500002107,1,39664,13420,0,13420,5,90,26149,0.33834,0.00013,0.33834
+Maryland,Comptroller (500001793),Comptroller,,,Comptroller,500001793,1,2289816,61775,0,61775,458,538,2227045,0.02698,0.0002,0.02698
+Maryland,Council - City of Cumberland (500002392),Cumberland Council,,,Council - City of Cumberland,500002392,2,5558,891,1478,3260,43,0,7770,0.16031,0.00774,0.29327
+Maryland,County Commissioner (1) (500002006),County Commissioner,,,County Commissioner (1),500002006,1,42937,913,0,913,2,6,42016,0.02126,0.00005,0.02126
+Maryland,County Commissioner (1) (500002007),County Commissioner,,,County Commissioner (1),500002007,1,11053,295,0,295,0,13,10745,0.02669,0.0,0.02669
+Maryland,County Commissioner (1) (500002011),County Commissioner,,,County Commissioner (1),500002011,1,24597,6847,0,6847,1,177,17572,0.27837,0.00004,0.27837
+Maryland,County Commissioner (1) (500002016),County Commissioner,,,County Commissioner (1),500002016,1,18949,528,0,528,8,18,18395,0.02786,0.00042,0.02786
+Maryland,County Commissioner (1) (500002019),County Commissioner,,,County Commissioner (1),500002019,1,40494,847,0,847,10,3,39634,0.02092,0.00025,0.02092
+Maryland,County Commissioner (1) (500002023),County Commissioner,,,County Commissioner (1),500002023,1,14786,381,0,381,1,3,14401,0.02577,0.00007,0.02577
+Maryland,County Commissioner (1) (500002029),County Commissioner,,,County Commissioner (1),500002029,1,981,169,0,169,0,14,798,0.17227,0.0,0.17227
+Maryland,County Commissioner (1) (500002034),County Commissioner,,,County Commissioner (1),500002034,1,2976,828,0,828,0,35,2113,0.27823,0.0,0.27823
+Maryland,County Commissioner (2) (500002004),County Commissioner,,,County Commissioner (2),500002004,1,42944,959,0,959,2,11,41972,0.02233,0.00005,0.02233
+Maryland,County Commissioner (2) (500002008),County Commissioner,,,County Commissioner (2),500002008,1,10952,1861,0,1861,0,86,9005,0.16992,0.0,0.16992
+Maryland,County Commissioner (2) (500002010),County Commissioner,,,County Commissioner (2),500002010,1,24999,1143,0,1143,3,6,23847,0.04572,0.00012,0.04572
+Maryland,County Commissioner (2) (500002015),County Commissioner,,,County Commissioner (2),500002015,1,18315,373,0,373,3,10,17929,0.02037,0.00016,0.02037
+Maryland,County Commissioner (2) (500002018),County Commissioner,,,County Commissioner (2),500002018,1,39333,13419,0,13419,1,144,25769,0.34116,0.00003,0.34116
+Maryland,County Commissioner (2) (500002025),County Commissioner,,,County Commissioner (2),500002025,1,15309,3669,0,3669,2,126,11512,0.23966,0.00013,0.23966
+Maryland,County Commissioner (2) (500002027),County Commissioner,,,County Commissioner (2),500002027,1,1100,348,0,348,0,17,735,0.31636,0.0,0.31636
+Maryland,County Commissioner (2) (500002033),County Commissioner,,,County Commissioner (2),500002033,1,2547,534,0,534,0,14,1999,0.20966,0.0,0.20966
+Maryland,County Commissioner (3) (500002005),County Commissioner,,,County Commissioner (3),500002005,1,42935,1015,0,1015,11,11,41898,0.02364,0.00026,0.02364
+Maryland,County Commissioner (3) (500002009),County Commissioner,,,County Commissioner (3),500002009,1,11055,375,0,375,3,14,10663,0.03392,0.00027,0.03392
+Maryland,County Commissioner (3) (500002012),County Commissioner,,,County Commissioner (3),500002012,1,24929,3078,0,3078,10,38,21803,0.12347,0.0004,0.12347
+Maryland,County Commissioner (3) (500002014),County Commissioner,,,County Commissioner (3),500002014,1,17129,391,0,391,5,7,16726,0.02283,0.00029,0.02283
+Maryland,County Commissioner (3) (500002020),County Commissioner,,,County Commissioner (3),500002020,1,40512,1111,0,1111,7,4,39390,0.02742,0.00017,0.02742
+Maryland,County Commissioner (3) (500002022),County Commissioner,,,County Commissioner (3),500002022,1,13387,367,0,367,2,4,13014,0.02741,0.00015,0.02741
+Maryland,County Commissioner (3) (500002026),County Commissioner,,,County Commissioner (3),500002026,1,1766,439,0,439,0,26,1301,0.24858,0.0,0.24858
+Maryland,County Commissioner (3) (500002032),County Commissioner,,,County Commissioner (3),500002032,1,3907,786,0,786,0,28,3093,0.20118,0.0,0.20118
+Maryland,County Commissioner (4) (500002003),County Commissioner,,,County Commissioner (4),500002003,1,42887,1085,0,1085,1,35,41766,0.0253,0.00002,0.0253
+Maryland,County Commissioner (4) (500002013),County Commissioner,,,County Commissioner (4),500002013,1,24663,7166,0,7166,0,161,17336,0.29056,0.0,0.29056
+Maryland,County Commissioner (4) (500002017),County Commissioner,,,County Commissioner (4),500002017,1,16476,706,0,706,16,13,15741,0.04285,0.00097,0.04285
+Maryland,County Commissioner (4) (500002024),County Commissioner,,,County Commissioner (4),500002024,1,14931,3948,0,3948,2,121,10860,0.26442,0.00013,0.26442
+Maryland,County Commissioner (4) (500002028),County Commissioner,,,County Commissioner (4),500002028,1,2240,576,0,576,0,13,1651,0.25714,0.0,0.25714
+Maryland,County Commissioner (4) (500002037),County Commissioner,,,County Commissioner (4),500002037,1,3448,633,0,633,0,24,2791,0.18358,0.0,0.18358
+Maryland,County Commissioner (5) (500002021),County Commissioner,,,County Commissioner (5),500002021,1,15860,313,0,313,0,3,15544,0.01974,0.0,0.01974
+Maryland,County Commissioner (5) (500002030),County Commissioner,,,County Commissioner (5),500002030,1,1489,24,0,24,1,0,1464,0.01612,0.00067,0.01612
+Maryland,County Commissioner (5) (500002036),County Commissioner,,,County Commissioner (5),500002036,1,4050,69,0,69,1,2,3978,0.01704,0.00025,0.01704
+Maryland,County Commissioner (500001937),County Commissioner,,,County Commissioner,500001937,5,50881,821,13194,33831,77,196,219993,0.01614,0.00151,0.13298
+Maryland,County Commissioner (500001938),County Commissioner,,,County Commissioner,500001938,3,11920,200,5174,10036,0,73,25651,0.01678,0.0,0.28065
+Maryland,County Commissioner (500001939),County Commissioner,,,County Commissioner,500001939,3,22238,477,6551,11031,10,42,55611,0.02145,0.00045,0.16535
+Maryland,County Commissioner (500001940),County Commissioner,,,County Commissioner,500001940,3,9010,121,1729,3168,5,13,23834,0.01343,0.00055,0.1172
+Maryland,County Commissioner (6) (500002031),County Commissioner,,,County Commissioner (6),500002031,1,4125,1007,0,1007,0,26,3092,0.24412,0.0,0.24412
+Maryland,County Commissioner (7) (500002035),County Commissioner,,,County Commissioner (7),500002035,1,3504,877,0,877,1,20,2606,0.25029,0.00029,0.25029
+Maryland,County Commissioner At Large (500001945),County Commissioner At Large,,,County Commissioner At Large,500001945,1,24988,660,0,660,2,8,24318,0.02641,0.00008,0.02641
+Maryland,County Commissioner At Large (500001946),County Commissioner At Large,,,County Commissioner At Large,500001946,2,40545,526,8434,9486,42,12,71508,0.01297,0.00104,0.11698
+Maryland,County Commissioner President (500001934),Pres County Commission,,,County Commissioner President,500001934,1,70869,1845,0,1845,11,53,68960,0.02603,0.00016,0.02603
+Maryland,County Commissioner President (500001935),Pres County Commission,,,County Commissioner President,500001935,1,42927,832,0,832,3,7,42085,0.01938,0.00007,0.01938
+Maryland,County Council (1) (500001951),County Council,,,County Council (1),500001951,1,3141,84,0,84,0,3,3054,0.02674,0.0,0.02674
+Maryland,County Council (1) (500001952),County Council,,,County Council (1),500001952,1,28690,941,0,941,5,8,27736,0.0328,0.00017,0.0328
+Maryland,County Council (1) (500001964),County Council,,,County Council (1),500001964,1,30415,743,0,743,21,6,29645,0.02443,0.00069,0.02443
+Maryland,County Council (1) (500001974),County Council,,,County Council (1),500001974,1,68144,3229,0,3229,16,29,64870,0.04738,0.00023,0.04738
+Maryland,County Council (1) (500001975),County Council,,,County Council (1),500001975,1,32947,5244,0,5244,7,75,27621,0.15916,0.00021,0.15916
+Maryland,County Council (1) (500001979),County Council,,,County Council (1),500001979,1,27024,984,0,984,4,4,26032,0.03641,0.00015,0.03641
+Maryland,County Council (1) (500001987),County Council,,,County Council (1),500001987,1,26795,5513,0,5513,3,132,21147,0.20575,0.00011,0.20575
+Maryland,County Council (1) (500001999),County Council,,,County Council (1),500001999,1,4199,764,0,764,2,24,3409,0.18195,0.00048,0.18195
+Maryland,County Council (2) (500001931),County Council,,,County Council (2),500001931,1,36030,1272,0,1272,7,4,34747,0.0353,0.00019,0.0353
+Maryland,County Council (2) (500001949),County Council,,,County Council (2),500001949,1,1592,202,0,202,1,6,1383,0.12688,0.00063,0.12688
+Maryland,County Council (2) (500001953),County Council,,,County Council (2),500001953,1,27238,619,0,619,4,8,26607,0.02273,0.00015,0.02273
+Maryland,County Council (2) (500001961),County Council,,,County Council (2),500001961,1,33834,2537,0,2537,23,10,31264,0.07498,0.00068,0.07498
+Maryland,County Council (2) (500001968),County Council,,,County Council (2),500001968,1,18966,2180,0,2180,4,58,16724,0.11494,0.00021,0.11494
+Maryland,County Council (2) (500001973),County Council,,,County Council (2),500001973,1,54333,9778,0,9778,9,321,44225,0.17996,0.00017,0.17996
+Maryland,County Council (2) (500001983),County Council,,,County Council (2),500001983,1,24267,513,0,513,8,5,23741,0.02114,0.00033,0.02114
+Maryland,County Council (2) (500001989),County Council,,,County Council (2),500001989,1,26167,4000,0,4000,5,70,22092,0.15286,0.00019,0.15286
+Maryland,County Council (2) (500001997),County Council,,,County Council (2),500001997,1,6490,110,0,110,1,0,6379,0.01695,0.00015,0.01695
+Maryland,County Council (3) (500001930),County Council,,,County Council (3),500001930,1,36010,922,0,922,5,8,35075,0.0256,0.00014,0.0256
+Maryland,County Council (3) (500001948),County Council,,,County Council (3),500001948,1,2946,80,0,80,2,0,2864,0.02716,0.00068,0.02716
+Maryland,County Council (3) (500001957),County Council,,,County Council (3),500001957,1,34937,727,0,727,6,5,34199,0.02081,0.00017,0.02081
+Maryland,County Council (3) (500001963),County Council,,,County Council (3),500001963,1,33331,1128,0,1128,13,6,32184,0.03384,0.00039,0.03384
+Maryland,County Council (3) (500001969),County Council,,,County Council (3),500001969,1,23467,2726,0,2726,6,68,20667,0.11616,0.00026,0.11616
+Maryland,County Council (3) (500001972),County Council,,,County Council (3),500001972,1,52415,2481,0,2481,11,31,49892,0.04733,0.00021,0.04733
+Maryland,County Council (3) (500001980),County Council,,,County Council (3),500001980,1,20145,611,0,611,5,2,19527,0.03033,0.00025,0.03033
+Maryland,County Council (3) (500001994),County Council,,,County Council (3),500001994,1,26304,3591,0,3591,2,88,22623,0.13652,0.00008,0.13652
+Maryland,County Council (3) (500002000),County Council,,,County Council (3),500002000,1,2473,114,0,114,0,2,2357,0.0461,0.0,0.0461
+Maryland,County Council (4) (500001932),County Council,,,County Council (4),500001932,1,35336,9690,0,9690,4,283,25359,0.27422,0.00011,0.27422
+Maryland,County Council (4) (500001950),County Council,,,County Council (4),500001950,1,2651,605,0,605,1,30,2015,0.22822,0.00038,0.22822
+Maryland,County Council (4) (500001956),County Council,,,County Council (4),500001956,1,30893,807,0,807,3,11,30072,0.02612,0.0001,0.02612
+Maryland,County Council (4) (500001960),County Council,,,County Council (4),500001960,1,36490,1080,0,1080,14,10,35386,0.0296,0.00038,0.0296
+Maryland,County Council (4) (500001970),County Council,,,County Council (4),500001970,1,44774,6884,0,6884,3,183,37704,0.15375,0.00007,0.15375
+Maryland,County Council (4) (500001971),County Council,,,County Council (4),500001971,1,57724,7783,0,7783,1,173,49767,0.13483,0.00002,0.13483
+Maryland,County Council (4) (500001982),County Council,,,County Council (4),500001982,1,23777,732,0,732,3,2,23040,0.03079,0.00013,0.03079
+Maryland,County Council (4) (500001988),County Council,,,County Council (4),500001988,1,28899,4803,0,4803,1,106,23989,0.1662,0.00003,0.1662
+Maryland,County Council (4) (500001998),County Council,,,County Council (4),500001998,1,5031,225,0,225,0,4,4802,0.04472,0.0,0.04472
+Maryland,County Council (5) (500001947),County Council,,,County Council (5),500001947,1,2846,88,0,88,1,3,2754,0.03092,0.00035,0.03092
+Maryland,County Council (5) (500001954),County Council,,,County Council (5),500001954,1,40250,945,0,945,8,8,39289,0.02348,0.0002,0.02348
+Maryland,County Council (5) (500001962),County Council,,,County Council (5),500001962,1,44479,907,0,907,16,8,43548,0.02039,0.00036,0.02039
+Maryland,County Council (5) (500001977),County Council,,,County Council (5),500001977,1,30430,2818,0,2818,4,70,27538,0.09261,0.00013,0.09261
+Maryland,County Council (5) (500001981),County Council,,,County Council (5),500001981,1,22551,752,0,752,3,0,21796,0.03335,0.00013,0.03335
+Maryland,County Council (5) (500001986),County Council,,,County Council (5),500001986,1,52246,2448,0,2448,11,20,49767,0.04686,0.00021,0.04686
+Maryland,County Council (5) (500001990),County Council,,,County Council (5),500001990,1,32229,629,0,629,3,6,31591,0.01952,0.00009,0.01952
+Maryland,County Council (5) (500001996),County Council,,,County Council (5),500001996,1,5306,104,0,104,0,2,5200,0.0196,0.0,0.0196
+Maryland,County Council (500001936),County Council,,,County Council,500001936,5,18852,245,3340,9496,15,13,84676,0.013,0.0008,0.10074
+Maryland,County Council (6) (500001955),County Council,,,County Council (6),500001955,1,36925,1198,0,1198,1,30,35696,0.03244,0.00003,0.03244
+Maryland,County Council (6) (500001965),County Council,,,County Council (6),500001965,1,33854,1199,0,1199,5,3,32647,0.03542,0.00015,0.03542
+Maryland,County Council (6) (500001976),County Council,,,County Council (6),500001976,1,49006,2146,0,2146,38,42,46780,0.04379,0.00078,0.04379
+Maryland,County Council (6) (500002001),County Council,,,County Council (6),500002001,1,46656,2556,0,2556,7,46,44047,0.05478,0.00015,0.05478
+Maryland,County Council (6) (500002404),County Council,,,County Council (6),500002404,1,6112,120,0,120,0,2,5990,0.01963,0.0,0.01963
+Maryland,County Council (7) (500001958),County Council,,,County Council (7),500001958,1,36766,702,0,702,5,6,36053,0.01909,0.00014,0.01909
+Maryland,County Council (7) (500001959),County Council,,,County Council (7),500001959,1,39936,948,0,948,20,10,38958,0.02374,0.0005,0.02374
+Maryland,County Council (7) (500001967),County Council,,,County Council (7),500001967,1,25988,2664,0,2664,5,139,23180,0.10251,0.00019,0.10251
+Maryland,County Council (7) (500002002),County Council,,,County Council (7),500002002,1,57240,2814,0,2814,9,17,54400,0.04916,0.00016,0.04916
+Maryland,County Council (7) (500002405),County Council,,,County Council (7),500002405,1,5065,307,0,307,2,0,4756,0.06061,0.00039,0.06061
+Maryland,County Council (8) (500001978),County Council,,,County Council (8),500001978,1,32853,2635,0,2635,1,98,30119,0.08021,0.00003,0.08021
+Maryland,County Council (8) (500002415),County Council,,,County Council (8),500002415,1,30982,681,0,681,8,4,30289,0.02198,0.00026,0.02198
+Maryland,County Council (9) (500001966),County Council,,,County Council (9),500001966,1,50454,1831,0,1831,21,35,48567,0.03629,0.00042,0.03629
+Maryland,County Council (9) (500002416),County Council,,,County Council (9),500002416,1,26710,653,0,653,12,12,26033,0.02445,0.00045,0.02445
+Maryland,County Council (A) (500001985),County Council,,,County Council (A),500001985,1,14810,267,0,267,0,3,14540,0.01803,0.0,0.01803
+Maryland,County Council (B) (500001991),County Council,,,County Council (B),500001991,1,19220,501,0,501,1,4,18714,0.02607,0.00005,0.02607
+Maryland,County Council (C) (500001984),County Council,,,County Council (C),500001984,1,19865,433,0,433,6,1,19425,0.0218,0.0003,0.0218
+Maryland,County Council (D) (500001995),County Council,,,County Council (D),500001995,1,21107,486,0,486,4,4,20613,0.02303,0.00019,0.02303
+Maryland,County Council (E) (500001993),County Council,,,County Council (E),500001993,1,17976,462,0,462,0,2,17512,0.0257,0.0,0.0257
+Maryland,County Council (F) (500001992),County Council,,,County Council (F),500001992,1,19582,414,0,414,1,2,19165,0.02114,0.00005,0.02114
+Maryland,County Council At Large (500001941),County Council At Large,,,County Council At Large,500001941,4,391063,13386,125523,363687,600,2083,1196082,0.03423,0.00153,0.2325
+Maryland,County Council At Large (500001942),County Council At Large,,,County Council At Large,500001942,2,117851,2700,13805,19205,97,28,216275,0.02291,0.00082,0.08148
+Maryland,County Council At Large (500001943),County Council At Large,,,County Council At Large,500001943,2,310669,23988,87207,135183,86,989,484994,0.07721,0.00028,0.21757
+Maryland,County Executive (500001922),County Executive,,,County Executive,500001922,1,34747,993,0,993,5,13,33736,0.02858,0.00014,0.02858
+Maryland,County Executive (500001923),County Executive,,,County Executive,500001923,1,235733,4646,0,4646,41,57,230989,0.01971,0.00017,0.01971
+Maryland,County Executive (500001924),County Executive,,,County Executive,500001924,1,309237,9664,0,9664,66,268,299239,0.03125,0.00021,0.03125
+Maryland,County Executive (500001925),County Executive,,,County Executive,500001925,1,117664,2757,0,2757,11,40,114856,0.02343,0.00009,0.02343
+Maryland,County Executive (500001926),County Executive,,,County Executive,500001926,1,112294,2545,0,2545,16,46,109687,0.02266,0.00014,0.02266
+Maryland,County Executive (500001927),County Executive,,,County Executive,500001927,1,140254,16383,0,16383,36,428,123407,0.11681,0.00026,0.11681
+Maryland,County Executive (500001928),County Executive,,,County Executive,500001928,1,390048,13041,0,13041,68,372,376567,0.03343,0.00017,0.03343
+Maryland,County Executive (500001929),County Executive,,,County Executive,500001929,1,276932,31408,0,31408,148,10575,234801,0.11341,0.00053,0.11341
+Maryland,Governor / Lt. Governor (500001791),Governor / Lt. Governor,,,Governor / Lt. Governor,500001791,1,2286967,27050,0,27050,3841,1470,2254606,0.01183,0.00168,0.01183
+Maryland,House of Delegates (10) (500001870),House of Delegates,,,House of Delegates (10),500001870,3,47811,7343,10493,41434,25,254,101670,0.15358,0.00052,0.28887
+Maryland,House of Delegates (11A) (500001908),House of Delegates,,,House of Delegates (11A),500001908,1,14689,1809,0,1809,0,42,12838,0.12315,0.0,0.12315
+Maryland,House of Delegates (11B) (500001909),House of Delegates,,,House of Delegates (11B),500001909,2,36197,946,13677,15569,26,54,56719,0.02613,0.00072,0.21506
+Maryland,House of Delegates (12A) (500001911),House of Delegates,,,House of Delegates (12A),500001911,2,37531,1309,13094,15712,3,92,59252,0.03488,0.00008,0.20932
+Maryland,House of Delegates (12B) (500001914),House of Delegates,,,House of Delegates (12B),500001914,1,12651,347,0,347,1,9,12294,0.02743,0.00008,0.02743
+Maryland,House of Delegates (13) (500001865),House of Delegates,,,House of Delegates (13),500001865,3,53621,1389,17529,36879,23,158,123757,0.0259,0.00043,0.22926
+Maryland,House of Delegates (14) (500001855),House of Delegates,,,House of Delegates (14),500001855,3,51807,9187,9078,44125,12,569,110691,0.17733,0.00023,0.28391
+Maryland,House of Delegates (15) (500001862),House of Delegates,,,House of Delegates (15),500001862,3,51713,1763,15399,33820,40,294,120905,0.03409,0.00077,0.218
+Maryland,House of Delegates (16) (500001879),House of Delegates,,,House of Delegates (16),500001879,3,57939,2312,12852,30114,74,166,143315,0.0399,0.00128,0.17325
+Maryland,House of Delegates (17) (500001900),House of Delegates,,,House of Delegates (17),500001900,3,44433,6072,8129,33151,10,222,99896,0.13666,0.00023,0.2487
+Maryland,House of Delegates (18) (500001906),House of Delegates,,,House of Delegates (18),500001906,3,48132,6517,6930,32037,17,274,112034,0.1354,0.00035,0.22187
+Maryland,House of Delegates (19) (500001904),House of Delegates,,,House of Delegates (19),500001904,3,45520,7381,7541,35603,18,439,100464,0.16215,0.0004,0.26071
+Maryland,House of Delegates (1A) (500001890),House of Delegates,,,House of Delegates (1A),500001890,1,15678,560,0,560,1,9,15108,0.03572,0.00006,0.03572
+Maryland,House of Delegates (1B) (500001898),House of Delegates,,,House of Delegates (1B),500001898,1,15347,353,0,353,2,5,14987,0.023,0.00013,0.023
+Maryland,House of Delegates (1C) (500001891),House of Delegates,,,House of Delegates (1C),500001891,1,15163,371,0,371,2,2,14788,0.02447,0.00013,0.02447
+Maryland,House of Delegates (20) (500001885),House of Delegates,,,House of Delegates (20),500001885,3,44201,3985,6645,23822,23,166,108546,0.09016,0.00052,0.17965
+Maryland,House of Delegates (21) (500001877),House of Delegates,,,House of Delegates (21),500001877,3,39846,5761,9274,34354,20,202,84922,0.14458,0.0005,0.28739
+Maryland,House of Delegates (22) (500001875),House of Delegates,,,House of Delegates (22),500001875,3,34524,3127,9880,27493,21,130,75886,0.09057,0.00061,0.26545
+Maryland,House of Delegates (23) (500001921),House of Delegates,,,House of Delegates (23),500001921,3,59588,1907,13851,28437,54,229,149936,0.032,0.00091,0.15908
+Maryland,House of Delegates (24) (500001858),House of Delegates,,,House of Delegates (24),500001858,3,47280,3136,12478,32289,25,141,109335,0.06633,0.00053,0.22764
+Maryland,House of Delegates (25) (500001899),House of Delegates,,,House of Delegates (25),500001899,3,50128,2929,12645,32116,37,167,117990,0.05843,0.00074,0.21356
+Maryland,House of Delegates (26) (500001895),House of Delegates,,,House of Delegates (26),500001895,3,46339,1171,10646,22233,60,66,116538,0.02527,0.00129,0.15993
+Maryland,House of Delegates (27A) (500001892),House of Delegates,,,House of Delegates (27A),500001892,1,18570,484,0,484,9,13,18064,0.02606,0.00048,0.02606
+Maryland,House of Delegates (27B) (500001872),House of Delegates,,,House of Delegates (27B),500001872,1,21545,823,0,823,5,4,20713,0.0382,0.00023,0.0382
+Maryland,House of Delegates (27C) (500001894),House of Delegates,,,House of Delegates (27C),500001894,1,20338,472,0,472,3,0,19863,0.02321,0.00015,0.02321
+Maryland,House of Delegates (28) (500001888),House of Delegates,,,House of Delegates (28),500001888,3,59552,1172,20888,34993,14,195,143426,0.01968,0.00024,0.19587
+Maryland,House of Delegates (29A) (500001897),House of Delegates,,,House of Delegates (29A),500001897,1,18320,282,0,282,3,2,18033,0.01539,0.00016,0.01539
+Maryland,House of Delegates (29B) (500001884),House of Delegates,,,House of Delegates (29B),500001884,1,13647,289,0,289,2,4,13352,0.02118,0.00015,0.02118
+Maryland,House of Delegates (29C) (500001878),House of Delegates,,,House of Delegates (29C),500001878,1,19631,426,0,426,1,7,19197,0.0217,0.00005,0.0217
+Maryland,House of Delegates (2A) (500001867),House of Delegates,,,House of Delegates (2A),500001867,2,33164,781,3576,5138,10,19,61151,0.02355,0.0003,0.07746
+Maryland,House of Delegates (2B) (500001853),House of Delegates,,,House of Delegates (2B),500001853,1,10167,244,0,244,1,5,9917,0.024,0.0001,0.024
+Maryland,House of Delegates (3) (500001920),House of Delegates,,,House of Delegates (3),500001920,3,49942,1227,15785,33090,18,134,116548,0.02457,0.00036,0.22086
+Maryland,House of Delegates (30A) (500001876),House of Delegates,,,House of Delegates (30A),500001876,2,35830,8373,8502,25248,2,291,46117,0.23369,0.00006,0.35233
+Maryland,House of Delegates (30B) (500001868),House of Delegates,,,House of Delegates (30B),500001868,1,19055,303,0,303,5,3,18744,0.0159,0.00026,0.0159
+Maryland,House of Delegates (31) (500001915),House of Delegates,,,House of Delegates (31),500001915,3,55886,1107,7991,16664,32,44,150854,0.01981,0.00057,0.09939
+Maryland,House of Delegates (32) (500001886),House of Delegates,,,House of Delegates (32),500001886,3,43068,1213,6025,14229,20,36,114879,0.02816,0.00046,0.11013
+Maryland,House of Delegates (33A) (500001916),House of Delegates,,,House of Delegates (33A),500001916,1,16230,2732,0,2732,0,121,13377,0.16833,0.0,0.16833
+Maryland,House of Delegates (33B) (500001917),House of Delegates,,,House of Delegates (33B),500001917,1,21619,451,0,451,6,5,21157,0.02086,0.00028,0.02086
+Maryland,House of Delegates (33C) (500001918),House of Delegates,,,House of Delegates (33C),500001918,1,20899,477,0,477,0,6,20416,0.02282,0.0,0.02282
+Maryland,House of Delegates (34A) (500001881),House of Delegates,,,House of Delegates (34A),500001881,2,32701,633,17645,18911,4,91,46392,0.01936,0.00012,0.28915
+Maryland,House of Delegates (34B) (500001883),House of Delegates,,,House of Delegates (34B),500001883,1,19883,447,0,447,3,2,19431,0.02248,0.00015,0.02248
+Maryland,House of Delegates (35A) (500001882),House of Delegates,,,House of Delegates (35A),500001882,2,41304,1001,9892,11894,11,9,70683,0.02423,0.00027,0.14398
+Maryland,House of Delegates (35B) (500001861),House of Delegates,,,House of Delegates (35B),500001861,1,16491,465,0,465,0,3,16023,0.0282,0.0,0.0282
+Maryland,House of Delegates (36) (500001869),House of Delegates,,,House of Delegates (36),500001869,3,55936,1469,12090,25649,84,21,141886,0.02626,0.0015,0.15285
+Maryland,House of Delegates (37A) (500001903),House of Delegates,,,House of Delegates (37A),500001903,1,11701,2207,0,2207,1,98,9395,0.18862,0.00009,0.18862
+Maryland,House of Delegates (37B) (500001905),House of Delegates,,,House of Delegates (37B),500001905,2,42039,934,7109,8977,13,7,75068,0.02222,0.00031,0.10677
+Maryland,House of Delegates (38A) (500001851),House of Delegates,,,House of Delegates (38A),500001851,1,17426,546,0,546,1,1,16878,0.03133,0.00006,0.03133
+Maryland,House of Delegates (38B) (500001854),House of Delegates,,,House of Delegates (38B),500001854,1,14059,559,0,559,1,1,13498,0.03976,0.00007,0.03976
+Maryland,House of Delegates (38C) (500001893),House of Delegates,,,House of Delegates (38C),500001893,1,21294,5004,0,5004,3,150,16137,0.235,0.00014,0.235
+Maryland,House of Delegates (39) (500001856),House of Delegates,,,House of Delegates (39),500001856,3,40076,5794,8490,32691,19,330,87150,0.14458,0.00047,0.27191
+Maryland,House of Delegates (4) (500001901),House of Delegates,,,House of Delegates (4),500001901,3,60951,1363,5972,14042,93,8,168524,0.02236,0.00153,0.07679
+Maryland,House of Delegates (40) (500001857),House of Delegates,,,House of Delegates (40),500001857,3,32760,3218,8370,24933,25,110,73162,0.09823,0.00076,0.25369
+Maryland,House of Delegates (41) (500001873),House of Delegates,,,House of Delegates (41),500001873,3,41649,5331,11235,36332,35,123,88387,0.128,0.00084,0.29078
+Maryland,House of Delegates (42A) (500001902),House of Delegates,,,House of Delegates (42A),500001902,1,21556,636,0,636,1,3,20916,0.0295,0.00005,0.0295
+Maryland,House of Delegates (42B) (500001874),House of Delegates,,,House of Delegates (42B),500001874,1,15753,353,0,353,6,0,15394,0.02241,0.00038,0.02241
+Maryland,House of Delegates (42C) (500001912),House of Delegates,,,House of Delegates (42C),500001912,1,19557,366,0,366,3,0,19188,0.01871,0.00015,0.01871
+Maryland,House of Delegates (43A) (500001919),House of Delegates,,,House of Delegates (43A),500001919,2,28455,2433,8214,13080,7,55,43761,0.0855,0.00025,0.22984
+Maryland,House of Delegates (43B) (500001910),House of Delegates,,,House of Delegates (43B),500001910,1,14045,2332,0,2332,1,35,11677,0.16604,0.00007,0.16604
+Maryland,House of Delegates (44A) (500001871),House of Delegates,,,House of Delegates (44A),500001871,1,12627,372,0,372,5,8,12242,0.02946,0.0004,0.02946
+Maryland,House of Delegates (44B) (500001889),House of Delegates,,,House of Delegates (44B),500001889,2,33714,2532,11070,16134,43,60,51148,0.0751,0.00128,0.23928
+Maryland,House of Delegates (45) (500001863),House of Delegates,,,House of Delegates (45),500001863,3,35407,2492,9202,23957,65,82,81987,0.07038,0.00184,0.22554
+Maryland,House of Delegates (46) (500001852),House of Delegates,,,House of Delegates (46),500001852,3,35967,1586,8584,20598,45,68,87100,0.0441,0.00125,0.1909
+Maryland,House of Delegates (47A) (500001866),House of Delegates,,,House of Delegates (47A),500001866,2,19777,711,6937,8359,11,38,31135,0.03595,0.00056,0.21133
+Maryland,House of Delegates (47B) (500001864),House of Delegates,,,House of Delegates (47B),500001864,1,6286,727,0,727,5,22,5532,0.11565,0.0008,0.11565
+Maryland,House of Delegates (5) (500001860),House of Delegates,,,House of Delegates (5),500001860,3,57062,1334,6458,14750,54,44,156230,0.02338,0.00095,0.08616
+Maryland,House of Delegates (6) (500001859),House of Delegates,,,House of Delegates (6),500001859,3,35692,836,7966,16331,51,47,90545,0.02342,0.00143,0.15252
+Maryland,House of Delegates (7A) (500001907),House of Delegates,,,House of Delegates (7A),500001907,2,36787,961,6710,8632,25,25,64867,0.02612,0.00068,0.11732
+Maryland,House of Delegates (7B) (500001913),House of Delegates,,,House of Delegates (7B),500001913,1,20712,515,0,515,0,0,20197,0.02486,0.0,0.02486
+Maryland,House of Delegates (8) (500001896),House of Delegates,,,House of Delegates (8),500001896,3,40922,1139,7048,16048,39,25,106576,0.02783,0.00095,0.13072
+Maryland,House of Delegates (9A) (500001880),House of Delegates,,,House of Delegates (9A),500001880,2,38496,949,6219,8117,23,25,68804,0.02465,0.0006,0.10543
+Maryland,House of Delegates (9B) (500001887),House of Delegates,,,House of Delegates (9B),500001887,1,18128,3450,0,3450,4,96,14578,0.19031,0.00022,0.19031
+Maryland,Judge of the Circuit Court (1) (500002395),Judge Circuit Court,,,Judge of the Circuit Court (1),500002395,1,24802,7039,0,7039,0,47,17716,0.28381,0.0,0.28381
+Maryland,Judge of the Circuit Court (2) (500002393),Judge Circuit Court,,,Judge of the Circuit Court (2),500002393,1,35707,11657,0,11657,1,109,23940,0.32646,0.00003,0.32646
+Maryland,Judge of the Circuit Court (2) (500002394),Judge Circuit Court,,,Judge of the Circuit Court (2),500002394,1,18745,4419,0,4419,1,33,14292,0.23574,0.00005,0.23574
+Maryland,Judge of the Circuit Court (3) (500002040),Judge Circuit Court,,,Judge of the Circuit Court (3),500002040,5,309973,89063,95526,728032,474,1085,818378,0.28733,0.00153,0.46974
+Maryland,Judge of the Circuit Court (5) (500002042),Judge Circuit Court,,,Judge of the Circuit Court (5),500002042,2,235569,44053,55139,143245,319,524,326731,0.18701,0.00135,0.30404
+Maryland,Judge of the Circuit Court (5) (500002052),Judge Circuit Court,,,Judge of the Circuit Court (5),500002052,1,140707,35546,0,35546,13,336,104812,0.25262,0.00009,0.25262
+Maryland,Judge of the Circuit Court (6) (500002045),Judge Circuit Court,,,Judge of the Circuit Court (6),500002045,4,390705,96494,73814,564010,464,1227,995727,0.24697,0.00119,0.36089
+Maryland,Judge of the Circuit Court (6) (500002419),Judge Circuit Court,,,Judge of the Circuit Court (6),500002419,1,116829,32505,0,32505,7,196,84121,0.27823,0.00006,0.27823
+Maryland,Judge of the Circuit Court (7) (500002047),Judge Circuit Court,,,Judge of the Circuit Court (7),500002047,9,311232,49221,102897,1027911,5934,969,1718802,0.15815,0.01907,0.36697
+Maryland,Judge of the Circuit Court (7) (500002048),Judge Circuit Court,,,Judge of the Circuit Court (7),500002048,1,42606,10773,0,10773,2,152,31679,0.25285,0.00005,0.25285
+Maryland,Judge of the Circuit Court (8) (500002049),Judge Circuit Court,,,Judge of the Circuit Court (8),500002049,6,174332,39781,54411,443552,462,483,599185,0.22819,0.00265,0.42405
+Maryland,Judge of the Orphans' Court (1) (500002154),Judge Orphans' Court,,,Judge of the Orphans' Court (1),500002154,1,4760,968,0,968,1,34,3757,0.20336,0.00021,0.20336
+Maryland,Judge of the Orphans' Court (2) (500002153),Judge Orphans' Court,,,Judge of the Orphans' Court (2),500002153,2,8417,389,2062,2840,4,3,13983,0.04622,0.00048,0.16871
+Maryland,Judge of the Orphans' Court (500002132),Judge Orphans' Court,,,Judge of the Orphans' Court,500002132,3,34781,1821,16626,29232,18,107,74950,0.05236,0.00052,0.28015
+Maryland,Judge of the Orphans' Court (500002133),Judge Orphans' Court,,,Judge of the Orphans' Court,500002133,3,25001,1156,12799,28126,5,70,46792,0.04624,0.0002,0.375
+Maryland,Judge of the Orphans' Court (500002134),Judge Orphans' Court,,,Judge of the Orphans' Court,500002134,3,18850,1461,8402,20223,6,79,36230,0.07751,0.00032,0.35761
+Maryland,Judge of the Orphans' Court (500002135),Judge Orphans' Court,,,Judge of the Orphans' Court,500002135,3,50881,3069,7242,21006,23,26,131542,0.06032,0.00045,0.13762
+Maryland,Judge of the Orphans' Court (500002136),Judge Orphans' Court,,,Judge of the Orphans' Court,500002136,3,42949,2670,22263,50842,21,274,77668,0.06217,0.00049,0.39459
+Maryland,Judge of the Orphans' Court (500002137),Judge Orphans' Court,,,Judge of the Orphans' Court,500002137,3,7647,1882,2517,10387,1,75,12476,0.24611,0.00013,0.45277
+Maryland,Judge of the Orphans' Court (500002139),Judge Orphans' Court,,,Judge of the Orphans' Court,500002139,3,11065,1975,3379,12065,2,52,21072,0.17849,0.00018,0.36346
+Maryland,Judge of the Orphans' Court (500002140),Judge Orphans' Court,,,Judge of the Orphans' Court,500002140,3,117857,6947,11484,40086,61,21,313281,0.05894,0.00052,0.11337
+Maryland,Judge of the Orphans' Court (500002141),Judge Orphans' Court,,,Judge of the Orphans' Court,500002141,3,25007,1567,4436,12557,14,10,62412,0.06266,0.00056,0.16738
+Maryland,Judge of the Orphans' Court (500002142),Judge Orphans' Court,,,Judge of the Orphans' Court,500002142,3,9011,628,6393,12029,2,47,14951,0.06969,0.00022,0.44497
+Maryland,Judge of the Orphans' Court (500002143),Judge Orphans' Court,,,Judge of the Orphans' Court,500002143,3,311062,35401,60763,215586,357,462,716067,0.11381,0.00115,0.23102
+Maryland,Judge of the Orphans' Court (500002144),Judge Orphans' Court,,,Judge of the Orphans' Court,500002144,3,235921,13094,33307,96741,108,117,610581,0.0555,0.00046,0.13669
+Maryland,Judge of the Orphans' Court (500002145),Judge Orphans' Court,,,Judge of the Orphans' Court,500002145,3,22181,4025,7783,26070,1,113,40357,0.18146,0.00005,0.39178
+Maryland,Judge of the Orphans' Court (500002146),Judge Orphans' Court,,,Judge of the Orphans' Court,500002146,3,309498,83004,61730,362014,159,1159,564844,0.26819,0.00051,0.38989
+Maryland,Judge of the Orphans' Court (500002147),Judge Orphans' Court,,,Judge of the Orphans' Court,500002147,3,174290,29141,37765,156814,104,313,365431,0.1672,0.0006,0.29991
+Maryland,Judge of the Orphans' Court (500002148),Judge Orphans' Court,,,Judge of the Orphans' Court,500002148,3,36056,1984,16402,29590,8,132,78422,0.05503,0.00022,0.27356
+Maryland,Judge of the Orphans' Court (500002149),Judge Orphans' Court,,,Judge of the Orphans' Court,500002149,3,70991,2552,24020,52364,36,167,160334,0.03595,0.00051,0.24587
+Maryland,Judge of the Orphans' Court (500002150),Judge Orphans' Court,,,Judge of the Orphans' Court,500002150,3,74609,21355,11265,84923,18,582,138268,0.28623,0.00024,0.37941
+Maryland,Judge of the Orphans' Court (500002151),Judge Orphans' Court,,,Judge of the Orphans' Court,500002151,3,11901,2302,3656,13634,5,103,21951,0.19343,0.00042,0.38187
+Maryland,Judge of the Orphans' Court (500002152),Judge Orphans' Court,,,Judge of the Orphans' Court,500002152,3,40547,2436,32520,60810,3,112,60710,0.06008,0.00007,0.49991
+Maryland,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,,,"Judge, Appellate Court of Maryland At Large",500019218,1,2291476,409485,0,409485,350,0,1881641,0.1787,0.00015,0.1787
+Maryland,"Justice, Supreme Court of Maryland (4) (500019217)",MD Supreme Court,,,"Justice, Supreme Court of Maryland (4)",500019217,1,311412,42588,0,42588,119,0,268705,0.13676,0.00038,0.13676
+Maryland,Mayor - City of Cumberland (500002391),Mayor of Cumberland,,,Mayor - City of Cumberland,500002391,1,5558,695,0,695,1,0,4862,0.12504,0.00018,0.12504
+Maryland,President of the County Council (500001933),Pres County Council,,,President of the County Council,500001933,1,112451,1872,0,1872,14,26,110539,0.01665,0.00012,0.01665
+Maryland,Question 1 (5000707),Question 1,,,Question 1,5000707,1,22239,2151,0,2151,7,0,20081,0.09672,0.00031,0.09672
+Maryland,Question 1 (5000708),Question 1,,,Question 1,5000708,1,235954,16919,0,16919,112,0,218923,0.0717,0.00047,0.0717
+Maryland,Question 1 (5000709),Question 1,,,Question 1,5000709,1,174467,13918,0,13918,73,0,160476,0.07977,0.00042,0.07977
+Maryland,Question 1 (5000710),Question 1,,,Question 1,5000710,1,310343,31045,0,31045,128,0,279170,0.10003,0.00041,0.10003
+Maryland,Question 1 (5000711),Question 1,,,Question 1,5000711,1,40556,3760,0,3760,27,0,36769,0.09271,0.00067,0.09271
+Maryland,Question 1 (5000712),Question 1,,,Question 1,5000712,1,11922,1159,0,1159,2,0,10761,0.09722,0.00017,0.09722
+Maryland,Question 1 (5000713),Question 1,,,Question 1,5000713,1,75064,5877,0,5877,49,0,69138,0.07829,0.00065,0.07829
+Maryland,Question 1 (5000714),Question 1,,,Question 1,5000714,1,36055,3071,0,3071,14,0,32970,0.08518,0.00039,0.08518
+Maryland,Question 1 (5000715),Question 1,,,Question 1,5000715,1,70999,3841,0,3841,31,0,67127,0.0541,0.00044,0.0541
+Maryland,Question 1 (5000716),Question 1,,,Question 1,5000716,1,13255,1166,0,1166,5,0,12084,0.08797,0.00038,0.08797
+Maryland,Question 1 (5000717),Question 1,,,Question 1,5000717,1,117793,7925,0,7925,47,0,109821,0.06728,0.0004,0.06728
+Maryland,Question 1 (5000718),Question 1,,,Question 1,5000718,1,11082,998,0,998,5,0,10079,0.09006,0.00045,0.09006
+Maryland,Question 1 (5000719),Question 1,,,Question 1,5000719,1,112653,8028,0,8028,58,0,104567,0.07126,0.00051,0.07126
+Maryland,Question 1 (5000720),Question 1,,,Question 1,5000720,1,142198,8509,0,8509,38,0,133651,0.05984,0.00027,0.05984
+Maryland,Question 1 (5000721),Question 1,,,Question 1,5000721,1,9012,850,0,850,4,0,8158,0.09432,0.00044,0.09432
+Maryland,Question 1 (5000722),Question 1,,,Question 1,5000722,1,391124,35726,0,35726,102,0,355296,0.09134,0.00026,0.09134
+Maryland,Question 1 (5000723),Question 1,,,Question 1,5000723,1,311357,21191,0,21191,133,0,290033,0.06806,0.00043,0.06806
+Maryland,Question 1 (5000724),Question 1,,,Question 1,5000724,1,25004,1660,0,1660,14,0,23330,0.06639,0.00056,0.06639
+Maryland,Question 1 (5000725),Question 1,,,Question 1,5000725,1,42944,2336,0,2336,5,0,40603,0.0544,0.00012,0.0544
+Maryland,Question 1 (5000726),Question 1,,,Question 1,5000726,1,7694,740,0,740,4,0,6950,0.09618,0.00052,0.09618
+Maryland,Question 1 (5000727),Question 1,,,Question 1,5000727,1,18852,1703,0,1703,5,0,17144,0.09034,0.00027,0.09034
+Maryland,Question 1 (5000728),Question 1,,,Question 1,5000728,1,50885,4592,0,4592,7,0,46286,0.09024,0.00014,0.09024
+Maryland,Question 1 (5000729),Question 1,,,Question 1,5000729,1,34785,2689,0,2689,16,0,32080,0.0773,0.00046,0.0773
+Maryland,Question 1 (5000730),Question 1,,,Question 1,5000730,1,25006,2214,0,2214,11,0,22781,0.08854,0.00044,0.08854
+Maryland,Question 2 (5000755),Question 2,,,Question 2,5000755,1,22238,2174,0,2174,5,0,20059,0.09776,0.00022,0.09776
+Maryland,Question 2 (5000756),Question 2,,,Question 2,5000756,1,235935,17422,0,17422,80,0,218433,0.07384,0.00034,0.07384
+Maryland,Question 2 (5000757),Question 2,,,Question 2,5000757,1,174459,11529,0,11529,72,0,162858,0.06608,0.00041,0.06608
+Maryland,Question 2 (5000758),Question 2,,,Question 2,5000758,1,310321,24926,0,24926,131,0,285264,0.08032,0.00042,0.08032
+Maryland,Question 2 (5000759),Question 2,,,Question 2,5000759,1,40549,2892,0,2892,6,0,37651,0.07132,0.00015,0.07132
+Maryland,Question 2 (5000760),Question 2,,,Question 2,5000760,1,11924,1041,0,1041,4,0,10879,0.0873,0.00034,0.0873
+Maryland,Question 2 (5000761),Question 2,,,Question 2,5000761,1,75065,6000,0,6000,21,0,69044,0.07993,0.00028,0.07993
+Maryland,Question 2 (5000762),Question 2,,,Question 2,5000762,1,36046,3176,0,3176,13,0,32857,0.08811,0.00036,0.08811
+Maryland,Question 2 (5000763),Question 2,,,Question 2,5000763,1,70835,2714,0,2714,30,0,68091,0.03831,0.00042,0.03831
+Maryland,Question 2 (5000764),Question 2,,,Question 2,5000764,1,13255,1334,0,1334,2,0,11919,0.10064,0.00015,0.10064
+Maryland,Question 2 (5000765),Question 2,,,Question 2,5000765,1,117793,9779,0,9779,34,0,107980,0.08302,0.00029,0.08302
+Maryland,Question 2 (5000766),Question 2,,,Question 2,5000766,1,11082,966,0,966,3,0,10113,0.08717,0.00027,0.08717
+Maryland,Question 2 (5000767),Question 2,,,Question 2,5000767,1,112652,6739,0,6739,31,0,105882,0.05982,0.00028,0.05982
+Maryland,Question 2 (5000768),Question 2,,,Question 2,5000768,1,142198,9868,0,9868,26,0,132304,0.0694,0.00018,0.0694
+Maryland,Question 2 (5000769),Question 2,,,Question 2,5000769,1,9013,848,0,848,2,0,8163,0.09409,0.00022,0.09409
+Maryland,Question 2 (5000770),Question 2,,,Question 2,5000770,1,391118,31797,0,31797,120,0,359201,0.0813,0.00031,0.0813
+Maryland,Question 2 (5000771),Question 2,,,Question 2,5000771,1,311357,23648,0,23648,122,0,287587,0.07595,0.00039,0.07595
+Maryland,Question 2 (5000772),Question 2,,,Question 2,5000772,1,25004,2025,0,2025,8,0,22971,0.08099,0.00032,0.08099
+Maryland,Question 2 (5000773),Question 2,,,Question 2,5000773,1,42944,2755,0,2755,4,0,40185,0.06415,0.00009,0.06415
+Maryland,Question 2 (5000774),Question 2,,,Question 2,5000774,1,7694,785,0,785,2,0,6907,0.10203,0.00026,0.10203
+Maryland,Question 2 (5000775),Question 2,,,Question 2,5000775,1,18852,1633,0,1633,3,0,17216,0.08662,0.00016,0.08662
+Maryland,Question 2 (5000776),Question 2,,,Question 2,5000776,1,50877,4831,0,4831,8,0,46038,0.09495,0.00016,0.09495
+Maryland,Question 2 (5000777),Question 2,,,Question 2,5000777,1,34785,2661,0,2661,20,0,32104,0.0765,0.00057,0.0765
+Maryland,Question 2 (5000778),Question 2,,,Question 2,5000778,1,25006,2461,0,2461,4,0,22541,0.09842,0.00016,0.09842
+Maryland,Question 3 (5000827),Question 3,,,Question 3,5000827,1,22238,1287,0,1287,8,0,20943,0.05787,0.00036,0.05787
+Maryland,Question 3 (5000828),Question 3,,,Question 3,5000828,1,235935,11504,0,11504,104,0,224327,0.04876,0.00044,0.04876
+Maryland,Question 3 (5000829),Question 3,,,Question 3,5000829,1,174459,7859,0,7859,115,0,166485,0.04505,0.00066,0.04505
+Maryland,Question 3 (5000830),Question 3,,,Question 3,5000830,1,310321,15275,0,15275,201,0,294845,0.04922,0.00065,0.04922
+Maryland,Question 3 (5000831),Question 3,,,Question 3,5000831,1,40549,1868,0,1868,11,0,38670,0.04607,0.00027,0.04607
+Maryland,Question 3 (5000832),Question 3,,,Question 3,5000832,1,11924,350,0,350,5,0,11569,0.02935,0.00042,0.02935
+Maryland,Question 3 (5000833),Question 3,,,Question 3,5000833,1,75065,2838,0,2838,29,0,72198,0.03781,0.00039,0.03781
+Maryland,Question 3 (5000834),Question 3,,,Question 3,5000834,1,36046,1858,0,1858,14,0,34174,0.05155,0.00039,0.05155
+Maryland,Question 3 (5000835),Question 3,,,Question 3,5000835,1,70835,1772,0,1772,39,0,69024,0.02502,0.00055,0.02502
+Maryland,Question 3 (5000836),Question 3,,,Question 3,5000836,1,13255,724,0,724,7,0,12524,0.05462,0.00053,0.05462
+Maryland,Question 3 (5000837),Question 3,,,Question 3,5000837,1,117793,8038,0,8038,44,0,109711,0.06824,0.00037,0.06824
+Maryland,Question 3 (5000838),Question 3,,,Question 3,5000838,1,11082,615,0,615,4,0,10463,0.0555,0.00036,0.0555
+Maryland,Question 3 (5000839),Question 3,,,Question 3,5000839,1,112652,3578,0,3578,40,0,109034,0.03176,0.00036,0.03176
+Maryland,Question 3 (5000840),Question 3,,,Question 3,5000840,1,142198,7121,0,7121,51,0,135026,0.05008,0.00036,0.05008
+Maryland,Question 3 (5000841),Question 3,,,Question 3,5000841,1,9013,433,0,433,3,0,8577,0.04804,0.00033,0.04804
+Maryland,Question 3 (5000842),Question 3,,,Question 3,5000842,1,391118,25186,0,25186,111,0,365821,0.06439,0.00028,0.06439
+Maryland,Question 3 (5000843),Question 3,,,Question 3,5000843,1,311428,12139,0,12139,246,0,299043,0.03898,0.00079,0.03898
+Maryland,Question 3 (5000844),Question 3,,,Question 3,5000844,1,25004,1091,0,1091,12,0,23901,0.04363,0.00048,0.04363
+Maryland,Question 3 (5000845),Question 3,,,Question 3,5000845,1,42944,2276,0,2276,8,0,40660,0.053,0.00019,0.053
+Maryland,Question 3 (5000846),Question 3,,,Question 3,5000846,1,7694,486,0,486,3,0,7205,0.06317,0.00039,0.06317
+Maryland,Question 3 (5000847),Question 3,,,Question 3,5000847,1,18852,740,0,740,2,0,18110,0.03925,0.00011,0.03925
+Maryland,Question 3 (5000848),Question 3,,,Question 3,5000848,1,50877,3028,0,3028,8,0,47841,0.05952,0.00016,0.05952
+Maryland,Question 3 (5000849),Question 3,,,Question 3,5000849,1,34785,1867,0,1867,19,0,32899,0.05367,0.00055,0.05367
+Maryland,Question 3 (5000850),Question 3,,,Question 3,5000850,1,25006,1436,0,1436,10,0,23560,0.05743,0.0004,0.05743
+Maryland,Question A (5000779),Question A,,,Question A,5000779,1,34780,2277,0,2277,12,0,32491,0.06547,0.00035,0.06547
+Maryland,Question A (5000783),Question A,,,Question A,5000783,1,142186,5454,0,5454,69,0,136663,0.03836,0.00049,0.03836
+Maryland,Question A (5000785),Question A,,,Question A,5000785,1,117793,7639,0,7639,59,0,110095,0.06485,0.0005,0.06485
+Maryland,Question A (5000786),Question A,,,Question A,5000786,1,13256,1185,0,1185,3,0,12068,0.08939,0.00023,0.08939
+Maryland,Question A (5000790),Question A,,,Question A,5000790,1,235935,20258,0,20258,92,0,215585,0.08586,0.00039,0.08586
+Maryland,Question A (5000794),Question A,,,Question A,5000794,1,174459,7449,0,7449,63,0,166947,0.0427,0.00036,0.0427
+Maryland,Question A (5000802),Question A,,,Question A,5000802,1,310321,27470,0,27470,162,0,282689,0.08852,0.00052,0.08852
+Maryland,Question A (5000816),Question A,,,Question A,5000816,1,311428,16116,0,16116,232,0,295080,0.05175,0.00074,0.05175
+Maryland,Question A (5000826),Question A,,,Question A,5000826,1,36046,3908,0,3908,8,0,32130,0.10842,0.00022,0.10842
+Maryland,Question B (5000780),Question B,,,Question B,5000780,1,34780,3171,0,3171,11,0,31598,0.09117,0.00032,0.09117
+Maryland,Question B (5000784),Question B,,,Question B,5000784,1,142186,7450,0,7450,28,0,134708,0.0524,0.0002,0.0524
+Maryland,Question B (5000787),Question B,,,Question B,5000787,1,13256,1267,0,1267,5,0,11984,0.09558,0.00038,0.09558
+Maryland,Question B (5000791),Question B,,,Question B,5000791,1,235935,29115,0,29115,94,0,206726,0.1234,0.0004,0.1234
+Maryland,Question B (5000795),Question B,,,Question B,5000795,1,174459,9157,0,9157,50,0,165252,0.05249,0.00029,0.05249
+Maryland,Question B (5000803),Question B,,,Question B,5000803,1,310321,25756,0,25756,77,0,284488,0.083,0.00025,0.083
+Maryland,Question B (5000817),Question B,,,Question B,5000817,1,311428,24029,0,24029,245,0,287154,0.07716,0.00079,0.07716
+Maryland,Question C (5000781),Question C,,,Question C,5000781,1,34780,3561,0,3561,13,0,31206,0.10239,0.00037,0.10239
+Maryland,Question C (5000788),Question C,,,Question C,5000788,1,13256,1289,0,1289,3,0,11964,0.09724,0.00023,0.09724
+Maryland,Question C (5000792),Question C,,,Question C,5000792,1,235935,24556,0,24556,55,0,211324,0.10408,0.00023,0.10408
+Maryland,Question C (5000796),Question C,,,Question C,5000796,1,174459,10620,0,10620,26,0,163813,0.06087,0.00015,0.06087
+Maryland,Question C (5000804),Question C,,,Question C,5000804,1,310321,32835,0,32835,127,0,277359,0.10581,0.00041,0.10581
+Maryland,Question C (5000818),Question C,,,Question C,5000818,1,311428,28259,0,28259,133,0,283036,0.09074,0.00043,0.09074
+Maryland,Question D (5000782),Question D,,,Question D,5000782,1,34780,3406,0,3406,5,0,31369,0.09793,0.00014,0.09793
+Maryland,Question D (5000789),Question D,,,Question D,5000789,1,13256,1079,0,1079,1,0,12176,0.0814,0.00008,0.0814
+Maryland,Question D (5000797),Question D,,,Question D,5000797,1,174459,10301,0,10301,31,0,164127,0.05905,0.00018,0.05905
+Maryland,Question D (5000805),Question D,,,Question D,5000805,1,310321,32223,0,32223,114,0,277984,0.10384,0.00037,0.10384
+Maryland,Question D (5000819),Question D,,,Question D,5000819,1,311388,18582,0,18582,178,0,292628,0.05967,0.00057,0.05967
+Maryland,Question E (5000798),Question E,,,Question E,5000798,1,174459,16372,0,16372,115,0,157972,0.09384,0.00066,0.09384
+Maryland,Question E (5000806),Question E,,,Question E,5000806,1,310321,29825,0,29825,86,0,280410,0.09611,0.00028,0.09611
+Maryland,Question E (5000820),Question E,,,Question E,5000820,1,311388,17514,0,17514,109,0,293765,0.05624,0.00035,0.05624
+Maryland,Question F (5000799),Question F,,,Question F,5000799,1,172662,14649,0,14649,104,0,157909,0.08484,0.0006,0.08484
+Maryland,Question F (5000807),Question F,,,Question F,5000807,1,310321,24303,0,24303,93,0,285925,0.07832,0.0003,0.07832
+Maryland,Question F (5000821),Question F,,,Question F,5000821,1,311388,27074,0,27074,152,0,284162,0.08695,0.00049,0.08695
+Maryland,Question G (5000800),Question G,,,Question G,5000800,1,172662,15804,0,15804,70,0,156788,0.09153,0.00041,0.09153
+Maryland,Question G (5000808),Question G,,,Question G,5000808,1,310321,22037,0,22037,93,0,288191,0.07101,0.0003,0.07101
+Maryland,Question G (5000822),Question G,,,Question G,5000822,1,311388,25562,0,25562,78,0,285748,0.08209,0.00025,0.08209
+Maryland,Question H (5000801),Question H,,,Question H,5000801,1,172662,13896,0,13896,58,0,158708,0.08048,0.00034,0.08048
+Maryland,Question H (5000809),Question H,,,Question H,5000809,1,310321,26814,0,26814,86,0,283421,0.08641,0.00028,0.08641
+Maryland,Question H (5000823),Question H,,,Question H,5000823,1,311388,26480,0,26480,104,0,284804,0.08504,0.00033,0.08504
+Maryland,Question I (5000810),Question I,,,Question I,5000810,1,310321,25799,0,25799,50,0,284472,0.08314,0.00016,0.08314
+Maryland,Question I (5000824),Question I,,,Question I,5000824,1,311201,14417,0,14417,132,0,296652,0.04633,0.00042,0.04633
+Maryland,Question I (5000851),Question I,,,Question I,5000851,1,172662,9325,0,9325,76,0,163261,0.05401,0.00044,0.05401
+Maryland,Question J (5000811),Question J,,,Question J,5000811,1,310321,26190,0,26190,85,0,284046,0.0844,0.00027,0.0844
+Maryland,Question J (5000825),Question J,,,Question J,5000825,1,311201,15494,0,15494,95,0,295612,0.04979,0.00031,0.04979
+Maryland,Question K (5000812),Question K,,,Question K,5000812,1,310321,28692,0,28692,60,0,281569,0.09246,0.00019,0.09246
+Maryland,Question L (5000813),Question L,,,Question L,5000813,1,310261,21956,0,21956,68,0,288237,0.07077,0.00022,0.07077
+Maryland,Question M (5000814),Question M,,,Question M,5000814,1,310261,21718,0,21718,51,0,288492,0.07,0.00016,0.07
+Maryland,Question N (5000815),Question N,,,Question N,5000815,1,310261,34834,0,34834,75,0,275352,0.11227,0.00024,0.11227
+Maryland,Register of Wills (500002108),Register of Wills,,,Register of Wills,500002108,1,40534,1301,0,1301,19,1,39213,0.0321,0.00047,0.0321
+Maryland,Register of Wills (500002109),Register of Wills,,,Register of Wills,500002109,1,11805,2201,0,2201,0,66,9538,0.18645,0.0,0.18645
+Maryland,Register of Wills (500002110),Register of Wills,,,Register of Wills,500002110,1,73875,18353,0,18353,3,408,55111,0.24843,0.00004,0.24843
+Maryland,Register of Wills (500002111),Register of Wills,,,Register of Wills,500002111,1,35600,9669,0,9669,3,171,25757,0.2716,0.00008,0.2716
+Maryland,Register of Wills (500002112),Register of Wills,,,Register of Wills,500002112,1,13249,422,0,422,8,2,12817,0.03185,0.0006,0.03185
+Maryland,Register of Wills (500002113),Register of Wills,,,Register of Wills,500002113,1,174005,12466,0,12466,83,106,161350,0.07164,0.00048,0.07164
+Maryland,Register of Wills (500002114),Register of Wills,,,Register of Wills,500002114,1,310131,18244,0,18244,69,42,291776,0.05883,0.00022,0.05883
+Maryland,Register of Wills (500002115),Register of Wills,,,Register of Wills,500002115,1,22071,3950,0,3950,2,81,18038,0.17897,0.00009,0.17897
+Maryland,Register of Wills (500002116),Register of Wills,,,Register of Wills,500002116,1,235825,10225,0,10225,26,31,225543,0.04336,0.00011,0.04336
+Maryland,Register of Wills (500002117),Register of Wills,,,Register of Wills,500002117,1,390655,24353,0,24353,93,129,366080,0.06234,0.00024,0.06234
+Maryland,Register of Wills (500002118),Register of Wills,,,Register of Wills,500002118,1,309704,33332,0,33332,36,443,275893,0.10763,0.00012,0.10763
+Maryland,Register of Wills (500002119),Register of Wills,,,Register of Wills,500002119,1,24757,6521,0,6521,2,112,18122,0.2634,0.00008,0.2634
+Maryland,Register of Wills (500002120),Register of Wills,,,Register of Wills,500002120,1,11034,1396,0,1396,1,29,9608,0.12652,0.00009,0.12652
+Maryland,Register of Wills (500002121),Register of Wills,,,Register of Wills,500002121,1,70942,1723,0,1723,14,16,69189,0.02429,0.0002,0.02429
+Maryland,Register of Wills (500002122),Register of Wills,,,Register of Wills,500002122,1,117833,5408,0,5408,5,6,112414,0.0459,0.00004,0.0459
+Maryland,Register of Wills (500002123),Register of Wills,,,Register of Wills,500002123,1,112553,3900,0,3900,24,3,108626,0.03465,0.00021,0.03465
+Maryland,Register of Wills (500002124),Register of Wills,,,Register of Wills,500002124,1,140355,28480,0,28480,10,317,111548,0.20291,0.00007,0.20291
+Maryland,Register of Wills (500002125),Register of Wills,,,Register of Wills,500002125,1,8948,1996,0,1996,1,36,6915,0.22307,0.00011,0.22307
+Maryland,Register of Wills (500002126),Register of Wills,,,Register of Wills,500002126,1,42382,11075,0,11075,2,258,31047,0.26131,0.00005,0.26131
+Maryland,Register of Wills (500002127),Register of Wills,,,Register of Wills,500002127,1,7596,1916,0,1916,0,39,5641,0.25224,0.0,0.25224
+Maryland,Register of Wills (500002128),Register of Wills,,,Register of Wills,500002128,1,50200,14707,0,14707,0,487,35006,0.29297,0.0,0.29297
+Maryland,Register of Wills (500002129),Register of Wills,,,Register of Wills,500002129,1,18650,4878,0,4878,3,46,13723,0.26155,0.00016,0.26155
+Maryland,Register of Wills (500002130),Register of Wills,,,Register of Wills,500002130,1,24713,6340,0,6340,0,92,18281,0.25655,0.0,0.25655
+Maryland,Register of Wills (500002131),Register of Wills,,,Register of Wills,500002131,1,34055,8544,0,8544,6,381,25124,0.25089,0.00018,0.25089
+Maryland,Representative in Congress (1) (500001798),U.S. Congress,,,Representative in Congress (1),500001798,1,320945,4255,0,4255,45,104,316541,0.01326,0.00014,0.01326
+Maryland,Representative in Congress (2) (500001799),U.S. Congress,,,Representative in Congress (2),500001799,1,296059,4591,0,4591,58,91,291319,0.01551,0.0002,0.01551
+Maryland,Representative in Congress (3) (500001801),U.S. Congress,,,Representative in Congress (3),500001801,1,318142,5740,0,5740,55,177,312170,0.01804,0.00017,0.01804
+Maryland,Representative in Congress (4) (500001800),U.S. Congress,,,Representative in Congress (4),500001800,1,212231,3552,0,3552,207,78,208394,0.01674,0.00098,0.01674
+Maryland,Representative in Congress (5) (500001802),U.S. Congress,,,Representative in Congress (5),500001802,1,331406,8786,0,8786,61,510,322049,0.02651,0.00018,0.02651
+Maryland,Representative in Congress (6) (500001796),U.S. Congress,,,Representative in Congress (6),500001796,1,282922,5233,0,5233,56,134,277499,0.0185,0.0002,0.0185
+Maryland,Representative in Congress (7) (500001797),U.S. Congress,,,Representative in Congress (7),500001797,1,226460,7432,0,7432,67,159,218802,0.03282,0.0003,0.03282
+Maryland,Representative in Congress (8) (500001803),U.S. Congress,,,Representative in Congress (8),500001803,1,297870,3616,0,3616,106,129,294019,0.01214,0.00036,0.01214
+Maryland,Sheriff (500002155),Sheriff,,,Sheriff,500002155,1,117765,4619,0,4619,13,30,113103,0.03922,0.00011,0.03922
+Maryland,Sheriff (500002156),Sheriff,,,Sheriff,500002156,1,11023,1457,0,1457,0,30,9536,0.13218,0.0,0.13218
+Maryland,Sheriff (500002157),Sheriff,,,Sheriff,500002157,1,112303,2349,0,2349,13,37,109904,0.02092,0.00012,0.02092
+Maryland,Sheriff (500002158),Sheriff,,,Sheriff,500002158,1,8938,2645,0,2645,1,66,6226,0.29593,0.00011,0.29593
+Maryland,Sheriff (500002159),Sheriff,,,Sheriff,500002159,1,140296,28588,0,28588,7,338,111363,0.20377,0.00005,0.20377
+Maryland,Sheriff (500002160),Sheriff,,,Sheriff,500002160,1,308185,30630,0,30630,53,780,276722,0.09939,0.00017,0.09939
+Maryland,Sheriff (500002161),Sheriff,,,Sheriff,500002161,1,385942,67683,0,67683,22,1217,317020,0.17537,0.00006,0.17537
+Maryland,Sheriff (500002162),Sheriff,,,Sheriff,500002162,1,24690,5093,0,5093,0,120,19477,0.20628,0.0,0.20628
+Maryland,Sheriff (500002163),Sheriff,,,Sheriff,500002163,1,13239,338,0,338,2,10,12889,0.02553,0.00015,0.02553
+Maryland,Sheriff (500002164),Sheriff,,,Sheriff,500002164,1,70279,8632,0,8632,6,196,61445,0.12282,0.00009,0.12282
+Maryland,Sheriff (500002165),Sheriff,,,Sheriff,500002165,1,35153,9110,0,9110,2,256,25785,0.25915,0.00006,0.25915
+Maryland,Sheriff (500002166),Sheriff,,,Sheriff,500002166,1,39559,11823,0,11823,1,96,27639,0.29887,0.00003,0.29887
+Maryland,Sheriff (500002167),Sheriff,,,Sheriff,500002167,1,11772,2426,0,2426,1,94,9251,0.20608,0.00008,0.20608
+Maryland,Sheriff (500002168),Sheriff,,,Sheriff,500002168,1,74913,2707,0,2707,18,36,72152,0.03614,0.00024,0.03614
+Maryland,Sheriff (500002169),Sheriff,,,Sheriff,500002169,1,309967,18675,0,18675,70,79,291143,0.06025,0.00023,0.06025
+Maryland,Sheriff (500002170),Sheriff,,,Sheriff,500002170,1,21954,4366,0,4366,1,127,17460,0.19887,0.00005,0.19887
+Maryland,Sheriff (500002171),Sheriff,,,Sheriff,500002171,1,235773,9789,0,9789,30,44,225910,0.04152,0.00013,0.04152
+Maryland,Sheriff (500002172),Sheriff,,,Sheriff,500002172,1,173014,25618,0,25618,14,326,147056,0.14807,0.00008,0.14807
+Maryland,Sheriff (500002173),Sheriff,,,Sheriff,500002173,1,42916,1164,0,1164,5,17,41730,0.02712,0.00012,0.02712
+Maryland,Sheriff (500002174),Sheriff,,,Sheriff,500002174,1,50842,3030,0,3030,5,33,47774,0.0596,0.0001,0.0596
+Maryland,Sheriff (500002175),Sheriff,,,Sheriff,500002175,1,18572,4983,0,4983,1,101,13487,0.26831,0.00005,0.26831
+Maryland,Sheriff (500002176),Sheriff,,,Sheriff,500002176,1,7571,1896,0,1896,0,54,5621,0.25043,0.0,0.25043
+Maryland,Sheriff (500002177),Sheriff,,,Sheriff,500002177,1,34690,1115,0,1115,14,34,33527,0.03214,0.0004,0.03214
+Maryland,Sheriff (500002178),Sheriff,,,Sheriff,500002178,1,24691,6193,0,6193,2,115,18381,0.25082,0.00008,0.25082
+Maryland,State Senator (1) (500001830),State Senator,,,State Senator (1),500001830,1,46193,1063,0,1063,3,17,45110,0.02301,0.00006,0.02301
+Maryland,State Senator (10) (500001813),State Senator,,,State Senator (10),500001813,1,47344,7112,0,7112,6,180,40046,0.15022,0.00013,0.15022
+Maryland,State Senator (11) (500001819),State Senator,,,State Senator (11),500001819,1,51003,1498,0,1498,13,12,49480,0.02937,0.00025,0.02937
+Maryland,State Senator (12) (500001835),State Senator,,,State Senator (12),500001835,1,49181,8740,0,8740,5,297,40139,0.17771,0.0001,0.17771
+Maryland,State Senator (13) (500001811),State Senator,,,State Senator (13),500001811,1,52786,7902,0,7902,3,228,44653,0.1497,0.00006,0.1497
+Maryland,State Senator (14) (500001810),State Senator,,,State Senator (14),500001810,1,51102,8747,0,8747,2,397,41956,0.17117,0.00004,0.17117
+Maryland,State Senator (15) (500001812),State Senator,,,State Senator (15),500001812,1,50560,8619,0,8619,9,443,41489,0.17047,0.00018,0.17047
+Maryland,State Senator (16) (500001825),State Senator,,,State Senator (16),500001825,1,57051,8799,0,8799,2,326,47924,0.15423,0.00004,0.15423
+Maryland,State Senator (17) (500001832),State Senator,,,State Senator (17),500001832,1,44515,1446,0,1446,6,36,43027,0.03248,0.00013,0.03248
+Maryland,State Senator (18) (500001828),State Senator,,,State Senator (18),500001828,1,47566,6569,0,6569,4,210,40783,0.1381,0.00008,0.1381
+Maryland,State Senator (19) (500001823),State Senator,,,State Senator (19),500001823,1,44983,6987,0,6987,2,292,37702,0.15533,0.00004,0.15533
+Maryland,State Senator (2) (500001817),State Senator,,,State Senator (2),500001817,1,43324,907,0,907,5,17,42395,0.02094,0.00012,0.02094
+Maryland,State Senator (20) (500001829),State Senator,,,State Senator (20),500001829,1,43960,3915,0,3915,2,114,39929,0.08906,0.00005,0.08906
+Maryland,State Senator (21) (500001827),State Senator,,,State Senator (21),500001827,1,39909,2139,0,2139,14,19,37737,0.0536,0.00035,0.0536
+Maryland,State Senator (22) (500001850),State Senator,,,State Senator (22),500001850,1,34505,1414,0,1414,13,23,33055,0.04098,0.00038,0.04098
+Maryland,State Senator (23) (500001826),State Senator,,,State Senator (23),500001826,1,59368,1699,0,1699,26,65,57578,0.02862,0.00044,0.02862
+Maryland,State Senator (24) (500001820),State Senator,,,State Senator (24),500001820,1,46971,3849,0,3849,6,126,42990,0.08194,0.00013,0.08194
+Maryland,State Senator (25) (500001848),State Senator,,,State Senator (25),500001848,1,49951,3321,0,3321,5,89,46536,0.06649,0.0001,0.06649
+Maryland,State Senator (26) (500001846),State Senator,,,State Senator (26),500001846,1,46011,3402,0,3402,4,120,42485,0.07394,0.00009,0.07394
+Maryland,State Senator (27) (500001842),State Senator,,,State Senator (27),500001842,1,60473,1539,0,1539,7,13,58914,0.02545,0.00012,0.02545
+Maryland,State Senator (28) (500001814),State Senator,,,State Senator (28),500001814,1,58429,9590,0,9590,4,358,48477,0.16413,0.00007,0.16413
+Maryland,State Senator (29) (500001805),State Senator,,,State Senator (29),500001805,1,51612,836,0,836,1,17,50758,0.0162,0.00002,0.0162
+Maryland,State Senator (3) (500001831),State Senator,,,State Senator (3),500001831,1,49906,973,0,973,5,8,48920,0.0195,0.0001,0.0195
+Maryland,State Senator (30) (500001807),State Senator,,,State Senator (30),500001807,1,55052,1202,0,1202,6,25,53819,0.02183,0.00011,0.02183
+Maryland,State Senator (31) (500001804),State Senator,,,State Senator (31),500001804,1,55857,1439,0,1439,6,17,54395,0.02576,0.00011,0.02576
+Maryland,State Senator (32) (500001841),State Senator,,,State Senator (32),500001841,1,43034,1046,0,1046,4,12,41972,0.02431,0.00009,0.02431
+Maryland,State Senator (33) (500001836),State Senator,,,State Senator (33),500001836,1,59136,1073,0,1073,8,17,58038,0.01814,0.00014,0.01814
+Maryland,State Senator (34) (500001838),State Senator,,,State Senator (34),500001838,1,52529,944,0,944,12,15,51558,0.01797,0.00023,0.01797
+Maryland,State Senator (35) (500001845),State Senator,,,State Senator (35),500001845,1,57783,1304,0,1304,11,10,56458,0.02257,0.00019,0.02257
+Maryland,State Senator (36) (500001837),State Senator,,,State Senator (36),500001837,1,55912,1689,0,1689,2,5,54216,0.03021,0.00004,0.03021
+Maryland,State Senator (37) (500001815),State Senator,,,State Senator (37),500001815,1,53980,731,0,731,5,6,53238,0.01354,0.00009,0.01354
+Maryland,State Senator (38) (500001840),State Senator,,,State Senator (38),500001840,1,53125,1283,0,1283,15,12,51815,0.02415,0.00028,0.02415
+Maryland,State Senator (39) (500001816),State Senator,,,State Senator (39),500001816,1,39519,6028,0,6028,7,235,33249,0.15253,0.00018,0.15253
+Maryland,State Senator (4) (500001806),State Senator,,,State Senator (4),500001806,1,60921,1477,0,1477,1,8,59435,0.02424,0.00002,0.02424
+Maryland,State Senator (40) (500001822),State Senator,,,State Senator (40),500001822,1,32722,1734,0,1734,17,26,30945,0.05299,0.00052,0.05299
+Maryland,State Senator (41) (500001818),State Senator,,,State Senator (41),500001818,1,41264,6039,0,6039,8,104,35113,0.14635,0.00019,0.14635
+Maryland,State Senator (42) (500001839),State Senator,,,State Senator (42),500001839,1,56883,1263,0,1263,8,3,55609,0.0222,0.00014,0.0222
+Maryland,State Senator (43) (500001844),State Senator,,,State Senator (43),500001844,1,42343,4905,0,4905,5,103,37330,0.11584,0.00012,0.11584
+Maryland,State Senator (44) (500001849),State Senator,,,State Senator (44),500001849,1,45637,8950,0,8950,5,177,36505,0.19611,0.00011,0.19611
+Maryland,State Senator (45) (500001808),State Senator,,,State Senator (45),500001808,1,35202,3227,0,3227,3,60,31912,0.09167,0.00009,0.09167
+Maryland,State Senator (46) (500001824),State Senator,,,State Senator (46),500001824,1,35798,1214,0,1214,9,35,34540,0.03391,0.00025,0.03391
+Maryland,State Senator (47) (500001847),State Senator,,,State Senator (47),500001847,1,25928,2503,0,2503,6,81,23338,0.09654,0.00023,0.09654
+Maryland,State Senator (5) (500001843),State Senator,,,State Senator (5),500001843,1,57039,1338,0,1338,6,8,55687,0.02346,0.00011,0.02346
+Maryland,State Senator (6) (500001834),State Senator,,,State Senator (6),500001834,1,35637,1093,0,1093,7,16,34521,0.03067,0.0002,0.03067
+Maryland,State Senator (7) (500001833),State Senator,,,State Senator (7),500001833,1,57483,1776,0,1776,7,12,55688,0.0309,0.00012,0.0309
+Maryland,State Senator (8) (500001821),State Senator,,,State Senator (8),500001821,1,40881,1410,0,1410,3,12,39456,0.03449,0.00007,0.03449
+Maryland,State Senator (9) (500001809),State Senator,,,State Senator (9),500001809,1,56915,1321,0,1321,3,16,55575,0.02321,0.00005,0.02321
+Maryland,State's Attorney (500002060),State's Attorney,,,State's Attorney,500002060,1,39571,12821,0,12821,1,104,26645,0.324,0.00003,0.324
+Maryland,State's Attorney (500002061),State's Attorney,,,State's Attorney,500002061,1,11778,2340,0,2340,0,77,9361,0.19868,0.0,0.19868
+Maryland,State's Attorney (500002062),State's Attorney,,,State's Attorney,500002062,1,72879,19466,0,19466,7,777,52629,0.2671,0.0001,0.2671
+Maryland,State's Attorney (500002063),State's Attorney,,,State's Attorney,500002063,1,35487,9964,0,9964,2,231,25290,0.28078,0.00006,0.28078
+Maryland,State's Attorney (500002064),State's Attorney,,,State's Attorney,500002064,1,70007,10162,0,10162,5,279,59561,0.14516,0.00007,0.14516
+Maryland,State's Attorney (500002065),State's Attorney,,,State's Attorney,500002065,1,13000,3374,0,3374,2,197,9427,0.25954,0.00015,0.25954
+Maryland,State's Attorney (500002066),State's Attorney,,,State's Attorney,500002066,1,303899,73820,0,73820,34,1495,228550,0.24291,0.00011,0.24291
+Maryland,State's Attorney (500002067),State's Attorney,,,State's Attorney,500002067,1,173225,16890,0,16890,27,356,155952,0.0975,0.00016,0.0975
+Maryland,State's Attorney (500002068),State's Attorney,,,State's Attorney,500002068,1,228928,59262,0,59262,27,2044,167595,0.25887,0.00012,0.25887
+Maryland,State's Attorney (500002069),State's Attorney,,,State's Attorney,500002069,1,22006,4631,0,4631,2,123,17250,0.21044,0.00009,0.21044
+Maryland,State's Attorney (500002070),State's Attorney,,,State's Attorney,500002070,1,24735,6096,0,6096,3,137,18499,0.24645,0.00012,0.24645
+Maryland,State's Attorney (500002071),State's Attorney,,,State's Attorney,500002071,1,309558,27566,0,27566,39,513,281440,0.08905,0.00013,0.08905
+Maryland,State's Attorney (500002072),State's Attorney,,,State's Attorney,500002072,1,11018,1583,0,1583,0,44,9391,0.14367,0.0,0.14367
+Maryland,State's Attorney (500002073),State's Attorney,,,State's Attorney,500002073,1,114071,42117,0,42117,10,1124,70820,0.36922,0.00009,0.36922
+Maryland,State's Attorney (500002074),State's Attorney,,,State's Attorney,500002074,1,140131,28336,0,28336,7,457,111331,0.20221,0.00005,0.20221
+Maryland,State's Attorney (500002075),State's Attorney,,,State's Attorney,500002075,1,108506,26695,0,26695,11,832,80968,0.24602,0.0001,0.24602
+Maryland,State's Attorney (500002076),State's Attorney,,,State's Attorney,500002076,1,9011,238,0,238,2,0,8771,0.02641,0.00022,0.02641
+Maryland,State's Attorney (500002077),State's Attorney,,,State's Attorney,500002077,1,385905,61494,0,61494,25,1437,322949,0.15935,0.00006,0.15935
+Maryland,State's Attorney (500002078),State's Attorney,,,State's Attorney,500002078,1,7569,1940,0,1940,2,55,5572,0.25631,0.00026,0.25631
+Maryland,State's Attorney (500002079),State's Attorney,,,State's Attorney,500002079,1,42260,9590,0,9590,1,334,32335,0.22693,0.00002,0.22693
+Maryland,State's Attorney (500002080),State's Attorney,,,State's Attorney,500002080,1,18567,5637,0,5637,5,126,12799,0.3036,0.00027,0.3036
+Maryland,State's Attorney (500002081),State's Attorney,,,State's Attorney,500002081,1,50012,14427,0,14427,9,579,34997,0.28847,0.00018,0.28847
+Maryland,State's Attorney (500002082),State's Attorney,,,State's Attorney,500002082,1,33845,8503,0,8503,6,471,24865,0.25123,0.00018,0.25123
+Maryland,State's Attorney (500002083),State's Attorney,,,State's Attorney,500002083,1,24593,6295,0,6295,3,143,18152,0.25597,0.00012,0.25597
+Maryland,Treasurer (500002057),Treasurer,,,Treasurer,500002057,1,50065,14253,0,14253,3,604,35205,0.28469,0.00006,0.28469
+Maryland,Treasurer (500002058),Treasurer,,,Treasurer,500002058,1,42258,10511,0,10511,1,383,31363,0.24873,0.00002,0.24873
+Maryland,Treasurer (500002059),Treasurer,,,Treasurer,500002059,1,39535,12901,0,12901,6,109,26519,0.32632,0.00015,0.32632

@@ -284,6 +284,7 @@ data/results/<CODE>/questions/county/<NN>-<county>.csv   one county's ballot que
 data/results/<CODE>/questions/precinct/<NN>-<county>.csv.gz   that county's questions by precinct
 data/results_unofficial/<CODE>/<snapshot>/county/<NN>-<county>.csv   one county's running count
 data/voter_file/<snapshot>/*.json              suppressed aggregates, plus snapshot.json
+data/cvr/<CODE>/*.csv                          county aggregates of the cast vote records
 ```
 
 Combined files for the whole history (`registration_monthly_all.csv`, `registration_activity_all.csv`
@@ -343,6 +344,24 @@ make race VOTERFILE_DIR="/path/to/voter files" RACE_DIR="/path/outside/the/repo/
 `scripts/race/predict_race.R`, then rebuilds the snapshot with `--race-predictions`. The R step also
 saves the 2020 Census voting-age population by county to `archives/census/`, which the page uses to
 show how far the estimates sit from the Census.
+
+## Cast vote records
+
+The board's cast vote records (CVRs) show how each ballot card was marked in every contest. For
+GG22, PP24, PG24, GP26 and GG26 they are zips of `.xlsx` workbooks, 8.5 GB in all; put them in
+`cvr-data/` (gitignored) and run `make cvr`, after `make results`:
+
+```bash
+uv run python scripts/cvr/read.py          # the zips -> cvr-data/derived/<CODE>/*.parquet
+uv run python scripts/cvr/candidates.py    # each candidate's party; CVR against certified votes
+uv run python scripts/cvr/undervotes.py    # undervotes, overvotes, write-ins in every contest
+uv run python scripts/cvr/tickets.py       # straight and split tickets in GG22, PG24 and GG26
+```
+
+Each takes election codes to run fewer. The county CSVs go to `data/cvr/<CODE>/`;
+`data/cvr/README.md` defines every column and lists where the CVRs differ from the certified
+count. GG22 and GG26 ballots are two or three cards with nothing tying them together, so
+ticket-splitting is measured within a card.
 
 ## Turnout model
 
@@ -415,6 +434,7 @@ src/skipjack/
   web/                FastAPI app, routes, templates, static files, static_site.py
 data/                 the committed CSV and JSON, with provenance files
 archives/             original PDFs and the download manifest
+scripts/cvr/           cast vote records: reader, candidate matching, county aggregates
 scripts/turnout_model/
                       R turnout forecast for the 2026 general (renv project) and its report
 tests/                pytest suite; the voter file tests use made-up data

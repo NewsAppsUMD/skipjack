@@ -1,0 +1,606 @@
+election,county,contest,office,district,cvr_write_in_marks,certified_write_ins
+GG26,Allegany,Attorney General (500001794),Attorney General,"",3,12
+GG26,Allegany,Board of Education (500002331),Board of Education,"",34,158
+GG26,Allegany,Clerk of the Circuit Court (500002098),Clerk Circuit Court,"",88,284
+GG26,Allegany,Comptroller (500001793),Comptroller,"",4,11
+GG26,Allegany,Council - City of Cumberland (500002392),Cumberland Council,"",0,0
+GG26,Allegany,County Commissioner (500001939),County Commissioner,"",42,142
+GG26,Allegany,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",8,22
+GG26,Allegany,House of Delegates (1A) (500001890),House of Delegates,01A,3,16
+GG26,Allegany,House of Delegates (1B) (500001898),House of Delegates,01B,5,12
+GG26,Allegany,House of Delegates (1C) (500001891),House of Delegates,01C,0,1
+GG26,Allegany,Judge of the Orphans' Court (500002145),Judge Orphans' Court,"",113,388
+GG26,Allegany,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Allegany,Mayor - City of Cumberland (500002391),Mayor of Cumberland,"",0,0
+GG26,Allegany,Register of Wills (500002115),Register of Wills,"",81,249
+GG26,Allegany,Representative in Congress (6) (500001796),U.S. Congress,06,6,27
+GG26,Allegany,Sheriff (500002170),Sheriff,"",127,412
+GG26,Allegany,State Senator (1) (500001830),State Senator,01,14,37
+GG26,Allegany,State's Attorney (500002069),State's Attorney,"",123,356
+GG26,Anne Arundel,Attorney General (500001794),Attorney General,"",50,259
+GG26,Anne Arundel,Clerk of the Circuit Court (500002099),Clerk Circuit Court,"",34,178
+GG26,Anne Arundel,Comptroller (500001793),Comptroller,"",57,212
+GG26,Anne Arundel,County Council (1) (500001952),County Council,001,8,21
+GG26,Anne Arundel,County Council (2) (500001953),County Council,002,8,27
+GG26,Anne Arundel,County Council (3) (500001957),County Council,003,5,33
+GG26,Anne Arundel,County Council (4) (500001956),County Council,004,11,52
+GG26,Anne Arundel,County Council (5) (500001954),County Council,005,8,35
+GG26,Anne Arundel,County Council (6) (500001955),County Council,006,30,151
+GG26,Anne Arundel,County Council (7) (500001958),County Council,007,6,28
+GG26,Anne Arundel,County Executive (500001923),County Executive,"",57,294
+GG26,Anne Arundel,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",247,932
+GG26,Anne Arundel,House of Delegates (12B) (500001914),House of Delegates,12B,9,23
+GG26,Anne Arundel,House of Delegates (21) (500001877),House of Delegates,21,71,299
+GG26,Anne Arundel,House of Delegates (30A) (500001876),House of Delegates,30A,291,1252
+GG26,Anne Arundel,House of Delegates (30B) (500001868),House of Delegates,30B,3,11
+GG26,Anne Arundel,House of Delegates (31) (500001915),House of Delegates,31,44,158
+GG26,Anne Arundel,House of Delegates (32) (500001886),House of Delegates,32,36,115
+GG26,Anne Arundel,House of Delegates (33A) (500001916),House of Delegates,33A,121,526
+GG26,Anne Arundel,House of Delegates (33B) (500001917),House of Delegates,33B,5,24
+GG26,Anne Arundel,House of Delegates (33C) (500001918),House of Delegates,33C,6,26
+GG26,Anne Arundel,Judge of the Circuit Court (5) (500002042),Judge Circuit Court,Anne Arundel County Circuit Court 05,524,2346
+GG26,Anne Arundel,Judge of the Orphans' Court (500002144),Judge Orphans' Court,"",117,490
+GG26,Anne Arundel,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Anne Arundel,Register of Wills (500002116),Register of Wills,"",31,176
+GG26,Anne Arundel,Representative in Congress (3) (500001801),U.S. Congress,03,76,315
+GG26,Anne Arundel,Representative in Congress (5) (500001802),U.S. Congress,05,74,324
+GG26,Anne Arundel,Sheriff (500002171),Sheriff,"",44,241
+GG26,Anne Arundel,State Senator (12) (500001835),State Senator,12,131,609
+GG26,Anne Arundel,State Senator (21) (500001827),State Senator,21,3,9
+GG26,Anne Arundel,State Senator (30) (500001807),State Senator,30,25,114
+GG26,Anne Arundel,State Senator (31) (500001804),State Senator,31,17,56
+GG26,Anne Arundel,State Senator (32) (500001841),State Senator,32,12,55
+GG26,Anne Arundel,State Senator (33) (500001836),State Senator,33,17,73
+GG26,Anne Arundel,State's Attorney (500002068),State's Attorney,"",2044,9086
+GG26,Baltimore City,Attorney General (500001794),Attorney General,"",45,262
+GG26,Baltimore City,Board of Education At Large (500002337),Board of Ed at Large,"",202,1148
+GG26,Baltimore City,Clerk of the Circuit Court (500002100),Clerk Circuit Court,"",287,1597
+GG26,Baltimore City,Comptroller (500001793),Comptroller,"",50,258
+GG26,Baltimore City,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",98,428
+GG26,Baltimore City,House of Delegates (40) (500001857),House of Delegates,40,110,435
+GG26,Baltimore City,House of Delegates (41) (500001873),House of Delegates,41,123,585
+GG26,Baltimore City,House of Delegates (43A) (500001919),House of Delegates,43A,55,229
+GG26,Baltimore City,House of Delegates (45) (500001863),House of Delegates,45,82,408
+GG26,Baltimore City,House of Delegates (46) (500001852),House of Delegates,46,68,255
+GG26,Baltimore City,Judge of the Circuit Court (8) (500002049),Judge Circuit Court,Baltimore City Circuit Court 08,483,2603
+GG26,Baltimore City,Judge of the Orphans' Court (500002147),Judge Orphans' Court,"",313,1435
+GG26,Baltimore City,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Baltimore City,Register of Wills (500002113),Register of Wills,"",106,568
+GG26,Baltimore City,Representative in Congress (2) (500001799),U.S. Congress,02,7,56
+GG26,Baltimore City,Representative in Congress (7) (500001797),U.S. Congress,07,124,718
+GG26,Baltimore City,Sheriff (500002172),Sheriff,"",326,1779
+GG26,Baltimore City,State Senator (40) (500001822),State Senator,40,26,110
+GG26,Baltimore City,State Senator (41) (500001818),State Senator,41,104,561
+GG26,Baltimore City,State Senator (43) (500001844),State Senator,43,50,205
+GG26,Baltimore City,State Senator (45) (500001808),State Senator,45,60,310
+GG26,Baltimore City,State Senator (46) (500001824),State Senator,46,35,222
+GG26,Baltimore City,State's Attorney (500002067),State's Attorney,"",356,1598
+GG26,Baltimore County,Attorney General (500001794),Attorney General,"",67,349
+GG26,Baltimore County,Board of Education (1) (500002408),Board of Education,001,48,285
+GG26,Baltimore County,Board of Education (2) (500002409),Board of Education,002,94,409
+GG26,Baltimore County,Board of Education (3) (500002410),Board of Education,003,67,343
+GG26,Baltimore County,Board of Education (4) (500002411),Board of Education,004,97,419
+GG26,Baltimore County,Board of Education (5) (500002412),Board of Education,005,123,641
+GG26,Baltimore County,Board of Education (6) (500002413),Board of Education,006,47,254
+GG26,Baltimore County,Board of Education (7) (500002414),Board of Education,007,72,345
+GG26,Baltimore County,Clerk of the Circuit Court (500002101),Clerk Circuit Court,"",37,246
+GG26,Baltimore County,Comptroller (500001793),Comptroller,"",71,286
+GG26,Baltimore County,County Council (1) (500001964),County Council,001,6,41
+GG26,Baltimore County,County Council (2) (500001961),County Council,002,10,52
+GG26,Baltimore County,County Council (3) (500001963),County Council,003,6,49
+GG26,Baltimore County,County Council (4) (500001960),County Council,004,10,53
+GG26,Baltimore County,County Council (5) (500001962),County Council,005,8,37
+GG26,Baltimore County,County Council (6) (500001965),County Council,006,3,40
+GG26,Baltimore County,County Council (7) (500001959),County Council,007,10,33
+GG26,Baltimore County,County Council (8) (500002415),County Council,008,4,25
+GG26,Baltimore County,County Council (9) (500002416),County Council,009,12,51
+GG26,Baltimore County,County Executive (500001924),County Executive,"",268,1368
+GG26,Baltimore County,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",206,993
+GG26,Baltimore County,House of Delegates (10) (500001870),House of Delegates,10,254,1089
+GG26,Baltimore County,House of Delegates (11A) (500001908),House of Delegates,11A,42,187
+GG26,Baltimore County,House of Delegates (11B) (500001909),House of Delegates,11B,54,173
+GG26,Baltimore County,House of Delegates (42A) (500001902),House of Delegates,42A,3,40
+GG26,Baltimore County,House of Delegates (42B) (500001874),House of Delegates,42B,0,15
+GG26,Baltimore County,House of Delegates (43B) (500001910),House of Delegates,43B,35,184
+GG26,Baltimore County,House of Delegates (44A) (500001871),House of Delegates,44A,8,20
+GG26,Baltimore County,House of Delegates (44B) (500001889),House of Delegates,44B,60,177
+GG26,Baltimore County,House of Delegates (6) (500001859),House of Delegates,06,47,133
+GG26,Baltimore County,House of Delegates (7A) (500001907),House of Delegates,07A,25,70
+GG26,Baltimore County,House of Delegates (8) (500001896),House of Delegates,08,25,148
+GG26,Baltimore County,Judge of the Circuit Court (3) (500002040),Judge Circuit Court,Baltimore County Circuit Court 03,1085,5358
+GG26,Baltimore County,Judge of the Orphans' Court (500002146),Judge Orphans' Court,"",1159,5844
+GG26,Baltimore County,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Baltimore County,Register of Wills (500002114),Register of Wills,"",42,254
+GG26,Baltimore County,Representative in Congress (1) (500001798),U.S. Congress,01,9,40
+GG26,Baltimore County,Representative in Congress (2) (500001799),U.S. Congress,02,70,471
+GG26,Baltimore County,Representative in Congress (7) (500001797),U.S. Congress,07,35,144
+GG26,Baltimore County,Sheriff (500002169),Sheriff,"",79,452
+GG26,Baltimore County,State Senator (10) (500001813),State Senator,10,180,790
+GG26,Baltimore County,State Senator (11) (500001819),State Senator,11,12,52
+GG26,Baltimore County,State Senator (42) (500001839),State Senator,42,2,37
+GG26,Baltimore County,State Senator (43) (500001844),State Senator,43,53,252
+GG26,Baltimore County,State Senator (44) (500001849),State Senator,44,177,903
+GG26,Baltimore County,State Senator (6) (500001834),State Senator,06,16,73
+GG26,Baltimore County,State Senator (7) (500001833),State Senator,07,10,30
+GG26,Baltimore County,State Senator (8) (500001821),State Senator,08,12,71
+GG26,Baltimore County,State's Attorney (500002066),State's Attorney,"",1495,7939
+GG26,Calvert,Attorney General (500001794),Attorney General,"",4,33
+GG26,Calvert,Board of Education At Large (500002340),Board of Ed at Large,"",30,374
+GG26,Calvert,Clerk of the Circuit Court (500002107),Clerk Circuit Court,"",90,982
+GG26,Calvert,Comptroller (500001793),Comptroller,"",2,27
+GG26,Calvert,County Commissioner (1) (500002019),County Commissioner,001,3,65
+GG26,Calvert,County Commissioner (2) (500002018),County Commissioner,002,144,1367
+GG26,Calvert,County Commissioner (3) (500002020),County Commissioner,003,4,48
+GG26,Calvert,County Commissioner At Large (500001946),County Commissioner At Large,"",12,109
+GG26,Calvert,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",19,96
+GG26,Calvert,House of Delegates (27B) (500001872),House of Delegates,27B,0,23
+GG26,Calvert,House of Delegates (27C) (500001894),House of Delegates,27C,0,20
+GG26,Calvert,House of Delegates (29C) (500001878),House of Delegates,29C,0,6
+GG26,Calvert,Judge of the Orphans' Court (500002152),Judge Orphans' Court,"",112,733
+GG26,Calvert,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Calvert,Register of Wills (500002108),Register of Wills,"",1,23
+GG26,Calvert,Representative in Congress (5) (500001802),U.S. Congress,05,12,139
+GG26,Calvert,Sheriff (500002166),Sheriff,"",96,1093
+GG26,Calvert,State Senator (27) (500001842),State Senator,27,2,31
+GG26,Calvert,State Senator (29) (500001805),State Senator,29,0,7
+GG26,Calvert,State's Attorney (500002060),State's Attorney,"",104,1089
+GG26,Calvert,Treasurer (500002059),Treasurer,"",109,1130
+GG26,Caroline,Attorney General (500001794),Attorney General,"",2,8
+GG26,Caroline,Board of Education (3) (500002349),Board of Education,003,8,19
+GG26,Caroline,Clerk of the Circuit Court (500002105),Clerk Circuit Court,"",108,324
+GG26,Caroline,Comptroller (500001793),Comptroller,"",4,11
+GG26,Caroline,County Commissioner (500001938),County Commissioner,"",73,154
+GG26,Caroline,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",13,25
+GG26,Caroline,House of Delegates (36) (500001869),House of Delegates,36,0,6
+GG26,Caroline,House of Delegates (37B) (500001905),House of Delegates,37B,3,11
+GG26,Caroline,Judge of the Orphans' Court (500002151),Judge Orphans' Court,"",103,242
+GG26,Caroline,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Caroline,Register of Wills (500002109),Register of Wills,"",66,183
+GG26,Caroline,Representative in Congress (1) (500001798),U.S. Congress,01,7,17
+GG26,Caroline,Sheriff (500002167),Sheriff,"",94,244
+GG26,Caroline,State Senator (36) (500001837),State Senator,36,0,3
+GG26,Caroline,State Senator (37) (500001815),State Senator,37,3,6
+GG26,Caroline,State's Attorney (500002061),State's Attorney,"",77,221
+GG26,Carroll,Attorney General (500001794),Attorney General,"",13,61
+GG26,Carroll,Board of Education (500002330),Board of Education,"",147,633
+GG26,Carroll,Clerk of the Circuit Court (500002106),Clerk Circuit Court,"",530,2054
+GG26,Carroll,Comptroller (500001793),Comptroller,"",16,58
+GG26,Carroll,County Commissioner (1) (500002023),County Commissioner,001,3,21
+GG26,Carroll,County Commissioner (2) (500002025),County Commissioner,002,126,541
+GG26,Carroll,County Commissioner (3) (500002022),County Commissioner,003,4,10
+GG26,Carroll,County Commissioner (4) (500002024),County Commissioner,004,121,462
+GG26,Carroll,County Commissioner (5) (500002021),County Commissioner,005,3,14
+GG26,Carroll,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",55,241
+GG26,Carroll,House of Delegates (42C) (500001912),House of Delegates,42C,0,15
+GG26,Carroll,House of Delegates (5) (500001860),House of Delegates,05,43,149
+GG26,Carroll,Judge of the Orphans' Court (500002150),Judge Orphans' Court,"",582,2489
+GG26,Carroll,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Carroll,Register of Wills (500002110),Register of Wills,"",408,1597
+GG26,Carroll,Representative in Congress (2) (500001799),U.S. Congress,02,14,74
+GG26,Carroll,Representative in Congress (3) (500001801),U.S. Congress,03,0,10
+GG26,Carroll,Sheriff (500002168),Sheriff,"",36,187
+GG26,Carroll,State Senator (42) (500001839),State Senator,42,1,16
+GG26,Carroll,State Senator (5) (500001843),State Senator,05,8,35
+GG26,Carroll,State's Attorney (500002062),State's Attorney,"",777,2962
+GG26,Cecil,Attorney General (500001794),Attorney General,"",4,21
+GG26,Cecil,Board of Education (3) (500002329),Board of Education,003,51,223
+GG26,Cecil,Board of Education (4) (500002328),Board of Education,004,31,153
+GG26,Cecil,Board of Education (5) (500002327),Board of Education,005,62,403
+GG26,Cecil,Clerk of the Circuit Court (500002103),Clerk Circuit Court,"",4,15
+GG26,Cecil,Comptroller (500001793),Comptroller,"",4,19
+GG26,Cecil,County Council (2) (500001931),County Council,002,4,36
+GG26,Cecil,County Council (3) (500001930),County Council,003,8,60
+GG26,Cecil,County Council (4) (500001932),County Council,004,283,1009
+GG26,Cecil,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",8,51
+GG26,Cecil,House of Delegates (35A) (500001882),House of Delegates,35A,2,2
+GG26,Cecil,House of Delegates (35B) (500001861),House of Delegates,35B,3,20
+GG26,Cecil,House of Delegates (36) (500001869),House of Delegates,36,6,32
+GG26,Cecil,Judge of the Circuit Court (2) (500002393),Judge Circuit Court,Cecil County Circuit Court 02,109,464
+GG26,Cecil,Judge of the Orphans' Court (500002148),Judge Orphans' Court,"",132,312
+GG26,Cecil,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Cecil,Register of Wills (500002111),Register of Wills,"",171,633
+GG26,Cecil,Representative in Congress (1) (500001798),U.S. Congress,01,11,53
+GG26,Cecil,Sheriff (500002165),Sheriff,"",256,1165
+GG26,Cecil,State Senator (35) (500001845),State Senator,35,5,14
+GG26,Cecil,State Senator (36) (500001837),State Senator,36,3,13
+GG26,Cecil,State's Attorney (500002063),State's Attorney,"",231,806
+GG26,Charles,Attorney General (500001794),Attorney General,"",11,53
+GG26,Charles,Board of Education (1) (500002363),Board of Education,001,77,277
+GG26,Charles,Board of Education (2) (500002364),Board of Education,002,66,255
+GG26,Charles,Board of Education (3) (500002365),Board of Education,003,35,150
+GG26,Charles,Board of Education (4) (500002366),Board of Education,004,105,324
+GG26,Charles,Clerk of the Circuit Court (500002104),Clerk Circuit Court,"",216,1004
+GG26,Charles,Comptroller (500001793),Comptroller,"",18,55
+GG26,Charles,County Commissioner (1) (500002016),County Commissioner,001,18,45
+GG26,Charles,County Commissioner (2) (500002015),County Commissioner,002,10,50
+GG26,Charles,County Commissioner (3) (500002014),County Commissioner,003,7,26
+GG26,Charles,County Commissioner (4) (500002017),County Commissioner,004,13,57
+GG26,Charles,County Commissioner President (500001934),Pres County Commission,"",53,183
+GG26,Charles,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",52,131
+GG26,Charles,House of Delegates (27A) (500001892),House of Delegates,27A,7,20
+GG26,Charles,House of Delegates (28) (500001888),House of Delegates,28,195,578
+GG26,Charles,Judge of the Orphans' Court (500002149),Judge Orphans' Court,"",167,584
+GG26,Charles,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Charles,Register of Wills (500002121),Register of Wills,"",16,73
+GG26,Charles,Representative in Congress (5) (500001802),U.S. Congress,05,94,394
+GG26,Charles,Sheriff (500002164),Sheriff,"",196,916
+GG26,Charles,State Senator (27) (500001842),State Senator,27,4,15
+GG26,Charles,State Senator (28) (500001814),State Senator,28,358,1487
+GG26,Charles,State's Attorney (500002064),State's Attorney,"",279,1271
+GG26,Dorchester,Attorney General (500001794),Attorney General,"",3,10
+GG26,Dorchester,Board of Education (2) (500002383),Board of Education,002,12,38
+GG26,Dorchester,Board of Education (4) (500002382),Board of Education,004,6,26
+GG26,Dorchester,Clerk of the Circuit Court (500002102),Clerk Circuit Court,"",122,303
+GG26,Dorchester,Comptroller (500001793),Comptroller,"",2,11
+GG26,Dorchester,County Council (1) (500001951),County Council,001,3,7
+GG26,Dorchester,County Council (2) (500001949),County Council,002,6,21
+GG26,Dorchester,County Council (3) (500001948),County Council,003,0,2
+GG26,Dorchester,County Council (4) (500001950),County Council,004,30,83
+GG26,Dorchester,County Council (5) (500001947),County Council,005,3,8
+GG26,Dorchester,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",4,15
+GG26,Dorchester,House of Delegates (37A) (500001903),House of Delegates,37A,39,126
+GG26,Dorchester,House of Delegates (37B) (500001905),House of Delegates,37B,2,6
+GG26,Dorchester,Judge of the Orphans' Court (1) (500002154),Judge Orphans' Court,001,34,112
+GG26,Dorchester,Judge of the Orphans' Court (2) (500002153),Judge Orphans' Court,002,3,9
+GG26,Dorchester,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Dorchester,Register of Wills (500002112),Register of Wills,"",2,8
+GG26,Dorchester,Representative in Congress (1) (500001798),U.S. Congress,01,6,23
+GG26,Dorchester,Sheriff (500002163),Sheriff,"",10,26
+GG26,Dorchester,State Senator (37) (500001815),State Senator,37,1,3
+GG26,Dorchester,State's Attorney (500002065),State's Attorney,"",197,452
+GG26,Frederick,Attorney General (500001794),Attorney General,"",11,78
+GG26,Frederick,Board of Education (500002332),Board of Education,"",133,952
+GG26,Frederick,Clerk of the Circuit Court (500002093),Clerk Circuit Court,"",7,47
+GG26,Frederick,Comptroller (500001793),Comptroller,"",9,70
+GG26,Frederick,County Council (1) (500001979),County Council,001,4,29
+GG26,Frederick,County Council (2) (500001983),County Council,002,5,25
+GG26,Frederick,County Council (3) (500001980),County Council,003,2,24
+GG26,Frederick,County Council (4) (500001982),County Council,004,2,26
+GG26,Frederick,County Council (5) (500001981),County Council,005,0,19
+GG26,Frederick,County Council At Large (500001942),County Council At Large,"",28,225
+GG26,Frederick,County Executive (500001925),County Executive,"",40,250
+GG26,Frederick,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",43,221
+GG26,Frederick,House of Delegates (2A) (500001867),House of Delegates,02A,0,2
+GG26,Frederick,House of Delegates (3) (500001920),House of Delegates,03,134,579
+GG26,Frederick,House of Delegates (4) (500001901),House of Delegates,04,8,87
+GG26,Frederick,House of Delegates (5) (500001860),House of Delegates,05,1,9
+GG26,Frederick,Judge of the Circuit Court (6) (500002419),Judge Circuit Court,Frederick County Circuit Court 06,196,1241
+GG26,Frederick,Judge of the Orphans' Court (500002140),Judge Orphans' Court,"",21,142
+GG26,Frederick,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Frederick,Register of Wills (500002122),Register of Wills,"",6,47
+GG26,Frederick,Representative in Congress (6) (500001796),U.S. Congress,06,35,251
+GG26,Frederick,Sheriff (500002155),Sheriff,"",30,139
+GG26,Frederick,State Senator (2) (500001817),State Senator,02,0,4
+GG26,Frederick,State Senator (3) (500001831),State Senator,03,8,59
+GG26,Frederick,State Senator (4) (500001806),State Senator,04,8,46
+GG26,Frederick,State Senator (5) (500001843),State Senator,05,0,4
+GG26,Frederick,State's Attorney (500002073),State's Attorney,"",1124,4927
+GG26,Garrett,Attorney General (500001794),Attorney General,"",3,10
+GG26,Garrett,Board of Education (1) (500002358),Board of Education,001,35,111
+GG26,Garrett,Board of Education (2) (500002357),Board of Education,002,30,88
+GG26,Garrett,Clerk of the Circuit Court (500002094),Clerk Circuit Court,"",36,91
+GG26,Garrett,Comptroller (500001793),Comptroller,"",2,6
+GG26,Garrett,County Commissioner (1) (500002007),County Commissioner,001,13,42
+GG26,Garrett,County Commissioner (2) (500002008),County Commissioner,002,86,216
+GG26,Garrett,County Commissioner (3) (500002009),County Commissioner,003,14,41
+GG26,Garrett,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",4,12
+GG26,Garrett,House of Delegates (1A) (500001890),House of Delegates,01A,6,22
+GG26,Garrett,Judge of the Orphans' Court (500002139),Judge Orphans' Court,"",52,150
+GG26,Garrett,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Garrett,Register of Wills (500002120),Register of Wills,"",29,77
+GG26,Garrett,Representative in Congress (6) (500001796),U.S. Congress,06,5,23
+GG26,Garrett,Sheriff (500002156),Sheriff,"",30,89
+GG26,Garrett,State Senator (1) (500001830),State Senator,01,2,7
+GG26,Garrett,State's Attorney (500002072),State's Attorney,"",44,108
+GG26,Harford,Attorney General (500001794),Attorney General,"",11,111
+GG26,Harford,Board of Education (A) (500002377),Board of Education,A,18,151
+GG26,Harford,Board of Education (B) (500002376),Board of Education,B,32,312
+GG26,Harford,Board of Education (C) (500002381),Board of Education,C,15,132
+GG26,Harford,Board of Education (D) (500002378),Board of Education,D,28,180
+GG26,Harford,Board of Education (E) (500002379),Board of Education,E,35,208
+GG26,Harford,Board of Education (F) (500002380),Board of Education,F,20,164
+GG26,Harford,Clerk of the Circuit Court (500002092),Clerk Circuit Court,"",10,97
+GG26,Harford,Comptroller (500001793),Comptroller,"",20,105
+GG26,Harford,County Council (A) (500001985),County Council,A,3,16
+GG26,Harford,County Council (B) (500001991),County Council,B,4,21
+GG26,Harford,County Council (C) (500001984),County Council,C,1,15
+GG26,Harford,County Council (D) (500001995),County Council,D,4,20
+GG26,Harford,County Council (E) (500001993),County Council,E,2,14
+GG26,Harford,County Council (F) (500001992),County Council,F,2,23
+GG26,Harford,County Executive (500001926),County Executive,"",46,405
+GG26,Harford,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",28,290
+GG26,Harford,House of Delegates (34A) (500001881),House of Delegates,34A,91,258
+GG26,Harford,House of Delegates (34B) (500001883),House of Delegates,34B,2,28
+GG26,Harford,House of Delegates (35A) (500001882),House of Delegates,35A,7,64
+GG26,Harford,House of Delegates (7B) (500001913),House of Delegates,07B,0,18
+GG26,Harford,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Harford,President of the County Council (500001933),Pres County Council,"",26,228
+GG26,Harford,Register of Wills (500002123),Register of Wills,"",3,103
+GG26,Harford,Representative in Congress (1) (500001798),U.S. Congress,01,18,208
+GG26,Harford,Sheriff (500002157),Sheriff,"",37,387
+GG26,Harford,State Senator (34) (500001838),State Senator,34,15,105
+GG26,Harford,State Senator (35) (500001845),State Senator,35,5,34
+GG26,Harford,State Senator (7) (500001833),State Senator,07,2,23
+GG26,Harford,State's Attorney (500002075),State's Attorney,"",832,4979
+GG26,Howard,Attorney General (500001794),Attorney General,"",35,186
+GG26,Howard,Board of Education (500002333),Board of Education,"",350,1822
+GG26,Howard,Clerk of the Circuit Court (500002091),Clerk Circuit Court,"",359,2248
+GG26,Howard,Comptroller (500001793),Comptroller,"",27,158
+GG26,Howard,County Council (1) (500001987),County Council,001,132,659
+GG26,Howard,County Council (2) (500001989),County Council,002,70,407
+GG26,Howard,County Council (3) (500001994),County Council,003,88,516
+GG26,Howard,County Council (4) (500001988),County Council,004,106,592
+GG26,Howard,County Council (5) (500001990),County Council,005,6,32
+GG26,Howard,County Executive (500001927),County Executive,"",428,2372
+GG26,Howard,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",87,422
+GG26,Howard,House of Delegates (12A) (500001911),House of Delegates,12A,92,235
+GG26,Howard,House of Delegates (13) (500001865),House of Delegates,13,158,610
+GG26,Howard,House of Delegates (9A) (500001880),House of Delegates,09A,18,57
+GG26,Howard,House of Delegates (9B) (500001887),House of Delegates,09B,96,435
+GG26,Howard,Judge of the Circuit Court (5) (500002052),Judge Circuit Court,Howard County Circuit Court 05,336,1827
+GG26,Howard,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Howard,Register of Wills (500002124),Register of Wills,"",317,2160
+GG26,Howard,Representative in Congress (3) (500001801),U.S. Congress,03,101,567
+GG26,Howard,Sheriff (500002159),Sheriff,"",338,2240
+GG26,Howard,State Senator (12) (500001835),State Senator,12,166,723
+GG26,Howard,State Senator (13) (500001811),State Senator,13,228,1080
+GG26,Howard,State Senator (9) (500001809),State Senator,09,12,63
+GG26,Howard,State's Attorney (500002074),State's Attorney,"",457,2524
+GG26,Kent,Attorney General (500001794),Attorney General,"",2,6
+GG26,Kent,Board of Education (500002334),Board of Education,"",298,1033
+GG26,Kent,Clerk of the Circuit Court (500002097),Clerk Circuit Court,"",40,126
+GG26,Kent,Comptroller (500001793),Comptroller,"",2,4
+GG26,Kent,County Commissioner (500001940),County Commissioner,"",13,26
+GG26,Kent,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",5,13
+GG26,Kent,House of Delegates (36) (500001869),House of Delegates,36,5,9
+GG26,Kent,Judge of the Orphans' Court (500002142),Judge Orphans' Court,"",47,104
+GG26,Kent,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Kent,Register of Wills (500002125),Register of Wills,"",36,100
+GG26,Kent,Representative in Congress (1) (500001798),U.S. Congress,01,3,13
+GG26,Kent,Sheriff (500002158),Sheriff,"",66,140
+GG26,Kent,State Senator (36) (500001837),State Senator,36,1,3
+GG26,Kent,State's Attorney (500002076),State's Attorney,"",0,1
+GG26,Montgomery,Attorney General (500001794),Attorney General,"",109,444
+GG26,Montgomery,Board of Education (1) (500002342),Board of Education,001,1282,6552
+GG26,Montgomery,Board of Education (3) (500002343),Board of Education,003,880,4966
+GG26,Montgomery,Board of Education (5) (500002344),Board of Education,005,1004,5830
+GG26,Montgomery,Board of Education At Large (500002338),Board of Ed at Large,"",535,2204
+GG26,Montgomery,Clerk of the Circuit Court (500002090),Clerk Circuit Court,"",1095,5800
+GG26,Montgomery,Comptroller (500001793),Comptroller,"",111,435
+GG26,Montgomery,County Council (1) (500001974),County Council,001,29,124
+GG26,Montgomery,County Council (2) (500001973),County Council,002,321,1681
+GG26,Montgomery,County Council (3) (500001972),County Council,003,31,149
+GG26,Montgomery,County Council (4) (500001971),County Council,004,173,760
+GG26,Montgomery,County Council (5) (500001986),County Council,005,20,63
+GG26,Montgomery,County Council (6) (500002001),County Council,006,46,181
+GG26,Montgomery,County Council (7) (500002002),County Council,007,17,104
+GG26,Montgomery,County Council At Large (500001941),County Council At Large,"",2083,7108
+GG26,Montgomery,County Executive (500001928),County Executive,"",372,1507
+GG26,Montgomery,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",251,911
+GG26,Montgomery,House of Delegates (14) (500001855),House of Delegates,14,569,2198
+GG26,Montgomery,House of Delegates (15) (500001862),House of Delegates,15,294,712
+GG26,Montgomery,House of Delegates (16) (500001879),House of Delegates,16,166,568
+GG26,Montgomery,House of Delegates (17) (500001900),House of Delegates,17,222,1225
+GG26,Montgomery,House of Delegates (18) (500001906),House of Delegates,18,274,1275
+GG26,Montgomery,House of Delegates (19) (500001904),House of Delegates,19,439,1723
+GG26,Montgomery,House of Delegates (20) (500001885),House of Delegates,20,166,805
+GG26,Montgomery,House of Delegates (39) (500001856),House of Delegates,39,330,1647
+GG26,Montgomery,House of Delegates (9A) (500001880),House of Delegates,09A,7,13
+GG26,Montgomery,Judge of the Circuit Court (6) (500002045),Judge Circuit Court,Montgomery County Circuit Court 06,1227,5398
+GG26,Montgomery,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Montgomery,Register of Wills (500002117),Register of Wills,"",129,657
+GG26,Montgomery,Representative in Congress (4) (500001800),U.S. Congress,04,4,11
+GG26,Montgomery,Representative in Congress (6) (500001796),U.S. Congress,06,48,241
+GG26,Montgomery,Representative in Congress (8) (500001803),U.S. Congress,08,129,550
+GG26,Montgomery,Sheriff (500002161),Sheriff,"",1217,6450
+GG26,Montgomery,State Senator (14) (500001810),State Senator,14,397,1424
+GG26,Montgomery,State Senator (15) (500001812),State Senator,15,443,1609
+GG26,Montgomery,State Senator (16) (500001825),State Senator,16,326,1226
+GG26,Montgomery,State Senator (17) (500001832),State Senator,17,36,135
+GG26,Montgomery,State Senator (18) (500001828),State Senator,18,210,968
+GG26,Montgomery,State Senator (19) (500001823),State Senator,19,292,1095
+GG26,Montgomery,State Senator (20) (500001829),State Senator,20,114,491
+GG26,Montgomery,State Senator (39) (500001816),State Senator,39,235,1071
+GG26,Montgomery,State Senator (9) (500001809),State Senator,09,4,10
+GG26,Montgomery,State's Attorney (500002077),State's Attorney,"",1437,6715
+GG26,Prince George's,Attorney General (500001794),Attorney General,"",69,319
+GG26,Prince George's,Board of Education (2) (500002347),Board of Education,002,25,141
+GG26,Prince George's,Board of Education (3) (500002346),Board of Education,003,19,89
+GG26,Prince George's,Board of Education (6) (500002345),Board of Education,006,35,170
+GG26,Prince George's,Board of Education (9) (500002348),Board of Education,009,54,273
+GG26,Prince George's,Clerk of the Circuit Court (500002095),Clerk Circuit Court,"",673,3176
+GG26,Prince George's,Comptroller (500001793),Comptroller,"",95,341
+GG26,Prince George's,County Council (1) (500001975),County Council,001,75,332
+GG26,Prince George's,County Council (2) (500001968),County Council,002,58,250
+GG26,Prince George's,County Council (3) (500001969),County Council,003,68,212
+GG26,Prince George's,County Council (4) (500001970),County Council,004,183,1001
+GG26,Prince George's,County Council (5) (500001977),County Council,005,70,289
+GG26,Prince George's,County Council (6) (500001976),County Council,006,42,188
+GG26,Prince George's,County Council (7) (500001967),County Council,007,139,518
+GG26,Prince George's,County Council (8) (500001978),County Council,008,98,389
+GG26,Prince George's,County Council (9) (500001966),County Council,009,35,116
+GG26,Prince George's,County Council At Large (500001943),County Council At Large,"",989,4293
+GG26,Prince George's,County Executive (500001929),County Executive,"",10575,45028
+GG26,Prince George's,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",235,834
+GG26,Prince George's,House of Delegates (21) (500001877),House of Delegates,21,131,566
+GG26,Prince George's,House of Delegates (22) (500001875),House of Delegates,22,130,546
+GG26,Prince George's,House of Delegates (23) (500001921),House of Delegates,23,229,1009
+GG26,Prince George's,House of Delegates (24) (500001858),House of Delegates,24,141,661
+GG26,Prince George's,House of Delegates (25) (500001899),House of Delegates,25,167,629
+GG26,Prince George's,House of Delegates (26) (500001895),House of Delegates,26,66,220
+GG26,Prince George's,House of Delegates (27A) (500001892),House of Delegates,27A,6,22
+GG26,Prince George's,House of Delegates (27B) (500001872),House of Delegates,27B,4,13
+GG26,Prince George's,House of Delegates (47A) (500001866),House of Delegates,47A,38,127
+GG26,Prince George's,House of Delegates (47B) (500001864),House of Delegates,47B,22,75
+GG26,Prince George's,Judge of the Circuit Court (7) (500002047),Judge Circuit Court,Prince George's County Circuit Court 07,969,4929
+GG26,Prince George's,Judge of the Orphans' Court (500002143),Judge Orphans' Court,"",462,2391
+GG26,Prince George's,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Prince George's,"Justice, Supreme Court of Maryland (4) (500019217)",MD Supreme Court,04,0,0
+GG26,Prince George's,Register of Wills (500002118),Register of Wills,"",443,2151
+GG26,Prince George's,Representative in Congress (4) (500001800),U.S. Congress,04,74,332
+GG26,Prince George's,Representative in Congress (5) (500001802),U.S. Congress,05,289,1290
+GG26,Prince George's,Representative in Congress (8) (500001803),U.S. Congress,08,0,0
+GG26,Prince George's,Sheriff (500002160),Sheriff,"",780,3986
+GG26,Prince George's,State Senator (21) (500001827),State Senator,21,16,70
+GG26,Prince George's,State Senator (22) (500001850),State Senator,22,23,85
+GG26,Prince George's,State Senator (23) (500001826),State Senator,23,65,310
+GG26,Prince George's,State Senator (24) (500001820),State Senator,24,126,519
+GG26,Prince George's,State Senator (25) (500001848),State Senator,25,89,338
+GG26,Prince George's,State Senator (26) (500001846),State Senator,26,120,458
+GG26,Prince George's,State Senator (27) (500001842),State Senator,27,7,28
+GG26,Prince George's,State Senator (47) (500001847),State Senator,47,81,277
+GG26,Prince George's,State's Attorney (500002071),State's Attorney,"",513,2367
+GG26,Queen Anne's,Attorney General (500001794),Attorney General,"",4,16
+GG26,Queen Anne's,Board of Education (1) (500002355),Board of Education,001,30,157
+GG26,Queen Anne's,Board of Education At Large (500002339),Board of Ed at Large,"",46,180
+GG26,Queen Anne's,Clerk of the Circuit Court (500002096),Clerk Circuit Court,"",120,367
+GG26,Queen Anne's,Comptroller (500001793),Comptroller,"",4,12
+GG26,Queen Anne's,County Commissioner (1) (500002011),County Commissioner,001,177,589
+GG26,Queen Anne's,County Commissioner (2) (500002010),County Commissioner,002,6,16
+GG26,Queen Anne's,County Commissioner (3) (500002012),County Commissioner,003,38,118
+GG26,Queen Anne's,County Commissioner (4) (500002013),County Commissioner,004,161,507
+GG26,Queen Anne's,County Commissioner At Large (500001945),County Commissioner At Large,"",8,29
+GG26,Queen Anne's,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",14,59
+GG26,Queen Anne's,House of Delegates (36) (500001869),House of Delegates,36,10,37
+GG26,Queen Anne's,Judge of the Orphans' Court (500002141),Judge Orphans' Court,"",10,31
+GG26,Queen Anne's,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Queen Anne's,Register of Wills (500002119),Register of Wills,"",112,364
+GG26,Queen Anne's,Representative in Congress (1) (500001798),U.S. Congress,01,10,50
+GG26,Queen Anne's,Sheriff (500002162),Sheriff,"",120,439
+GG26,Queen Anne's,State Senator (36) (500001837),State Senator,36,1,15
+GG26,Queen Anne's,State's Attorney (500002070),State's Attorney,"",137,411
+GG26,Somerset,Attorney General (500001794),Attorney General,"",1,3
+GG26,Somerset,Board of Education (1) (500002362),Board of Education,001,4,8
+GG26,Somerset,Board of Education (3) (500002360),Board of Education,003,8,20
+GG26,Somerset,Board of Education (5) (500002361),Board of Education,005,1,6
+GG26,Somerset,Clerk of the Circuit Court (500002089),Clerk Circuit Court,"",55,163
+GG26,Somerset,Comptroller (500001793),Comptroller,"",1,4
+GG26,Somerset,County Commissioner (1) (500002029),County Commissioner,001,14,33
+GG26,Somerset,County Commissioner (2) (500002027),County Commissioner,002,17,50
+GG26,Somerset,County Commissioner (3) (500002026),County Commissioner,003,26,67
+GG26,Somerset,County Commissioner (4) (500002028),County Commissioner,004,13,37
+GG26,Somerset,County Commissioner (5) (500002030),County Commissioner,005,0,1
+GG26,Somerset,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",5,6
+GG26,Somerset,House of Delegates (38A) (500001851),House of Delegates,38A,1,2
+GG26,Somerset,Judge of the Orphans' Court (500002137),Judge Orphans' Court,"",75,283
+GG26,Somerset,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Somerset,Register of Wills (500002127),Register of Wills,"",39,137
+GG26,Somerset,Representative in Congress (1) (500001798),U.S. Congress,01,0,8
+GG26,Somerset,Sheriff (500002176),Sheriff,"",54,177
+GG26,Somerset,State Senator (38) (500001840),State Senator,38,2,5
+GG26,Somerset,State's Attorney (500002078),State's Attorney,"",55,180
+GG26,St. Mary's,Attorney General (500001794),Attorney General,"",10,38
+GG26,St. Mary's,Board of Education (1) (500002356),Board of Education,001,80,323
+GG26,St. Mary's,Board of Education (3) (500002354),Board of Education,003,93,441
+GG26,St. Mary's,Clerk of the Circuit Court (500002088),Clerk Circuit Court,"",281,847
+GG26,St. Mary's,Comptroller (500001793),Comptroller,"",12,34
+GG26,St. Mary's,County Commissioner (1) (500002006),County Commissioner,001,6,23
+GG26,St. Mary's,County Commissioner (2) (500002004),County Commissioner,002,11,21
+GG26,St. Mary's,County Commissioner (3) (500002005),County Commissioner,003,11,30
+GG26,St. Mary's,County Commissioner (4) (500002003),County Commissioner,004,35,102
+GG26,St. Mary's,County Commissioner President (500001935),Pres County Commission,"",7,34
+GG26,St. Mary's,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",21,68
+GG26,St. Mary's,House of Delegates (29A) (500001897),House of Delegates,29A,2,7
+GG26,St. Mary's,House of Delegates (29B) (500001884),House of Delegates,29B,4,14
+GG26,St. Mary's,House of Delegates (29C) (500001878),House of Delegates,29C,7,28
+GG26,St. Mary's,Judge of the Circuit Court (7) (500002048),Judge Circuit Court,Saint Mary's County Circuit Court 07,152,500
+GG26,St. Mary's,Judge of the Orphans' Court (500002136),Judge Orphans' Court,"",274,461
+GG26,St. Mary's,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,St. Mary's,Register of Wills (500002126),Register of Wills,"",258,830
+GG26,St. Mary's,Representative in Congress (5) (500001802),U.S. Congress,05,41,192
+GG26,St. Mary's,Sheriff (500002173),Sheriff,"",17,55
+GG26,St. Mary's,State Senator (29) (500001805),State Senator,29,17,38
+GG26,St. Mary's,State's Attorney (500002079),State's Attorney,"",334,1028
+GG26,St. Mary's,Treasurer (500002058),Treasurer,"",383,1079
+GG26,Talbot,Attorney General (500001794),Attorney General,"",4,10
+GG26,Talbot,Board of Education (1) (500002351),Board of Education,001,4,27
+GG26,Talbot,Board of Education (3) (500002352),Board of Education,003,2,18
+GG26,Talbot,Board of Education (4) (500002353),Board of Education,004,1,8
+GG26,Talbot,Board of Education (7) (500002350),Board of Education,007,1,11
+GG26,Talbot,Clerk of the Circuit Court (500002087),Clerk Circuit Court,"",85,289
+GG26,Talbot,Comptroller (500001793),Comptroller,"",2,10
+GG26,Talbot,County Council (500001936),County Council,"",13,72
+GG26,Talbot,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",17,49
+GG26,Talbot,House of Delegates (37B) (500001905),House of Delegates,37B,1,8
+GG26,Talbot,Judge of the Circuit Court (2) (500002394),Judge Circuit Court,Talbot County Circuit Court 02,33,140
+GG26,Talbot,Judge of the Orphans' Court (500002134),Judge Orphans' Court,"",79,174
+GG26,Talbot,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Talbot,Register of Wills (500002129),Register of Wills,"",46,248
+GG26,Talbot,Representative in Congress (1) (500001798),U.S. Congress,01,8,25
+GG26,Talbot,Sheriff (500002175),Sheriff,"",101,381
+GG26,Talbot,State Senator (37) (500001815),State Senator,37,0,3
+GG26,Talbot,State's Attorney (500002080),State's Attorney,"",126,411
+GG26,Washington,Attorney General (500001794),Attorney General,"",6,38
+GG26,Washington,Board of Education (500002335),Board of Education,"",180,614
+GG26,Washington,Clerk of the Circuit Court (500002085),Clerk Circuit Court,"",481,1149
+GG26,Washington,Comptroller (500001793),Comptroller,"",10,36
+GG26,Washington,County Commissioner (500001937),County Commissioner,"",196,591
+GG26,Washington,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",21,76
+GG26,Washington,House of Delegates (1C) (500001891),House of Delegates,01C,2,11
+GG26,Washington,House of Delegates (2A) (500001867),House of Delegates,02A,19,40
+GG26,Washington,House of Delegates (2B) (500001853),House of Delegates,02B,5,22
+GG26,Washington,Judge of the Orphans' Court (500002135),Judge Orphans' Court,"",26,60
+GG26,Washington,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Washington,Register of Wills (500002128),Register of Wills,"",487,1172
+GG26,Washington,Representative in Congress (6) (500001796),U.S. Congress,06,40,145
+GG26,Washington,Sheriff (500002174),Sheriff,"",33,76
+GG26,Washington,State Senator (1) (500001830),State Senator,01,1,14
+GG26,Washington,State Senator (2) (500001817),State Senator,02,17,41
+GG26,Washington,State's Attorney (500002081),State's Attorney,"",579,1452
+GG26,Washington,Treasurer (500002057),Treasurer,"",604,1424
+GG26,Wicomico,Attorney General (500001794),Attorney General,"",7,21
+GG26,Wicomico,Board of Education (2) (500002373),Board of Education,002,32,135
+GG26,Wicomico,Board of Education (3) (500002375),Board of Education,003,17,49
+GG26,Wicomico,Board of Education (4) (500002371),Board of Education,004,30,77
+GG26,Wicomico,Board of Education (5) (500002374),Board of Education,005,49,151
+GG26,Wicomico,Board of Education (6) (500002406),Board of Education,006,19,62
+GG26,Wicomico,Board of Education (7) (500002407),Board of Education,007,11,42
+GG26,Wicomico,Clerk of the Circuit Court (500002084),Clerk Circuit Court,"",195,824
+GG26,Wicomico,Comptroller (500001793),Comptroller,"",9,21
+GG26,Wicomico,County Council (1) (500001999),County Council,001,24,112
+GG26,Wicomico,County Council (2) (500001997),County Council,002,0,4
+GG26,Wicomico,County Council (3) (500002000),County Council,003,2,4
+GG26,Wicomico,County Council (4) (500001998),County Council,004,4,5
+GG26,Wicomico,County Council (5) (500001996),County Council,005,2,6
+GG26,Wicomico,County Council (6) (500002404),County Council,006,2,8
+GG26,Wicomico,County Council (7) (500002405),County Council,007,0,4
+GG26,Wicomico,County Executive (500001922),County Executive,"",13,51
+GG26,Wicomico,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",19,54
+GG26,Wicomico,House of Delegates (37A) (500001903),House of Delegates,37A,59,223
+GG26,Wicomico,House of Delegates (37B) (500001905),House of Delegates,37B,1,10
+GG26,Wicomico,House of Delegates (38A) (500001851),House of Delegates,38A,0,2
+GG26,Wicomico,House of Delegates (38B) (500001854),House of Delegates,38B,1,14
+GG26,Wicomico,House of Delegates (38C) (500001893),House of Delegates,38C,32,110
+GG26,Wicomico,Judge of the Orphans' Court (500002132),Judge Orphans' Court,"",107,269
+GG26,Wicomico,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Wicomico,Register of Wills (500002131),Register of Wills,"",381,1111
+GG26,Wicomico,Representative in Congress (1) (500001798),U.S. Congress,01,21,70
+GG26,Wicomico,Sheriff (500002177),Sheriff,"",34,129
+GG26,Wicomico,State Senator (37) (500001815),State Senator,37,2,7
+GG26,Wicomico,State Senator (38) (500001840),State Senator,38,6,13
+GG26,Wicomico,State's Attorney (500002082),State's Attorney,"",471,1411
+GG26,Worcester,Attorney General (500001794),Attorney General,"",5,10
+GG26,Worcester,Board of Education (1) (500002368),Board of Education,001,1,6
+GG26,Worcester,Board of Education (4) (500002370),Board of Education,004,6,49
+GG26,Worcester,Board of Education (6) (500002367),Board of Education,006,2,14
+GG26,Worcester,Board of Education (7) (500002369),Board of Education,007,3,37
+GG26,Worcester,Clerk of the Circuit Court (500002086),Clerk Circuit Court,"",105,436
+GG26,Worcester,Comptroller (500001793),Comptroller,"",6,14
+GG26,Worcester,County Commissioner (1) (500002034),County Commissioner,001,35,162
+GG26,Worcester,County Commissioner (2) (500002033),County Commissioner,002,14,68
+GG26,Worcester,County Commissioner (3) (500002032),County Commissioner,003,28,82
+GG26,Worcester,County Commissioner (4) (500002037),County Commissioner,004,24,82
+GG26,Worcester,County Commissioner (5) (500002036),County Commissioner,005,2,5
+GG26,Worcester,County Commissioner (6) (500002031),County Commissioner,006,26,116
+GG26,Worcester,County Commissioner (7) (500002035),County Commissioner,007,20,83
+GG26,Worcester,Governor / Lt. Governor (500001791),Governor / Lt. Governor,"",10,30
+GG26,Worcester,House of Delegates (38A) (500001851),House of Delegates,38A,0,6
+GG26,Worcester,House of Delegates (38C) (500001893),House of Delegates,38C,118,385
+GG26,Worcester,Judge of the Circuit Court (1) (500002395),Judge Circuit Court,Worcester County Circuit Court 01,47,251
+GG26,Worcester,Judge of the Orphans' Court (500002133),Judge Orphans' Court,"",70,179
+GG26,Worcester,"Judge, Appellate Court of Maryland At Large (500019218)",Appeals Judge MD at Lrg,"",0,0
+GG26,Worcester,Register of Wills (500002130),Register of Wills,"",92,385
+GG26,Worcester,Representative in Congress (1) (500001798),U.S. Congress,01,11,35
+GG26,Worcester,Sheriff (500002178),Sheriff,"",115,430
+GG26,Worcester,State Senator (38) (500001840),State Senator,38,4,15
+GG26,Worcester,State's Attorney (500002083),State's Attorney,"",143,556

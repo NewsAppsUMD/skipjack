@@ -1,4 +1,4 @@
-.PHONY: fetch parse turnout results results-unofficial voterfile race build-db site serve test clean turnout-model turnout-compare
+.PHONY: fetch parse turnout results results-unofficial voterfile cvr race build-db site serve test clean turnout-model turnout-compare
 
 fetch:
 	uv run skipjack fetch
@@ -23,6 +23,16 @@ results:
 results-unofficial:
 	uv run skipjack unofficial-fetch
 	uv run skipjack unofficial-parse
+
+# The board's cast vote records, from the zips in cvr-data/ (gitignored): undervotes and
+# overvotes in every contest and straight and split tickets in generals, by county, written to
+# data/cvr/. Needs results first (candidates are matched to the certified count).
+# Usage: make cvr
+cvr:
+	uv run python scripts/cvr/read.py
+	uv run python scripts/cvr/candidates.py
+	uv run python scripts/cvr/undervotes.py
+	uv run python scripts/cvr/tickets.py
 
 # Usage: make voterfile VOTERFILE_DIR="/path/to/voter files"
 voterfile:
