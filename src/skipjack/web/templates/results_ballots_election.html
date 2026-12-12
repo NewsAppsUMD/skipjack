@@ -5,6 +5,8 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% macro pct(v, digits=1) -%}{% if v is none %}&mdash;{% else %}{{ ("%." ~ digits ~ "f")|format(v) }}%{% endif %}{%- endmacro %}
+{# an early export's shortfall across its contests, from reconciliation()'s early_range #}
+{% macro short_range(rng) -%}{% set lo, hi = rng %}{% if pct(lo) == pct(hi) %}{{ pct(lo) }} short of the certified count{% else %}between {{ pct(lo) }} and {{ pct(hi) }} short of the certified count, depending on the contest{% endif %}{%- endmacro %}
 {% macro num(v) -%}{{ "{:,}".format(v) }}{%- endmacro %}
 {% macro csv_link(name) -%}<a href="{{ base }}/downloads/cvr/{{ e.code }}/{{ name }}.csv">{{ name }}.csv</a>{%- endmacro %}
 {% macro place(counties) -%}{% if not counties %}<span class="muted">&mdash;</span>{% elif counties|length > 3 %}{{ counties|length }} counties{% else %}{{ counties|join(", ") }}{% endif %}{%- endmacro %}
@@ -116,8 +118,8 @@
 <p class="note">Cards are the first cards with choices in two or more partisan contests, a
     contest with both a Democrat and a Republican on the ballot.
     {% for c in split.counties if c.early_export %}{{ c.county }}'s workbook is an export from
-    before the count finished, so it runs {{ pct(recon.early_short[c.county]) }} short of the
-    certified count. {% endfor %}
+    before the count finished, so it runs {{ short_range(recon.early_range[c.county]) }}.
+    {% endfor %}
     {{ csv_link("straight_ticket") }}</p>
 </section>
 {% endif %}
@@ -200,8 +202,8 @@
 <p>{{ num(rc.matched) }} of {{ num(rc.pairs) }} county and contest totals in the cast vote
     records match the certified count exactly.{% if rc.gaps %} The rest are listed below, largest
     gap first.{% endif %}
-    {% for c, short in early_exports %}{{ c }}'s workbook is an export from before the count
-    finished, so it runs {{ pct(short) }} short of the certified count.{% endfor %}</p>
+    {% for c, rng in early_exports %}{{ c }}'s workbook is an export from before the count
+    finished, so it runs {{ short_range(rng) }}.{% endfor %}</p>
 {% if rc.gaps %}
 <div class="overflow-auto">
 <table data-sortable class="results-table compact">

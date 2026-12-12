@@ -289,6 +289,27 @@ TICKET_GAP_NAMES = {
     "GG26": {"Attorney General": ("Brown", "Rutledge"), "Comptroller": ("Lierman", "Dunn")},
     "GG22": {"Attorney General": ("Brown", "Peroutka"), "Comptroller": ("Lierman", "Glassman")},
 }
+# Each candidate's name at first mention, as the certified results give it
+# (data/results/<E>/county/), without middle names and suffixes.
+TICKET_GAP_FULL_NAMES = {
+    "GG26": {
+        "Moore": "Wes Moore", "Cox": "Dan Cox", "Brown": "Anthony Brown",
+        "Lierman": "Brooke Lierman", "Rutledge": "James Rutledge", "Dunn": "Sonya Dunn",
+    },
+    "GG22": {"Peroutka": "Michael Peroutka", "Glassman": "Barry Glassman"},
+}  # fmt: skip
+# The offices of the contests each analysis reads, as reconciliation.csv names them: an
+# early export's shortfall on the page is measured over these.
+TICKET_GAP_OFFICES = ("Governor / Lt. Governor", "Attorney General", "Comptroller")
+HOGAN_TRUMP_OFFICES = ("President - Vice Pres", "U.S. Senator")
+_COUNT_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+
+
+def _tickets(parties: list[str]) -> dict:
+    """A year's minor tickets for governor: their number in words, their party names."""
+    names = [qr.party_name(p) for p in parties]
+    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    return {"count": _COUNT_WORDS.get(len(names), str(len(names))), "names": joined}
 
 
 def _analysis_files(name: str) -> list[str]:
@@ -327,7 +348,7 @@ async def ballots_ticket_gap(request: Request):
     brown, rutledge = TICKET_GAP_NAMES["GG26"]["Attorney General"]
     plot = cvr_plot.bars(
         [
-            ("Green and Working Class voters", s["minor_in"]),
+            (f"Green and WCP voters for {brown}", s["minor_in"]),
             (f"Cox voters who chose {brown}", s["cox_in"]),
             (f"Moore voters who chose {rutledge}", -s["moore_out"]),
             (f"No governor choice, then {brown}", s["blank_in"]),
@@ -335,11 +356,15 @@ async def ballots_ticket_gap(request: Request):
         ],
         fmt=_signed,
     )
-    t26, t22 = totals["GG26"], totals["GG22"]
-    totals_swing = {
-        k: t26["Attorney General"][k] - t22["Attorney General"][k]
-        for k in ("lead", "minor", "crossover")
-    }
+    t26, t22 = totals["GG26"], totals.get("GG22")
+    totals_swing = (
+        {
+            k: t26["Attorney General"][k] - t22["Attorney General"][k]
+            for k in ("lead", "minor", "crossover")
+        }
+        if t22
+        else None
+    )
     contests = list(t["state"]["GG26"])
     return _render(
         request,
@@ -349,13 +374,18 @@ async def ballots_ticket_gap(request: Request):
             "s": s,
             "plot": plot,
             "names": TICKET_GAP_NAMES,
+            "full": {**TICKET_GAP_FULL_NAMES["GG22"], **TICKET_GAP_FULL_NAMES["GG26"]},
+            "tickets": {
+                "GG26": _tickets(t26["Attorney General"]["minor_parties"]),
+                "GG22": _tickets(t22["Attorney General"]["minor_parties"]) if t22 else None,
+            },
             "contests": contests,
             "by_county": {c: _by_county(t["counties"][c]) for c in contests},
             "totals_ag": t26["Attorney General"],
             "totals_co": t26.get("Comptroller"),
             "totals_swing": totals_swing,
             "floor": t26["Attorney General"]["floor_pct"],
-            "kent_short": cvr.reconciliation("GG22")["early_short"].get("Kent"),
+            "kent_short": cvr.early_shortfall("GG22", "Kent", TICKET_GAP_OFFICES),
             "files": _analysis_files("ticket_gap"),
         },
     )
@@ -398,11 +428,12 @@ async def ballots_hogan_trump(request: Request):
             "lead": lead,
             "bands": bands,
             "falling": all(a > b for a, b in zip(shares, shares[1:])),
+            "top_band": max(h["bands"], key=lambda b: b["harris_voters_for_hogan_pct"]),
             "carried": [b for b in h["bands"] if _band_floor(b["band"]) >= 50],
             "top3": top3,
             "precincts": sum(b["precincts"] for b in h["bands"]),
             "map": harris_hogan_map(h["counties"]),
-            "wicomico_short": cvr.reconciliation("PG24")["early_short"].get("Wicomico"),
+            "wicomico_short": cvr.early_shortfall("PG24", "Wicomico", HOGAN_TRUMP_OFFICES),
             "files": _analysis_files("hogan_trump"),
         },
     )
@@ -439,7 +470,7 @@ async def ballots_election(request: Request, code: str):
             "rest_left": len(rest_left),
             "rest_left_one_county": sum(len(c["counties"]) == 1 for c in rest_left),
             "recon": recon,
-            "early_exports": sorted(recon["early_short"].items()),
+            "early_exports": sorted(recon["early_range"].items()),
             # a pair in every county needs no count of counties in its note
             "n_counties": len(COUNTY_CODES),
             "files": files,

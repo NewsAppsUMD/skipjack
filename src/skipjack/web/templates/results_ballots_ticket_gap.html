@@ -21,9 +21,11 @@
 <p class="secondary">From the State Board's cast vote records for the 2026 general, checked
     against the certified results.</p>
 
-<p>{{ ag[0] }} (attorney general) and {{ co[0] }} (comptroller) got more votes than Wes Moore.
-    The governor's contest had Green and Working Class Party tickets; the other two had only a
-    Democrat and a Republican. The theory: voters who left Moore for those tickets voted
+<p>{{ full[ag[0]] }} and {{ full[co[0]] }}, the Democrats for attorney general and
+    comptroller, got more votes than {{ full.Moore }}, the Democratic governor. Moore's contest,
+    against {{ full.Cox }}, the Republican for governor, also had Green and Working Class Party
+    (WCP) tickets; the other two had only a Democrat and a Republican, {{ full[ag[1]] }} for
+    attorney general and {{ full[co[1]] }} for comptroller. The theory: voters who left Moore for those tickets voted
     Democratic one line down. The cast vote records show each card's choice in all three
     contests, so the theory can be counted ballot by ballot.</p>
 
@@ -36,21 +38,25 @@
     <li>Of the {{ num(s.minor_voters) }} Green and Working Class voters on the records,
         {{ share(s.minor_in, s.minor_voters) }} chose {{ ag[0] }},
         {{ share(s.minor_to_rep, s.minor_voters) }} chose {{ ag[1] }} and
-        {{ share(s.minor_skip, s.minor_voters) }} left the contest blank.</li>
+        {{ share(s.minor_skip, s.minor_voters) }} left it blank, overvoted it or wrote someone
+        in.</li>
     <li>{{ num(s.cox_in) }} Cox voters chose {{ ag[0] }}, and {{ num(s.moore_out) }} Moore
         voters chose {{ ag[1] }}: a net {{ num(s.crossover_net|abs) }} toward
-        {{ ag[0] if s.crossover_net > 0 else "Moore" }}. Voters who made no choice for
-        governor but chose {{ ag[0] }}, less Moore voters who made none for attorney general,
+        {{ ag[0] if s.crossover_net > 0 else "Moore" }}. Voters who left governor blank,
+        overvoted it or wrote someone in but chose {{ ag[0] }}, less Moore voters who did the
+        same for attorney general,
         {% if s.blank_net < 0 %}take {{ num(-s.blank_net) }} back{% else %}add {{ num(s.blank_net) }}{% endif %}.</li>
     <li>For {{ co[0] }}, {{ num(l.minor_in) }} of the tickets' voters chose her:
         {{ pct(l.minor_share_pct) }} of her {{ num(l.lead) }}-vote lead.</li>
     {% if floor is not none %}
     <li>County totals, which see only net movement, had put the tickets' share of
         {{ ag[0] }}'s lead at {{ floor }}% at the least. The records put it at
-        {{ pct(s.minor_share_pct) }}{% if s.minor_share_pct < floor %}, below that floor: the
-        {{ num(s.minor_to_rep) }} Green and Working Class voters who chose {{ ag[1] }} hid
-        as many Cox voters who chose {{ ag[0] }}, so in the totals the crossover looked like
-        {{ num(totals_ag.crossover) }} when it was {{ num(s.crossover_net) }}{% endif %}.</li>
+        {{ pct(s.minor_share_pct) }}{% if s.minor_share_pct < floor %}, below that floor. In the
+        totals, the {{ num(s.minor_to_rep) }} Green and Working Class voters who chose
+        {{ ag[1] }} on the records offset Cox voters who chose {{ ag[0] }}: one reason the
+        crossover there, Cox's votes less {{ ag[1] }}'s, came to {{ num(totals_ag.crossover) }},
+        while on the records, Cox voters who chose {{ ag[0] }} less Moore voters who chose
+        {{ ag[1] }}, it was {{ num(s.crossover_net) }}{% endif %}.</li>
     {% endif %}
 </ul>
 </section>
@@ -90,12 +96,14 @@
 
 <section aria-labelledby="swing">
 <h2 id="swing">Against 2022</h2>
-<p>Moore, Cox, {{ ag[0] }} and {{ co[0] }} ran in 2022 too{% if s22.lead < 0 %}, when Moore ran
+<p>Moore, Cox, {{ ag[0] }} and {{ co[0] }} ran in 2022 too, when the Republicans for
+    attorney general and comptroller were {{ full[names.GG22["Attorney General"][1]] }} and
+    {{ full[names.GG22["Comptroller"][1]] }}{% if s22.lead < 0 %}; Moore ran
     {{ num(-s22.lead) }} votes ahead of {{ ag[0] }} on the cards{% endif %}. Since then
     {{ ag[0] }}'s standing against Moore has swung {{ num(sw.lead) }} votes:
     {{ signed(sw.minor) }} ({{ share(sw.minor, sw.lead) }}) from more minor-ticket voters
     choosing him and {{ signed(sw.crossover) }} ({{ share(sw.crossover, sw.lead) }}) from the
-    crossover vote turning his way.{% if totals_swing %} County totals had put the two at
+    crossover vote turning his way.{% if totals_swing and totals_swing.lead %} County totals had put the two at
     {{ share(totals_swing.minor, totals_swing.lead) }} and
     {{ share(totals_swing.crossover, totals_swing.lead) }} of a {{ num(totals_swing.lead) }}-vote
     swing.{% endif %}</p>
@@ -124,9 +132,12 @@
 </table>
 </div>
 <p class="note">The crossover, net, is Cox voters who chose the Democrat less Moore voters who
-    chose the Republican. The 2022 governor's contest had three minor tickets, the 2026 one
-    two.{% if kent_short is not none %} Kent's 2022 workbook is an export from before the count
-    finished, so it runs {{ pct(kent_short, 1) }} short of the certified count.{% endif %}</p>
+    chose the Republican.{% if tickets.GG22 %} The 2022 governor's contest had
+    {{ tickets.GG22.count }} minor tickets ({{ tickets.GG22.names }}), the 2026 one
+    {{ tickets.GG26.count }} ({{ tickets.GG26.names }}).{% endif %}{% if kent_short is not none %}
+    Kent's 2022 workbook is an export from before the count finished, so its governor, attorney
+    general and comptroller contests run {{ pct(kent_short, 1) }} short of the certified
+    count.{% endif %}</p>
 </section>
 
 <section aria-labelledby="counties">

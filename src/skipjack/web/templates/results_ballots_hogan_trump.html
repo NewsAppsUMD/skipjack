@@ -21,9 +21,11 @@
     against the certified results.</p>
 
 <p>Larry Hogan, the Republican for U.S. Senator, ran {{ num(s.hogan_minus_trump) }} votes
-    ahead of Donald Trump on the ballots in the records and still lost to Angela Alsobrooks.
-    County totals show the gap but not who made it. The cast vote records show both choices
-    on every ballot: President and U.S. Senator are on the one card of a 2024 ballot.</p>
+    ahead of Donald Trump, the Republican for president, on the ballots in the records and
+    still lost to Angela Alsobrooks, the Democrat. County totals show the gap but not who made
+    it. The cast vote records show both choices on every ballot, so they show how many voters
+    for Kamala Harris, the Democrat for president, chose Hogan: President and U.S. Senator
+    are on the one card of a 2024 ballot.</p>
 
 <section aria-labelledby="answer">
 <h2 id="answer">The short answer</h2>
@@ -40,10 +42,12 @@
         {{ num(s.trump_blank_sen) }} left the contest blank, overvoted it or wrote someone
         in.</li>
     <li>Hogan also picked up {{ num(s.minor_hogan) }} voters for other presidential tickets
-        and {{ num(s.blank_hogan) }} who made no choice for President.</li>
-    <li>The Harris-Hogan vote was largest as a share in Republican places
-        ({{ pct(first.harris_voters_for_hogan_pct) }} of Harris voters in precincts where
-        Harris had {{ first.band }} of the two-party vote) and largest in number in
+        and {{ num(s.blank_hogan) }} who left President blank, overvoted it or wrote someone
+        in.</li>
+    <li>The Harris-Hogan vote was largest as a share in precincts
+        {{ "Harris" if top_band in carried else "Trump" }} carried
+        ({{ pct(top_band.harris_voters_for_hogan_pct) }}
+        of Harris voters in precincts where Harris had {{ top_band.band }} of the two-party vote) and largest in number in
         {% for c in top3 %}{{ c.county }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %},
         which together cast {{ share(top3_hogan, s.harris_hogan) }} of it.</li>
 </ul>
@@ -74,10 +78,12 @@
 <section aria-labelledby="precincts">
 <h2 id="precincts">By precinct</h2>
 <p>The {{ num(precincts) }} precincts grouped by Harris's share of the Harris and Trump vote.
-    The redder the precinct, the likelier a Harris voter was to choose Hogan: from
+    {% if falling %}The redder the precinct, the likelier a Harris voter was to choose Hogan:
+    from {{ pct(first.harris_voters_for_hogan_pct) }} where she had {{ first.band }} to
+    {{ pct(last.harris_voters_for_hogan_pct) }} where she had {{ last.band }}, falling in every
+    band.{% else %}The share of Harris voters who chose Hogan ran from
     {{ pct(first.harris_voters_for_hogan_pct) }} where she had {{ first.band }} to
-    {{ pct(last.harris_voters_for_hogan_pct) }} where she had {{ last.band }}{% if falling %},
-    falling in every band{% endif %}.
+    {{ pct(last.harris_voters_for_hogan_pct) }} where she had {{ last.band }}.{% endif %}
     {% if carried_hogan > s.harris_hogan / 2 %}But Hogan's Harris voters came mostly from
     Democratic precincts, where most Harris voters live: {% endif %}
     {{ num(carried_hogan) }} of the {{ num(s.harris_hogan) }} lived in precincts Harris carried. In the precincts where she had {{ last.band }}, {{ pct(last.hogan_voters_from_harris_pct) }}
@@ -164,8 +170,9 @@
 </table>
 </div>
 {% if wicomico_short is not none %}
-<p class="note">Wicomico's workbook is an export from before the count finished, so it runs
-    {{ pct(wicomico_short) }} short of the certified count.</p>
+<p class="note">Wicomico's workbook is an export from before the count finished, so its
+    President and U.S. Senator contests run {{ pct(wicomico_short) }} short of the certified
+    count.</p>
 {% endif %}
 </section>
 

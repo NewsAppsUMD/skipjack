@@ -225,18 +225,26 @@ def top_by_party(rows: list[dict]) -> list[dict]:
     ]
 
 
+def _short_pct(rows: list[dict]) -> float | None:
+    certified = sum(_int(r["certified_votes"]) for r in rows)
+    if not certified:
+        return None
+    return 100 * (1 - sum(_int(r["cvr_votes"]) for r in rows) / certified)
+
+
 def reconciliation(code: str, cvr_dir: Path = CVR_DIR) -> dict:
     """CVR votes against certified votes for each county and contest: how many match, and
-    the ones that do not, largest gap first, early exports flagged. early_short gives each
-    early export's shortfall: its contests' votes in the records against the certified
-    votes, as a percent short."""
+    the ones that do not, largest gap first, early exports flagged. early_range gives each
+    early export's shortfall as (least, most) percent short across its contests, since one
+    pooled figure would hide how much the contests differ."""
     rows = _rows(cvr_dir / code / "reconciliation.csv")
-    early_short = {}
+    early_range = {}
     for code_, county in EARLY_EXPORTS:
-        mine = [r for r in rows if code_ == code and r["county"] == county]
-        certified = sum(_int(r["certified_votes"]) for r in mine)
-        if certified:
-            early_short[county] = 100 * (1 - sum(_int(r["cvr_votes"]) for r in mine) / certified)
+        if code_ != code:
+            continue
+        shorts = [s for r in rows if r["county"] == county if (s := _short_pct([r])) is not None]
+        if shorts:
+            early_range[county] = (min(shorts), max(shorts))
     gaps = [
         {"county": r["county"], "contest": r["contest"], "name": _contest_name(r["contest"]),
          "cvr": _int(r["cvr_votes"]), "certified": _int(r["certified_votes"]),
@@ -250,8 +258,28 @@ def reconciliation(code: str, cvr_dir: Path = CVR_DIR) -> dict:
         "pairs": len(rows),
         "matched": len(rows) - len(gaps),
         "gaps": gaps,
-        "early_short": early_short,
+        "early_range": early_range,
     }
+
+
+def early_shortfall(
+    code: str, county: str, offices: tuple[str, ...] | None = None, cvr_dir: Path | None = None
+) -> float | None:
+    """How far an early export runs short of the certified count, in percent, over the
+    contests of the given offices (reconciliation.csv's office column, e.g. "U.S. Senator"),
+    or over all its contests when offices is None. None when the county is not an early
+    export, its reconciliation.csv is not committed, or no contest matches. cvr_dir defaults
+    to CVR_DIR as it stands at the call, so a test can point it elsewhere."""
+    path = (CVR_DIR if cvr_dir is None else cvr_dir) / code / "reconciliation.csv"
+    if (code, county) not in EARLY_EXPORTS or not path.is_file():
+        return None
+    return _short_pct(
+        [
+            r
+            for r in _rows(path)
+            if r["county"] == county and (offices is None or r["office"] in offices)
+        ]
+    )
 
 
 FLOW_INTS = (
@@ -295,7 +323,8 @@ def ticket_gap_totals(analyses_dir: Path = ANALYSES_DIR) -> dict:
     """statewide.csv: each Democrat's certified lead over Moore from county totals and its
     parts, by election and contest. floor_pct is the least share of the lead the minor
     tickets can supply on net movement ("86% to 100%" gives 86); None when there was no
-    lead to explain."""
+    lead to explain. minor_parties lists the minor tickets for governor that year, by
+    party code ("GRN 48,826, WCP 43,863" gives GRN and WCP)."""
     out: dict[str, dict] = {}
     for r in _rows(analyses_dir / "ticket_gap" / "statewide.csv"):
         floor = re.match(r"(\d+)% to", r["Share minor tickets can explain"])
@@ -304,6 +333,7 @@ def ticket_gap_totals(analyses_dir: Path = ANALYSES_DIR) -> dict:
             "minor": _signed(r["Minor tickets"]),
             "crossover": _signed(r["Rep for governor less this Rep"]),
             "floor_pct": int(floor[1]) if floor else None,
+            "minor_parties": re.findall(r"([A-Z]+) [\d,]+", r["Minor tickets for governor"]),
         }
     return out
 

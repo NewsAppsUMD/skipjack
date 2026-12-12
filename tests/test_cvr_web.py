@@ -5,11 +5,11 @@ check consistency against them, so a new `make cvr` run does not break them."""
 from __future__ import annotations
 
 import csv
-from markupsafe import escape
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from markupsafe import escape
 
 from skipjack.web import cvr
 from skipjack.web.app import create_app
@@ -213,13 +213,36 @@ def test_reconciliation_counts_matches_and_lists_the_gaps(full_dir):
     assert (r["pairs"], r["matched"]) == (2, 1)
     assert r["gaps"][0]["county"] == "Kent" and r["gaps"][0]["difference"] == -2
     assert r["gaps"][0]["name"] == "Governor"
-    assert r["early_short"] == {}
+    assert r["early_range"] == {}
 
 
-def test_an_early_exports_shortfall_is_its_votes_against_the_certified(full_dir, monkeypatch):
+def _two_office_recon(full_dir):
+    _write(full_dir / "GG26" / "reconciliation.csv", [
+        {"election": "GG26", "county": "Kent", "contest": "Governor (1)", "office": "Governor",
+         "district": "", "cvr_votes": 8, "certified_votes": 10, "difference": -2},
+        {"election": "GG26", "county": "Kent", "contest": "Sheriff (2)", "office": "Sheriff",
+         "district": "", "cvr_votes": 95, "certified_votes": 100, "difference": -5},
+        {"election": "GG26", "county": "Allegany", "contest": "Governor (1)", "office": "Governor",
+         "district": "", "cvr_votes": 5, "certified_votes": 10, "difference": -5},
+    ])  # fmt: skip
+
+
+def test_an_early_exports_range_runs_across_its_contests(full_dir, monkeypatch):
     monkeypatch.setattr(cvr, "EARLY_EXPORTS", {("GG26", "Kent")})
+    _two_office_recon(full_dir)
     r = cvr.reconciliation("GG26", full_dir)
-    assert r["early_short"] == {"Kent": pytest.approx(20.0)}  # 8 of 10
+    assert r["early_range"] == {"Kent": (pytest.approx(5.0), pytest.approx(20.0))}
+
+
+def test_an_early_exports_shortfall_is_measured_over_the_offices_given(full_dir, monkeypatch):
+    monkeypatch.setattr(cvr, "EARLY_EXPORTS", {("GG26", "Kent")})
+    _two_office_recon(full_dir)
+    assert cvr.early_shortfall("GG26", "Kent", ("Governor",), full_dir) == pytest.approx(20.0)
+    # pooled: 103 of 110
+    assert cvr.early_shortfall("GG26", "Kent", None, full_dir) == pytest.approx(100 * 7 / 110)
+    assert cvr.early_shortfall("GG26", "Kent", ("Comptroller",), full_dir) is None
+    assert cvr.early_shortfall("GG26", "Allegany", ("Governor",), full_dir) is None  # not early
+    assert cvr.early_shortfall("GG22", "Kent", ("Governor",), full_dir) is None  # no file
 
 
 @needs_cvr
@@ -303,6 +326,11 @@ def _client():
     return TestClient(create_app())
 
 
+def _page(url: str) -> str:
+    """A page's HTML with each run of whitespace one space, as a reader sees the text."""
+    return " ".join(_client().get(url).text.split())
+
+
 @needs_cvr
 def test_the_hub_lists_every_election_and_both_analyses():
     text = _client().get("/results/ballots/").text
@@ -382,12 +410,24 @@ def test_a_primary_has_no_split_section():
 @needs_cvr
 def test_the_reconciliation_counts_matches():
     rc = cvr.reconciliation("GG22")
-    text = _client().get("/results/ballots/gg22/").text
+    text = _page("/results/ballots/gg22/")
     assert f"{rc['matched']:,} of {rc['pairs']:,}" in text
     assert "Kent" in text[text.index('id="recon"') :]
-    # the split note and the reconciliation give Kent's one shortfall, from the files
-    short = f"{rc['early_short']['Kent']:.1f}% short"
+    # the split note and the reconciliation give the range of Kent's shortfall across its
+    # contests, from the files, not one pooled figure
+    lo, hi = rc["early_range"]["Kent"]
+    assert lo < hi
+    short = (
+        f"between {lo:.1f}% and {hi:.1f}% short of the certified count, depending on the contest"
+    )
     assert text.count(short) == 2
+
+
+@needs_cvr
+def test_the_pg24_page_gives_wicomicos_range():
+    lo, hi = cvr.reconciliation("PG24")["early_range"]["Wicomico"]
+    text = _page("/results/ballots/pg24/")
+    assert f"between {lo:.1f}% and {hi:.1f}% short" in text
     assert "a little short" not in text and "a few percent" not in text
 
 
@@ -455,7 +495,7 @@ def test_the_ticket_gap_page_compares_the_county_totals_floor():
 @needs_analyses
 def test_the_ticket_gap_page_swings_from_2022_and_names_counties_over_100():
     t = cvr.ticket_gap()
-    text = _client().get("/results/ballots/ticket-gap-2026/").text
+    text = _page("/results/ballots/ticket-gap-2026/")
     for contest in ("Attorney General", "Comptroller"):
         sw = t["swing"][contest]
         assert f"{sw['lead']:+,}" in text and f"{sw['crossover']:+,}" in text
@@ -465,8 +505,9 @@ def test_the_ticket_gap_page_swings_from_2022_and_names_counties_over_100():
     counties = text[start : text.index("<details", start)]
     for c in over:
         assert str(escape(c["county"])) in counties and f"{c['crossover_net']:+,}" in counties
-    kent = cvr.reconciliation("GG22")["early_short"]["Kent"]
-    assert f"{kent:.1f}% short" in text
+    kent = cvr.early_shortfall("GG22", "Kent", results.TICKET_GAP_OFFICES)
+    assert f"governor, attorney general and comptroller contests run {kent:.1f}% short" in text
+    assert f"{cvr.early_shortfall('GG22', 'Kent'):.1f}% short" not in text  # not the pooled
 
 
 @needs_analyses
@@ -489,7 +530,7 @@ def test_the_hogan_trump_page_shows_the_lead_and_its_parts():
 @needs_analyses
 def test_the_hogan_trump_page_has_bands_a_map_and_the_wicomico_caveat():
     h = cvr.hogan_trump()
-    text = _client().get("/results/ballots/hogan-trump-2024/").text
+    text = _page("/results/ballots/hogan-trump-2024/")
     first, last = h["bands"][0], h["bands"][-1]
     assert f"{first['harris_voters_for_hogan_pct']:.1f}%" in text
     assert f"{last['harris_voters_for_hogan_pct']:.1f}%" in text
@@ -498,8 +539,9 @@ def test_the_hogan_trump_page_has_bands_a_map_and_the_wicomico_caveat():
     assert f"{carried:,} of the {h['state']['harris_hogan']:,}" in text
     assert 'data-map="harris-hogan"' in text and 'id="county-prince-georges"' in text
     assert f"{sum(b['precincts'] for b in h['bands']):,} precincts" in text
-    wic = cvr.reconciliation("PG24")["early_short"]["Wicomico"]
-    assert f"{wic:.1f}% short" in text
+    wic = cvr.early_shortfall("PG24", "Wicomico", results.HOGAN_TRUMP_OFFICES)
+    assert f"President and U.S. Senator contests run {wic:.1f}% short" in text
+    assert wic > cvr.early_shortfall("PG24", "Wicomico") + 0.1  # the pooled figure is not it
 
 
 @needs_cvr
@@ -595,3 +637,112 @@ def test_the_data_page_lists_the_cvr_downloads():
     assert 'href="/downloads/cvr/analyses/hogan_trump/county.csv"' in text
     assert 'href="/downloads/cvr/analyses/ticket_gap/cvr_flows.csv"' in text
     assert 'href="/results/ballots/gg26/"' in text
+
+
+@needs_analyses
+def test_the_ticket_gap_floor_bullet_does_not_claim_the_offset_is_one_for_one():
+    s = cvr.ticket_gap()["state"]["GG26"]["Attorney General"]
+    text = _page("/results/ballots/ticket-gap-2026/")
+    assert "as many" not in text
+    assert f"the {s['minor_to_rep']:,} Green and Working Class voters who chose Rutledge" in text
+    assert "offset Cox voters who chose Brown" in text
+
+
+@needs_analyses
+def test_the_ticket_gap_bar_names_only_the_voters_who_chose_brown():
+    text = _page("/results/ballots/ticket-gap-2026/")
+    assert "Green and WCP voters for Brown" in text
+    assert "Working Class Party (WCP)" in text
+    assert ">Green and Working Class voters<" not in text
+
+
+def _results_names(code: str) -> str:
+    return "".join(p.read_text() for p in (DATA_DIR / "results" / code / "county").glob("*.csv"))
+
+
+@needs_analyses
+def test_the_ticket_gap_page_introduces_each_candidate_from_the_certified_results():
+    text = _page("/results/ballots/ticket-gap-2026/")
+    for code, names in results.TICKET_GAP_FULL_NAMES.items():
+        on_file = _results_names(code)
+        for surname, full in names.items():
+            first, *_ = full.split()
+            assert first in on_file and surname in on_file, (code, full)
+            assert full in text
+    assert "Wes Moore, the Democratic governor" in text
+    assert "Dan Cox, the Republican for governor" in text
+    # each full name comes before the surname alone
+    for full in ("Anthony Brown", "Brooke Lierman", "James Rutledge", "Sonya Dunn"):
+        surname = full.split()[-1]
+        body = text[text.index("</h1>") :]
+        assert body.index(full) <= body.index(surname)
+
+
+@needs_analyses
+def test_the_ticket_gap_page_counts_the_minor_tickets_from_the_files():
+    rows = _statewide_totals()
+    text = _page("/results/ballots/ticket-gap-2026/")
+    n22 = len(rows[("GG22", "Attorney General")]["Minor tickets for governor"].split(", "))
+    n26 = len(rows[("GG26", "Attorney General")]["Minor tickets for governor"].split(", "))
+    words = {2: "two", 3: "three"}
+    assert f"had {words[n22]} minor tickets (Green, Libertarian and Working Class)" in text
+    assert f"the 2026 one {words[n26]} (Green and Working Class)" in text
+    assert "left the contest blank." not in text
+    assert "left it blank, overvoted it or wrote someone in" in text
+
+
+@needs_analyses
+def test_the_ticket_gap_page_gives_the_county_totals_swing():
+    t = cvr.ticket_gap_totals()
+    lead = t["GG26"]["Attorney General"]["lead"] - t["GG22"]["Attorney General"]["lead"]
+    text = _page("/results/ballots/ticket-gap-2026/")
+    assert f"of a {lead:,}-vote swing" in text
+
+
+@needs_analyses
+def test_the_ticket_gap_page_does_without_the_2022_reconciliation(monkeypatch, tmp_path):
+    (tmp_path / "GG22").mkdir()
+    monkeypatch.setattr(cvr, "CVR_DIR", tmp_path)
+    r = _client().get("/results/ballots/ticket-gap-2026/")
+    assert r.status_code == 200
+    assert "Kent's 2022 workbook" not in r.text
+
+
+@needs_analyses
+def test_the_hogan_trump_page_introduces_each_candidate():
+    on_file = _results_names("PG24")
+    text = _page("/results/ballots/hogan-trump-2024/")
+    body = text[text.index("</h1>") :]
+    for full, role in (
+        ("Larry Hogan", "the Republican for U.S. Senator"),
+        ("Angela Alsobrooks", "the Democrat"),
+        ("Donald Trump", "the Republican for president"),
+        ("Kamala Harris", "the Democrat for president"),
+    ):
+        assert full.split()[0] in on_file and full.split()[-1] in on_file
+        assert f"{full}, {role}" in body
+        assert body.index(full) <= body.index(full.split()[-1])
+    assert "the Libertarian, Mike Scott" in body
+
+
+@needs_analyses
+def test_the_redder_precinct_sentence_needs_the_shares_to_fall(monkeypatch):
+    h = cvr.hogan_trump()
+    bands = [dict(b) for b in h["bands"]]
+    shares = [b["harris_voters_for_hogan_pct"] for b in bands]
+    bands[0]["harris_voters_for_hogan_pct"], bands[1]["harris_voters_for_hogan_pct"] = (
+        shares[1],
+        shares[0],
+    )
+    monkeypatch.setattr(cvr, "hogan_trump", lambda *a, **k: {**h, "bands": bands})
+    text = _page("/results/ballots/hogan-trump-2024/")
+    assert "The redder the precinct" not in text
+    top = max(bands, key=lambda b: b["harris_voters_for_hogan_pct"])
+    assert f"({top['harris_voters_for_hogan_pct']:.1f}% of Harris voters in precincts where" in text
+    assert f"Harris had {top['band']} of the two-party vote)" in text
+
+
+@needs_analyses
+def test_the_redder_precinct_sentence_shows_when_the_shares_fall():
+    text = _page("/results/ballots/hogan-trump-2024/")
+    assert "The redder the precinct, the likelier a Harris voter was to choose Hogan" in text
