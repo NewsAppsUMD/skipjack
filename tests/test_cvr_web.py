@@ -567,3 +567,31 @@ def test_the_static_site_has_no_ballots_pages_without_aggregates(monkeypatch):
 
     monkeypatch.setattr(cvr, "elections", lambda *a, **k: [])
     assert static_site.ballots_urls() == []
+
+
+def test_cvr_listing_reads_each_election_and_analysis_folder(cvr_dir):
+    from skipjack.web.routes.data import cvr_listing
+
+    (cvr_dir / "analyses" / "hogan_trump").mkdir(parents=True)
+    (cvr_dir / "analyses" / "hogan_trump" / "county.csv").write_text("county\n")
+    (cvr_dir / "analyses" / "hogan_trump" / "tables.md").write_text("# not a csv\n")
+    blocks = cvr_listing(cvr_dir.parent)
+    elections = [b for b in blocks if b.get("code")]
+    assert [b["code"] for b in elections] == [e["code"] for e in cvr.elections(cvr_dir)]
+    first = elections[0]
+    assert first["provenance"] == f"{cvr_dir.name}/{first['code']}/provenance.json"
+    assert all(f["path"].endswith(".csv") for f in first["files"])
+    ht = blocks[-1]
+    assert ht["analysis"] == "hogan_trump"
+    assert [f["path"] for f in ht["files"]] == [f"{cvr_dir.name}/analyses/hogan_trump/county.csv"]
+
+
+@needs_cvr
+def test_the_data_page_lists_the_cvr_downloads():
+    text = _client().get("/data/").text
+    assert "<h2>Cast vote records</h2>" in text
+    assert 'href="/downloads/cvr/GG26/straight_ticket.csv"' in text
+    assert 'href="/downloads/cvr/GG26/provenance.json"' in text
+    assert 'href="/downloads/cvr/analyses/hogan_trump/county.csv"' in text
+    assert 'href="/downloads/cvr/analyses/ticket_gap/cvr_flows.csv"' in text
+    assert 'href="/results/ballots/gg26/"' in text

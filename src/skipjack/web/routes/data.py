@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, PlainTextResponse
 
 from skipjack.pipeline.turnout import may_publish
 from skipjack.web.bulk import BULK_FILES, DESCRIPTIONS
-from skipjack.web import statewide_csv
+from skipjack.web import cvr, statewide_csv
 from skipjack.web.db import get_db
 from skipjack.pipeline.results import RESULTS_ELECTIONS
 from skipjack.pipeline.results_unofficial import UNOFFICIAL_RESULTS
@@ -250,6 +250,47 @@ def turnout_listing(data_dir: Path) -> list[dict]:
     return blocks
 
 
+CVR_ANALYSES = {
+    "ticket_gap": ("Ticket gap, 2026 general", "ticket-gap-2026"),
+    "hogan_trump": ("Hogan and Trump, 2024 general", "hogan-trump-2024"),
+}
+
+
+def cvr_listing(data_dir: Path) -> list[dict]:
+    """The cast vote record aggregates: one block per election (newest first) with its CSVs
+    and the provenance.json of the run that wrote them, then one per analysis folder. The CSVs
+    have no sidecars of their own: an election's provenance.json covers its folder."""
+
+    def files(csvs: list[Path]) -> list[dict]:
+        return [{"name": c.name, "path": c.relative_to(data_dir).as_posix()} for c in csvs]
+
+    cvr_dir = data_dir / "cvr"
+    blocks: list[dict] = []
+    for e in cvr.elections(cvr_dir):
+        d = cvr_dir / e["code"]
+        blocks.append(
+            {
+                "code": e["code"],
+                "name": e["name"],
+                "slug": e["slug"],
+                "files": files(sorted(d.glob("*.csv"))),
+                "provenance": (d / "provenance.json").relative_to(data_dir).as_posix(),
+            }
+        )
+    for name, (title, slug) in CVR_ANALYSES.items():
+        csvs = sorted((cvr_dir / "analyses" / name).glob("*.csv"))
+        if csvs:
+            blocks.append(
+                {
+                    "analysis": name,
+                    "name": title,
+                    "slug": slug if cvr.has_analysis(name, cvr_dir / "analyses") else None,
+                    "files": files(csvs),
+                }
+            )
+    return blocks
+
+
 def voter_file_listing(data_dir: Path) -> list[dict]:
     snapshots = []
     root = data_dir / "voter_file"
@@ -294,6 +335,7 @@ async def data_page(request: Request):
             "results_sections": results_listing(DATA_DIR),
             "unofficial_sections": results_unofficial_listing(DATA_DIR),
             "statewide_sections": statewide_listing(),
+            "cvr_sections": cvr_listing(DATA_DIR),
             "discrepancies": "voter_registration/source_discrepancies.csv" in available,
         },
     )

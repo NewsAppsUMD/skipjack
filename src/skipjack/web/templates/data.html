@@ -127,6 +127,29 @@
 {% endfor %}
 {% endif %}
 
+{% if cvr_sections %}
+<h2>Cast vote records</h2>
+<p>
+    County aggregates of the State Board's cast vote records: how each ballot card was marked,
+    summed by county and contest. No single ballot is published. These files have no
+    <code>_provenance.json</code> of their own: each election's <code>provenance.json</code>
+    lists every workbook read, with its checksum and card count;
+    the <a href="https://github.com/NewsAppsUMD/skipjack/blob/main/data/cvr/README.md">readme</a>
+    defines every column. The analyses' tables are built from these aggregates.
+</p>
+{% for section in cvr_sections %}
+<section class="dataset">
+    <h3>{% if section.code %}{{ section.code }} — {% endif %}{{ section.name }}{% if section.slug %} (<a href="{{ base }}/results/ballots/{{ section.slug }}/">page</a>){% endif %}</h3>
+    <p>
+        {% for f in section.files %}
+        <a href="{{ base }}/downloads/{{ f.path }}" style="white-space:nowrap">{{ f.name }}</a>&nbsp;
+        {% endfor %}
+        {% if section.provenance %}(<a href="{{ base }}/downloads/{{ section.provenance }}">provenance</a>){% endif %}
+    </p>
+</section>
+{% endfor %}
+{% endif %}
+
 {% if results_sections or unofficial_sections %}
 <h2>Election results</h2>
 <p>
