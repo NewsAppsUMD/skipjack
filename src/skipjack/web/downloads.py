@@ -11,6 +11,8 @@ unofficial early-voting tallies (see skipjack.pipeline.turnout.may_publish). The
 election: only elections the registry marks published are offered. The
 unofficial results (results_unofficial) are offered only while the count runs, and only the
 newest snapshot: once the certified results are published they are no longer offered.
+The cast vote record aggregates (cvr: the county tables under cvr/<CODE>/ and the two
+analyses' tables under cvr/analyses/) are mounted and served wholesale; they hold no voter data.
 """
 
 from __future__ import annotations
@@ -28,8 +30,9 @@ DOWNLOAD_ROOTS = (
     "results",
     "results_unofficial",
     "turnout_model",
+    "cvr",
 )
-MOUNTED_ROOTS = ("voter_registration", "voter_file", "turnout_model")
+MOUNTED_ROOTS = ("voter_registration", "voter_file", "turnout_model", "cvr")
 DOWNLOAD_SUFFIXES = {".csv", ".json"}
 GZIP_SUFFIX = ".csv.gz"  # the precinct and question-precinct files
 # Only results/ offers gzipped CSVs: turnout_model's .csv.gz draw files are left out of the

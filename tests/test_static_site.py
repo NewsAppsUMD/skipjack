@@ -108,6 +108,7 @@ def test_downloads_are_only_aggregates():
             "results",
             "results_unofficial",
             "turnout_model",
+            "cvr",
         }
         for f in files
     )
