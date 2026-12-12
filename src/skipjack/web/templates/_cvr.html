@@ -1,0 +1,19 @@
+{# The Ballots pages' bar chart (web/cvr_plot.py bars()). Every coordinate comes from Python;
+   each figure has a table twin beside it in the page. Import: {% import "_cvr.html" as cvr %} #}
+
+{% macro bars(p, caption) -%}
+<figure class="cvr-bars">
+    <figcaption>{{ caption }}</figcaption>
+    <svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ caption }}">
+        {% for r in p.rows %}
+        <g>
+            <title>{{ r.label }}: {{ r.text }}</title>
+            <text x="{{ r.label_x }}" y="{{ r.text_y }}" text-anchor="end" class="cvr-bar-label">{{ r.label }}</text>
+            <rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ p.bar }}" class="cvr-bar{% if r.negative %} cvr-bar-neg{% endif %}"></rect>
+            <text x="{{ r.text_x }}" y="{{ r.text_y }}" text-anchor="{{ r.anchor }}" class="cvr-bar-value">{{ r.text }}</text>
+        </g>
+        {% endfor %}
+        <line x1="{{ p.x0 }}" x2="{{ p.x0 }}" y1="0" y2="{{ p.height }}" class="cvr-zero"></line>
+    </svg>
+</figure>
+{%- endmacro %}

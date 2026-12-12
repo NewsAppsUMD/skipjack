@@ -748,6 +748,17 @@ nav.breadcrumb { display: block; }
 .dot-plot g:hover .dot { stroke: #0b0b0b; }
 .dot-plot figcaption { margin-top: 0.4rem; }
 
+/* The Ballots pages' bar charts (templates/_cvr.html, web/cvr_plot.py): navy bars from a gray
+   zero line, red for a negative part. Text at 13px, which cvr_plot's CHAR_PX measures. */
+.cvr-bars { margin: 0 0 1.25rem; max-width: 760px; }
+.cvr-bars svg { display: block; width: 100%; height: auto; }
+.cvr-bars figcaption { margin-bottom: 0.4rem; }
+.cvr-bar { fill: #19384a; }
+.cvr-bar-neg { fill: #ab483e; }
+.cvr-zero { stroke: #898781; stroke-width: 1; }
+.cvr-bar-label, .cvr-bar-value { font-size: 13px; fill: #0b0b0b; }
+.cvr-bars g:hover .cvr-bar { opacity: 0.85; }
+
 /* The county results-over-time figures (templates/_results_trends.html, web/results_trends_plot.py).
    Blue and red only for the parties; the margin tiles reuse the maps' ramp (maps.css). */
 .trend { margin: 0 0 1.5rem; max-width: 760px; }
