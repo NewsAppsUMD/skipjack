@@ -201,3 +201,66 @@ def reconciliation(code: str, cvr_dir: Path = CVR_DIR) -> dict:
     ]  # fmt: skip
     gaps.sort(key=lambda g: -abs(g["difference"]))
     return {"pairs": len(rows), "matched": len(rows) - len(gaps), "gaps": gaps}
+
+
+FLOW_INTS = (
+    "cards", "moore", "down_dem", "lead", "minor_voters", "minor_in", "minor_to_rep",
+    "minor_skip", "cox_in", "moore_out", "crossover_net", "blank_in", "blank_out", "blank_net",
+)  # fmt: skip
+
+
+def ticket_gap(analyses_dir: Path = ANALYSES_DIR) -> dict:
+    """cvr_flows.csv: each Democrat's lead over Moore split ballot by ballot. state[code]
+    [contest] and counties[contest] (GG26, A to Z), and the swing from GG22 to GG26 in the
+    minor-ticket and crossover parts."""
+    state: dict[str, dict] = {}
+    counties: dict[str, list[dict]] = {}
+    for r in _rows(analyses_dir / "ticket_gap" / "cvr_flows.csv"):
+        row = {"county": r["county"], **{k: _int(r[k]) for k in FLOW_INTS}}
+        row["minor_share_pct"] = _pct(row["minor_in"], row["lead"]) if row["lead"] > 0 else None
+        if r["county"] == STATE:
+            state.setdefault(r["election"], {})[r["contest"]] = row
+        elif r["election"] == "GG26":
+            counties.setdefault(r["contest"], []).append(row)
+    for rows in counties.values():
+        rows.sort(key=lambda r: r["county"])
+    swing = {
+        contest: {
+            "lead": s26["lead"] - state["GG22"][contest]["lead"],
+            "minor": s26["minor_in"] - state["GG22"][contest]["minor_in"],
+            "crossover": s26["crossover_net"] - state["GG22"][contest]["crossover_net"],
+            "blank": s26["blank_net"] - state["GG22"][contest]["blank_net"],
+        }
+        for contest, s26 in state["GG26"].items()
+    }
+    return {"state": state, "counties": counties, "swing": swing}
+
+
+HT_SHARES = (
+    "harris_voters_for_hogan", "trump_voters_for_hogan", "hogan_voters_from_harris",
+    "harris_two_party", "hogan_two_party",
+)  # fmt: skip
+
+
+def _ht_row(r: dict, label: str) -> dict:
+    row = {}
+    for k, v in r.items():
+        if k == label:
+            row[k] = v
+        elif k in HT_SHARES:
+            row[f"{k}_pct"] = 100 * float(v)
+        else:
+            row[k] = _int(v)
+    return row
+
+
+def hogan_trump(analyses_dir: Path = ANALYSES_DIR) -> dict:
+    """county.csv and precinct_bands.csv: who split their 2024 ballots between Trump and
+    Hogan. The state row, the counties A to Z, and the precinct bands by Harris's share."""
+    d = analyses_dir / "hogan_trump"
+    rows = [_ht_row(r, "county") for r in _rows(d / "county.csv")]
+    return {
+        "state": next(r for r in rows if r["county"] == STATE),
+        "counties": sorted((r for r in rows if r["county"] != STATE), key=lambda r: r["county"]),
+        "bands": [_ht_row(r, "band") for r in _rows(d / "precinct_bands.csv")],
+    }

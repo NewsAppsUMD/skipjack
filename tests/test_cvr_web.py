@@ -216,3 +216,33 @@ def test_the_real_office_pairs_add_up_to_the_files_shares():
     }
     for c in p["state"]["cells"]:
         assert c["pct"] / 100 == pytest.approx(rows[(c["first"], c["second"])], abs=1e-5)
+
+
+needs_analyses = pytest.mark.skipif(
+    not (CVR_DIR / "analyses" / "hogan_trump" / "county.csv").is_file(), reason="no analyses"
+)
+
+
+@needs_analyses
+def test_the_ticket_gap_parts_add_up_to_the_lead():
+    t = cvr.ticket_gap()
+    for c in ("GG26", "GG22"):
+        for contest in ("Attorney General", "Comptroller"):
+            s = t["state"][c][contest]
+            assert s["lead"] == s["minor_in"] + s["crossover_net"] + s["blank_net"]
+    swing = t["swing"]["Attorney General"]
+    assert swing["minor"] == t["state"]["GG26"]["Attorney General"]["minor_in"] - t["state"]["GG22"]["Attorney General"]["minor_in"]  # fmt: skip
+    assert len(t["counties"]["Attorney General"]) == 24
+    assert t["state"]["GG22"]["Attorney General"]["minor_share_pct"] is None  # lead < 0
+
+
+@needs_analyses
+def test_hogan_trump_parts_add_up_to_the_lead():
+    h = cvr.hogan_trump()
+    s = h["state"]
+    assert s["hogan_minus_trump"] == (
+        s["harris_hogan"] + s["minor_hogan"] + s["blank_hogan"] - s["trump_not_hogan"]
+    )
+    assert len(h["counties"]) == 24 and len(h["bands"]) == 8
+    assert h["bands"][0]["harris_voters_for_hogan_pct"] > h["bands"][-1]["harris_voters_for_hogan_pct"]  # fmt: skip
+    assert h["bands"][0]["band"] == "under 30%"
