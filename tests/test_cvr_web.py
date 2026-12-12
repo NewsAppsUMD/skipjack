@@ -14,6 +14,7 @@ from skipjack.web import cvr
 from skipjack.web.app import create_app
 from skipjack.web.downloads import download_files
 from skipjack.web.paths import DATA_DIR
+from skipjack.web.routes import results
 
 CVR_DIR = DATA_DIR / "cvr"
 needs_cvr = pytest.mark.skipif(not (CVR_DIR / "GG26").is_dir(), reason="no cvr aggregates")
@@ -211,6 +212,13 @@ def test_reconciliation_counts_matches_and_lists_the_gaps(full_dir):
     assert (r["pairs"], r["matched"]) == (2, 1)
     assert r["gaps"][0]["county"] == "Kent" and r["gaps"][0]["difference"] == -2
     assert r["gaps"][0]["name"] == "Governor"
+    assert r["early_short"] == {}
+
+
+def test_an_early_exports_shortfall_is_its_votes_against_the_certified(full_dir, monkeypatch):
+    monkeypatch.setattr(cvr, "EARLY_EXPORTS", {("GG26", "Kent")})
+    r = cvr.reconciliation("GG26", full_dir)
+    assert r["early_short"] == {"Kent": pytest.approx(20.0)}  # 8 of 10
 
 
 @needs_cvr
@@ -341,8 +349,15 @@ def test_the_long_contest_list_is_cut_and_points_to_the_file():
     text = _client().get("/results/ballots/gg26/").text
     rest = text[text.index('id="marks-rest"') :]
     rest = rest[: rest.index("</details>")]
-    assert rest.count("<tr>") == 25 + 1  # the header and 25 rows
-    assert f"{len(m['rest'])}" in rest
+    shown = results.BALLOTS_REST_SHOWN
+    assert rest.count("<tr>") == shown + 1  # the header and the rows shown
+    assert f"of {len(m['rest'])}<" in rest
+    # the note counts the contests not shown, and how many sit on one county's ballots
+    left = m["rest"][shown:]
+    one = sum(len(c["counties"]) == 1 for c in left)
+    assert f"The other {len(left)} contests" in rest
+    assert f"{one} of them on one county" in rest
+    assert one < len(left)  # some run across counties, so the note may not say all do
     assert 'href="/downloads/cvr/GG26/contest_marks.csv"' in rest
     assert m["rest"][0]["counties"][0] in rest
     assert len(text) < 300_000
@@ -356,6 +371,11 @@ def test_a_primary_has_no_split_section():
     # the top contests group by party, so no row repeats the party in its name
     top = r.text[r.text.index('id="marks"') : r.text.index('id="marks-rest"')]
     assert "Republican primary" in top and "REP President" not in top
+    rest = r.text[r.text.index('id="marks-rest"') :]
+    rest = rest[: rest.index("</details>")]
+    first = cvr.contest_marks("PP24")["rest"][0]
+    assert first["party"] == "REP"
+    assert f"Republican: {first['title']}" in rest and "REP " not in rest
 
 
 @needs_cvr
@@ -364,6 +384,17 @@ def test_the_reconciliation_counts_matches():
     text = _client().get("/results/ballots/gg22/").text
     assert f"{rc['matched']:,} of {rc['pairs']:,}" in text
     assert "Kent" in text[text.index('id="recon"') :]
+    # the split note and the reconciliation give Kent's one shortfall, from the files
+    short = f"{rc['early_short']['Kent']:.1f}% short"
+    assert text.count(short) == 2
+    assert "a little short" not in text and "a few percent" not in text
+
+
+@needs_cvr
+def test_each_county_picker_has_its_own_name():
+    text = _client().get("/results/ballots/gg26/").text
+    for p in cvr.office_pairs("GG26"):
+        assert f'aria-label="County for {p["title"]}"' in text
 
 
 def test_an_unknown_election_is_not_found():

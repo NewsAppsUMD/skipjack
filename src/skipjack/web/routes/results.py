@@ -289,6 +289,8 @@ async def ballots_election(request: Request, code: str):
         c for p in pairs for cell in p["state"]["cells"] for c in (cell["first"], cell["second"])
     }
     files = sorted(f.name for f in (cvr.CVR_DIR / e["code"]).glob("*.csv"))
+    rest_left = marks["rest"][BALLOTS_REST_SHOWN:]
+    recon = cvr.reconciliation(e["code"])
     return _render(
         request,
         "results_ballots_election.html",
@@ -301,8 +303,12 @@ async def ballots_election(request: Request, code: str):
             "marks": marks,
             "top_groups": cvr.top_by_party(marks["top"]),
             "rest_shown": marks["rest"][:BALLOTS_REST_SHOWN],
-            "recon": cvr.reconciliation(e["code"]),
-            "early_exports": sorted(c for code_, c in cvr.EARLY_EXPORTS if code_ == e["code"]),
+            "rest_left": len(rest_left),
+            "rest_left_one_county": sum(len(c["counties"]) == 1 for c in rest_left),
+            "recon": recon,
+            "early_exports": sorted(recon["early_short"].items()),
+            # a pair in every county needs no count of counties in its note
+            "n_counties": len(COUNTY_CODES),
             "files": files,
         },
     )

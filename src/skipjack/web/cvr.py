@@ -19,7 +19,8 @@ from skipjack.web.paths import DATA_DIR
 CVR_DIR = DATA_DIR / "cvr"
 ANALYSES_DIR = CVR_DIR / "analyses"
 STATE = "Maryland"
-# Exports from before the count finished; they run 3-4% short (data/cvr/README.md).
+# Exports from before the count finished, which run short of the certified count
+# (data/cvr/README.md); reconciliation() measures by how much.
 EARLY_EXPORTS = {("GG22", "Kent"), ("PG24", "Wicomico")}
 
 
@@ -211,8 +212,16 @@ def top_by_party(rows: list[dict]) -> list[dict]:
 
 def reconciliation(code: str, cvr_dir: Path = CVR_DIR) -> dict:
     """CVR votes against certified votes for each county and contest: how many match, and
-    the ones that do not, largest gap first, early exports flagged."""
+    the ones that do not, largest gap first, early exports flagged. early_short gives each
+    early export's shortfall: its contests' votes in the records against the certified
+    votes, as a percent short."""
     rows = _rows(cvr_dir / code / "reconciliation.csv")
+    early_short = {}
+    for code_, county in EARLY_EXPORTS:
+        mine = [r for r in rows if code_ == code and r["county"] == county]
+        certified = sum(_int(r["certified_votes"]) for r in mine)
+        if certified:
+            early_short[county] = 100 * (1 - sum(_int(r["cvr_votes"]) for r in mine) / certified)
     gaps = [
         {"county": r["county"], "contest": r["contest"], "name": _contest_name(r["contest"]),
          "cvr": _int(r["cvr_votes"]), "certified": _int(r["certified_votes"]),
@@ -222,7 +231,12 @@ def reconciliation(code: str, cvr_dir: Path = CVR_DIR) -> dict:
         if _int(r["difference"]) != 0
     ]  # fmt: skip
     gaps.sort(key=lambda g: -abs(g["difference"]))
-    return {"pairs": len(rows), "matched": len(rows) - len(gaps), "gaps": gaps}
+    return {
+        "pairs": len(rows),
+        "matched": len(rows) - len(gaps),
+        "gaps": gaps,
+        "early_short": early_short,
+    }
 
 
 FLOW_INTS = (

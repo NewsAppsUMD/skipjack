@@ -26,7 +26,7 @@
     <tbody>
         {% for c in rows %}
         <tr>
-            <th scope="row">{{ c.title if not with_place else c.name }}{% if c.vote_for > 1 %} <span class="muted">(vote for {{ c.vote_for }})</span>{% endif %}</th>
+            <th scope="row">{% if not with_place %}{{ c.title }}{% elif c.party %}{{ c.party|party_name }}: {{ c.title }}{% else %}{{ c.name }}{% endif %}{% if c.vote_for > 1 %} <span class="muted">(vote for {{ c.vote_for }})</span>{% endif %}</th>
             {% if with_place %}<td>{{ place(c.counties) }}</td>{% endif %}
             <td class="num">{{ num(c.cards) }}</td>
             <td class="num" data-sort="{{ c.undervote_pct }}">{{ pct(c.undervote_pct) }}</td>
@@ -116,7 +116,8 @@
 <p class="note">Cards are the first cards with choices in two or more partisan contests, a
     contest with both a Democrat and a Republican on the ballot.
     {% for c in split.counties if c.early_export %}{{ c.county }}'s workbook is an export from
-    before the count finished and runs a little short. {% endfor %}
+    before the count finished, so it runs {{ pct(recon.early_short[c.county]) }} short of the
+    certified count. {% endfor %}
     {{ csv_link("straight_ticket") }}</p>
 </section>
 {% endif %}
@@ -131,7 +132,7 @@
 <details class="ballot-pair"{% if loop.first %} open{% endif %} data-pair="{{ p.title }}" data-first="{{ p.first_office }}" data-second="{{ p.second_office }}">
     <summary>{{ p.title }}</summary>
     <label class="method-picker" data-pair-picker hidden>Show
-        <select>
+        <select aria-label="County for {{ p.title }}">
             <option value="">Maryland</option>
             {% for c in p.counties %}<option>{{ c.county }}</option>{% endfor %}
         </select>
@@ -154,7 +155,7 @@
         </tbody>
     </table>
     </div>
-    <p class="note" data-pair-note>Maryland: {{ num(p.state.total) }} cards with both contests{% if p.counties|length < 24 %}, in {{ p.counties|length }} counties{% endif %}.</p>
+    <p class="note" data-pair-note>Maryland: {{ num(p.state.total) }} cards with both contests{% if p.counties|length < n_counties %}, in {{ p.counties|length }} counties{% endif %}.</p>
 </details>
 {% endfor %}
 </div>
@@ -172,6 +173,10 @@
 {% if g.party %}<h3>{{ g.party|party_name }} primary</h3>{% endif %}
 {{ marks_table(g.rows, "Statewide and federal contests" ~ ((", " ~ (g.party|party_name) ~ " primary") if g.party else "") ~ ": cards with no choice, overvoted and write-in marks") }}
 {% endfor %}
+{# In a presidential primary (PP24) the board prints each party's presidential contest once
+   per congressional district, so there are more presidential rows than party groups. A
+   general has one presidential contest (PG24) or none, never more rows than its one group,
+   and the note stays off. #}
 {% set pres = marks.top|selectattr("office", "equalto", "President - Vice Pres")|list %}
 {% if pres|length > top_groups|length %}
 <p class="note">The board prints the presidential contest once per congressional district, and
@@ -181,9 +186,10 @@
 <details id="marks-rest">
     <summary>The {{ rest_shown|length }} other contests most often left blank, of {{ marks.rest|length }}</summary>
     {{ marks_table(rest_shown, "The other contests with the highest share of cards with no choice", with_place=true) }}
-    <p class="note">The other {{ marks.rest|length }} contests are mostly local: county
-        offices, judges, boards of education and ballot questions, each on the ballots of one
-        county. Every one, with each county's figures, is in {{ csv_link("contest_marks") }}.</p>
+    <p class="note">{% if rest_left %}The other {{ num(rest_left) }} contests, {{ num(rest_left_one_county) }} of them on one county's
+        ballots alone, are in {{ csv_link("contest_marks") }}, with
+        each county's figures.{% else %}Each county's figures are in
+        {{ csv_link("contest_marks") }}.{% endif %}</p>
 </details>
 {% endif %}
 </section>
@@ -194,8 +200,8 @@
 <p>{{ num(rc.matched) }} of {{ num(rc.pairs) }} county and contest totals in the cast vote
     records match the certified count exactly.{% if rc.gaps %} The rest are listed below, largest
     gap first.{% endif %}
-    {% for c in early_exports %}{{ c }}'s workbook is an export from before the count
-    finished, so it runs a few percent short.{% endfor %}</p>
+    {% for c, short in early_exports %}{{ c }}'s workbook is an export from before the count
+    finished, so it runs {{ pct(short) }} short of the certified count.{% endfor %}</p>
 {% if rc.gaps %}
 <div class="overflow-auto">
 <table data-sortable class="results-table compact">

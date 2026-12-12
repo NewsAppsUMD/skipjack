@@ -6,6 +6,9 @@
 const fmtInt = new Intl.NumberFormat("en-US");
 
 // split_pairs.csv has no quoted commas in practice, but a quoted field is read whole anyway.
+// Its limits: one row per line, so a quoted field may not hold a newline, and a line ending
+// in a comma drops its empty last field (the object then lacks that key). Neither occurs in
+// split_pairs.csv, whose last column (share) is always filled.
 function parseCsv(text) {
   const lines = text.trim().split(/\r?\n/);
   const split = (line) =>
@@ -37,9 +40,14 @@ for (const root of document.querySelectorAll("[data-pairs]")) {
     const stateRows = body.innerHTML;
     const stateNote = note.textContent;
 
+    // sortable.js marks the sorted heading with aria-sort; new rows are in no sorted order
+    const unsorted = () =>
+      pair.querySelectorAll("th[aria-sort]").forEach((th) => th.removeAttribute("aria-sort"));
+
     const show = async () => {
       const county = select.value;
       if (!county) {
+        unsorted();
         body.innerHTML = stateRows;
         note.textContent = stateNote;
         return;
@@ -59,6 +67,7 @@ for (const root of document.querySelectorAll("[data-pairs]")) {
           .sort((a, b) => b.cards - a.cards);
         if (select.value !== county) return; // another pick came in while this one loaded
         const total = mine.reduce((sum, r) => sum + Number(r.cards), 0);
+        unsorted();
         body.replaceChildren(
           ...mine.map((r) => {
             const tr = document.createElement("tr");
