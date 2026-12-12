@@ -1,7 +1,7 @@
 """The Ballots pages: the State Board's cast vote records, read from the committed
 aggregates in data/cvr (built by `make cvr`, scripts/cvr/) and the two analyses in
-data/cvr/analyses. This module only reads those files: nothing here recomputes a CVR
-figure, and each page is dated by the provenance.json of the run that wrote it.
+data/cvr/analyses. This module only reads those files: nothing here recomputes a
+count, and each page is dated by the provenance.json of the run that wrote it.
 
 Design: docs/plans/2026-12-11-cvr-pages-design.md.
 """
@@ -98,7 +98,6 @@ TOP_OFFICES = (
     "President - Vice Pres", "Governor / Lt. Governor", "Attorney General", "Comptroller",
     "U.S. Senator", "U.S. Congress",
 )  # fmt: skip
-CHOICE_ORDER = ("DEM", "REP")  # then the rest A to Z
 
 
 def _office(o: str) -> str:
@@ -107,8 +106,9 @@ def _office(o: str) -> str:
 
 def _contest_name(contest: str) -> str:
     """The contest without the board's code: "Board of Education (1) (500002342)" reads
-    "Board of Education (1)"."""
-    return re.sub(r" \(\d+\)$", "", contest)
+    "Board of Education (1)". The codes run to 7 digits or more, but for PG24's ballot
+    questions ("Question F (80023)"), 5; a seat number is never so long."""
+    return re.sub(r" \(\d{5,}\)$", "", contest)
 
 
 def _crosstab(rows: list[dict]) -> dict:

@@ -101,7 +101,9 @@ def test_a_missing_column_fails_loudly(cvr_dir):
 def test_the_real_split_tickets_match_the_files_shares():
     assert [e["code"] for e in cvr.elections()][:1] == ["GG26"]
     t = cvr.split_tickets("PG24")
-    assert t["state"]["split_pct"] == pytest.approx(13.859, abs=0.01)
+    with (CVR_DIR / "PG24" / "straight_ticket.csv").open(newline="") as f:
+        row = next(r for r in csv.DictReader(f) if (r["county"], r["card"]) == ("Maryland", "1"))
+    assert t["state"]["split_pct"] == pytest.approx(float(row["split_share"]) * 100, abs=0.01)
     assert len(t["counties"]) == 24
     assert [r["county"] for r in t["counties"] if r["early_export"]] == ["Wicomico"]
 
@@ -123,7 +125,7 @@ def full_dir(cvr_dir):
              "partial_undervote_ballots": 0, "undervote_slots": 0, "votes": 0,
              "undervote_slot_rate": 0}  # fmt: skip
     _write(cvr_dir / "GG26" / "contest_marks.csv", [
-        {"county": "Maryland", "contest": "Governor (1)", "office": "Governor / Lt. Governor",
+        {"county": "Maryland", "contest": "Governor (500001792)", "office": "Governor / Lt. Governor",
          "vote_for": 1, "ballots_with_contest": 1000, "undervoted_ballots": 15,
          "overvoted_ballots": 1, "write_in_marks": 3, "undervote_rate": 0.015,
          "overvote_rate": 0.001, **marks},
@@ -132,11 +134,11 @@ def full_dir(cvr_dir):
          "vote_for": 3, "ballots_with_contest": 900, "undervoted_ballots": 180,
          "overvoted_ballots": 2, "write_in_marks": 9, "undervote_rate": 0.2,
          "overvote_rate": 0.002, **marks},
-        {"county": "Kent", "contest": "Governor (1)", "office": "Governor / Lt. Governor",
+        {"county": "Kent", "contest": "Governor (500001792)", "office": "Governor / Lt. Governor",
          "vote_for": 1, "ballots_with_contest": 50, "undervoted_ballots": 1,
          "overvoted_ballots": 0, "write_in_marks": 0, "undervote_rate": 0.02,
          "overvote_rate": 0, **marks},
-        {"county": "Allegany", "contest": "Governor (1)", "office": "Governor / Lt. Governor",
+        {"county": "Allegany", "contest": "Governor (500001792)", "office": "Governor / Lt. Governor",
          "vote_for": 1, "ballots_with_contest": 50, "undervoted_ballots": 1,
          "overvoted_ballots": 0, "write_in_marks": 0, "undervote_rate": 0.02,
          "overvote_rate": 0, **marks},
@@ -150,9 +152,9 @@ def full_dir(cvr_dir):
          "overvote_rate": 0, **marks},
     ])  # fmt: skip
     _write(cvr_dir / "GG26" / "reconciliation.csv", [
-        {"election": "GG26", "county": "Allegany", "contest": "Governor (1)", "office": "x",
+        {"election": "GG26", "county": "Allegany", "contest": "Governor (500001792)", "office": "x",
          "district": "", "cvr_votes": 10, "certified_votes": 10, "difference": 0},
-        {"election": "GG26", "county": "Kent", "contest": "Governor (1)", "office": "x",
+        {"election": "GG26", "county": "Kent", "contest": "Governor (500001792)", "office": "x",
          "district": "", "cvr_votes": 8, "certified_votes": 10, "difference": -2},
     ])  # fmt: skip
     return cvr_dir
@@ -173,7 +175,7 @@ def test_a_primary_has_no_office_pairs(full_dir):
 
 def test_contest_marks_put_the_top_offices_first(full_dir):
     m = cvr.contest_marks("GG26", full_dir)
-    assert [c["contest"] for c in m["top"]] == ["Governor (1)"]
+    assert [c["contest"] for c in m["top"]] == ["Governor (500001792)"]
     assert m["top"][0]["undervote_pct"] == pytest.approx(1.5)
     # a one-county comptroller (Baltimore City's) is not the state's
     assert [c["contest"] for c in m["rest"]] == [
@@ -186,6 +188,13 @@ def test_contest_names_drop_the_boards_code_only(full_dir):
     m = cvr.contest_marks("GG26", full_dir)
     assert m["top"][0]["name"] == "Governor"
     assert m["rest"][0]["name"] == "Board of Education (2)"
+    # a seat number alone is not a code
+    assert m["rest"][1]["name"] == "Comptroller (3)"
+
+
+def test_a_ballot_questions_five_digit_code_is_a_code():
+    assert cvr._contest_name("Question F (80023)") == "Question F"
+    assert cvr._contest_name("Board of Education (12)") == "Board of Education (12)"
 
 
 @needs_cvr
