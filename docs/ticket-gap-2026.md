@@ -55,9 +55,11 @@ Democrat's lead over Moore splits exactly into three parts:
   chose Glassman for Comptroller. In 2026 those fell to 24,542 and 33,201, by half and by two
   thirds, while Cox voters choosing the Democrat about doubled (to 45,746 and 49,591).
 - **Why the county-total range missed.** County totals put the tickets' share of Brown's lead
-  at 86% to 100%. The CVRs say 82%. Totals see only net movement: the 15,608 minor-ticket
-  voters who chose Rutledge cancelled as many Cox voters who chose Brown, so the crossover
-  looked like 8,904 when it was 21,204.
+  at 86% to 100%. The CVRs say 82%. Totals see only net movement. In Cox's lead over
+  Rutledge, the 15,608 minor-ticket voters who chose Rutledge count against Cox just as Moore
+  voters who chose Rutledge do, offsetting Cox voters who chose Brown; with voters who left
+  one contest or the other blank, and the gap between the CVRs and the certified count, that
+  is why the crossover looked like 8,904 in the totals when on the CVRs it was 21,204.
 - **Coverage.** The CVRs hold 99.8% of the certified ballots (2,291,476 first cards against
   2,295,318). Brown's lead on them is 88,507, against 90,125 certified. Kent's 2022 workbook
   was exported before its count finished and is about 3% short; elsewhere in 2022 the CVRs

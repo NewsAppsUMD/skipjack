@@ -36,11 +36,11 @@
     {% if gap %}{% set g = gap["Attorney General"] %}
     <article>
         <h3><a href="{{ base }}/results/ballots/ticket-gap-2026/">Did the Green and Working Class tickets explain Moore's gap?</a></h3>
-        <p>In the 2026 general the Democrat for attorney general ran
-            {{ "{:,}".format(g.lead) }} votes ahead of Moore on the cards with both contests.
-            {{ "{:,}".format(g.minor_in) }} of those votes came from voters who chose a Green or
-            Working Class ticket for governor{% if g.minor_share_pct is not none %}:
-            {{ "%.0f"|format(g.minor_share_pct) }}% of the lead{% endif %}.</p>
+        <p>In the 2026 general Anthony Brown, the Democrat for attorney general, ran
+            {{ "{:,}".format(g.lead) }} votes ahead of Wes Moore on the cards with both
+            contests. {{ "{:,}".format(g.minor_in) }} voters who chose a Green or Working Class
+            ticket for governor chose Brown{% if g.minor_share_pct is not none %}:
+            {{ "%.0f"|format(g.minor_share_pct) }}% of his lead{% endif %}.</p>
     </article>
     {% endif %}
     {% if ht %}
@@ -48,7 +48,7 @@
         <h3><a href="{{ base }}/results/ballots/hogan-trump-2024/">Who split their tickets between Trump and Hogan?</a></h3>
         <p>In the 2024 general {{ "{:,}".format(ht.harris_hogan) }} Harris voters chose Hogan
             for the Senate, {{ "more" if ht.harris_hogan > ht.hogan_minus_trump else "fewer" }}
-            than his {{ "{:,}".format(ht.hogan_minus_trump) }}-vote lead over Trump. That is
+            than his lead of {{ "{:,}".format(ht.hogan_minus_trump) }} ballots over Trump. That is
             {{ "%.1f"|format(ht.harris_voters_for_hogan_pct) }}% of Harris's voters.</p>
     </article>
     {% endif %}

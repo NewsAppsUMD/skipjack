@@ -251,7 +251,7 @@ def turnout_listing(data_dir: Path) -> list[dict]:
 
 
 CVR_ANALYSES = {
-    "ticket_gap": ("Ticket gap, 2026 general", "ticket-gap-2026"),
+    "ticket_gap": ("The ticket gap, 2026 general", "ticket-gap-2026"),
     "hogan_trump": ("Hogan and Trump, 2024 general", "hogan-trump-2024"),
 }
 

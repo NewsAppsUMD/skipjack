@@ -1,9 +1,9 @@
 """The /results/ section: county-level results from the State Board's results CSVs.
 
 Route order matters: ``/county/``, ``/county/{county_slug}/`` (a county's results over
-time, ``results_trends``) and ``/methods/`` (votes by how they were cast, ``vote_methods``)
-and ``/ballots/...`` (the cast vote records, ``cvr``) are registered before ``/{slug}/``, since ``_code`` 404s a slug that
-is not an election; and ``/{slug}/county/...`` before ``/{slug}/{contest_slug}/`` so the
+time, ``results_trends``), ``/methods/`` (votes by how they were cast, ``vote_methods``)
+and ``/ballots/...`` (the cast vote records, ``cvr``) are registered before ``/{slug}/``,
+since ``_code`` 404s a slug that is not an election; and ``/{slug}/county/...`` before ``/{slug}/{contest_slug}/`` so the
 county pages are never read as a contest. No contest slug can be "county" either (they all
 end in a party-file suffix, see ``results.contest_slug``).
 ``/{slug}/county/{county_slug}/precincts/`` is a county's results by precinct (a fixed last
