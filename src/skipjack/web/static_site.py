@@ -21,6 +21,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from skipjack.web import cvr
 from skipjack.web.app import app, configure_templates
 from skipjack.web.bulk import BULK_FILES, bulk_csv
 from skipjack.web.catalog import build_catalog
@@ -105,6 +106,20 @@ def results_urls(conn: sqlite3.Connection) -> list[str]:
     return urls
 
 
+def ballots_urls() -> list[str]:
+    """The Ballots pages: the hub, each election with cast vote record aggregates, and the
+    two analyses when their files are committed. They read data/cvr, not skipjack.db."""
+    elections = cvr.elections()
+    if not elections:
+        return []
+    urls = ["/results/ballots/"] + [f"/results/ballots/{e['slug']}/" for e in elections]
+    if cvr.has_analysis("ticket_gap"):
+        urls.append("/results/ballots/ticket-gap-2026/")
+    if cvr.has_analysis("hogan_trump"):
+        urls.append("/results/ballots/hogan-trump-2024/")
+    return urls
+
+
 def page_urls() -> list[str]:
     """Every page of the site, as the URL the live app serves it at."""
     with get_db() as conn:
@@ -167,6 +182,7 @@ def page_urls() -> list[str]:
     if results_pages:
         urls.append("/results/")
         urls += results_pages
+        urls += ballots_urls()  # they link back to /results/, so they come with it
     urls += [f"/voters/month/{d}/" for d in dates]
     urls += ["/voters/county/"] + [f"/voters/county/{slugify(c)}/" for c in counties]
     if latest_snapshot:

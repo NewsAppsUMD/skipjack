@@ -21,6 +21,14 @@ election day), so nothing here can be split by method.
 | `straight_ticket.csv` | county, card | general elections only: cards by straight or split ticket |
 | `split_pairs.csv` | county, pair of offices, pair of choices | general elections only: one contest's choice crossed with another's |
 
+`analyses/` holds the tables of the two analyses that read these aggregates, written by their
+scripts: `analyses/ticket_gap/` (`scripts/ticket_gap/`, write-up `docs/ticket-gap-2026.md`)
+and `analyses/hogan_trump/` (`scripts/hogan_trump/`, write-up `docs/hogan-trump-2024.md`),
+each with a `tables.md` beside its CSVs.
+
+The site's `/results/ballots/` pages read these files, and every CSV here and each
+`provenance.json` is offered for download under `/downloads/cvr/`.
+
 ## Definitions
 
 **A card has a contest** when the contest's columns are not blank on it. Rates in

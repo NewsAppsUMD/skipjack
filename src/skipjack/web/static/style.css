@@ -188,6 +188,8 @@ h1 + .secondary, .breadcrumb + h1 + .secondary, .intro {
 }
 
 .site-nav details.dropdown > summary + ul { min-width: 17rem; }
+/* A dropdown near the right edge opens leftward, so it stays inside the window. */
+.site-nav details.dropdown.dropdown-end > summary + ul { left: auto; right: 0; }
 .site-nav details.dropdown > summary + ul li a { white-space: normal; }
 .site-nav .nav-what {
     display: block;

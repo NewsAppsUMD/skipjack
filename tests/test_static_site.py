@@ -190,6 +190,11 @@ def test_page_urls_include_every_results_page_per_election():
             assert f"/results/county/{slug}/" in urls
 
 
+@needs_db
+def test_page_urls_include_the_ballots_pages():
+    assert set(static_site.ballots_urls()) <= set(page_urls())
+
+
 def test_page_urls_have_no_results_pages_when_the_tables_are_empty(tmp_path, monkeypatch):
     from contextlib import contextmanager
 

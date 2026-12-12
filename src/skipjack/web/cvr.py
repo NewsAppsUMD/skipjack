@@ -24,6 +24,21 @@ STATE = "Maryland"
 EARLY_EXPORTS = {("GG22", "Kent"), ("PG24", "Wicomico")}
 
 
+# The files each analysis's page reads (ticket_gap, ticket_gap_totals, hogan_trump). The
+# page, the hub's card and the static build all go by has_analysis(), so they cannot drift.
+ANALYSIS_FILES = {
+    "ticket_gap": ("cvr_flows.csv", "statewide.csv"),
+    "hogan_trump": ("county.csv", "precinct_bands.csv"),
+}
+
+
+def has_analysis(name: str, analyses_dir: Path | None = None) -> bool:
+    """True when every file the analysis's page reads is committed. analyses_dir defaults to
+    ANALYSES_DIR as it stands at the call, so a test can point it elsewhere."""
+    d = (ANALYSES_DIR if analyses_dir is None else analyses_dir) / name
+    return all((d / f).is_file() for f in ANALYSIS_FILES[name])
+
+
 def _rows(path: Path) -> list[dict]:
     with path.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))

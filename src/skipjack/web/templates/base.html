@@ -38,7 +38,15 @@
                             </ul>
                         </details>
                     </li>
-                    <li><a href="{{ base }}/results/"{% if path.startswith("/results") %} aria-current="true"{% endif %}>Results</a></li>
+                    <li>
+                        <details class="dropdown dropdown-end">
+                            <summary{% if path.startswith("/results") %} class="current"{% endif %}>Results</summary>
+                            <ul>
+                                <li><a href="{{ base }}/results/">Elections <span class="nav-what">Certified results by contest, county and precinct</span></a></li>
+                                <li><a href="{{ base }}/results/ballots/">Ballots <span class="nav-what">How voters marked their ballots, from the cast vote records</span></a></li>
+                            </ul>
+                        </details>
+                    </li>
                     <li><a href="{{ base }}/data/"{% if path.startswith("/data") %} aria-current="true"{% endif %}>Data</a></li>
                     <li><a href="{{ base }}/about"{% if path.startswith("/about") %} aria-current="true"{% endif %}>About</a></li>
                 </ul>

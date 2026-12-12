@@ -500,3 +500,70 @@ def test_the_hogan_trump_page_has_bands_a_map_and_the_wicomico_caveat():
     assert f"{sum(b['precincts'] for b in h['bands']):,} precincts" in text
     wic = cvr.reconciliation("PG24")["early_short"]["Wicomico"]
     assert f"{wic:.1f}% short" in text
+
+
+@needs_cvr
+def test_the_nav_offers_ballots_under_results():
+    text = _client().get("/about").text
+    results = text[text.index("<summary>Results</summary>") :]
+    results = results[: results.index("</details>")]
+    assert 'href="/results/"' in results and 'href="/results/ballots/"' in results
+
+
+@needs_cvr
+def test_the_results_summary_is_current_on_a_ballots_page():
+    text = _client().get("/results/ballots/").text
+    assert '<summary class="current">Results</summary>' in text
+
+
+def test_an_analysis_needs_every_file_its_page_reads(tmp_path):
+    for name, files in cvr.ANALYSIS_FILES.items():
+        assert not cvr.has_analysis(name, tmp_path)
+        for f in files[:-1]:
+            (tmp_path / name).mkdir(exist_ok=True)
+            (tmp_path / name / f).write_text("x\n")
+        assert not cvr.has_analysis(name, tmp_path)
+        (tmp_path / name / files[-1]).write_text("x\n")
+        assert cvr.has_analysis(name, tmp_path)
+
+
+@needs_cvr
+def test_an_analysis_missing_a_file_is_not_found_and_left_off_the_hub(monkeypatch, tmp_path):
+    for name, files in cvr.ANALYSIS_FILES.items():
+        (tmp_path / name).mkdir()
+        for f in files[:-1]:
+            (tmp_path / name / f).write_text((cvr.ANALYSES_DIR / name / f).read_text())
+    monkeypatch.setattr(cvr, "ANALYSES_DIR", tmp_path)
+    client = _client()
+    assert client.get("/results/ballots/ticket-gap-2026/").status_code == 404
+    assert client.get("/results/ballots/hogan-trump-2024/").status_code == 404
+    text = client.get("/results/ballots/").text
+    assert "ticket-gap-2026" not in text and "hogan-trump-2024" not in text
+
+
+@needs_cvr
+def test_the_static_site_lists_the_ballots_pages():
+    from skipjack.web import static_site
+
+    urls = static_site.ballots_urls()
+    assert "/results/ballots/" in urls
+    assert "/results/ballots/gg26/" in urls and "/results/ballots/hogan-trump-2024/" in urls
+    assert "/results/ballots/ticket-gap-2026/" in urls
+    assert {f"/results/ballots/{e['slug']}/" for e in cvr.elections()} <= set(urls)
+
+
+@needs_cvr
+def test_the_static_site_leaves_out_an_analysis_whose_files_are_missing(monkeypatch, tmp_path):
+    from skipjack.web import static_site
+
+    monkeypatch.setattr(cvr, "ANALYSES_DIR", tmp_path)
+    urls = static_site.ballots_urls()
+    assert "/results/ballots/gg26/" in urls
+    assert not any("ticket-gap" in u or "hogan-trump" in u for u in urls)
+
+
+def test_the_static_site_has_no_ballots_pages_without_aggregates(monkeypatch):
+    from skipjack.web import static_site
+
+    monkeypatch.setattr(cvr, "elections", lambda *a, **k: [])
+    assert static_site.ballots_urls() == []

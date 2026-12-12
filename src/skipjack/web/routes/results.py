@@ -261,11 +261,13 @@ _PAIR_CHOICES = {"undervote": "no choice", "overvote": "overvoted", "write-in": 
 
 def _analyses() -> dict:
     """The two analyses for the hub, each None when its files are not committed."""
-    gap = cvr.ANALYSES_DIR / "ticket_gap" / "cvr_flows.csv"
-    ht = cvr.ANALYSES_DIR / "hogan_trump" / "county.csv"
     return {
-        "gap": cvr.ticket_gap(cvr.ANALYSES_DIR)["state"]["GG26"] if gap.is_file() else None,
-        "ht": cvr.hogan_trump(cvr.ANALYSES_DIR)["state"] if ht.is_file() else None,
+        "gap": cvr.ticket_gap(cvr.ANALYSES_DIR)["state"]["GG26"]
+        if cvr.has_analysis("ticket_gap")
+        else None,
+        "ht": cvr.hogan_trump(cvr.ANALYSES_DIR)["state"]
+        if cvr.has_analysis("hogan_trump")
+        else None,
     }
 
 
@@ -317,10 +319,10 @@ def _by_county(rows: list[dict]) -> dict:
 @router.get("/ballots/ticket-gap-2026/")
 async def ballots_ticket_gap(request: Request):
     """The ticket gap analysis. Declared before /ballots/{code}/, which would 404 it."""
-    if not (cvr.ANALYSES_DIR / "ticket_gap" / "cvr_flows.csv").is_file():
+    if not cvr.has_analysis("ticket_gap"):
         raise HTTPException(status_code=404)
-    t = cvr.ticket_gap()
-    totals = cvr.ticket_gap_totals()
+    t = cvr.ticket_gap(cvr.ANALYSES_DIR)
+    totals = cvr.ticket_gap_totals(cvr.ANALYSES_DIR)
     s = t["state"]["GG26"]["Attorney General"]
     brown, rutledge = TICKET_GAP_NAMES["GG26"]["Attorney General"]
     plot = cvr_plot.bars(
@@ -368,9 +370,9 @@ def _band_floor(band: str) -> int:
 @router.get("/ballots/hogan-trump-2024/")
 async def ballots_hogan_trump(request: Request):
     """The Hogan-Trump analysis. Declared before /ballots/{code}/, which would 404 it."""
-    if not (cvr.ANALYSES_DIR / "hogan_trump" / "county.csv").is_file():
+    if not cvr.has_analysis("hogan_trump"):
         raise HTTPException(status_code=404)
-    h = cvr.hogan_trump()
+    h = cvr.hogan_trump(cvr.ANALYSES_DIR)
     s = h["state"]
     lead = cvr_plot.bars(
         [

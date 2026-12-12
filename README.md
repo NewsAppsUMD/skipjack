@@ -99,6 +99,14 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   page by 2026-12-05 (`published` in the registry), and those pages and files gave way to the
   certified ones; the snapshots stay in `data/results_unofficial/` and the database, where the
   turnout comparison reads them.
+- **Ballots** (under the Results menu, at `/results/ballots/`): how voters marked their ballots,
+  from the board's cast vote records. A hub lists each election with cards read; each election's
+  page has the split tickets on the first card (generals only) by county with a map, each office
+  pair crossed statewide and by county, the contests most often left blank or overvoted, and how
+  the records match the certified count. Two more pages carry the analyses: the ticket gap in the
+  2026 general (`/results/ballots/ticket-gap-2026/`) and the Hogan-Trump voters of 2024
+  (`/results/ballots/hogan-trump-2024/`), each linking its write-up in `docs/`. The pages read
+  only the committed CSVs in `data/cvr/` (see "Cast vote records" below), never the database.
 - **Young voters**: how many 18-to-22-year-olds registered for the first time from January 1 to the
   snapshot date, against the same stretch of earlier election years, which party they choose, and how it
   differs by county. Earlier years are undercounted because voters leave the list, so the page measures
@@ -368,6 +376,10 @@ Two analyses read them: `scripts/ticket_gap/` (did the minor-party tickets expla
 GG26?) and `scripts/hogan_trump/` (who split their 2024 ballots between Trump and Hogan?). Each
 writes its CSVs and a `tables.md` to `data/cvr/analyses/<analysis>/`; the write-ups are
 `docs/ticket-gap-2026.md` and `docs/hogan-trump-2024.md`.
+
+The site's Ballots pages (`/results/ballots/`) read these files, and every CSV under `data/cvr/`
+(the analyses' included) and each election's `provenance.json` is published under
+`/downloads/cvr/`. An analysis's page is built only when the files it reads are committed.
 
 ## Turnout model
 
