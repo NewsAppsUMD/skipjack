@@ -104,3 +104,115 @@ def test_the_real_split_tickets_match_the_files_shares():
     assert t["state"]["split_pct"] == pytest.approx(13.859, abs=0.01)
     assert len(t["counties"]) == 24
     assert [r["county"] for r in t["counties"] if r["early_export"]] == ["Wicomico"]
+
+
+def _pair(county, a, b, x, y, cards):
+    return {"county": county, "first_office": a, "second_office": b,
+            "first_choice": x, "second_choice": y, "cards": cards, "share": 0}  # fmt: skip
+
+
+@pytest.fixture
+def full_dir(cvr_dir):
+    g, ag = "Governor / Lt. Governor", "Attorney General"
+    _write(cvr_dir / "GG26" / "split_pairs.csv", [
+        _pair("Maryland", g, ag, "DEM", "DEM", 60), _pair("Maryland", g, ag, "REP", "REP", 30),
+        _pair("Maryland", g, ag, "GRN", "DEM", 6), _pair("Maryland", g, ag, "DEM", "undervote", 4),
+        _pair("Kent", g, ag, "DEM", "DEM", 5),
+    ])  # fmt: skip
+    marks = {"district": "", "contest_party": "", "contest_name": "", "contest_code": "",
+             "partial_undervote_ballots": 0, "undervote_slots": 0, "votes": 0,
+             "undervote_slot_rate": 0}  # fmt: skip
+    _write(cvr_dir / "GG26" / "contest_marks.csv", [
+        {"county": "Maryland", "contest": "Governor (1)", "office": "Governor / Lt. Governor",
+         "vote_for": 1, "ballots_with_contest": 1000, "undervoted_ballots": 15,
+         "overvoted_ballots": 1, "write_in_marks": 3, "undervote_rate": 0.015,
+         "overvote_rate": 0.001, **marks},
+        {"county": "Maryland", "contest": "Board of Education (2) (500002342)",
+         "office": "Board of Education",
+         "vote_for": 3, "ballots_with_contest": 900, "undervoted_ballots": 180,
+         "overvoted_ballots": 2, "write_in_marks": 9, "undervote_rate": 0.2,
+         "overvote_rate": 0.002, **marks},
+        {"county": "Kent", "contest": "Governor (1)", "office": "Governor / Lt. Governor",
+         "vote_for": 1, "ballots_with_contest": 50, "undervoted_ballots": 1,
+         "overvoted_ballots": 0, "write_in_marks": 0, "undervote_rate": 0.02,
+         "overvote_rate": 0, **marks},
+        {"county": "Allegany", "contest": "Governor (1)", "office": "Governor / Lt. Governor",
+         "vote_for": 1, "ballots_with_contest": 50, "undervoted_ballots": 1,
+         "overvoted_ballots": 0, "write_in_marks": 0, "undervote_rate": 0.02,
+         "overvote_rate": 0, **marks},
+        {"county": "Maryland", "contest": "Comptroller (3)", "office": "Comptroller",
+         "vote_for": 1, "ballots_with_contest": 100, "undervoted_ballots": 10,
+         "overvoted_ballots": 0, "write_in_marks": 0, "undervote_rate": 0.1,
+         "overvote_rate": 0, **marks},
+        {"county": "Kent", "contest": "Comptroller (3)", "office": "Comptroller",
+         "vote_for": 1, "ballots_with_contest": 100, "undervoted_ballots": 10,
+         "overvoted_ballots": 0, "write_in_marks": 0, "undervote_rate": 0.1,
+         "overvote_rate": 0, **marks},
+    ])  # fmt: skip
+    _write(cvr_dir / "GG26" / "reconciliation.csv", [
+        {"election": "GG26", "county": "Allegany", "contest": "Governor (1)", "office": "x",
+         "district": "", "cvr_votes": 10, "certified_votes": 10, "difference": 0},
+        {"election": "GG26", "county": "Kent", "contest": "Governor (1)", "office": "x",
+         "district": "", "cvr_votes": 8, "certified_votes": 10, "difference": -2},
+    ])  # fmt: skip
+    return cvr_dir
+
+
+def test_office_pairs_cross_the_state_and_name_the_parties(full_dir):
+    [p] = cvr.office_pairs("GG26", full_dir)
+    assert p["title"] == "Governor and Attorney General"
+    assert p["state"]["total"] == 100
+    dem_dem = next(c for c in p["state"]["cells"] if (c["first"], c["second"]) == ("DEM", "DEM"))
+    assert dem_dem["pct"] == pytest.approx(60.0)
+    assert [c["county"] for c in p["counties"]] == ["Kent"]
+
+
+def test_a_primary_has_no_office_pairs(full_dir):
+    assert cvr.office_pairs("PP24", full_dir) == []
+
+
+def test_contest_marks_put_the_top_offices_first(full_dir):
+    m = cvr.contest_marks("GG26", full_dir)
+    assert [c["contest"] for c in m["top"]] == ["Governor (1)"]
+    assert m["top"][0]["undervote_pct"] == pytest.approx(1.5)
+    # a one-county comptroller (Baltimore City's) is not the state's
+    assert [c["contest"] for c in m["rest"]] == [
+        "Board of Education (2) (500002342)",
+        "Comptroller (3)",
+    ]
+
+
+def test_contest_names_drop_the_boards_code_only(full_dir):
+    m = cvr.contest_marks("GG26", full_dir)
+    assert m["top"][0]["name"] == "Governor"
+    assert m["rest"][0]["name"] == "Board of Education (2)"
+
+
+@needs_cvr
+def test_baltimore_citys_comptroller_is_not_a_top_office():
+    m = cvr.contest_marks("PG24")
+    assert "Comptroller" not in {c["name"] for c in m["top"]}
+    assert "Comptroller" in {c["name"] for c in cvr.contest_marks("GG26")["top"]}
+    # the 8th district is all Montgomery and still a top contest
+    assert "REP Representative in Congress (8)" in {c["name"] for c in cvr.contest_marks("GP26")["top"]}  # fmt: skip
+
+
+def test_reconciliation_counts_matches_and_lists_the_gaps(full_dir):
+    r = cvr.reconciliation("GG26", full_dir)
+    assert (r["pairs"], r["matched"]) == (2, 1)
+    assert r["gaps"][0]["county"] == "Kent" and r["gaps"][0]["difference"] == -2
+    assert r["gaps"][0]["name"] == "Governor"
+
+
+@needs_cvr
+def test_the_real_office_pairs_add_up_to_the_files_shares():
+    [p] = [p for p in cvr.office_pairs("PG24") if p["second"] == "U.S. Senator"]
+    assert p["title"] == "President and U.S. Senator"
+    assert len(p["counties"]) == 24
+    rows = {
+        (r["first_choice"], r["second_choice"]): float(r["share"])
+        for r in csv.DictReader((CVR_DIR / "PG24" / "split_pairs.csv").open())
+        if r["county"] == "Maryland" and r["second_office"] == "U.S. Senator"
+    }
+    for c in p["state"]["cells"]:
+        assert c["pct"] / 100 == pytest.approx(rows[(c["first"], c["second"])], abs=1e-5)
