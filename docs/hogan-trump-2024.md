@@ -2,7 +2,7 @@
 
 *From the board's cast vote records, checked against the certified results. Rerun
 `uv run python scripts/hogan_trump/analyze.py` after `make cvr`; every table below is in
-`scripts/hogan_trump/out/tables.md`, with county and precinct CSVs beside it.*
+`data/cvr/analyses/hogan_trump/tables.md`, with county and precinct CSVs beside it.*
 
 ## The question
 
@@ -115,7 +115,7 @@ Precincts grouped by Harris's share of the Harris + Trump vote:
   from 2.3% to 36.4%, with a median of 14.6% and half between 7.2% and 21.8%. The highest is
   Worcester 003-001: 360 of 988 Harris voters.
 
-`scripts/hogan_trump/out/precinct.csv` has every precinct. Counts of 1 to 9 are blank, as in
+`data/cvr/analyses/hogan_trump/precinct.csv` has every precinct. Counts of 1 to 9 are blank, as in
 the voter-file aggregates, and so are the shares built on them; 108 precincts have their
 Harris-Hogan count blanked that way.
 

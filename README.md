@@ -285,6 +285,7 @@ data/results/<CODE>/questions/precinct/<NN>-<county>.csv.gz   that county's ques
 data/results_unofficial/<CODE>/<snapshot>/county/<NN>-<county>.csv   one county's running count
 data/voter_file/<snapshot>/*.json              suppressed aggregates, plus snapshot.json
 data/cvr/<CODE>/*.csv                          county aggregates of the cast vote records
+data/cvr/analyses/<analysis>/*.csv             the ticket gap and Hogan-Trump analyses' tables
 ```
 
 Combined files for the whole history (`registration_monthly_all.csv`, `registration_activity_all.csv`
@@ -363,6 +364,11 @@ Each takes election codes to run fewer. The county CSVs go to `data/cvr/<CODE>/`
 count. GG22 and GG26 ballots are two or three cards with nothing tying them together, so
 ticket-splitting is measured within a card.
 
+Two analyses read them: `scripts/ticket_gap/` (did the minor-party tickets explain Moore's gap in
+GG26?) and `scripts/hogan_trump/` (who split their 2024 ballots between Trump and Hogan?). Each
+writes its CSVs and a `tables.md` to `data/cvr/analyses/<analysis>/`; the write-ups are
+`docs/ticket-gap-2026.md` and `docs/hogan-trump-2024.md`.
+
 ## Turnout model
 
 `scripts/turnout_model/` is an R model of turnout in the November 3, 2026 general election: ballots
@@ -435,6 +441,8 @@ src/skipjack/
 data/                 the committed CSV and JSON, with provenance files
 archives/             original PDFs and the download manifest
 scripts/cvr/           cast vote records: reader, candidate matching, county aggregates
+scripts/ticket_gap/, scripts/hogan_trump/
+                      the two CVR analyses; they write to data/cvr/analyses/
 scripts/turnout_model/
                       R turnout forecast for the 2026 general (renv project) and its report
 tests/                pytest suite; the voter file tests use made-up data

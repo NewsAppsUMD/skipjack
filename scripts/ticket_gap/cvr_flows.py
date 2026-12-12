@@ -19,7 +19,7 @@ Run from the repository root::
 
     uv run python scripts/ticket_gap/cvr_flows.py
 
-Writes ``scripts/ticket_gap/out/cvr_flows.csv`` and ``scripts/ticket_gap/out/cvr_tables.md``.
+Writes ``cvr_flows.csv`` and ``cvr_tables.md`` to ``data/cvr/analyses/ticket_gap/``.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from pathlib import Path
 import polars as pl
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(__file__).resolve().parent / "out"
+OUT = Path(__file__).resolve().parents[2] / "data" / "cvr" / "analyses" / "ticket_gap"
 GOV = "Governor / Lt. Governor"
 CONTESTS = {"Attorney General": "Brown", "Comptroller": "Lierman"}
 SKIP = ["undervote", "overvote", "write-in"]
@@ -121,6 +121,7 @@ def main() -> None:
     cols = ["election", "county", "contest", "cards", "moore", "down_dem", "lead",
             "minor_voters", "minor_in", "minor_to_rep", "minor_skip", "cox_in", "moore_out",
             "crossover_net", "blank_in", "blank_out", "blank_net", "minor_share_of_lead"]  # fmt: skip
+    OUT.mkdir(parents=True, exist_ok=True)
     df.select(cols).write_csv(OUT / "cvr_flows.csv")
     (OUT / "cvr_tables.md").write_text(tables(df))
     print((OUT / "cvr_tables.md").read_text())

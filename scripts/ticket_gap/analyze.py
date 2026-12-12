@@ -12,7 +12,7 @@ Run from the repository root, after ``skipjack build-db``::
 
 It reads ``skipjack.db`` (the latest GG26 unofficial snapshot, or the certified results once
 the board publishes them; certified GG22, GG18 and GG14 for comparison) and writes CSVs and
-``tables.md`` to ``scripts/ticket_gap/out/``. County totals bound the answer; they cannot show
+``tables.md`` to ``data/cvr/analyses/ticket_gap/``. County totals bound the answer; they cannot show
 what any voter did. Precinct results or cast vote records would.
 """
 
@@ -26,7 +26,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / "skipjack.db"
-OUT = Path(__file__).resolve().parent / "out"
+OUT = Path(__file__).resolve().parents[2] / "data" / "cvr" / "analyses" / "ticket_gap"
 
 GOV, AG, COMP = "Governor / Lt. Governor", "Attorney General", "Comptroller"
 OFFICES = (GOV, AG, COMP)
@@ -219,7 +219,7 @@ def fit_line(label: str, fit: dict, names: list[str]) -> list:
 
 
 def main() -> None:
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB)
     data = {}
     labels = {}

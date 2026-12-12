@@ -19,8 +19,8 @@ Run from the repository root, after ``make cvr`` (or ``scripts/cvr/read.py PG24`
 
     uv run python scripts/hogan_trump/analyze.py
 
-Writes to ``scripts/hogan_trump/out/``: ``pairs_county.csv`` (every President × Senator pair
-by county), ``county.csv``, ``precinct.csv``, ``precinct_bands.csv`` and ``tables.md``.
+Writes to ``data/cvr/analyses/hogan_trump/``: ``pairs_county.csv`` (every President ×
+Senator pair by county), ``county.csv``, ``precinct.csv``, ``precinct_bands.csv`` and ``tables.md``.
 Precinct counts of 1 to 9 are blank, as in the voter-file aggregates, and so are the shares
 built on them; a precinct row is only as fine as the CVR's own precinct field.
 """
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "cvr"))
 from tickets import candidates, marks  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "out"
+OUT = Path(__file__).resolve().parents[2] / "data" / "cvr" / "analyses" / "hogan_trump"
 PRES, SEN = "President - Vice Pres", "U.S. Senator"
 SKIP = ["undervote", "overvote", "write-in"]
 SUPPRESS_BELOW = 10
@@ -219,7 +219,7 @@ def tables(state: dict, county: pl.DataFrame, band: pl.DataFrame, recon: dict) -
 
 
 def main() -> None:
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     df = choices()
     pairs = (
         df.group_by("county", "pres", "sen").agg(pl.len().alias("ballots"))

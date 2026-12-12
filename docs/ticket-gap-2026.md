@@ -3,7 +3,8 @@
 *Certified results and the board's cast vote records. Rerun
 `uv run python scripts/ticket_gap/analyze.py` (county totals) and
 `uv run python scripts/ticket_gap/cvr_flows.py` (cast vote records, after `make cvr`); every
-table below is in `scripts/ticket_gap/out/tables.md` or `scripts/ticket_gap/out/cvr_tables.md`.*
+table below is in `data/cvr/analyses/ticket_gap/tables.md` or
+`data/cvr/analyses/ticket_gap/cvr_tables.md`.*
 
 ## The theory
 
@@ -125,8 +126,8 @@ and Moore ran 6,526 *ahead* of Brown and 70,900 ahead of Lierman.
 
 ## By county
 
-Full tables: `scripts/ticket_gap/out/county_gg26.csv` (county totals) and
-`scripts/ticket_gap/out/cvr_flows.csv` (cast vote records).
+Full tables: `data/cvr/analyses/ticket_gap/county_gg26.csv` (county totals) and
+`data/cvr/analyses/ticket_gap/cvr_flows.csv` (cast vote records).
 
 From the cast vote records:
 
