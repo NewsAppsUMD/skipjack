@@ -21,9 +21,15 @@ from skipjack.pipeline.results import COUNTY_CODES, RESULTS_ELECTIONS
 from skipjack.web import results as qr
 from skipjack.web import results_trends, results_trends_plot
 from skipjack.web import results_unofficial as qu
-from skipjack.web import cvr, incumbents, statewide_csv, ticket, vote_methods
+from skipjack.web import cvr, cvr_plot, incumbents, statewide_csv, ticket, vote_methods
 from skipjack.web.db import get_db
-from skipjack.web.maps import question_map, results_map, split_ticket_map, trends_shift_map
+from skipjack.web.maps import (
+    harris_hogan_map,
+    question_map,
+    results_map,
+    split_ticket_map,
+    trends_shift_map,
+)
 
 router = APIRouter(prefix="/results")
 
@@ -275,10 +281,135 @@ async def ballots(request: Request):
     return _render(request, "results_ballots_index.html", {"elections": elections, **_analyses()})
 
 
+# The Democrat and the Republican in each down-ballot contest of the ticket gap analysis
+# (docs/ticket-gap-2026.md); Moore and Cox ran for governor both years.
+TICKET_GAP_NAMES = {
+    "GG26": {"Attorney General": ("Brown", "Rutledge"), "Comptroller": ("Lierman", "Dunn")},
+    "GG22": {"Attorney General": ("Brown", "Peroutka"), "Comptroller": ("Lierman", "Glassman")},
+}
+
+
+def _analysis_files(name: str) -> list[str]:
+    return sorted(f.name for f in (cvr.ANALYSES_DIR / name).glob("*.csv"))
+
+
+def _signed(v: float) -> str:
+    return f"{v:+,}"
+
+
+def _by_county(rows: list[dict]) -> dict:
+    """A contest's counties, A to Z, with those where the minor tickets supply part of the
+    lead (share 0-100%), the lowest and highest of them, and those where they supply more
+    than all of it."""
+    part = [r for r in rows if r["minor_share_pct"] is not None and r["minor_share_pct"] <= 100]
+    by_share = sorted(part, key=lambda r: r["minor_share_pct"])
+    return {
+        "rows": rows,
+        "part": part,
+        "lo": by_share[0] if by_share else None,
+        "hi": by_share[-1] if by_share else None,
+        "over": [
+            r for r in rows if r["minor_share_pct"] is not None and r["minor_share_pct"] > 100
+        ],
+    }
+
+
+@router.get("/ballots/ticket-gap-2026/")
+async def ballots_ticket_gap(request: Request):
+    """The ticket gap analysis. Declared before /ballots/{code}/, which would 404 it."""
+    if not (cvr.ANALYSES_DIR / "ticket_gap" / "cvr_flows.csv").is_file():
+        raise HTTPException(status_code=404)
+    t = cvr.ticket_gap()
+    totals = cvr.ticket_gap_totals()
+    s = t["state"]["GG26"]["Attorney General"]
+    brown, rutledge = TICKET_GAP_NAMES["GG26"]["Attorney General"]
+    plot = cvr_plot.bars(
+        [
+            ("Green and Working Class voters", s["minor_in"]),
+            (f"Cox voters who chose {brown}", s["cox_in"]),
+            (f"Moore voters who chose {rutledge}", -s["moore_out"]),
+            (f"No governor choice, then {brown}", s["blank_in"]),
+            ("Moore, then no choice", -s["blank_out"]),
+        ],
+        fmt=_signed,
+    )
+    t26, t22 = totals["GG26"], totals["GG22"]
+    totals_swing = {
+        k: t26["Attorney General"][k] - t22["Attorney General"][k]
+        for k in ("lead", "minor", "crossover")
+    }
+    contests = list(t["state"]["GG26"])
+    return _render(
+        request,
+        "results_ballots_ticket_gap.html",
+        {
+            "t": t,
+            "s": s,
+            "plot": plot,
+            "names": TICKET_GAP_NAMES,
+            "contests": contests,
+            "by_county": {c: _by_county(t["counties"][c]) for c in contests},
+            "totals_ag": t26["Attorney General"],
+            "totals_co": t26.get("Comptroller"),
+            "totals_swing": totals_swing,
+            "floor": t26["Attorney General"]["floor_pct"],
+            "kent_short": cvr.reconciliation("GG22")["early_short"].get("Kent"),
+            "files": _analysis_files("ticket_gap"),
+        },
+    )
+
+
+def _band_floor(band: str) -> int:
+    """A precinct band's lowest Harris share: "under 30%" is 0, "30-40%" 30."""
+    m = re.match(r"(\d+)", band)
+    return int(m[1]) if m else 0
+
+
+@router.get("/ballots/hogan-trump-2024/")
+async def ballots_hogan_trump(request: Request):
+    """The Hogan-Trump analysis. Declared before /ballots/{code}/, which would 404 it."""
+    if not (cvr.ANALYSES_DIR / "hogan_trump" / "county.csv").is_file():
+        raise HTTPException(status_code=404)
+    h = cvr.hogan_trump()
+    s = h["state"]
+    lead = cvr_plot.bars(
+        [
+            ("Harris voters who chose Hogan", s["harris_hogan"]),
+            ("Other tickets' voters for Hogan", s["minor_hogan"]),
+            ("President blank, then Hogan", s["blank_hogan"]),
+            ("Trump voters not for Hogan", -s["trump_not_hogan"]),
+        ],
+        fmt=_signed,
+    )
+    bands = cvr_plot.bars(
+        [(b["band"], b["harris_voters_for_hogan_pct"]) for b in h["bands"]],
+        fmt=lambda v: f"{v:.1f}%",
+    )
+    shares = [b["harris_voters_for_hogan_pct"] for b in h["bands"]]
+    top3 = sorted(h["counties"], key=lambda c: -c["harris_hogan"])[:3]
+    return _render(
+        request,
+        "results_ballots_hogan_trump.html",
+        {
+            "h": h,
+            "s": s,
+            "lead": lead,
+            "bands": bands,
+            "falling": all(a > b for a, b in zip(shares, shares[1:])),
+            "carried": [b for b in h["bands"] if _band_floor(b["band"]) >= 50],
+            "top3": top3,
+            "precincts": sum(b["precincts"] for b in h["bands"]),
+            "map": harris_hogan_map(h["counties"]),
+            "wicomico_short": cvr.reconciliation("PG24")["early_short"].get("Wicomico"),
+            "files": _analysis_files("hogan_trump"),
+        },
+    )
+
+
 @router.get("/ballots/{code}/")
 async def ballots_election(request: Request, code: str):
-    """One election's cast vote record aggregates. The analyses' pages, when they come, must
-    be declared before this one, or their slugs are read as codes."""
+    """One election's cast vote record aggregates. The analyses' pages above are declared
+    before this one, or their slugs would be read as codes."""
     e = cvr.election(code.upper())
     if e is None or code != code.lower():
         raise HTTPException(status_code=404)

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% import "_results.html" as r with context %}
+{% import "_cvr.html" as cvr with context %}
+{% set title = "Did the Green and Working Class tickets explain Moore's gap?" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% macro pct(v, digits=0) -%}{% if v is none %}&mdash;{% else %}{{ ("%." ~ digits ~ "f")|format(v) }}%{% endif %}{%- endmacro %}
+{% macro num(v) -%}{{ "{:,}".format(v) }}{%- endmacro %}
+{% macro signed(v) -%}{{ "{:+,}".format(v) }}{%- endmacro %}
+{% macro share(part, whole) -%}{{ pct(100 * part / whole) if whole else pct(none) }}{%- endmacro %}
+
+{% block content %}
+{% set ag = names.GG26["Attorney General"] %}
+{% set co = names.GG26["Comptroller"] %}
+{% set l = t.state.GG26["Comptroller"] %}
+{% set sw = t.swing["Attorney General"] %}
+{% set s22 = t.state.GG22["Attorney General"] %}
+<div class="viz-root">
+{{ r.breadcrumb(none, [("Ballots", base ~ "/results/ballots/"), ("Moore's gap, 2026", none)]) }}
+<h1>{{ title }}</h1>
+<p class="secondary">From the State Board's cast vote records for the 2026 general, checked
+    against the certified results.</p>
+
+<p>{{ ag[0] }} (attorney general) and {{ co[0] }} (comptroller) got more votes than Wes Moore.
+    The governor's contest had Green and Working Class Party tickets; the other two had only a
+    Democrat and a Republican. The theory: voters who left Moore for those tickets voted
+    Democratic one line down. The cast vote records show each card's choice in all three
+    contests, so the theory can be counted ballot by ballot.</p>
+
+<section aria-labelledby="answer">
+<h2 id="answer">The short answer</h2>
+<p><strong>{{ "Mostly, yes." if s.minor_share_pct > 50 else "Only in part." }}
+    {{ num(s.minor_in) }} Green and Working Class voters chose {{ ag[0] }}:
+    {{ pct(s.minor_share_pct) }} of his {{ num(s.lead) }}-vote lead over Moore.</strong></p>
+<ul>
+    <li>Of the {{ num(s.minor_voters) }} Green and Working Class voters on the records,
+        {{ share(s.minor_in, s.minor_voters) }} chose {{ ag[0] }},
+        {{ share(s.minor_to_rep, s.minor_voters) }} chose {{ ag[1] }} and
+        {{ share(s.minor_skip, s.minor_voters) }} left the contest blank.</li>
+    <li>{{ num(s.cox_in) }} Cox voters chose {{ ag[0] }}, and {{ num(s.moore_out) }} Moore
+        voters chose {{ ag[1] }}: a net {{ num(s.crossover_net|abs) }} toward
+        {{ ag[0] if s.crossover_net > 0 else "Moore" }}. Voters who made no choice for
+        governor but chose {{ ag[0] }}, less Moore voters who made none for attorney general,
+        {% if s.blank_net < 0 %}take {{ num(-s.blank_net) }} back{% else %}add {{ num(s.blank_net) }}{% endif %}.</li>
+    <li>For {{ co[0] }}, {{ num(l.minor_in) }} of the tickets' voters chose her:
+        {{ pct(l.minor_share_pct) }} of her {{ num(l.lead) }}-vote lead.</li>
+    {% if floor is not none %}
+    <li>County totals, which see only net movement, had put the tickets' share of
+        {{ ag[0] }}'s lead at {{ floor }}% at the least. The records put it at
+        {{ pct(s.minor_share_pct) }}{% if s.minor_share_pct < floor %}, below that floor: the
+        {{ num(s.minor_to_rep) }} Green and Working Class voters who chose {{ ag[1] }} hid
+        as many Cox voters who chose {{ ag[0] }}, so in the totals the crossover looked like
+        {{ num(totals_ag.crossover) }} when it was {{ num(s.crossover_net) }}{% endif %}.</li>
+    {% endif %}
+</ul>
+</section>
+
+<section aria-labelledby="parts">
+<h2 id="parts">{{ ag[0] }}'s lead, ballot by ballot</h2>
+<p>Governor, attorney general and comptroller are all on the first card, so on
+    {{ num(s.cards) }} cards the governor choice and the attorney general choice can be read
+    together. On those cards the Democrat's lead over Moore splits exactly into these
+    parts.</p>
+{{ cvr.bars(plot, ag[0] ~ "'s lead over Moore, " ~ signed(s.lead) ~ " votes, in its parts") }}
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">Each Democrat's lead over Moore in 2026 and its parts, in votes on the cards with both contests</caption>
+    <thead>
+        <tr>
+            <th scope="col">Part</th>
+            <th scope="col" class="num">{{ ag[0] }}</th>
+            <th scope="col" class="num">{{ co[0] }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">Lead over Moore</th><td class="num"><strong>{{ signed(s.lead) }}</strong></td><td class="num"><strong>{{ signed(l.lead) }}</strong></td></tr>
+        <tr><th scope="row">Green and Working Class voters who chose the Democrat</th><td class="num">{{ signed(s.minor_in) }}</td><td class="num">{{ signed(l.minor_in) }}</td></tr>
+        <tr><th scope="row">Cox voters who chose the Democrat</th><td class="num">{{ signed(s.cox_in) }}</td><td class="num">{{ signed(l.cox_in) }}</td></tr>
+        <tr><th scope="row">Moore voters who chose the Republican ({{ ag[1] }}, {{ co[1] }})</th><td class="num">{{ signed(-s.moore_out) }}</td><td class="num">{{ signed(-l.moore_out) }}</td></tr>
+        <tr><th scope="row">No choice for governor, then the Democrat</th><td class="num">{{ signed(s.blank_in) }}</td><td class="num">{{ signed(l.blank_in) }}</td></tr>
+        <tr><th scope="row">Moore, then no choice in the contest</th><td class="num">{{ signed(-s.blank_out) }}</td><td class="num">{{ signed(-l.blank_out) }}</td></tr>
+    </tbody>
+</table>
+</div>
+<p class="note">No choice here means the contest was left blank, overvoted or written in.
+    The records' lead is {{ num(s.lead) }} for {{ ag[0] }}, against {{ num(totals_ag.lead) }}
+    in the certified count{% if totals_co %}, and {{ num(l.lead) }} for {{ co[0] }}, against
+    {{ num(totals_co.lead) }}{% endif %}.</p>
+</section>
+
+<section aria-labelledby="swing">
+<h2 id="swing">Against 2022</h2>
+<p>Moore, Cox, {{ ag[0] }} and {{ co[0] }} ran in 2022 too{% if s22.lead < 0 %}, when Moore ran
+    {{ num(-s22.lead) }} votes ahead of {{ ag[0] }} on the cards{% endif %}. Since then
+    {{ ag[0] }}'s standing against Moore has swung {{ num(sw.lead) }} votes:
+    {{ signed(sw.minor) }} ({{ share(sw.minor, sw.lead) }}) from more minor-ticket voters
+    choosing him and {{ signed(sw.crossover) }} ({{ share(sw.crossover, sw.lead) }}) from the
+    crossover vote turning his way.{% if totals_swing %} County totals had put the two at
+    {{ share(totals_swing.minor, totals_swing.lead) }} and
+    {{ share(totals_swing.crossover, totals_swing.lead) }} of a {{ num(totals_swing.lead) }}-vote
+    swing.{% endif %}</p>
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">Each Democrat's lead over Moore and its parts in 2022 and 2026, in votes on the cards with both contests</caption>
+    <thead>
+        <tr>
+            <th scope="col">Lead over Moore</th>
+            <th scope="col" class="num">2022</th>
+            <th scope="col" class="num">2026</th>
+            <th scope="col" class="num">Change</th>
+        </tr>
+    </thead>
+    {% for contest in contests %}
+    {% set a = t.state.GG22[contest] %}{% set b = t.state.GG26[contest] %}{% set c = t.swing[contest] %}
+    {% set n22 = names.GG22[contest] %}{% set n26 = names.GG26[contest] %}
+    <tbody>
+        <tr><th scope="row" colspan="4">{{ contest }}: {{ n26[0] }} against {{ n22[1] }} in 2022 and {{ n26[1] }} in 2026</th></tr>
+        <tr><th scope="row">Lead</th><td class="num">{{ signed(a.lead) }}</td><td class="num">{{ signed(b.lead) }}</td><td class="num">{{ signed(c.lead) }}</td></tr>
+        <tr><th scope="row">Minor-ticket voters who chose {{ n26[0] }}</th><td class="num">{{ signed(a.minor_in) }}</td><td class="num">{{ signed(b.minor_in) }}</td><td class="num">{{ signed(c.minor) }}</td></tr>
+        <tr><th scope="row">Crossover, net</th><td class="num">{{ signed(a.crossover_net) }}</td><td class="num">{{ signed(b.crossover_net) }}</td><td class="num">{{ signed(c.crossover) }}</td></tr>
+        <tr><th scope="row">No choice, net</th><td class="num">{{ signed(a.blank_net) }}</td><td class="num">{{ signed(b.blank_net) }}</td><td class="num">{{ signed(c.blank) }}</td></tr>
+    </tbody>
+    {% endfor %}
+</table>
+</div>
+<p class="note">The crossover, net, is Cox voters who chose the Democrat less Moore voters who
+    chose the Republican. The 2022 governor's contest had three minor tickets, the 2026 one
+    two.{% if kent_short is not none %} Kent's 2022 workbook is an export from before the count
+    finished, so it runs {{ pct(kent_short, 1) }} short of the certified count.{% endif %}</p>
+</section>
+
+<section aria-labelledby="counties">
+<h2 id="counties">By county</h2>
+{% set a = by_county["Attorney General"] %}
+<p>{% if a.part %}In {{ a.part|length }} of {{ a.rows|length }} jurisdictions the
+    tickets supply part of {{ ag[0] }}'s lead, from {{ pct(a.lo.minor_share_pct) }}
+    ({{ a.lo.county }}) to {{ pct(a.hi.minor_share_pct) }} ({{ a.hi.county }}).{% endif %}
+    {% if a.over %}In {% for c in a.over %}{{ c.county }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}
+    they supply more than all of it, a county's share above 100%, because the crossover or the
+    blanks ran Moore's way there:
+    {% for c in a.over %}in {{ c.county }}, {{ num(c.minor_in) }} minor-ticket voters chose
+    {{ ag[0] }} against a lead of {{ num(c.lead) }}, with the crossover at
+    {{ signed(c.crossover_net) }} and no choice at {{ signed(c.blank_net) }}{{ "; " if not loop.last else "." }}{% endfor %}{% endif %}</p>
+
+{% for contest in contests %}
+{% set n26 = names.GG26[contest] %}{% set g = by_county[contest] %}
+<details{% if loop.first %} open{% endif %}>
+    <summary>{{ contest }}: {{ n26[0] }}'s lead over Moore in each county</summary>
+    <div class="overflow-auto">
+    <table data-sortable class="results-table compact">
+        <caption class="sr-only">{{ n26[0] }}'s lead over Moore in each county in 2026 and its parts, in votes on the cards with both contests</caption>
+        <thead>
+            <tr>
+                <th scope="col">County</th>
+                <th scope="col" class="num">Lead</th>
+                <th scope="col" class="num">Minor-ticket voters</th>
+                <th scope="col" class="num">Crossover, net</th>
+                <th scope="col" class="num">No choice, net</th>
+                <th scope="col" class="num">Minor tickets' share of the lead</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in g.rows %}
+            <tr>
+                <th scope="row">{{ c.county }}</th>
+                <td class="num" data-sort="{{ c.lead }}">{{ signed(c.lead) }}</td>
+                <td class="num" data-sort="{{ c.minor_in }}">{{ signed(c.minor_in) }}</td>
+                <td class="num" data-sort="{{ c.crossover_net }}">{{ signed(c.crossover_net) }}</td>
+                <td class="num" data-sort="{{ c.blank_net }}">{{ signed(c.blank_net) }}</td>
+                <td class="num" data-sort="{{ c.minor_share_pct if c.minor_share_pct is not none else '' }}">{{ pct(c.minor_share_pct) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% if g.over %}<p class="note">A share above 100% means the other parts took votes back from
+        {{ n26[0] }}: {% for c in g.over %}{{ c.county }} ({{ pct(c.minor_share_pct) }}){{ ", " if not loop.last else "." }}{% endfor %}</p>{% endif %}
+</details>
+{% endfor %}
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources and methods</h2>
+<p>The State Board of Elections' cast vote records for the 2022 and 2026 generals, read
+    into each card's choice for governor and for the contest below it
+    (<a href="{{ base }}/results/ballots/gg26/">2026</a>, <a href="{{ base }}/results/ballots/gg22/">2022</a>).
+    The split of each lead into its parts is exact on the cards with both contests. The
+    <a href="https://github.com/NewsAppsUMD/skipjack/blob/main/docs/ticket-gap-2026.md">full
+    write-up</a> also works the question from certified county totals and runs regressions
+    across the counties. The tables:
+    {% for f in files %}<a href="{{ base }}/downloads/cvr/analyses/ticket_gap/{{ f }}">{{ f }}</a>{{ ", " if not loop.last else "." }}{% endfor %}</p>
+</section>
+</div>
+{% endblock %}

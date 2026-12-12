@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% import "_results.html" as r with context %}
+{% import "_maps.html" as maps with context %}
+{% import "_cvr.html" as cvr with context %}
+{% set title = "Hogan and Trump: who split their ballots in 2024?" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% macro pct(v, digits=1) -%}{% if v is none %}&mdash;{% else %}{{ ("%." ~ digits ~ "f")|format(v) }}%{% endif %}{%- endmacro %}
+{% macro num(v) -%}{{ "{:,}".format(v) }}{%- endmacro %}
+{% macro signed(v) -%}{{ "{:+,}".format(v) }}{%- endmacro %}
+{% macro share(part, whole, digits=0) -%}{{ pct(100 * part / whole, digits) if whole else pct(none) }}{%- endmacro %}
+
+{% block content %}
+{% set first = h.bands[0] %}{% set last = h.bands[-1] %}
+{% set carried_hogan = carried|sum(attribute="harris_hogan") %}
+{% set top3_hogan = top3|sum(attribute="harris_hogan") %}
+<div class="viz-root">
+{{ r.breadcrumb(none, [("Ballots", base ~ "/results/ballots/"), ("Hogan and Trump, 2024", none)]) }}
+<h1>{{ title }}</h1>
+<p class="secondary">From the State Board's cast vote records for the 2024 general, checked
+    against the certified results.</p>
+
+<p>Larry Hogan, the Republican for U.S. Senator, ran {{ num(s.hogan_minus_trump) }} votes
+    ahead of Donald Trump on the ballots in the records and still lost to Angela Alsobrooks.
+    County totals show the gap but not who made it. The cast vote records show both choices
+    on every ballot: President and U.S. Senator are on the one card of a 2024 ballot.</p>
+
+<section aria-labelledby="answer">
+<h2 id="answer">The short answer</h2>
+<p><strong>One Harris voter in {{ (100 / s.harris_voters_for_hogan_pct)|round|int }} chose Hogan:
+    {{ num(s.harris_hogan) }} ballots,
+    {{ "more than" if s.harris_hogan > s.hogan_minus_trump else "less than" }} his whole lead over Trump. One Trump voter in
+    {{ (100 / (100 - s.trump_voters_for_hogan_pct))|round|int }} did not choose Hogan.</strong></p>
+<ul>
+    <li>{{ pct(s.harris_voters_for_hogan_pct) }} of Harris voters chose Hogan. They cast
+        {{ pct(s.hogan_voters_from_harris_pct) }} of Hogan's votes.</li>
+    <li>{{ pct(s.trump_voters_for_hogan_pct) }} of Trump voters chose Hogan. Of the
+        {{ num(s.trump_not_hogan) }} who did not, {{ num(s.trump_scott) }} chose the
+        Libertarian, Mike Scott; {{ num(s.trump_alsobrooks) }} chose Alsobrooks;
+        {{ num(s.trump_blank_sen) }} left the contest blank, overvoted it or wrote someone
+        in.</li>
+    <li>Hogan also picked up {{ num(s.minor_hogan) }} voters for other presidential tickets
+        and {{ num(s.blank_hogan) }} who made no choice for President.</li>
+    <li>The Harris-Hogan vote was largest as a share in Republican places
+        ({{ pct(first.harris_voters_for_hogan_pct) }} of Harris voters in precincts where
+        Harris had {{ first.band }} of the two-party vote) and largest in number in
+        {% for c in top3 %}{{ c.county }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %},
+        which together cast {{ share(top3_hogan, s.harris_hogan) }} of it.</li>
+</ul>
+</section>
+
+<section aria-labelledby="parts">
+<h2 id="parts">Hogan's lead over Trump, ballot by ballot</h2>
+<p>On the {{ num(s.ballots) }} ballots in the records, Hogan's lead over Trump splits exactly
+    into these parts.</p>
+{{ cvr.bars(lead, "Hogan's lead over Trump, " ~ signed(s.hogan_minus_trump) ~ " ballots, in its parts") }}
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">Hogan's lead over Trump and its parts, in ballots</caption>
+    <thead>
+        <tr><th scope="col">Part</th><th scope="col" class="num">Ballots</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">Hogan less Trump</th><td class="num"><strong>{{ signed(s.hogan_minus_trump) }}</strong></td></tr>
+        <tr><th scope="row">Harris voters who chose Hogan</th><td class="num">{{ signed(s.harris_hogan) }}</td></tr>
+        <tr><th scope="row">Voters for other tickets who chose Hogan</th><td class="num">{{ signed(s.minor_hogan) }}</td></tr>
+        <tr><th scope="row">President blank, overvoted or written in, then Hogan</th><td class="num">{{ signed(s.blank_hogan) }}</td></tr>
+        <tr><th scope="row">Trump voters who did not choose Hogan</th><td class="num">{{ signed(-s.trump_not_hogan) }}</td></tr>
+    </tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="precincts">
+<h2 id="precincts">By precinct</h2>
+<p>The {{ num(precincts) }} precincts grouped by Harris's share of the Harris and Trump vote.
+    The redder the precinct, the likelier a Harris voter was to choose Hogan: from
+    {{ pct(first.harris_voters_for_hogan_pct) }} where she had {{ first.band }} to
+    {{ pct(last.harris_voters_for_hogan_pct) }} where she had {{ last.band }}{% if falling %},
+    falling in every band{% endif %}.
+    {% if carried_hogan > s.harris_hogan / 2 %}But Hogan's Harris voters came mostly from
+    Democratic precincts, where most Harris voters live: {% endif %}
+    {{ num(carried_hogan) }} of the {{ num(s.harris_hogan) }} lived in precincts Harris carried. In the precincts where she had {{ last.band }}, {{ pct(last.hogan_voters_from_harris_pct) }}
+    of Hogan's voters had chosen Harris.</p>
+{{ cvr.bars(bands, "Share of Harris voters who chose Hogan, by Harris's two-party share in the precinct") }}
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">Precincts grouped by Harris's two-party share: Harris voters who chose Hogan, Trump voters who chose Hogan and Hogan voters who chose Harris</caption>
+    <thead>
+        <tr>
+            <th scope="col">Harris two-party share</th>
+            <th scope="col" class="num">Precincts</th>
+            <th scope="col" class="num">Harris voters for Hogan</th>
+            <th scope="col" class="num">Share of Harris voters</th>
+            <th scope="col" class="num">Trump voters for Hogan</th>
+            <th scope="col" class="num">Hogan voters who chose Harris</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in h.bands %}
+        <tr>
+            <th scope="row">{{ b.band }}</th>
+            <td class="num">{{ num(b.precincts) }}</td>
+            <td class="num">{{ num(b.harris_hogan) }}</td>
+            <td class="num">{{ pct(b.harris_voters_for_hogan_pct) }}</td>
+            <td class="num">{{ pct(b.trump_voters_for_hogan_pct) }}</td>
+            <td class="num">{{ pct(b.hogan_voters_from_harris_pct) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<p class="note"><a href="{{ base }}/downloads/cvr/analyses/hogan_trump/precinct.csv">precinct.csv</a>
+    has every precinct. Counts of 1 to 9 are blank there, as in the voter-file aggregates,
+    and so are the shares built on them.</p>
+</section>
+
+<section aria-labelledby="counties">
+<h2 id="counties">By county</h2>
+{% set hi = h.counties|sort(attribute="harris_voters_for_hogan_pct")|last %}
+{% set lo = h.counties|sort(attribute="harris_voters_for_hogan_pct")|first %}
+<p>The share of Harris voters who chose Hogan runs from {{ pct(lo.harris_voters_for_hogan_pct) }}
+    in {{ lo.county }} to {{ pct(hi.harris_voters_for_hogan_pct) }} in {{ hi.county }}.</p>
+{{ maps.map_defs() }}
+{{ maps.county_map(map) }}
+<div class="overflow-auto">
+<table data-sortable class="results-table">
+    <caption class="sr-only">Each county's Harris voters who chose Hogan, Trump voters who chose Hogan, Trump voters who chose Alsobrooks or Scott, and Hogan's lead over Trump</caption>
+    <thead>
+        <tr>
+            <th scope="col">County</th>
+            <th scope="col" class="num">Harris voters for Hogan</th>
+            <th scope="col" class="num">Share of Harris voters</th>
+            <th scope="col" class="num">Trump voters for Hogan</th>
+            <th scope="col" class="num">Trump voters for Alsobrooks</th>
+            <th scope="col" class="num">Trump voters for Scott</th>
+            <th scope="col" class="num">Hogan less Trump</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in h.counties %}
+        <tr id="county-{{ c.county|slug }}">
+            <th scope="row">{{ c.county }}{% if c.county == "Wicomico" and wicomico_short is not none %} <span class="tag">early export</span>{% endif %}</th>
+            <td class="num">{{ num(c.harris_hogan) }}</td>
+            <td class="num">{{ pct(c.harris_voters_for_hogan_pct) }}</td>
+            <td class="num">{{ pct(c.trump_voters_for_hogan_pct) }}</td>
+            <td class="num">{{ num(c.trump_alsobrooks) }}</td>
+            <td class="num">{{ num(c.trump_scott) }}</td>
+            <td class="num" data-sort="{{ c.hogan_minus_trump }}">{{ signed(c.hogan_minus_trump) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <th scope="row">Maryland</th>
+            <td class="num">{{ num(s.harris_hogan) }}</td>
+            <td class="num">{{ pct(s.harris_voters_for_hogan_pct) }}</td>
+            <td class="num">{{ pct(s.trump_voters_for_hogan_pct) }}</td>
+            <td class="num">{{ num(s.trump_alsobrooks) }}</td>
+            <td class="num">{{ num(s.trump_scott) }}</td>
+            <td class="num">{{ signed(s.hogan_minus_trump) }}</td>
+        </tr>
+    </tfoot>
+</table>
+</div>
+{% if wicomico_short is not none %}
+<p class="note">Wicomico's workbook is an export from before the count finished, so it runs
+    {{ pct(wicomico_short) }} short of the certified count.</p>
+{% endif %}
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources and methods</h2>
+<p>The State Board of Elections' cast vote records for the
+    <a href="{{ base }}/results/ballots/pg24/">2024 general</a>. A choice is the candidate's
+    party from the certified results, or blank, overvote or write-in; a card that prints an
+    empty cell for a contest counts as blank in it. The split of Hogan's lead is exact for
+    the state, every county and every precinct. The records carry a precinct for every card,
+    including early, mail and provisional ballots; the
+    <a href="https://github.com/NewsAppsUMD/skipjack/blob/main/docs/hogan-trump-2024.md">full
+    write-up</a> checks them against the board's certified precinct results. They carry no
+    voter information, so who these voters are, by party or age, cannot be read from them.
+    The tables:
+    {% for f in files %}<a href="{{ base }}/downloads/cvr/analyses/hogan_trump/{{ f }}">{{ f }}</a>{{ ", " if not loop.last else "." }}{% endfor %}</p>
+</section>
+</div>
+{% endblock %}

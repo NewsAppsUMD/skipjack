@@ -272,6 +272,27 @@ def ticket_gap(analyses_dir: Path = ANALYSES_DIR) -> dict:
     return {"state": state, "counties": counties, "swing": swing}
 
 
+def _signed(v: str) -> int:
+    return int(v.replace(",", "").replace("+", ""))
+
+
+def ticket_gap_totals(analyses_dir: Path = ANALYSES_DIR) -> dict:
+    """statewide.csv: each Democrat's certified lead over Moore from county totals and its
+    parts, by election and contest. floor_pct is the least share of the lead the minor
+    tickets can supply on net movement ("86% to 100%" gives 86); None when there was no
+    lead to explain."""
+    out: dict[str, dict] = {}
+    for r in _rows(analyses_dir / "ticket_gap" / "statewide.csv"):
+        floor = re.match(r"(\d+)% to", r["Share minor tickets can explain"])
+        out.setdefault(r["Election"], {})[r["Contest"]] = {
+            "lead": _signed(r["Dem lead over Dem for governor"]),
+            "minor": _signed(r["Minor tickets"]),
+            "crossover": _signed(r["Rep for governor less this Rep"]),
+            "floor_pct": int(floor[1]) if floor else None,
+        }
+    return out
+
+
 HT_SHARES = (
     "harris_voters_for_hogan", "trump_voters_for_hogan", "hogan_voters_from_harris",
     "harris_two_party", "hogan_two_party",

@@ -5,6 +5,7 @@ check consistency against them, so a new `make cvr` run does not break them."""
 from __future__ import annotations
 
 import csv
+from markupsafe import escape
 from pathlib import Path
 
 import pytest
@@ -401,3 +402,101 @@ def test_an_unknown_election_is_not_found():
     c = _client()
     assert c.get("/results/ballots/gg99/").status_code == 404
     assert c.get("/results/ballots/GG26/").status_code == 404
+
+
+def _statewide_totals():
+    """The certified county totals' split, from the committed statewide.csv."""
+    path = CVR_DIR / "analyses" / "ticket_gap" / "statewide.csv"
+    return {(r["Election"], r["Contest"]): r for r in csv.DictReader(path.open())}
+
+
+def _signed(v: str) -> int:
+    return int(v.replace(",", "").replace("+", ""))
+
+
+@needs_analyses
+def test_ticket_gap_totals_read_the_certified_split():
+    rows = _statewide_totals()
+    t = cvr.ticket_gap_totals()
+    ag = rows[("GG26", "Attorney General")]
+    assert t["GG26"]["Attorney General"]["lead"] == _signed(ag["Dem lead over Dem for governor"])
+    assert t["GG26"]["Attorney General"]["crossover"] == _signed(ag["Rep for governor less this Rep"])  # fmt: skip
+    assert f'{t["GG26"]["Attorney General"]["floor_pct"]}% to' in ag["Share minor tickets can explain"]  # fmt: skip
+    assert t["GG22"]["Attorney General"]["floor_pct"] is None  # "no gap"
+
+
+@needs_analyses
+def test_the_ticket_gap_page_shows_the_lead_and_its_parts():
+    t = cvr.ticket_gap()
+    s = t["state"]["GG26"]["Attorney General"]
+    r = _client().get("/results/ballots/ticket-gap-2026/")
+    assert r.status_code == 200  # not read as an election code by /ballots/{code}/
+    text = r.text
+    assert f"{s['lead']:,}" in text and f"{s['minor_in']:,}" in text
+    assert f"{s['minor_share_pct']:.0f}% of his {s['lead']:,}-vote lead" in text
+    assert f"{s['minor_voters']:,}" in text
+    lierman = t["state"]["GG26"]["Comptroller"]
+    assert f"{lierman['minor_share_pct']:.0f}% of her {lierman['lead']:,}-vote lead" in text
+    assert "docs/ticket-gap-2026.md" in text
+    assert 'href="/downloads/cvr/analyses/ticket_gap/cvr_flows.csv"' in text
+    assert text.count('class="cvr-bars"') == 1
+
+
+@needs_analyses
+def test_the_ticket_gap_page_compares_the_county_totals_floor():
+    s = cvr.ticket_gap()["state"]["GG26"]["Attorney General"]
+    floor = _statewide_totals()[("GG26", "Attorney General")]["Share minor tickets can explain"]
+    floor = int(floor.split("%")[0])
+    text = _client().get("/results/ballots/ticket-gap-2026/").text
+    assert f"at {floor}% at the least" in text
+    assert ("below that floor" in text) == (s["minor_share_pct"] < floor)
+
+
+@needs_analyses
+def test_the_ticket_gap_page_swings_from_2022_and_names_counties_over_100():
+    t = cvr.ticket_gap()
+    text = _client().get("/results/ballots/ticket-gap-2026/").text
+    for contest in ("Attorney General", "Comptroller"):
+        sw = t["swing"][contest]
+        assert f"{sw['lead']:+,}" in text and f"{sw['crossover']:+,}" in text
+    over = [c for c in t["counties"]["Attorney General"] if (c["minor_share_pct"] or 0) > 100]
+    assert over  # Montgomery and Prince George's in the committed files
+    start = text.index('id="counties"')
+    counties = text[start : text.index("<details", start)]
+    for c in over:
+        assert str(escape(c["county"])) in counties and f"{c['crossover_net']:+,}" in counties
+    kent = cvr.reconciliation("GG22")["early_short"]["Kent"]
+    assert f"{kent:.1f}% short" in text
+
+
+@needs_analyses
+def test_the_hogan_trump_page_shows_the_lead_and_its_parts():
+    s = cvr.hogan_trump()["state"]
+    r = _client().get("/results/ballots/hogan-trump-2024/")
+    assert r.status_code == 200
+    text = r.text
+    assert f"{s['harris_hogan']:,}" in text and f"{s['hogan_minus_trump']:,}" in text
+    assert f"{s['harris_voters_for_hogan_pct']:.1f}%" in text
+    assert f"One Harris voter in {round(100 / s['harris_voters_for_hogan_pct'])} chose Hogan" in text  # fmt: skip
+    more = "more than" if s["harris_hogan"] > s["hogan_minus_trump"] else "less than"
+    assert f"{more} his whole lead" in text
+    assert f"{-s['trump_not_hogan']:+,}" in text  # the negative bar
+    assert "docs/hogan-trump-2024.md" in text
+    assert 'href="/downloads/cvr/analyses/hogan_trump/county.csv"' in text
+    assert text.count('class="cvr-bars"') == 2
+
+
+@needs_analyses
+def test_the_hogan_trump_page_has_bands_a_map_and_the_wicomico_caveat():
+    h = cvr.hogan_trump()
+    text = _client().get("/results/ballots/hogan-trump-2024/").text
+    first, last = h["bands"][0], h["bands"][-1]
+    assert f"{first['harris_voters_for_hogan_pct']:.1f}%" in text
+    assert f"{last['harris_voters_for_hogan_pct']:.1f}%" in text
+    carried = sum(b["harris_hogan"] for b in h["bands"][3:])  # 50-60% and up
+    assert h["bands"][3]["band"].startswith("50")
+    assert f"{carried:,} of the {h['state']['harris_hogan']:,}" in text
+    assert 'data-map="harris-hogan"' in text and 'id="county-prince-georges"' in text
+    assert f"{sum(b['precincts'] for b in h['bands']):,} precincts" in text
+    wic = cvr.reconciliation("PG24")["early_short"]["Wicomico"]
+    assert f"{wic:.1f}% short" in text
