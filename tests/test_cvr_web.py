@@ -255,3 +255,118 @@ def test_hogan_trump_parts_add_up_to_the_lead():
     assert len(h["counties"]) == 24 and len(h["bands"]) == 8
     assert h["bands"][0]["harris_voters_for_hogan_pct"] > h["bands"][-1]["harris_voters_for_hogan_pct"]  # fmt: skip
     assert h["bands"][0]["band"] == "under 30%"
+
+
+def test_contest_marks_place_each_contest_and_part_its_party(full_dir):
+    m = cvr.contest_marks("GG26", full_dir)
+    assert m["top"][0]["counties"] == ["Allegany", "Kent"]
+    assert [c["counties"] for c in m["rest"]] == [[], ["Kent"]]
+    assert m["top"][0]["party"] is None and m["top"][0]["title"] == "Governor"
+
+
+def test_a_primarys_top_contests_group_by_party_in_ballot_order():
+    def row(party, office, title):
+        return {"party": party, "office": office, "title": title}
+
+    groups = cvr.top_by_party([
+        row("REP", "U.S. Congress", "Representative in Congress (2)"),
+        row("DEM", "U.S. Congress", "Representative in Congress (1)"),
+        row("REP", "President - Vice Pres", "President of the United States (2)"),
+        row("REP", "President - Vice Pres", "President of the United States (1)"),
+    ])  # fmt: skip
+    assert [g["party"] for g in groups] == ["DEM", "REP"]
+    assert [r["title"] for r in groups[1]["rows"]] == [
+        "President of the United States (1)",
+        "President of the United States (2)",
+        "Representative in Congress (2)",
+    ]
+
+
+def test_office_pairs_keep_the_boards_office_names(full_dir):
+    [p] = cvr.office_pairs("GG26", full_dir)
+    assert (p["first_office"], p["second_office"]) == (
+        "Governor / Lt. Governor",
+        "Attorney General",
+    )
+
+
+def _client():
+    return TestClient(create_app())
+
+
+@needs_cvr
+def test_the_hub_lists_every_election_and_both_analyses():
+    text = _client().get("/results/ballots/").text
+    for e in cvr.elections():
+        assert f'href="/results/ballots/{e["slug"]}/"' in text
+        assert f"{e['cards']:,}" in text
+    assert f"{cvr.split_tickets('GG26')['state']['split_pct']:.1f}%" in text
+    assert 'href="/results/ballots/ticket-gap-2026/"' in text
+    assert 'href="/results/ballots/hogan-trump-2024/"' in text
+    assert f"{cvr.hogan_trump()['state']['harris_hogan']:,}" in text
+
+
+@needs_cvr
+def test_the_hub_leaves_out_an_analysis_whose_files_are_missing(monkeypatch, tmp_path):
+    monkeypatch.setattr(cvr, "ANALYSES_DIR", tmp_path)
+    r = _client().get("/results/ballots/")
+    assert r.status_code == 200
+    assert "ticket-gap-2026" not in r.text and "hogan-trump-2024" not in r.text
+
+
+@needs_cvr
+def test_a_general_shows_the_states_split_share():
+    t = cvr.split_tickets("GG26")
+    text = _client().get("/results/ballots/gg26/").text
+    assert f"{t['state']['split_pct']:.1f}%" in text
+    assert "card 1" in text.lower()  # the card-1 caveat
+    assert 'href="/downloads/cvr/GG26/straight_ticket.csv"' in text
+    assert 'id="county-prince-georges"' in text
+    assert 'data-map="split"' in text
+
+
+@needs_cvr
+def test_the_county_picker_lists_only_counties_with_the_pair():
+    text = _client().get("/results/ballots/gg26/").text
+    [p] = [p for p in cvr.office_pairs("GG26") if p["second"] == "County Executive"]
+    block = text[text.index(f'data-pair="{p["title"]}"') :]
+    block = block[: block.index("</select>")]
+    assert block.count("<option") == len(p["counties"]) + 1 < 25
+    assert "Working Class" in text and "no choice" in text  # choice codes spelled out
+
+
+@needs_cvr
+def test_the_long_contest_list_is_cut_and_points_to_the_file():
+    m = cvr.contest_marks("GG26")
+    text = _client().get("/results/ballots/gg26/").text
+    rest = text[text.index('id="marks-rest"') :]
+    rest = rest[: rest.index("</details>")]
+    assert rest.count("<tr>") == 25 + 1  # the header and 25 rows
+    assert f"{len(m['rest'])}" in rest
+    assert 'href="/downloads/cvr/GG26/contest_marks.csv"' in rest
+    assert m["rest"][0]["counties"][0] in rest
+    assert len(text) < 300_000
+
+
+@needs_cvr
+def test_a_primary_has_no_split_section():
+    r = _client().get("/results/ballots/pp24/")
+    assert r.status_code == 200 and 'id="split"' not in r.text and 'id="marks"' in r.text
+    assert 'id="pairs"' not in r.text
+    # the top contests group by party, so no row repeats the party in its name
+    top = r.text[r.text.index('id="marks"') : r.text.index('id="marks-rest"')]
+    assert "Republican primary" in top and "REP President" not in top
+
+
+@needs_cvr
+def test_the_reconciliation_counts_matches():
+    rc = cvr.reconciliation("GG22")
+    text = _client().get("/results/ballots/gg22/").text
+    assert f"{rc['matched']:,} of {rc['pairs']:,}" in text
+    assert "Kent" in text[text.index('id="recon"') :]
+
+
+def test_an_unknown_election_is_not_found():
+    c = _client()
+    assert c.get("/results/ballots/gg99/").status_code == 404
+    assert c.get("/results/ballots/GG26/").status_code == 404

@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+{% import "_results.html" as r with context %}
+{% import "_maps.html" as maps with context %}
+{% set title = e.name|capitalize ~ ": the ballots" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% macro pct(v, digits=1) -%}{% if v is none %}&mdash;{% else %}{{ ("%." ~ digits ~ "f")|format(v) }}%{% endif %}{%- endmacro %}
+{% macro num(v) -%}{{ "{:,}".format(v) }}{%- endmacro %}
+{% macro csv_link(name) -%}<a href="{{ base }}/downloads/cvr/{{ e.code }}/{{ name }}.csv">{{ name }}.csv</a>{%- endmacro %}
+{% macro place(counties) -%}{% if not counties %}<span class="muted">&mdash;</span>{% elif counties|length > 3 %}{{ counties|length }} counties{% else %}{{ counties|join(", ") }}{% endif %}{%- endmacro %}
+
+{% macro marks_table(rows, caption, with_place=false) -%}
+<div class="overflow-auto">
+<table data-sortable class="results-table compact">
+    <caption class="sr-only">{{ caption }}</caption>
+    <thead>
+        <tr>
+            <th scope="col">Contest</th>
+            {% if with_place %}<th scope="col">On the ballot in</th>{% endif %}
+            <th scope="col" class="num">Cards with it</th>
+            <th scope="col" class="num">No choice</th>
+            <th scope="col" class="num">Overvoted</th>
+            <th scope="col" class="num">Write-in marks</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in rows %}
+        <tr>
+            <th scope="row">{{ c.title if not with_place else c.name }}{% if c.vote_for > 1 %} <span class="muted">(vote for {{ c.vote_for }})</span>{% endif %}</th>
+            {% if with_place %}<td>{{ place(c.counties) }}</td>{% endif %}
+            <td class="num">{{ num(c.cards) }}</td>
+            <td class="num" data-sort="{{ c.undervote_pct }}">{{ pct(c.undervote_pct) }}</td>
+            <td class="num" data-sort="{{ c.overvote_pct }}">{{ num(c.overvoted) }} <span class="muted">({{ pct(c.overvote_pct, 2) }})</span></td>
+            <td class="num">{{ num(c.write_ins) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{% block content %}
+<div class="viz-root">
+{{ r.breadcrumb(none, [("Ballots", base ~ "/results/ballots/"), (e.name|capitalize, none)]) }}
+<h1>{{ e.name|capitalize }}: how the ballots were marked</h1>
+<p class="secondary">From the State Board's cast vote records: {% if e.cards %}{{ num(e.cards) }}
+    ballot cards, {% endif %}each with its precinct, its ballot style and every mark on it.
+    The records name no voter, no party for any candidate and no way the ballot was cast.</p>
+
+{% if split %}{% set s = split.state %}
+<section aria-labelledby="split">
+<h2 id="split">Split tickets</h2>
+<p>Of the {{ num(s.two_plus) }} first cards with choices in two or more partisan contests,
+    {{ pct(s.split_pct) }} chose at least one Democrat and at least one Republican.</p>
+<dl class="stat-band" aria-label="First cards by ticket, Maryland">
+    <div class="stat stat-total">
+        <dt>Split</dt>
+        <dd><span class="stat-value">{{ pct(s.split_pct) }}</span>
+            <span class="stat-note">{{ num(s.split) }} cards</span></dd>
+    </div>
+    <div class="stat">
+        <dt><span class="stat-dot dem" aria-hidden="true"></span>Straight Democratic</dt>
+        <dd><span class="stat-value">{{ pct(s.straight_dem_pct) }}</span>
+            <span class="stat-note">{{ num(s.straight_dem) }} cards</span></dd>
+    </div>
+    <div class="stat">
+        <dt><span class="stat-dot rep" aria-hidden="true"></span>Straight Republican</dt>
+        <dd><span class="stat-value">{{ pct(s.straight_rep_pct) }}</span>
+            <span class="stat-note">{{ num(s.straight_rep) }} cards</span></dd>
+    </div>
+    <div class="stat">
+        <dt><span class="stat-dot una" aria-hidden="true"></span>Other</dt>
+        <dd><span class="stat-value">{{ pct(s.other_pct) }}</span>
+            <span class="stat-note">a minor party or write-in with one major party</span></dd>
+    </div>
+</dl>
+{% if e.code in ("GG22", "GG26") %}
+<p class="secondary">This ballot ran to two or three cards, and nothing in the records ties a
+    card to the rest of its ballot. So splitting is measured on card 1, the card with governor
+    and most of the partisan contests: a vote for a Democrat for governor and a Republican for
+    sheriff on card 2 is not seen.</p>
+{% else %}
+<p class="secondary">Each ballot was one card, card 1, so every partisan contest on it counts.</p>
+{% endif %}
+
+{{ maps.map_defs() }}
+{{ maps.county_map(split_map) }}
+
+<div class="overflow-auto">
+<table data-sortable class="results-table">
+    <caption class="sr-only">Each county's first cards by ticket: straight Democratic, straight Republican, split and other, as shares of the cards with choices in two or more partisan contests</caption>
+    <thead>
+        <tr>
+            <th scope="col">County</th>
+            <th scope="col" class="num">Cards</th>
+            <th scope="col" class="num">Straight Democratic</th>
+            <th scope="col" class="num">Straight Republican</th>
+            <th scope="col" class="num">Split</th>
+            <th scope="col" class="num">Other</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in split.counties %}
+        <tr id="county-{{ c.county|slug }}">
+            <th scope="row">{{ c.county }}{% if c.early_export %} <span class="tag">early export</span>{% endif %}</th>
+            <td class="num">{{ num(c.two_plus) }}</td>
+            <td class="num">{{ pct(c.straight_dem_pct) }}</td>
+            <td class="num">{{ pct(c.straight_rep_pct) }}</td>
+            <td class="num">{{ pct(c.split_pct) }}</td>
+            <td class="num">{{ pct(c.other_pct) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<p class="note">Cards are the first cards with choices in two or more partisan contests, a
+    contest with both a Democrat and a Republican on the ballot.
+    {% for c in split.counties if c.early_export %}{{ c.county }}'s workbook is an export from
+    before the count finished and runs a little short. {% endfor %}
+    {{ csv_link("straight_ticket") }}</p>
+</section>
+{% endif %}
+
+{% if pairs %}
+<section aria-labelledby="pairs">
+<h2 id="pairs">One office against another</h2>
+<p>How the choice in one contest lined up with the choice in another on the same card. The
+    shares are of the cards with both contests. Pick a county to see its own.</p>
+<div data-pairs data-src="{{ base }}/downloads/cvr/{{ e.code }}/split_pairs.csv" data-labels='{{ choice_labels|tojson }}'>
+{% for p in pairs %}
+<details class="ballot-pair"{% if loop.first %} open{% endif %} data-pair="{{ p.title }}" data-first="{{ p.first_office }}" data-second="{{ p.second_office }}">
+    <summary>{{ p.title }}</summary>
+    <label class="method-picker" data-pair-picker hidden>Show
+        <select>
+            <option value="">Maryland</option>
+            {% for c in p.counties %}<option>{{ c.county }}</option>{% endfor %}
+        </select>
+    </label>
+    <div class="overflow-auto">
+    <table data-sortable class="results-table compact">
+        <caption class="sr-only">Cards by their choice for {{ p.first }} and for {{ p.second }}</caption>
+        <thead>
+            <tr>
+                <th scope="col">{{ p.first }}</th>
+                <th scope="col">{{ p.second }}</th>
+                <th scope="col" class="num">Cards</th>
+                <th scope="col" class="num">Share</th>
+            </tr>
+        </thead>
+        <tbody data-pair-rows>
+            {% for c in p.state.cells %}
+            <tr><td>{{ choice_labels[c.first] }}</td><td>{{ choice_labels[c.second] }}</td><td class="num">{{ num(c.cards) }}</td><td class="num">{{ pct(c.pct, 2) }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <p class="note" data-pair-note>Maryland: {{ num(p.state.total) }} cards with both contests{% if p.counties|length < 24 %}, in {{ p.counties|length }} counties{% endif %}.</p>
+</details>
+{% endfor %}
+</div>
+<p class="note">A choice is the party of the candidate chosen, a write-in, no choice or an
+    overvote. {{ csv_link("split_pairs") }} has every county.</p>
+</section>
+{% endif %}
+
+<section aria-labelledby="marks">
+<h2 id="marks">Skipped and spoiled contests</h2>
+<p>How often a contest was left with no choice, how often it had more choices than allowed (an
+    overvote, which voids that contest on the card and no other), and how many write-in ovals
+    were marked. Each share is of the cards with the contest on them.</p>
+{% for g in top_groups %}
+{% if g.party %}<h3>{{ g.party|party_name }} primary</h3>{% endif %}
+{{ marks_table(g.rows, "Statewide and federal contests" ~ ((", " ~ (g.party|party_name) ~ " primary") if g.party else "") ~ ": cards with no choice, overvoted and write-in marks") }}
+{% endfor %}
+{% set pres = marks.top|selectattr("office", "equalto", "President - Vice Pres")|list %}
+{% if pres|length > top_groups|length %}
+<p class="note">The board prints the presidential contest once per congressional district, and
+    numbers each by its district.</p>
+{% endif %}
+{% if marks.rest %}
+<details id="marks-rest">
+    <summary>The {{ rest_shown|length }} other contests most often left blank, of {{ marks.rest|length }}</summary>
+    {{ marks_table(rest_shown, "The other contests with the highest share of cards with no choice", with_place=true) }}
+    <p class="note">The other {{ marks.rest|length }} contests are mostly local: county
+        offices, judges, boards of education and ballot questions, each on the ballots of one
+        county. Every one, with each county's figures, is in {{ csv_link("contest_marks") }}.</p>
+</details>
+{% endif %}
+</section>
+
+{% set rc = recon %}
+<section aria-labelledby="recon">
+<h2 id="recon">Against the certified count</h2>
+<p>{{ num(rc.matched) }} of {{ num(rc.pairs) }} county and contest totals in the cast vote
+    records match the certified count exactly.{% if rc.gaps %} The rest are listed below, largest
+    gap first.{% endif %}
+    {% for c in early_exports %}{{ c }}'s workbook is an export from before the count
+    finished, so it runs a few percent short.{% endfor %}</p>
+{% if rc.gaps %}
+<div class="overflow-auto">
+<table data-sortable class="results-table compact">
+    <caption class="sr-only">County and contest totals where the cast vote records differ from the certified count, largest difference first</caption>
+    <thead>
+        <tr>
+            <th scope="col">County</th>
+            <th scope="col">Contest</th>
+            <th scope="col" class="num">Cast vote records</th>
+            <th scope="col" class="num">Certified</th>
+            <th scope="col" class="num">Difference</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for g in rc.gaps[:20] %}
+        <tr>
+            <th scope="row">{{ g.county }}{% if g.early_export %} <span class="tag">early export</span>{% endif %}</th>
+            <td>{{ g.name }}</td>
+            <td class="num">{{ num(g.cvr) }}</td>
+            <td class="num">{{ num(g.certified) }}</td>
+            <td class="num" data-sort="{{ g.difference }}">{{ "{:+,}".format(g.difference) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<p class="note">{% if rc.gaps|length > 20 %}The 20 largest of {{ rc.gaps|length }} gaps.
+    {% endif %}Write-ins are left out of both counts. Every county and contest is in
+    {{ csv_link("reconciliation") }}.</p>
+{% endif %}
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources and methods</h2>
+<p>The State Board of Elections' cast vote record workbooks for the
+    {{ e.name }}, read {{ e.as_of|day_label }}. The tables built from them:
+    {% for f in files %}<a href="{{ base }}/downloads/cvr/{{ e.code }}/{{ f }}">{{ f }}</a>{{ ", " if not loop.last else "." }}{% endfor %}</p>
+<dl>
+    <dt>No choice (an undervote)</dt>
+    <dd>A card with the contest on it and no choice in it at all. A vote-for-three contest
+        with one choice is not counted here; contest_marks.csv counts it as a partial
+        undervote.</dd>
+    <dt>Overvoted</dt>
+    <dd>More choices than the contest allows. The records print "overvote" in every slot, and
+        the card counts once.</dd>
+    <dt>Write-in marks</dt>
+    <dd>Marked "or write-in" ovals, one per oval. These are not the certified write-ins, which
+        count only the names the board tallied.</dd>
+    <dt>A partisan contest</dt>
+    <dd>One whose certified candidates in the county include both a Democrat and a
+        Republican. Uncontested races, judges, boards of education and questions are not.</dd>
+    {% if split %}
+    <dt>Straight and split</dt>
+    <dd>A card with choices in two or more partisan contests is straight Democratic or
+        straight Republican when every choice is for that party, split when it has at least
+        one of each, and other when a minor party or write-in sits with one major party.</dd>
+    {% endif %}
+</dl>
+</section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if pairs %}<script type="module" src="{{ base }}/static/ballot_pairs.js"></script>{% endif %}
+{% endblock %}

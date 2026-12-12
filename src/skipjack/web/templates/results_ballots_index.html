@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% import "_results.html" as r with context %}
+{% block title %}How Marylanders marked their ballots{% endblock %}
+
+{% block content %}
+<div class="viz-root">
+{{ r.breadcrumb(none, [("Ballots", none)]) }}
+<h1>How Marylanders marked their ballots</h1>
+<p class="secondary">What the State Board's cast vote records show about split tickets,
+    skipped contests and spoiled marks, election by election.</p>
+
+<p>A cast vote record is one row per ballot card: the precinct, the ballot style and every
+    mark on the card. It has no voter in it, no party for any candidate and no way the ballot
+    was cast (early, by mail or on election day). Where a ballot ran to more than one card,
+    the cards are counted, not the ballots, since nothing ties a card to the rest of its
+    ballot.</p>
+
+<div class="grid">
+    {% for e in elections %}
+    <article>
+        <h3><a href="{{ base }}/results/ballots/{{ e.slug }}/">{{ e.name|capitalize }}</a></h3>
+        <p>{% if e.cards %}{{ "{:,}".format(e.cards) }} cards read.{% endif %}
+            {% if e.split %}{{ "%.1f"|format(e.split.state.split_pct) }}% of the first cards
+            with choices in two or more partisan contests split between a Democrat and a
+            Republican.{% else %}A primary: each party's voters see only their own contests, so
+            there are no split tickets to count.{% endif %}</p>
+        <p class="muted">Election day {{ e.election_day|day_label }}. Read {{ e.as_of|day_label }}.</p>
+    </article>
+    {% if loop.index is divisibleby(2) and not loop.last %}</div><div class="grid">{% endif %}
+    {% endfor %}
+</div>
+
+{% if gap or ht %}
+<h2 id="analyses">Two questions the records answer</h2>
+<div class="grid">
+    {% if gap %}{% set g = gap["Attorney General"] %}
+    <article>
+        <h3><a href="{{ base }}/results/ballots/ticket-gap-2026/">Did the Green and Working Class tickets explain Moore's gap?</a></h3>
+        <p>In the 2026 general the Democrat for attorney general ran
+            {{ "{:,}".format(g.lead) }} votes ahead of Moore on the cards with both contests.
+            {{ "{:,}".format(g.minor_in) }} of those votes came from voters who chose a Green or
+            Working Class ticket for governor{% if g.minor_share_pct is not none %}:
+            {{ "%.0f"|format(g.minor_share_pct) }}% of the lead{% endif %}.</p>
+    </article>
+    {% endif %}
+    {% if ht %}
+    <article>
+        <h3><a href="{{ base }}/results/ballots/hogan-trump-2024/">Who split their tickets between Trump and Hogan?</a></h3>
+        <p>In the 2024 general {{ "{:,}".format(ht.harris_hogan) }} Harris voters chose Hogan
+            for the Senate, {{ "more" if ht.harris_hogan > ht.hogan_minus_trump else "fewer" }}
+            than his {{ "{:,}".format(ht.hogan_minus_trump) }}-vote lead over Trump. That is
+            {{ "%.1f"|format(ht.harris_voters_for_hogan_pct) }}% of Harris's voters.</p>
+    </article>
+    {% endif %}
+</div>
+{% endif %}
+
+<p class="note">Source: the State Board of Elections' cast vote records, read into the county
+    tables offered on each election's page.</p>
+</div>
+{% endblock %}

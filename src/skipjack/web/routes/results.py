@@ -2,7 +2,7 @@
 
 Route order matters: ``/county/``, ``/county/{county_slug}/`` (a county's results over
 time, ``results_trends``) and ``/methods/`` (votes by how they were cast, ``vote_methods``)
-are registered before ``/{slug}/``, since ``_code`` 404s a slug that
+and ``/ballots/...`` (the cast vote records, ``cvr``) are registered before ``/{slug}/``, since ``_code`` 404s a slug that
 is not an election; and ``/{slug}/county/...`` before ``/{slug}/{contest_slug}/`` so the
 county pages are never read as a contest. No contest slug can be "county" either (they all
 end in a party-file suffix, see ``results.contest_slug``).
@@ -21,9 +21,9 @@ from skipjack.pipeline.results import COUNTY_CODES, RESULTS_ELECTIONS
 from skipjack.web import results as qr
 from skipjack.web import results_trends, results_trends_plot
 from skipjack.web import results_unofficial as qu
-from skipjack.web import incumbents, statewide_csv, ticket, vote_methods
+from skipjack.web import cvr, incumbents, statewide_csv, ticket, vote_methods
 from skipjack.web.db import get_db
-from skipjack.web.maps import question_map, results_map, trends_shift_map
+from skipjack.web.maps import question_map, results_map, split_ticket_map, trends_shift_map
 
 router = APIRouter(prefix="/results")
 
@@ -244,6 +244,67 @@ async def methods(request: Request):
         request,
         "results_methods.html",
         {"page": page, "sources": sources, "data_page": data_page, "unofficial": None},
+    )
+
+
+# The Ballots pages show this many of an election's other contests by undervote rate; the
+# rest (several hundred local contests) are in its contest_marks.csv.
+BALLOTS_REST_SHOWN = 25
+_PAIR_CHOICES = {"undervote": "no choice", "overvote": "overvoted", "write-in": "write-in"}
+
+
+def _analyses() -> dict:
+    """The two analyses for the hub, each None when its files are not committed."""
+    gap = cvr.ANALYSES_DIR / "ticket_gap" / "cvr_flows.csv"
+    ht = cvr.ANALYSES_DIR / "hogan_trump" / "county.csv"
+    return {
+        "gap": cvr.ticket_gap(cvr.ANALYSES_DIR)["state"]["GG26"] if gap.is_file() else None,
+        "ht": cvr.hogan_trump(cvr.ANALYSES_DIR)["state"] if ht.is_file() else None,
+    }
+
+
+@router.get("/ballots/")
+async def ballots(request: Request):
+    """The cast vote records hub. Declared before /{slug}/ so "ballots" is never read as an
+    election."""
+    elections = cvr.elections()
+    if not elections:
+        raise HTTPException(status_code=404)
+    for e in elections:
+        e["split"] = cvr.split_tickets(e["code"]) if e["general"] else None
+    return _render(request, "results_ballots_index.html", {"elections": elections, **_analyses()})
+
+
+@router.get("/ballots/{code}/")
+async def ballots_election(request: Request, code: str):
+    """One election's cast vote record aggregates. The analyses' pages, when they come, must
+    be declared before this one, or their slugs are read as codes."""
+    e = cvr.election(code.upper())
+    if e is None or code != code.lower():
+        raise HTTPException(status_code=404)
+    split = cvr.split_tickets(e["code"])
+    pairs = cvr.office_pairs(e["code"])
+    marks = cvr.contest_marks(e["code"])
+    choices = {
+        c for p in pairs for cell in p["state"]["cells"] for c in (cell["first"], cell["second"])
+    }
+    files = sorted(f.name for f in (cvr.CVR_DIR / e["code"]).glob("*.csv"))
+    return _render(
+        request,
+        "results_ballots_election.html",
+        {
+            "e": e,
+            "split": split,
+            "split_map": split_ticket_map(split) if split else None,
+            "pairs": pairs,
+            "choice_labels": {c: _PAIR_CHOICES.get(c) or qr.party_name(c) for c in sorted(choices)},
+            "marks": marks,
+            "top_groups": cvr.top_by_party(marks["top"]),
+            "rest_shown": marks["rest"][:BALLOTS_REST_SHOWN],
+            "recon": cvr.reconciliation(e["code"]),
+            "early_exports": sorted(c for code_, c in cvr.EARLY_EXPORTS if code_ == e["code"]),
+            "files": files,
+        },
     )
 
 

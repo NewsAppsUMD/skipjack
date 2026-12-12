@@ -137,6 +137,8 @@ def office_pairs(code: str, cvr_dir: Path = CVR_DIR) -> list[dict]:
     for (a, b), by_county in groups.items():
         pairs.append(
             {
+                "first_office": a,
+                "second_office": b,
                 "first": _office(a),
                 "second": _office(b),
                 "title": f"{_office(a)} and {_office(b)}",
@@ -155,11 +157,12 @@ def contest_marks(code: str, cvr_dir: Path = CVR_DIR) -> dict:
     all_rows = _rows(cvr_dir / code / "contest_marks.csv")
     # Baltimore City's comptroller shares the state comptroller's office name: a
     # comptroller is the state's when it is on more than one county's ballots. (Other top
-    # contests can sit in one county: the 8th district is all Montgomery.)
-    counties: dict[str, int] = {}
+    # contests can sit in one county: the 8th district is all Montgomery.) The counties also
+    # place a local contest, whose state row alone does not say where it was on the ballot.
+    counties: dict[str, list[str]] = {}
     for r in all_rows:
         if r["county"] != STATE:
-            counties[r["contest"]] = counties.get(r["contest"], 0) + 1
+            counties.setdefault(r["contest"], []).append(r["county"])
     rows = []
     for r in all_rows:
         if r["county"] != STATE:
@@ -168,6 +171,11 @@ def contest_marks(code: str, cvr_dir: Path = CVR_DIR) -> dict:
             {
                 "contest": r["contest"],
                 "name": _contest_name(r["contest"]),
+                # a primary's contest carries its party apart from its name ("DEM Comptroller"
+                # is the DEM party's "Comptroller")
+                "party": r["contest_party"] or None,
+                "title": _contest_name(r["contest_name"]) or _contest_name(r["contest"]),
+                "counties": sorted(counties.get(r["contest"], [])),
                 "office": r["office"],
                 "vote_for": _int(r["vote_for"]),
                 "cards": _int(r["ballots_with_contest"]),
@@ -177,7 +185,7 @@ def contest_marks(code: str, cvr_dir: Path = CVR_DIR) -> dict:
                 "undervote_pct": 100 * float(r["undervote_rate"]),
                 "overvote_pct": 100 * float(r["overvote_rate"]),
                 "top": r["office"] in TOP_OFFICES
-                and (r["office"] != "Comptroller" or counties.get(r["contest"], 0) > 1),
+                and (r["office"] != "Comptroller" or len(counties.get(r["contest"], [])) > 1),
             }
         )
     rows.sort(key=lambda r: -r["undervote_pct"])
@@ -185,6 +193,20 @@ def contest_marks(code: str, cvr_dir: Path = CVR_DIR) -> dict:
         "top": [r for r in rows if r["top"]],
         "rest": [r for r in rows if not r["top"]],
     }
+
+
+def top_by_party(rows: list[dict]) -> list[dict]:
+    """The top contests in ballot order (office, then district), one group per party: a
+    general's one group has party None; a primary's are DEM, then REP, then any other."""
+    order = {o: i for i, o in enumerate(TOP_OFFICES)}
+    parties: dict[str | None, list[dict]] = {}
+    for r in sorted(rows, key=lambda r: (order.get(r["office"], len(order)), r["title"])):
+        parties.setdefault(r["party"], []).append(r)
+    rank = {"DEM": 0, "REP": 1}
+    return [
+        {"party": p, "rows": parties[p]}
+        for p in sorted(parties, key=lambda p: (rank.get(p or "", 2), p or ""))
+    ]
 
 
 def reconciliation(code: str, cvr_dir: Path = CVR_DIR) -> dict:

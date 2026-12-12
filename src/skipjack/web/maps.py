@@ -515,3 +515,14 @@ def question_map(question: dict) -> list[dict]:
             none_text="no votes counted", linked_counties={r["county"] for r in rows},
         )
     ]  # fmt: skip
+
+
+def split_ticket_map(split: dict) -> dict:
+    """The map on a general's Ballots page (``cvr.split_tickets``'s dict): each county's share
+    of card 1s split between the parties, linked to the table's ``#county-<slug>`` rows."""
+    values = {r["county"]: r["split_pct"] for r in split["counties"]}
+    return county_map(
+        "split", "Split tickets", values, sequential(list(values.values()), "%"), fmt_pct(1),
+        caption="share of first cards with choices in two or more partisan contests that "
+        "chose both a Democrat and a Republican",
+    )  # fmt: skip
