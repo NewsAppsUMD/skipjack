@@ -755,12 +755,11 @@ nav.breadcrumb { display: block; }
 .cvr-bars { margin: 0 0 1.25rem; max-width: 760px; }
 .cvr-bars svg { display: block; width: 100%; height: auto; }
 .cvr-bars figcaption { margin-bottom: 0.4rem; }
-.cvr-bar { fill: #19384a; }
-.cvr-bar-neg { fill: #ab483e; }
+/* the bars measure voters crossing parties: gold, as on the split ticket maps, not a party
+   colour; a negative part in the darker gold, a reference row in gray */
+.cvr-bar { fill: #c27f17; }
+.cvr-bar-neg { fill: #7f510a; }
 .cvr-bar-muted { fill: #898781; }
-/* a measure of crossing parties: gold, as on the split ticket maps, not a party colour */
-.cvr-bars-gold .cvr-bar { fill: #c27f17; }
-.cvr-bars-gold .cvr-bar-muted { fill: #898781; }
 .cvr-zero { stroke: #898781; stroke-width: 1; }
 .cvr-bar-label, .cvr-bar-value { font-size: 13px; fill: #0b0b0b; }
 .cvr-bars g:hover .cvr-bar { opacity: 0.85; }

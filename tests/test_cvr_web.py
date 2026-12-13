@@ -5,6 +5,7 @@ check consistency against them, so a new `make cvr` run does not break them."""
 from __future__ import annotations
 
 import csv
+import re
 from pathlib import Path
 
 import pytest
@@ -833,7 +834,6 @@ def test_the_over_time_page_charts_each_generals_split_share():
         assert f'href="/results/{s["slug"]}/county/kent/#split-tickets"' in text
         assert f"{s['rank_label']} of 24" in text
     assert "early export" in text  # Kent's 2022 records
-    assert 'class="cvr-bars cvr-bars-gold"' in text  # not a party colour
 
 
 @needs_cvr
@@ -844,3 +844,11 @@ def test_the_crossover_maps_are_gold_not_a_party_colour():
     ht = maps.harris_hogan_map(cvr.hogan_trump()["counties"])
     for m in (split, ht):
         assert all(c["css"].startswith("map-gold-") for c in m["counties"])
+
+
+def test_the_bars_are_gold_not_a_party_colour():
+    """Every Ballots bar chart measures voters crossing parties, so none takes the navy or red
+    that the site's party marks use."""
+    css = (Path(cvr.__file__).parent / "static" / "style.css").read_text()
+    rules = dict(re.findall(r"^\.(cvr-bar(?:-neg|-muted)?) \{ fill: (#[0-9a-f]{6}); \}", css, re.M))
+    assert rules == {"cvr-bar": "#c27f17", "cvr-bar-neg": "#7f510a", "cvr-bar-muted": "#898781"}
