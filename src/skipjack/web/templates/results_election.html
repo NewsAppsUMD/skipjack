@@ -49,9 +49,9 @@
         <tr>
             <th scope="row"><a href="{{ base }}/results/{{ election.slug }}/{{ c.slug }}/">{{ c.district }}</a></th>
             {% if unofficial %}
-            <td>{% for w in c.ahead %}{{ w.name }}{% if w.incumbent %} {{ r.incumbent() }}{% endif %}{% if w.party %} <span class="muted">({{ w.party }})</span>{% endif %} {{ r.votes(w.total) }}{% if not loop.last %}; {% endif %}{% endfor %}</td>
+            <td>{% for w in c.ahead %}{{ w.name }}{% if w.incumbent %} {{ r.incumbent() }}{% endif %}{% if w.party|shown_party %} <span class="muted">({{ w.party }})</span>{% endif %} {{ r.votes(w.total) }}{% if not loop.last %}; {% endif %}{% endfor %}</td>
             {% else %}
-            <td>{% for w in c.candidates if w.winner %}{{ w.name }}{% if w.incumbent %} {{ r.incumbent() }}{% endif %}{% if w.party %} <span class="muted">({{ w.party }})</span>{% endif %} {{ r.winner() }} {{ r.votes(w.total) }}{% if not loop.last %}; {% endif %}{% else %}<span class="muted">no winner flagged</span>{% endfor %}</td>
+            <td>{% for w in c.candidates if w.winner %}{{ w.name }}{% if w.incumbent %} {{ r.incumbent() }}{% endif %}{% if w.party|shown_party %} <span class="muted">({{ w.party }})</span>{% endif %} {{ r.winner() }} {{ r.votes(w.total) }}{% if not loop.last %}; {% endif %}{% else %}<span class="muted">no winner flagged</span>{% endfor %}</td>
             {% endif %}
         </tr>
         {% endfor %}

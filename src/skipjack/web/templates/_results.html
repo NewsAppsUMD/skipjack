@@ -67,7 +67,7 @@
         {% for c in candidates %}
         <tr{% if c.winner %} class="winner"{% endif %}>
             <th scope="row">{{ name(c, win_label, loop.index0 == leader, loop.index0 in tied_ix) }}</th>
-            <td>{{ c.party or "" }}</td>
+            <td>{{ c.party|shown_party }}</td>
             {% for v in vote_types %}<td class="num">{{ count(c.votes.get(v.stem)) }}</td>{% endfor %}
             <td class="num">{{ votes(c.total) }}</td>
             {% if has_against %}<td class="num">{{ votes(c.against) }}</td>{% endif %}

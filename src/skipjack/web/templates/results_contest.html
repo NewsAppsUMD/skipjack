@@ -63,7 +63,7 @@
         <tr>
             <th scope="col">County</th>
             {% for c in contest.candidates %}
-            <th scope="col" class="num">{{ c.name }}{% if c.incumbent %} {{ r.incumbent() }}{% endif %}{% if c.party %} <span class="muted">({{ c.party }})</span>{% endif %}{% if c.write_in %} <span class="muted">write-in</span>{% endif %}{% if contest.has_against %} for{% endif %}</th>
+            <th scope="col" class="num">{{ c.name }}{% if c.incumbent %} {{ r.incumbent() }}{% endif %}{% if c.party|shown_party %} <span class="muted">({{ c.party }})</span>{% endif %}{% if c.write_in %} <span class="muted">write-in</span>{% endif %}{% if contest.has_against %} for{% endif %}</th>
             {% if contest.has_against %}<th scope="col" class="num">{{ c.name }} against</th>{% endif %}
             {% endfor %}
             {% if not contest.has_against %}<th scope="col" class="num">Total</th>{% endif %}

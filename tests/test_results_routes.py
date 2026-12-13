@@ -1087,3 +1087,15 @@ def test_real_gg26_county_page_titles_its_questions():
     assert "Question A: Charter Amendment" in text
     assert "Gender Neutrality" in text
     assert "gen_qtext_2026_C_1.html" in text
+
+
+def test_a_nonpartisan_candidate_shows_no_party_code(client):
+    """The board's "NON" is not a party: Bea Board's row and name carry no code."""
+    for url in ("/results/gp26/county/garrett/", "/results/gp26/", "/results/county/garrett/"):
+        html = client.get(url).text
+        assert "(NON)" not in html and "<td>NON</td>" not in html, url
+    assert "Bea Board" in client.get("/results/gp26/county/garrett/").text
+
+
+def test_shown_party_drops_only_the_nonpartisan_code():
+    assert [results.shown_party(c) for c in ("DEM", "GRN", "NON", None)] == ["DEM", "GRN", "", ""]

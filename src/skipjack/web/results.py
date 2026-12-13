@@ -138,6 +138,15 @@ PARTY_NAMES = {
 }
 
 
+NONPARTISAN = "NON"
+
+
+def shown_party(code: str | None) -> str:
+    """The party code to print beside a candidate's name: "" for none and for the board's
+    "NON", since a nonpartisan candidate has no party to show."""
+    return "" if code in (None, NONPARTISAN) else code
+
+
 def party_name(code: str | None) -> str:
     """ "Democratic" for "DEM"; an unknown code as it is; "" for none."""
     return PARTY_NAMES.get(code or "", code or "")

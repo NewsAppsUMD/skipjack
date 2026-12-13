@@ -24,7 +24,7 @@ from skipjack.web.routes import (
     young,
 )
 from skipjack.web.maps import load_shapes
-from skipjack.web.results import party_name
+from skipjack.web.results import party_name, shown_party
 from skipjack.web.summary import signed
 from skipjack.web.urls import slugify
 
@@ -52,6 +52,7 @@ def configure_templates(
     templates.env.filters["month_label"] = month_label
     templates.env.filters["day_label"] = day_label
     templates.env.filters["party_name"] = party_name
+    templates.env.filters["shown_party"] = shown_party
     templates.env.globals.update(
         base=base, static_site=static_site, db_download=db_download, county_shapes=load_shapes
     )

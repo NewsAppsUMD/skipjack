@@ -277,7 +277,7 @@
 {%- endmacro %}
 
 {% macro winners(p) -%}
-{%- if p.winners %}{% for w in p.winners %}{{ w.name }}{% if w.party %} ({{ w.party }}){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}{% else %}<span class="muted">{{ "not yet called" if p.unofficial else "&mdash;"|safe }}</span>{% endif -%}
+{%- if p.winners %}{% for w in p.winners %}{{ w.name }}{% if w.party|shown_party %} ({{ w.party }}){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}{% else %}<span class="muted">{{ "not yet called" if p.unofficial else "&mdash;"|safe }}</span>{% endif -%}
 {%- endmacro %}
 
 {# One level's offices: share-line cards, the state's districted seats behind a disclosure,
@@ -569,8 +569,8 @@
     voters preferred a candidate who lost statewide.</p>
 <ul>
     {% for d in found %}
-    <li>{{ d.year }}{% if d.party_label %} {{ d.party_label }}{% endif %}, <a href="{{ base }}{{ d.href }}">{{ d.title }}</a>: {{ d.county_leader.name }}{% if d.county_leader.party %} ({{ d.county_leader.party }}){% endif %}
-        led here; {{ d.statewide_winner.name }}{% if d.statewide_winner.party %} ({{ d.statewide_winner.party }}){% endif %} won statewide.</li>
+    <li>{{ d.year }}{% if d.party_label %} {{ d.party_label }}{% endif %}, <a href="{{ base }}{{ d.href }}">{{ d.title }}</a>: {{ d.county_leader.name }}{% if d.county_leader.party|shown_party %} ({{ d.county_leader.party }}){% endif %}
+        led here; {{ d.statewide_winner.name }}{% if d.statewide_winner.party|shown_party %} ({{ d.statewide_winner.party }}){% endif %} won statewide.</li>
     {% endfor %}
 </ul>
 {% endif %}
@@ -585,7 +585,7 @@
 <dl class="trend-winners">
     {% for w in wall %}
     <dt><a href="#{{ w.id }}">{{ w.title }}</a></dt>
-    <dd>{% for run in w.runs %}{{ run.name }}{% if run.party %} ({{ run.party }}){% endif %} {{ run.years|join(", ") }}{% if not loop.last %}; {% endif %}{% endfor %}</dd>
+    <dd>{% for run in w.runs %}{{ run.name }}{% if run.party|shown_party %} ({{ run.party }}){% endif %} {{ run.years|join(", ") }}{% if not loop.last %}; {% endif %}{% endfor %}</dd>
     {% endfor %}
 </dl>
 {% endif %}
