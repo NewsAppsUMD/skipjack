@@ -758,6 +758,9 @@ nav.breadcrumb { display: block; }
 .cvr-bar { fill: #19384a; }
 .cvr-bar-neg { fill: #ab483e; }
 .cvr-bar-muted { fill: #898781; }
+/* a measure of crossing parties: gold, as on the split ticket maps, not a party colour */
+.cvr-bars-gold .cvr-bar { fill: #c27f17; }
+.cvr-bars-gold .cvr-bar-muted { fill: #898781; }
 .cvr-zero { stroke: #898781; stroke-width: 1; }
 .cvr-bar-label, .cvr-bar-value { font-size: 13px; fill: #0b0b0b; }
 .cvr-bars g:hover .cvr-bar { opacity: 0.85; }

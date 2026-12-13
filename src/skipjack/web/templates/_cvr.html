@@ -1,8 +1,8 @@
 {# The Ballots pages' bar chart (web/cvr_plot.py bars()). Every coordinate comes from Python;
    each figure has a table twin beside it in the page. Import: {% import "_cvr.html" as cvr %} #}
 
-{% macro bars(p, caption) -%}
-<figure class="cvr-bars">
+{% macro bars(p, caption, tone="") -%}
+<figure class="cvr-bars{% if tone %} cvr-bars-{{ tone }}{% endif %}">
     <figcaption>{{ caption }}</figcaption>
     <svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ caption }}">
         {% for r in p.rows %}
@@ -108,7 +108,7 @@
 <p>The share of {{ county|possessive }} ballots with choices in two or more partisan contests
     that chose at least one Democrat and at least one Republican, in each general with cast
     vote records{% if hist|length > 1 %}: {{ hist|length }}, since {{ hist[0].year }}{% endif %}.</p>
-{{ bars(plot, "Split tickets in " ~ county ~ " and, in gray, Maryland, by general") }}
+{{ bars(plot, "Split tickets in " ~ county ~ " and, in gray, Maryland, by general", tone="gold") }}
 <div class="overflow-auto">
 <table class="results-table compact">
     <caption class="sr-only">{{ county|possessive }} split tickets by general, with the state's</caption>

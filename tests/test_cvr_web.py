@@ -833,6 +833,7 @@ def test_the_over_time_page_charts_each_generals_split_share():
         assert f'href="/results/{s["slug"]}/county/kent/#split-tickets"' in text
         assert f"{s['rank_label']} of 24" in text
     assert "early export" in text  # Kent's 2022 records
+    assert 'class="cvr-bars cvr-bars-gold"' in text  # not a party colour
 
 
 @needs_cvr
