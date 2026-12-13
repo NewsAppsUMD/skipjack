@@ -833,3 +833,13 @@ def test_the_over_time_page_charts_each_generals_split_share():
         assert f'href="/results/{s["slug"]}/county/kent/#split-tickets"' in text
         assert f"{s['rank_label']} of 24" in text
     assert "early export" in text  # Kent's 2022 records
+
+
+@needs_cvr
+def test_the_crossover_maps_are_gold_not_a_party_colour():
+    from skipjack.web import maps
+
+    split = maps.split_ticket_map(cvr.split_tickets("GG26"))
+    ht = maps.harris_hogan_map(cvr.hogan_trump()["counties"])
+    for m in (split, ht):
+        assert all(c["css"].startswith("map-gold-") for c in m["counties"])

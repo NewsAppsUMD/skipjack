@@ -519,10 +519,12 @@ def question_map(question: dict) -> list[dict]:
 
 def split_ticket_map(split: dict) -> dict:
     """The map on a general's Ballots page (``cvr.split_tickets``'s dict): each county's share
-    of card 1s split between the parties, linked to the table's ``#county-<slug>`` rows."""
+    of card 1s split between the parties, linked to the table's ``#county-<slug>`` rows. Gold,
+    not blue: blue reads as Democratic."""
     values = {r["county"]: r["split_pct"] for r in split["counties"]}
     return county_map(
-        "split", "Split tickets", values, sequential(list(values.values()), "%"), fmt_pct(1),
+        "split", "Split tickets", values, sequential(list(values.values()), "%", kind="gold"),
+        fmt_pct(1),
         caption="share of first cards with choices in two or more partisan contests that "
         "chose both a Democrat and a Republican",
     )  # fmt: skip
@@ -534,6 +536,6 @@ def harris_hogan_map(counties: list[dict]) -> dict:
     values = {c["county"]: c["harris_voters_for_hogan_pct"] for c in counties}
     return county_map(
         "harris-hogan", "Harris voters who chose Hogan", values,
-        sequential(list(values.values()), "%"), fmt_pct(1),
+        sequential(list(values.values()), "%", kind="gold"), fmt_pct(1),
         caption="share of the county's Harris voters who chose Hogan for U.S. Senator",
     )  # fmt: skip
