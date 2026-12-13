@@ -1099,3 +1099,16 @@ def test_a_nonpartisan_candidate_shows_no_party_code(client):
 
 def test_shown_party_drops_only_the_nonpartisan_code():
     assert [results.shown_party(c) for c in ("DEM", "GRN", "NON", None)] == ["DEM", "GRN", "", ""]
+
+
+def test_a_nonpartisan_contest_title_has_no_party_label(client):
+    assert (
+        results.contest_title("Board of Education", "1", "non") == "Board of Education, District 1"
+    )
+    assert results.contest_title("Sheriff", "", "dem") == "Sheriff (Democratic)"
+    html = client.get("/results/gp26/county/garrett/").text
+    assert "Board of Education, District 1" in html and "(Nonpartisan)" not in html
+    card = html[html.index("Board of Education, District 1") :]
+    card = card[: card.index("</table>")]
+    assert ">Party<" not in card  # no party column when no candidate has one
+    assert ">Party<" in html  # the partisan contests keep theirs

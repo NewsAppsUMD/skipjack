@@ -50,13 +50,15 @@
 {% macro candidate_table(candidates, caption, vote_types=[], has_against=false, compact=false, win_label="winner", leader=none, tied_ix=[]) -%}
 {# a retention question's flag means "retained", wherever the table appears #}
 {% set win_label = "retained" if has_against else win_label %}
+{# a nonpartisan contest has no party to show, so no party column #}
+{% set with_party = candidates|map(attribute="party")|map("shown_party")|select|list %}
 <div class="overflow-auto">
 <table class="results-table{% if compact %} compact{% endif %}">
     <caption class="sr-only">{{ caption }}</caption>
     <thead>
         <tr>
             <th scope="col">Candidate</th>
-            <th scope="col">Party</th>
+            {% if with_party %}<th scope="col">Party</th>{% endif %}
             {% for v in vote_types %}<th scope="col" class="num">{{ v.label }}{% if has_against %} <span class="muted">for</span>{% endif %}</th>{% endfor %}
             <th scope="col" class="num">{{ "For" if has_against else "Total" }}{% if unofficial %} so far{% endif %}</th>
             {% if has_against %}<th scope="col" class="num">Against</th>{% endif %}
@@ -67,7 +69,7 @@
         {% for c in candidates %}
         <tr{% if c.winner %} class="winner"{% endif %}>
             <th scope="row">{{ name(c, win_label, loop.index0 == leader, loop.index0 in tied_ix) }}</th>
-            <td>{{ c.party|shown_party }}</td>
+            {% if with_party %}<td>{{ c.party|shown_party }}</td>{% endif %}
             {% for v in vote_types %}<td class="num">{{ count(c.votes.get(v.stem)) }}</td>{% endfor %}
             <td class="num">{{ votes(c.total) }}</td>
             {% if has_against %}<td class="num">{{ votes(c.against) }}</td>{% endif %}

@@ -178,10 +178,13 @@ def _natural(text: str) -> tuple:
 
 
 def contest_title(office: str, district: str, party_file: str) -> str:
+    """The office and district, with the primary's party: "Governor (Democratic)". The
+    nonpartisan file's contests (boards of education) carry no label, since they are under the
+    page's "Nonpartisan ballot" heading and have no party to name."""
     title = OFFICE_TITLES.get(office, office)
     if district:
         title += f", District {district}" if len(district) <= 3 else f", {district}"
-    if PARTY_LABELS[party_file]:
+    if party_file != "non" and PARTY_LABELS[party_file]:
         title += f" ({PARTY_LABELS[party_file]})"
     return title
 
