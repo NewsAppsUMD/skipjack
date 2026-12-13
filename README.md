@@ -103,7 +103,7 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   from the board's cast vote records. A hub lists each election with cards read; each election's
   page has, for a general, the split tickets on the first card by county with a map and each
   office pair crossed statewide and by county, and for every election the contests most often
-  left blank or overvoted and how the records match the certified count. Two more pages carry the analyses: the ticket gap in the
+  left blank or overvoted. Two more pages carry the analyses: the ticket gap in the
   2026 general (`/results/ballots/ticket-gap-2026/`) and the Hogan-Trump voters of 2024
   (`/results/ballots/hogan-trump-2024/`), each linking its write-up in `docs/`. The pages read
   only the committed CSVs in `data/cvr/` (see "Cast vote records" below), never the database.

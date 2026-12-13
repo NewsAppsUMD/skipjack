@@ -409,19 +409,19 @@ def test_a_primary_has_no_split_section():
 
 
 @needs_cvr
-def test_the_reconciliation_counts_matches():
+def test_the_page_has_no_reconciliation_section_but_keeps_kents_shortfall():
     rc = cvr.reconciliation("GG22")
     text = _page("/results/ballots/gg22/")
-    assert f"{rc['matched']:,} of {rc['pairs']:,}" in text
-    assert "Kent" in text[text.index('id="recon"') :]
-    # the split note and the reconciliation give the range of Kent's shortfall across its
-    # contests, from the files, not one pooled figure
+    assert 'id="recon"' not in text and "Against the certified count" not in text
+    # the split note gives the range of Kent's shortfall across its contests, from the
+    # files, not one pooled figure
     lo, hi = rc["early_range"]["Kent"]
     assert lo < hi
     short = (
         f"between {lo:.1f}% and {hi:.1f}% short of the certified count, depending on the contest"
     )
-    assert text.count(short) == 2
+    assert text.count(short) == 1
+    assert 'href="/downloads/cvr/GG22/reconciliation.csv"' in text  # still listed in sources
 
 
 @needs_cvr

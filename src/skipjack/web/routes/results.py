@@ -469,8 +469,7 @@ async def ballots_election(request: Request, code: str):
             "rest_shown": marks["rest"][:BALLOTS_REST_SHOWN],
             "rest_left": len(rest_left),
             "rest_left_one_county": sum(len(c["counties"]) == 1 for c in rest_left),
-            "recon": recon,
-            "early_exports": sorted(recon["early_range"].items()),
+            "recon": recon,  # the split note's early-export shortfalls
             # a pair in every county needs no count of counties in its note
             "n_counties": len(COUNTY_CODES),
             "files": files,

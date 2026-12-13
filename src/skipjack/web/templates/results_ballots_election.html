@@ -196,46 +196,6 @@
 {% endif %}
 </section>
 
-{% set rc = recon %}
-<section aria-labelledby="recon">
-<h2 id="recon">Against the certified count</h2>
-<p>{{ num(rc.matched) }} of {{ num(rc.pairs) }} county and contest totals in the cast vote
-    records match the certified count exactly.{% if rc.gaps %} The rest are listed below, largest
-    gap first.{% endif %}
-    {% for c, rng in early_exports %}{{ c }}'s workbook is an export from before the count
-    finished, so it runs {{ short_range(rng) }}.{% endfor %}</p>
-{% if rc.gaps %}
-<div class="overflow-auto">
-<table data-sortable class="results-table compact">
-    <caption class="sr-only">County and contest totals where the cast vote records differ from the certified count, largest difference first</caption>
-    <thead>
-        <tr>
-            <th scope="col">County</th>
-            <th scope="col">Contest</th>
-            <th scope="col" class="num">Cast vote records</th>
-            <th scope="col" class="num">Certified</th>
-            <th scope="col" class="num">Difference</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for g in rc.gaps[:20] %}
-        <tr>
-            <th scope="row">{{ g.county }}{% if g.early_export %} <span class="tag">early export</span>{% endif %}</th>
-            <td>{{ g.name }}</td>
-            <td class="num">{{ num(g.cvr) }}</td>
-            <td class="num">{{ num(g.certified) }}</td>
-            <td class="num" data-sort="{{ g.difference }}">{{ "{:+,}".format(g.difference) }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-</div>
-<p class="note">{% if rc.gaps|length > 20 %}The 20 largest of {{ rc.gaps|length }} gaps.
-    {% endif %}Write-ins are left out of both counts. Every county and contest is in
-    {{ csv_link("reconciliation") }}.</p>
-{% endif %}
-</section>
-
 <section aria-labelledby="sources">
 <h2 id="sources">Sources and methods</h2>
 <p>The State Board of Elections' cast vote record workbooks for the
