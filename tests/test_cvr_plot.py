@@ -125,3 +125,9 @@ def test_the_macro_draws_every_bar_with_a_tooltip():
     assert "cvr-bar-neg" in html and "cvr-zero" in html
     assert 'aria-label="The parts of Brown&#39;s lead"' in html
     assert f'viewBox="0 0 {cvr_plot.WIDTH} {p["height"]}"' in html
+
+
+def test_a_muted_row_is_marked_and_others_are_not():
+    p = bars([("2026: Kent", 45.3), ("2026: Maryland", 15.6)], str, muted=lambda s: "Maryland" in s)
+    assert [r["muted"] for r in p["rows"]] == [False, True]
+    assert not any(r["muted"] for r in bars([("a", 1.0)], str)["rows"])

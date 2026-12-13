@@ -22,6 +22,8 @@ STATE = "Maryland"
 # Exports from before the count finished, which run short of the certified count
 # (data/cvr/README.md); reconciliation() measures by how much.
 EARLY_EXPORTS = {("GG22", "Kent"), ("PG24", "Wicomico")}
+# Generals whose ballots ran to more than one card, so splitting is measured on card 1.
+MULTI_CARD = {"GG22", "GG26"}
 
 
 # The files each analysis's page reads (ticket_gap, ticket_gap_totals, hogan_trump). The
@@ -165,6 +167,67 @@ def office_pairs(code: str, cvr_dir: Path = CVR_DIR) -> list[dict]:
             }
         )
     return pairs
+
+
+def _ordinal(n: int) -> str:
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def _crossing(crosstab: dict) -> dict:
+    """The shares of a pair's cards that chose a Democrat for the first office and a
+    Republican for the second, and the reverse."""
+
+    def share(a: str, b: str) -> float:
+        return sum(c["pct"] or 0 for c in crosstab["cells"] if (c["first"], c["second"]) == (a, b))
+
+    dem_rep, rep_dem = share("DEM", "REP"), share("REP", "DEM")
+    return {"total": crosstab["total"], "dem_rep": dem_rep, "rep_dem": rep_dem,
+            "crossed": dem_rep + rep_dem}  # fmt: skip
+
+
+def county_split(code: str, county: str, cvr_dir: Path = CVR_DIR) -> dict | None:
+    """One county's split tickets in a general: its card-1 row and the state's, its rank by
+    split share among the counties (1 the highest), and for each office pair on its cards the
+    share that crossed parties each way, beside the state's. None for a primary or a county
+    with no row."""
+    t = split_tickets(code, cvr_dir)
+    row = next((r for r in t["counties"] if r["county"] == county), None) if t else None
+    if row is None:
+        return None
+    ranked = sorted(t["counties"], key=lambda r: -(r["split_pct"] or 0))
+    rank = ranked.index(row) + 1
+    pairs = []
+    for p in office_pairs(code, cvr_dir):
+        mine = next((c for c in p["counties"] if c["county"] == county), None)
+        if mine and mine["total"]:
+            pairs.append({"title": p["title"], "first": p["first"], "second": p["second"],
+                          "first_office": p["first_office"], "second_office": p["second_office"],
+                          **_crossing(mine), "state": _crossing(p["state"])})  # fmt: skip
+    offices = tuple(sorted({o for p in pairs for o in (p["first_office"], p["second_office"])}))
+    e = election(code, cvr_dir)
+    return {
+        "code": code,
+        "slug": code.lower(),
+        "year": int(e["election_day"][:4]) if e else None,
+        "top": pairs[0]["first"] if pairs else None,
+        "one_card": code not in MULTI_CARD,
+        "row": row,
+        "state": t["state"],
+        "rank": rank,
+        "rank_label": _ordinal(rank),
+        "of": len(t["counties"]),
+        "pairs": pairs,
+        "early_short": early_shortfall(code, county, offices or None, cvr_dir)
+        if row["early_export"]
+        else None,
+    }
+
+
+def county_split_history(county: str, cvr_dir: Path = CVR_DIR) -> list[dict]:
+    """county_split for every general with records, oldest first."""
+    out = [county_split(e["code"], county, cvr_dir) for e in elections(cvr_dir) if e["general"]]
+    return [s for s in reversed(out) if s]
 
 
 def contest_marks(code: str, cvr_dir: Path = CVR_DIR) -> dict:

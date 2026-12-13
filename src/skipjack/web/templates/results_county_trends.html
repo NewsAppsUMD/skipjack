@@ -4,6 +4,7 @@
 {% import "_results_trends.html" as t with context %}
 {% import "_unofficial.html" as u with context %}
 {% import "_vote_methods.html" as vm with context %}
+{% import "_cvr.html" as cvr with context %}
 {% block title %}{{ trends.county }}: results over time{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ base }}/static/charts.css">
@@ -27,6 +28,7 @@
     <a href="#state">State</a>
     <a href="#county">{{ t.level_label("county", "County", trends) }}</a>
     <a href="#ticket">Against the ticket</a>
+    {% if split %}<a href="#split-tickets">Split tickets</a>{% endif %}
     <a href="#ballots">Ballots cast</a>
     {% if methods %}<a href="#methods">How votes were cast</a>{% endif %}
     <a href="#primaries">Primaries</a>
@@ -57,6 +59,8 @@
 <p>How county offices ran against the top of the ticket.</p>
 {{ t.ticket_gap(trends, plots) }}
 </section>
+
+{% if split %}{{ cvr.split_history(split, split_plot, trends.county) }}{% endif %}
 
 <section aria-labelledby="ballots">
 <h2 id="ballots">Ballots cast</h2>

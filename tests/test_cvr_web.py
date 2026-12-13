@@ -13,6 +13,7 @@ from markupsafe import escape
 
 from skipjack.web import cvr
 from skipjack.web.app import create_app
+from skipjack.web.db import DB_PATH
 from skipjack.web.downloads import download_files
 from skipjack.web.paths import DATA_DIR
 from skipjack.web.routes import results
@@ -746,3 +747,89 @@ def test_the_redder_precinct_sentence_needs_the_shares_to_fall(monkeypatch):
 def test_the_redder_precinct_sentence_shows_when_the_shares_fall():
     text = _page("/results/ballots/hogan-trump-2024/")
     assert "The redder the precinct, the likelier a Harris voter was to choose Hogan" in text
+
+
+# A county's split tickets on its results pages
+
+
+def test_county_split_ranks_the_county_and_crosses_its_pairs(full_dir):
+    g, ag = "Governor / Lt. Governor", "Attorney General"
+    _write(full_dir / "GG26" / "split_pairs.csv", [
+        _pair("Maryland", g, ag, "DEM", "DEM", 90), _pair("Maryland", g, ag, "REP", "DEM", 10),
+        _pair("Kent", g, ag, "DEM", "DEM", 6), _pair("Kent", g, ag, "DEM", "REP", 2),
+        _pair("Kent", g, ag, "REP", "DEM", 1), _pair("Kent", g, ag, "GRN", "DEM", 1),
+    ])  # fmt: skip
+    s = cvr.county_split("GG26", "Kent", full_dir)
+    assert s["row"]["split_pct"] == pytest.approx(16.0)
+    assert s["state"]["split_pct"] == pytest.approx(22.0)
+    assert (s["rank"], s["rank_label"], s["of"]) == (2, "2nd", 2)  # Allegany splits more
+    assert (s["year"], s["top"], s["one_card"], s["early_short"]) == (2026, "Governor", False, None)
+    [p] = s["pairs"]
+    assert p["title"] == "Governor and Attorney General" and p["total"] == 10
+    assert (p["dem_rep"], p["rep_dem"], p["crossed"]) == pytest.approx((20.0, 10.0, 30.0))
+    assert p["state"]["crossed"] == pytest.approx(10.0)
+
+
+def test_county_split_is_none_for_a_primary_or_an_unknown_county(full_dir):
+    assert cvr.county_split("PP24", "Kent", full_dir) is None
+    assert cvr.county_split("GG26", "Garrett", full_dir) is None
+
+
+def test_ordinals():
+    assert [cvr._ordinal(n) for n in (1, 2, 3, 4, 11, 12, 13, 21, 22, 24)] == [
+        "1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "24th",
+    ]  # fmt: skip
+
+
+@needs_cvr
+def test_a_countys_split_history_runs_oldest_first_with_its_early_export():
+    hist = cvr.county_split_history("Wicomico")
+    assert [(s["year"], s["top"]) for s in hist] == [
+        (2022, "Governor"), (2024, "President"), (2026, "Governor"),
+    ]  # fmt: skip
+    assert [s["one_card"] for s in hist] == [False, True, False]
+    assert [s["early_short"] is not None for s in hist] == [False, True, False]
+    assert all(1 <= s["rank"] <= 24 for s in hist)
+
+
+needs_db = pytest.mark.skipif(not DB_PATH.exists(), reason="no skipjack.db")
+
+
+@needs_cvr
+@needs_db
+def test_a_county_election_page_shows_its_split_tickets():
+    s = cvr.county_split("GG26", "Kent")
+    text = _page("/results/gg26/county/kent/")
+    assert 'id="split-tickets"' in text and 'href="#split-tickets"' in text
+    assert f"{s['row']['split_pct']:.1f}% chose at least one Democrat" in text
+    assert f"against {s['state']['split_pct']:.1f}% statewide" in text
+    assert "Governor and Attorney General" in text
+    assert 'href="/results/ballots/gg26/#county-kent"' in text
+    assert "measured on card 1" in text
+
+
+@needs_cvr
+@needs_db
+def test_an_early_exports_county_page_gives_its_shortfall():
+    s = cvr.county_split("PG24", "Wicomico")
+    text = _page("/results/pg24/county/wicomico/")
+    assert f"runs {s['early_short']:.1f}% short of the certified count" in text
+    assert "measured on card 1" not in text  # one card in 2024
+
+
+@needs_cvr
+@needs_db
+def test_a_primarys_county_page_has_no_split_tickets():
+    assert 'id="split-tickets"' not in _page("/results/gp26/county/kent/")
+
+
+@needs_cvr
+@needs_db
+def test_the_over_time_page_charts_each_generals_split_share():
+    text = _page("/results/county/kent/")
+    assert 'id="split-tickets"' in text and 'href="#split-tickets"' in text
+    for s in cvr.county_split_history("Kent"):
+        assert f"{s['year']}: Kent" in text and f"{s['year']}: Maryland" in text
+        assert f'href="/results/{s["slug"]}/county/kent/#split-tickets"' in text
+        assert f"{s['rank_label']} of 24" in text
+    assert "early export" in text  # Kent's 2022 records

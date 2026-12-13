@@ -9,11 +9,140 @@
         <g>
             <title>{{ r.label }}: {{ r.text }}</title>
             <text x="{{ r.label_x }}" y="{{ r.text_y }}" text-anchor="end" class="cvr-bar-label">{{ r.label }}</text>
-            <rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ p.bar }}" class="cvr-bar{% if r.negative %} cvr-bar-neg{% endif %}"></rect>
+            <rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ p.bar }}" class="cvr-bar{% if r.negative %} cvr-bar-neg{% endif %}{% if r.muted %} cvr-bar-muted{% endif %}"></rect>
             <text x="{{ r.text_x }}" y="{{ r.text_y }}" text-anchor="{{ r.anchor }}" class="cvr-bar-value">{{ r.text }}</text>
         </g>
         {% endfor %}
         <line x1="{{ p.x0 }}" x2="{{ p.x0 }}" y1="0" y2="{{ p.height }}" class="cvr-zero"></line>
     </svg>
 </figure>
+{%- endmacro %}
+
+{# A county's split tickets on its results pages (cvr.county_split, county_split_history). #}
+{% macro _pct(v) -%}{% if v is none %}&mdash;{% else %}{{ "%.1f"|format(v) }}%{% endif %}{%- endmacro %}
+
+{% macro _rank(s) -%}{% if s.rank == 1 %}the highest share of the {{ s.of }} counties{% elif s.rank == s.of %}the lowest share of the {{ s.of }} counties{% else %}the {{ s.rank_label }} highest of the {{ s.of }} counties{% endif %}{%- endmacro %}
+
+{% macro _short(s, county) -%}{% if s.early_short is not none %}{{ county|possessive }} {{ s.year }} records are an export from before the count finished, which runs {{ _pct(s.early_short) }} short of the certified count in the contests paired with {{ s.top|lower }}.{% endif %}{%- endmacro %}
+
+{% macro county_split(s, county) -%}
+{% set c = s.row %}
+<section aria-labelledby="split-tickets">
+<h2 id="split-tickets">Split tickets</h2>
+<p>Of {{ county|possessive }} {{ "{:,}".format(c.two_plus) }} {{ "ballots" if s.one_card else "first ballot cards" }}
+    with choices in two or more partisan contests, {{ _pct(c.split_pct) }} chose at least one
+    Democrat and at least one Republican, against {{ _pct(s.state.split_pct) }} statewide:
+    {{ _rank(s) }}.</p>
+<dl class="stat-band" aria-label="{{ county|possessive }} {{ 'ballots' if s.one_card else 'first cards' }} by ticket">
+    <div class="stat stat-total">
+        <dt>Split</dt>
+        <dd><span class="stat-value">{{ _pct(c.split_pct) }}</span>
+            <span class="stat-note">{{ "{:,}".format(c.split) }}</span></dd>
+    </div>
+    <div class="stat">
+        <dt><span class="stat-dot dem" aria-hidden="true"></span>Straight Democratic</dt>
+        <dd><span class="stat-value">{{ _pct(c.straight_dem_pct) }}</span>
+            <span class="stat-note">{{ "{:,}".format(c.straight_dem) }}</span></dd>
+    </div>
+    <div class="stat">
+        <dt><span class="stat-dot rep" aria-hidden="true"></span>Straight Republican</dt>
+        <dd><span class="stat-value">{{ _pct(c.straight_rep_pct) }}</span>
+            <span class="stat-note">{{ "{:,}".format(c.straight_rep) }}</span></dd>
+    </div>
+    <div class="stat">
+        <dt><span class="stat-dot una" aria-hidden="true"></span>Other</dt>
+        <dd><span class="stat-value">{{ _pct(c.other_pct) }}</span>
+            <span class="stat-note">a minor party or write-in with one major party</span></dd>
+    </div>
+</dl>
+{% if s.pairs %}
+<h3>Crossing parties, office by office</h3>
+<p>How many chose one party for {{ s.top|lower }} and the other party for another office on
+    the same {{ "ballot" if s.one_card else "card" }}.</p>
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">{{ county|possessive }} crossing between {{ s.top|lower }} and each office on the same card</caption>
+    <thead>
+        <tr>
+            <th scope="col">Offices</th>
+            <th scope="col" class="num">{{ "Ballots" if s.one_card else "Cards" }} with both</th>
+            <th scope="col" class="num">Democrat, then Republican</th>
+            <th scope="col" class="num">Republican, then Democrat</th>
+            <th scope="col" class="num">Crossed</th>
+            <th scope="col" class="num">Crossed statewide</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in s.pairs %}
+        <tr>
+            <th scope="row">{{ p.title }}</th>
+            <td class="num">{{ "{:,}".format(p.total) }}</td>
+            <td class="num">{{ _pct(p.dem_rep) }}</td>
+            <td class="num">{{ _pct(p.rep_dem) }}</td>
+            <td class="num">{{ _pct(p.crossed) }}</td>
+            <td class="num">{{ _pct(p.state.crossed) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endif %}
+<p class="note">From the State Board's cast vote records. A partisan contest has both a
+    Democrat and a Republican on the county's ballot; a ballot is split when it has at least
+    one of each. It can split on any partisan contest on the {{ "ballot" if s.one_card else "card" }},
+    county offices included, so the split share runs above the crossing in any one pair.
+    {% if not s.one_card %}This ballot ran to more than one card and nothing ties the cards
+    together, so splitting is measured on card 1, the card with governor.{% endif %}
+    {% if s.pairs %}In the table, "Democrat, then Republican" chose the Democrat for {{ s.top|lower }}
+    and the Republican for the other office; shares are of the {{ "ballots" if s.one_card else "cards" }}
+    with a choice in both, and the statewide share counts the counties with both offices on
+    the ballot.{% endif %}
+    {{ _short(s, county) }}
+    <a href="{{ base }}/results/ballots/{{ s.slug }}/#county-{{ county|slug }}">Every county's split tickets</a>.</p>
+</section>
+{%- endmacro %}
+
+{% macro split_history(hist, plot, county) -%}
+<section aria-labelledby="split-tickets">
+<h2 id="split-tickets">Split tickets</h2>
+<p>The share of {{ county|possessive }} ballots with choices in two or more partisan contests
+    that chose at least one Democrat and at least one Republican, in each general with cast
+    vote records{% if hist|length > 1 %}: {{ hist|length }}, since {{ hist[0].year }}{% endif %}.</p>
+{{ bars(plot, "Split tickets in " ~ county ~ " and, in gray, Maryland, by general") }}
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">{{ county|possessive }} split tickets by general, with the state's</caption>
+    <thead>
+        <tr>
+            <th scope="col">General</th>
+            <th scope="col" class="num">Straight Democratic</th>
+            <th scope="col" class="num">Straight Republican</th>
+            <th scope="col" class="num">Split</th>
+            <th scope="col" class="num">Other</th>
+            <th scope="col" class="num">Split statewide</th>
+            <th scope="col" class="num">Rank</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in hist %}
+        <tr>
+            <th scope="row"><a href="{{ base }}/results/{{ s.slug }}/county/{{ county|slug }}/#split-tickets">{{ s.year }}</a> <span class="muted">({{ s.top|lower }})</span>{% if s.row.early_export %} <span class="tag">early export</span>{% endif %}</th>
+            <td class="num">{{ _pct(s.row.straight_dem_pct) }}</td>
+            <td class="num">{{ _pct(s.row.straight_rep_pct) }}</td>
+            <td class="num">{{ _pct(s.row.split_pct) }}</td>
+            <td class="num">{{ _pct(s.row.other_pct) }}</td>
+            <td class="num">{{ _pct(s.state.split_pct) }}</td>
+            <td class="num">{{ s.rank_label }} of {{ s.of }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<p class="note">From the State Board's cast vote records, which begin with the 2022 general.
+    Rank 1st is the highest split share. {% set multi = hist|rejectattr("one_card")|map(attribute="year")|list %}{% if multi %}The {{ multi|join(" and ") }} ballots ran to more than one card and nothing ties the cards
+    together, so splitting is measured on card 1, the card with governor; a split between card 1
+    and a later card is not seen.{% endif %}
+    {% for s in hist if s.early_short is not none %}{{ _short(s, county) }} {% endfor %}
+    <a href="{{ base }}/results/ballots/">The ballots</a>.</p>
+</section>
 {%- endmacro %}

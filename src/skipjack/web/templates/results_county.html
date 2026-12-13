@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "_results.html" as r with context %}
 {% import "_unofficial.html" as u with context %}
+{% import "_cvr.html" as cvr with context %}
 {% block title %}{{ county }}: {{ election.name.title() }} results{% endblock %}
 
 {% block content %}
@@ -32,7 +33,7 @@
 {% endif %}
 
 <nav class="subnav" aria-label="Sections of this page">
-    {% for g in groups %}<a href="#section-{{ g.party_file }}">{{ g.label + " ballot" if g.label else "Contests" }} ({{ g.contests|length }})</a>{% endfor %}{% if outran %}<a href="#outran">Ahead of the ticket ({{ outran.rows|length }})</a>{% endif %}{% if questions %}<a href="#questions">Ballot questions ({{ questions|length }})</a>{% endif %}
+    {% for g in groups %}<a href="#section-{{ g.party_file }}">{{ g.label + " ballot" if g.label else "Contests" }} ({{ g.contests|length }})</a>{% endfor %}{% if outran %}<a href="#outran">Ahead of the ticket ({{ outran.rows|length }})</a>{% endif %}{% if split %}<a href="#split-tickets">Split tickets</a>{% endif %}{% if questions %}<a href="#questions">Ballot questions ({{ questions|length }})</a>{% endif %}
 </nav>
 
 {% for g in groups %}
@@ -104,6 +105,8 @@
     the votes for the party's candidate for {{ outran.top_title }}.</p>
 </section>
 {% endif %}
+
+{% if split %}{{ cvr.county_split(split, county) }}{% endif %}
 
 {% if questions %}
 <section aria-labelledby="questions">

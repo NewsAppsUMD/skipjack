@@ -488,10 +488,30 @@ async def trends_county(request: Request, county_slug: str):
         context = _trends_context(conn, trends["generals"])
         methods = vote_methods.county_figures(conn, county_slug)
     plots = results_trends_plot.county_plots(trends)
+    split = cvr.county_split_history(trends["county"])
+    split_plot = (
+        cvr_plot.bars(
+            [(f"{s['year']}: {where}", row["split_pct"])
+             for s in split
+             for where, row in ((trends["county"], s["row"]), (cvr.STATE, s["state"]))],
+            lambda v: f"{v:.1f}%",
+            muted=lambda label: label.endswith(cvr.STATE),
+        )
+        if split
+        else None
+    )  # fmt: skip
     return _render(
         request,
         "results_county_trends.html",
-        {"trends": trends, "plots": plots, "sources": sources, "methods": methods, **context},
+        {
+            "trends": trends,
+            "plots": plots,
+            "sources": sources,
+            "methods": methods,
+            "split": split,
+            "split_plot": split_plot,
+            **context,
+        },
     )
 
 
@@ -572,6 +592,7 @@ async def county(request: Request, slug: str, county_slug: str):
             "groups": data["groups"],
             "questions": data.get("questions", []),
             "outran": ticket.outran(data),
+            "split": cvr.county_split(code, data["county"]),
             "marked": marked,
             # the unofficial count has no precinct figures, and no such key
             "by_precinct": data.get("by_precinct", False),

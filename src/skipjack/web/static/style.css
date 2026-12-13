@@ -757,6 +757,7 @@ nav.breadcrumb { display: block; }
 .cvr-bars figcaption { margin-bottom: 0.4rem; }
 .cvr-bar { fill: #19384a; }
 .cvr-bar-neg { fill: #ab483e; }
+.cvr-bar-muted { fill: #898781; }
 .cvr-zero { stroke: #898781; stroke-width: 1; }
 .cvr-bar-label, .cvr-bar-value { font-size: 13px; fill: #0b0b0b; }
 .cvr-bars g:hover .cvr-bar { opacity: 0.85; }

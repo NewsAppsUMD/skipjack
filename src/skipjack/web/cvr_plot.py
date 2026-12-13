@@ -29,9 +29,14 @@ def _text_room(texts: list[str]) -> float:
     return math.ceil(VALUE_GAP + CHAR_PX * max(map(len, texts))) if texts else 0
 
 
-def bars(pairs: list[tuple[str, float]], fmt: Callable[[float], str]) -> dict:
+def bars(
+    pairs: list[tuple[str, float]],
+    fmt: Callable[[float], str],
+    muted: Callable[[str], bool] = lambda label: False,
+) -> dict:
     """Pixel positions for horizontal bars from a shared zero line, one row per pair, with
-    each value printed by fmt beyond its bar's end."""
+    each value printed by fmt beyond its bar's end. A row whose label muted() picks is drawn
+    gray, as a reference beside the others."""
     if not pairs:
         raise ValueError("bars needs at least one pair")
     label_x = LABEL_WIDTH - LABEL_GAP
@@ -59,6 +64,7 @@ def bars(pairs: list[tuple[str, float]], fmt: Callable[[float], str]) -> dict:
                 "value": v,
                 "text": text,
                 "negative": neg,
+                "muted": muted(label),
                 "x": x,
                 "w": w,
                 "y": y,

@@ -578,7 +578,8 @@ def test_source_links_can_carry_the_election(history_client, data):
 
 def test_trends_county_page_draws_each_section_with_a_table_twin(history_client):
     html = history_client.get("/results/county/allegany/").text
-    sections = ["lean", "ballot", "federal", "ticket", "ballots", "primaries", "disagreements"]
+    sections = ["lean", "ballot", "federal", "ticket", "split-tickets", "ballots", "primaries",
+                "disagreements"]  # fmt: skip
     for a, b in zip(sections, sections[1:], strict=False):
         part = html[html.index(f'id="{a}"') : html.index(f'id="{b}"')]
         if a in ("lean", "ballot", "ticket", "ballots", "primaries"):
@@ -609,7 +610,8 @@ def test_trends_county_page_draws_each_section_with_a_table_twin(history_client)
         and ">100%<" in county
         and ">38%<" in county
     )  # the latest shares
-    ticket = html[html.index('id="ticket"') : html.index('id="ballots"')]
+    # the split tickets come from the committed cast vote records, not the fixture database
+    ticket = html[html.index('id="ticket"') : html.index('id="split-tickets"')]
     assert "2022, Governor" in ticket and "Sheriff: Dem share 37.5%, 2.5 points below the Democratic ticket" in ticket  # fmt: skip
     assert 'role="group" aria-label="2022, Governor:' in ticket and 'role="img"' not in ticket
     assert "Presidential years have no county offices on the ballot." in ticket
