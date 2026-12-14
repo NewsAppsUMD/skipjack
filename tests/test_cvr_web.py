@@ -894,6 +894,8 @@ def test_the_compare_page_draws_every_pair_with_arrows_and_a_picker():
     for key in ("gg22-pg24", "gg22-gg26", "pg24-gg22", "pg24-gg26", "gg26-gg22", "gg26-pg24"):
         assert f'id="{key}"' in text
     assert 'data-default="gg22-gg26"' in text
+    # 2022 to 2026 opens the page and leads it, for a reader without the script too
+    assert text.index('class="split-pair" id="gg22-gg26"') == text.index('class="split-pair"')
     assert "/static/split_compare.js" in text
     assert "cvr-arrow-up" in text and "cvr-arrow-down" in text
     assert "points</span>" in text  # the arrows' words for a screen reader
@@ -907,7 +909,7 @@ def test_the_compare_page_draws_every_pair_with_arrows_and_a_picker():
 
 def test_the_hub_and_each_general_link_the_comparison():
     assert "/results/ballots/compare/" in _client().get("/results/ballots/").text
-    assert "/results/ballots/compare/?from=gg26" in _client().get("/results/ballots/gg26/").text
+    assert 'href="/results/ballots/compare/"' in _client().get("/results/ballots/gg26/").text
     assert "/results/ballots/compare/" not in _client().get("/results/ballots/pp24/").text
 
 

@@ -29,7 +29,7 @@
   const pick = (name, fallback) => (slugs.includes(params.get(name)) ? params.get(name) : fallback);
   from.value = pick("from", fallbackFrom);
   to.value = pick("to", fallbackTo);
-  // an election page links with only ?from=: compare it with the newest other general
+  // a link with only ?from= the newest general: compare it with the one before
   if (from.value === to.value && !params.has("to")) {
     to.value = slugs.filter((s) => s !== from.value).at(-1);
   }

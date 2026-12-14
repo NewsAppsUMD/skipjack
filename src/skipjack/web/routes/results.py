@@ -349,11 +349,10 @@ async def ballots_compare(request: Request):
     if data is None:
         raise HTTPException(status_code=404)
     first, last = data["elections"][0], data["elections"][-1]
-    return _render(
-        request,
-        "results_ballots_compare.html",
-        {**data, "default": f"{first['slug']}-{last['slug']}"},
-    )
+    default = f"{first['slug']}-{last['slug']}"  # the oldest general to the newest
+    # the default pair leads the page, so it is also what a reader without the script sees first
+    data["pairs"].sort(key=lambda p: p["key"] != default)
+    return _render(request, "results_ballots_compare.html", {**data, "default": default})
 
 
 @router.get("/ballots/ticket-gap-2026/")
