@@ -139,12 +139,14 @@ PARTY_NAMES = {
 
 
 NONPARTISAN = "NON"
+JUDICIAL = "JUD"  # the board's code for judges on a general ballot: circuit court and retention
+NO_PARTY = (NONPARTISAN, JUDICIAL)
 
 
 def shown_party(code: str | None) -> str:
     """The party code to print beside a candidate's name: "" for none and for the board's
-    "NON", since a nonpartisan candidate has no party to show."""
-    return "" if code in (None, NONPARTISAN) else code
+    "NON" and "JUD", which mark a kind of race, not a party."""
+    return "" if code is None or code in NO_PARTY else code
 
 
 def party_name(code: str | None) -> str:
@@ -786,7 +788,11 @@ def precinct_picker(conn: sqlite3.Connection, code: str, county_slug: str) -> di
                 "file": precinct_file(code, page["county"], c["party_file"]),
                 "office": c["office"],
                 "district": c["district"],
-                "candidates": [{"name": x["name"], "party": x["party"]} for x in c["candidates"]],
+                "candidates": [
+                    # party matches the precinct file's lines; shown is the code to print
+                    {"name": x["name"], "party": x["party"], "shown": shown_party(x["party"])}
+                    for x in c["candidates"]
+                ],
                 "has_against": c["has_against"],
             }
             for c in g["contests"]

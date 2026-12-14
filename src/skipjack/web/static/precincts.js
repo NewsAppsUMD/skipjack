@@ -99,7 +99,7 @@ function contestTable(c, rows) {
   }
   const head = [];
   for (const x of c.candidates) {
-    const name = x.party ? `${x.name} (${x.party})` : x.name;
+    const name = x.shown ? `${x.name} (${x.shown})` : x.name;
     head.push(c.has_against ? `${name}: for` : name);
     if (c.has_against) head.push(`${name}: against`);
   }

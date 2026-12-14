@@ -735,8 +735,8 @@ def test_precinct_page_lists_contests_with_their_file_and_candidates(client, db)
     assert (contest["office"], contest["district"]) == ("Governor / Lt. Governor", "")
     # the county page's order, each ballot line by name and party
     assert contest["candidates"][:2] == [
-        {"name": "Wes Moore", "party": "DEM"},
-        {"name": "Eric Felber", "party": "DEM"},
+        {"name": "Wes Moore", "party": "DEM", "shown": "DEM"},
+        {"name": "Eric Felber", "party": "DEM", "shown": "DEM"},
     ]
     assert contest["kind"] == "contest"
     assert contest["has_against"] is False
@@ -1097,8 +1097,9 @@ def test_a_nonpartisan_candidate_shows_no_party_code(client):
     assert "Bea Board" in client.get("/results/gp26/county/garrett/").text
 
 
-def test_shown_party_drops_only_the_nonpartisan_code():
-    assert [results.shown_party(c) for c in ("DEM", "GRN", "NON", None)] == ["DEM", "GRN", "", ""]
+def test_shown_party_drops_the_nonpartisan_and_judicial_codes():
+    codes = ("DEM", "GRN", "NON", "JUD", None)
+    assert [results.shown_party(c) for c in codes] == ["DEM", "GRN", "", "", ""]
 
 
 def test_a_nonpartisan_contest_title_has_no_party_label(client):
