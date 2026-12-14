@@ -230,6 +230,68 @@ def county_split_history(county: str, cvr_dir: Path = CVR_DIR) -> list[dict]:
     return [s for s in reversed(out) if s]
 
 
+# A change smaller than this, in points, reads as no change: the shares print to one place.
+FLAT_POINTS = 0.05
+
+
+def _change(a: float | None, b: float | None) -> dict:
+    """One share in two elections and its change in points, with the way it moved: "up",
+    "down" or "flat" (under FLAT_POINTS either way, so it prints as 0.0)."""
+    if a is None or b is None:
+        return {"from": a, "to": b, "change": None, "way": None}
+    d = b - a
+    way = "flat" if abs(d) < FLAT_POINTS else ("up" if d > 0 else "down")
+    return {"from": a, "to": b, "change": d, "way": way}
+
+
+def _compare_row(county: str, a: dict, b: dict) -> dict:
+    return {
+        "county": county,
+        "early_export": bool(a.get("early_export") or b.get("early_export")),
+        **{
+            k: _change(a[f"{k}_pct"], b[f"{k}_pct"])
+            for k in ("split", "straight_dem", "straight_rep")
+        },
+    }
+
+
+def split_compare(cvr_dir: Path = CVR_DIR) -> dict | None:
+    """Every ordered pair of generals with split tickets, each county's split and straight
+    shares in both and their change: {"elections": oldest first, "pairs": [{"from", "to",
+    "state", "counties" (by split change, largest first)}]}. None with fewer than two."""
+    gens = [e for e in reversed(elections(cvr_dir)) if e["general"]]
+    data = {e["code"]: split_tickets(e["code"], cvr_dir) for e in gens}
+    gens = [e for e in gens if data[e["code"]]]
+    if len(gens) < 2:
+        return None
+    for e in gens:
+        e["year"] = int(e["election_day"][:4])
+        e["one_card"] = e["code"] not in MULTI_CARD
+        e["early_exports"] = sorted(c for code, c in EARLY_EXPORTS if code == e["code"])
+    pairs = []
+    for a in gens:
+        for b in gens:
+            if a is b:
+                continue
+            sa, sb = data[a["code"]], data[b["code"]]
+            by_b = {r["county"]: r for r in sb["counties"]}
+            rows = [
+                _compare_row(r["county"], r, by_b[r["county"]])
+                for r in sa["counties"]
+                if r["county"] in by_b
+            ]
+            # the largest rise in splitting first; a county missing a share last
+            rows.sort(key=lambda r: (r["split"]["change"] is None, -(r["split"]["change"] or 0)))
+            pairs.append({
+                "from": a,
+                "to": b,
+                "key": f"{a['slug']}-{b['slug']}",
+                "state": _compare_row(STATE, sa["state"], sb["state"]),
+                "counties": rows,
+            })  # fmt: skip
+    return {"elections": gens, "pairs": pairs}
+
+
 def contest_marks(code: str, cvr_dir: Path = CVR_DIR) -> dict:
     """The state's rows: each contest's undervotes, overvotes and write-in marks, highest
     undervote rate first, statewide and federal offices apart from the rest."""

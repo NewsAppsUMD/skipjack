@@ -30,6 +30,11 @@
     {% endfor %}
 </div>
 
+{% if compare %}
+<p><a href="{{ base }}/results/ballots/compare/">Compare split and straight tickets county by
+    county</a> between any two of the generals.</p>
+{% endif %}
+
 {% if gap or ht %}
 <h2 id="analyses">Two questions the records answer</h2>
 <div class="grid">

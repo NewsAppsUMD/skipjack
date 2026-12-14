@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% import "_results.html" as r with context %}
+{% set title = "Split tickets, one general against another" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% macro pct(v) -%}{% if v is none %}&mdash;{% else %}{{ "%.1f"|format(v) }}%{% endif %}{%- endmacro %}
+{% macro points(v) -%}{% if v is none %}&mdash;{% elif "%.1f"|format(v) in ("0.0", "-0.0") %}0.0{% elif v > 0 %}+{{ "%.1f"|format(v) }}{% else %}&minus;{{ "%.1f"|format(-v) }}{% endif %}{%- endmacro %}
+{% macro sort_value(v) -%}{% if v is not none %}{{ "%.4f"|format(v) }}{% endif %}{%- endmacro %}
+{# a straight ticket share in both generals and an arrow for the way it moved: gray, since the
+   column already names the party #}
+{% macro straight(c) -%}
+<td class="num" data-sort="{{ sort_value(c.change) }}">{% if c.change is none %}&mdash;{% else %}{{ pct(c.from) }} &rarr; {{ pct(c.to) }}
+    <span class="cvr-arrow cvr-arrow-{{ c.way }}" aria-hidden="true">{{ {"up": "&#9650;", "down": "&#9660;", "flat": "&#9644;"}[c.way]|safe }}</span><span class="sr-only">, {% if c.way == "flat" %}unchanged{% else %}{{ c.way }} {{ "%.1f"|format(c.change|abs) }} points{% endif %}</span>{% endif %}</td>
+{%- endmacro %}
+{% macro row(x) -%}
+<tr>
+    <th scope="row">{{ x.county }}{% if x.early_export %}<sup>&dagger;</sup>{% endif %}</th>
+    <td class="num">{{ pct(x.split.from) }}</td>
+    <td class="num">{{ pct(x.split.to) }}</td>
+    <td class="num" data-sort="{{ sort_value(x.split.change) }}">{{ points(x.split.change) }}</td>
+    {{ straight(x.straight_dem) }}
+    {{ straight(x.straight_rep) }}
+</tr>
+{%- endmacro %}
+{% macro card_note(e) -%}{% if e.one_card %}{{ e.year }}'s ballot was one card, so every partisan contest counts{% else %}{{ e.year }}'s ballot ran to more than one card, so only card 1, with governor and most partisan contests, counts{% endif %}{%- endmacro %}
+
+{% block content %}
+<div class="viz-root">
+{{ r.breadcrumb(none, [("Ballots", base ~ "/results/ballots/"), ("Compare split tickets", none)]) }}
+<h1>{{ title }}</h1>
+<p class="secondary">Each county's share of first cards that split between a Democrat and a
+    Republican, and the shares that went straight Democratic or straight Republican, in two
+    general elections.</p>
+
+<form class="split-compare-picker grid" data-default="{{ default }}" hidden>
+    <label>From
+        <select name="from">
+            {% for e in elections %}<option value="{{ e.slug }}">{{ e.name|capitalize }}</option>{% endfor %}
+        </select>
+    </label>
+    <label>To
+        <select name="to">
+            {% for e in elections %}<option value="{{ e.slug }}">{{ e.name|capitalize }}</option>{% endfor %}
+        </select>
+    </label>
+</form>
+<p class="split-compare-same note" hidden>Pick two different elections.</p>
+
+{% for p in pairs %}{% set s = p.state %}
+<section class="split-pair" id="{{ p.key }}" data-from="{{ p.from.slug }}" data-to="{{ p.to.slug }}" aria-labelledby="{{ p.key }}-h">
+<h2 id="{{ p.key }}-h">{{ p.from.year }} to {{ p.to.year }}</h2>
+<p>Across Maryland the split share went from {{ pct(s.split.from) }} in the {{ p.from.name }}
+    to {{ pct(s.split.to) }} in the {{ p.to.name }}, {% if s.split.way == "flat" %}about the same{% else %}a change of {{ points(s.split.change) }} points{% endif %}.
+    Straight Democratic cards went from {{ pct(s.straight_dem.from) }} to {{ pct(s.straight_dem.to) }},
+    straight Republican from {{ pct(s.straight_rep.from) }} to {{ pct(s.straight_rep.to) }}.</p>
+<div class="overflow-auto">
+<table data-sortable class="results-table compact">
+    <caption class="sr-only">Split and straight tickets by county, {{ p.from.year }} and {{ p.to.year }}</caption>
+    <thead>
+        <tr>
+            <th scope="col">County</th>
+            <th scope="col" class="num">Split {{ p.from.year }}</th>
+            <th scope="col" class="num">Split {{ p.to.year }}</th>
+            <th scope="col" class="num" aria-sort="descending">Change, points</th>
+            <th scope="col" class="num">Straight Democratic</th>
+            <th scope="col" class="num">Straight Republican</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for x in p.counties %}{{ row(x) }}{% endfor %}
+    </tbody>
+    <tfoot>
+        {{ row(s) }}
+    </tfoot>
+</table>
+</div>
+<p class="note">Shares are of the first cards with choices in two or more partisan contests;
+    a minor party or write-in alongside one major party is neither split nor straight.
+    {% if p.from.one_card and p.to.one_card %}Both ballots were one card, so every partisan
+    contest counts.{% elif p.from.one_card == p.to.one_card %}Both ballots ran to more than one card, so only
+    card 1, with governor and most partisan contests, counts.{% else %}{{ card_note(p.from) }};
+    {{ card_note(p.to) }}. The one-card ballot puts every partisan contest on card 1, so more of
+    its voters have the chance to split there.{% endif %}
+    {% for e in (p.from, p.to) %}{% for c in e.early_exports %}
+    <sup>&dagger;</sup> {{ c }}'s {{ e.year }} records were exported before its count was final
+    and fall short of the certified count.{% endfor %}{% endfor %}
+    Election pages: <a href="{{ base }}/results/ballots/{{ p.from.slug }}/#split">{{ p.from.name }}</a>,
+    <a href="{{ base }}/results/ballots/{{ p.to.slug }}/#split">{{ p.to.name }}</a>.</p>
+</section>
+{% endfor %}
+
+<p class="note">Source: the State Board of Elections' cast vote records, straight_ticket.csv
+    on each election's page.</p>
+</div>
+<script src="{{ base }}/static/split_compare.js" defer></script>
+{% endblock %}

@@ -87,6 +87,7 @@
 
 {{ maps.map_defs() }}
 {{ maps.county_map(split_map) }}
+{% if compare %}<p class="note"><a href="{{ base }}/results/ballots/compare/?from={{ e.slug }}">Compare each county's split and straight tickets</a> with another general.</p>{% endif %}
 
 <div class="overflow-auto">
 <table data-sortable class="results-table">

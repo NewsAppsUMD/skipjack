@@ -113,6 +113,8 @@ def ballots_urls() -> list[str]:
     if not elections:
         return []
     urls = ["/results/ballots/"] + [f"/results/ballots/{e['slug']}/" for e in elections]
+    if cvr.split_compare() is not None:
+        urls.append("/results/ballots/compare/")
     if cvr.has_analysis("ticket_gap"):
         urls.append("/results/ballots/ticket-gap-2026/")
     if cvr.has_analysis("hogan_trump"):

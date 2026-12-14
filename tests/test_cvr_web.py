@@ -852,3 +852,66 @@ def test_the_bars_are_gold_not_a_party_colour():
     css = (Path(cvr.__file__).parent / "static" / "style.css").read_text()
     rules = dict(re.findall(r"^\.(cvr-bar(?:-neg|-muted)?) \{ fill: (#[0-9a-f]{6}); \}", css, re.M))
     assert rules == {"cvr-bar": "#c27f17", "cvr-bar-neg": "#7f510a", "cvr-bar-muted": "#898781"}
+
+
+# the split ticket comparison
+
+
+def test_split_compare_needs_two_generals(cvr_dir):
+    assert cvr.split_compare(cvr_dir) is None  # GG26 alone; PP24 is a primary
+
+
+def test_split_compare_pairs_every_general_with_every_other(cvr_dir):
+    _write(cvr_dir / "GG22" / "straight_ticket.csv", [
+        _straight("Allegany", 1, 100, 10, 70, 15, 5, 100),
+        _straight("Kent", 1, 50, 30, 10, 8, 2, 50),
+        _straight("Maryland", 1, 150, 40, 80, 23, 7, 150),
+    ])  # fmt: skip
+    (cvr_dir / "GG22" / "provenance.json").write_text('{"parse_date": "2022-12-01T00:00:00"}')
+    d = cvr.split_compare(cvr_dir)
+    assert [e["code"] for e in d["elections"]] == ["GG22", "GG26"]
+    assert [p["key"] for p in d["pairs"]] == ["gg22-gg26", "gg26-gg22"]
+    p = d["pairs"][0]
+    allegany = p["counties"][0]
+    assert allegany["county"] == "Allegany"  # split rose 10 points, the most
+    assert allegany["split"] == {"from": 15.0, "to": 25.0, "change": 10.0, "way": "up"}
+    assert allegany["straight_rep"]["way"] == "down"
+    assert p["counties"][1]["split"]["way"] == "flat"  # Kent: 16% both years
+    assert p["counties"][1]["early_export"] is True  # Kent's 2022 export
+    assert p["state"]["county"] == "Maryland"
+    back = d["pairs"][1]
+    assert back["counties"][-1]["split"]["change"] == -10.0
+
+
+def test_a_change_under_a_twentieth_of_a_point_is_flat():
+    assert cvr._change(10.0, 10.04)["way"] == "flat"
+    assert cvr._change(10.0, 10.06)["way"] == "up"
+    assert cvr._change(None, 10.0) == {"from": None, "to": 10.0, "change": None, "way": None}
+
+
+def test_the_compare_page_draws_every_pair_with_arrows_and_a_picker():
+    text = _client().get("/results/ballots/compare/").text
+    for key in ("gg22-pg24", "gg22-gg26", "pg24-gg22", "pg24-gg26", "gg26-gg22", "gg26-pg24"):
+        assert f'id="{key}"' in text
+    assert 'data-default="gg22-gg26"' in text
+    assert "/static/split_compare.js" in text
+    assert "cvr-arrow-up" in text and "cvr-arrow-down" in text
+    assert "points</span>" in text  # the arrows' words for a screen reader
+    section = text[text.index('id="gg22-gg26"') :]
+    section = section[: section.index("</section>")]
+    assert section.count("<tr>") == 26  # the heading, 24 counties and Maryland
+    assert "Kent<sup>&dagger;</sup>" in section
+    assert "<tfoot>" in section and "Maryland" in section[section.index("<tfoot>") :]
+    assert "Wicomico<sup>" not in section  # its early export is 2024's
+
+
+def test_the_hub_and_each_general_link_the_comparison():
+    assert "/results/ballots/compare/" in _client().get("/results/ballots/").text
+    assert "/results/ballots/compare/?from=gg26" in _client().get("/results/ballots/gg26/").text
+    assert "/results/ballots/compare/" not in _client().get("/results/ballots/pp24/").text
+
+
+def test_the_static_site_builds_the_comparison():
+    from skipjack.web.static_site import ballots_urls
+
+    assert "/results/ballots/compare/" in ballots_urls()

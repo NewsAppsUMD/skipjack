@@ -905,3 +905,6 @@ nav.breadcrumb { display: block; }
 .method-picker select { width: auto; margin: 0; padding: 0.25rem 2rem 0.25rem 0.6rem; }
 .method-flag { font-size: 0.7rem; font-weight: 400; color: #52514e; background: #efece4; border-radius: 4px;
                padding: 0.05rem 0.35rem; margin-left: 0.25rem; white-space: nowrap; vertical-align: 1px; }
+
+/* the split ticket comparison's arrows: gray, since each column already names its party */
+.cvr-arrow { color: #898781; font-size: 0.75em; margin-left: 0.25em; }

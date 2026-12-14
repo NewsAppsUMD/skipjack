@@ -280,7 +280,11 @@ async def ballots(request: Request):
         raise HTTPException(status_code=404)
     for e in elections:
         e["split"] = cvr.split_tickets(e["code"]) if e["general"] else None
-    return _render(request, "results_ballots_index.html", {"elections": elections, **_analyses()})
+    return _render(
+        request,
+        "results_ballots_index.html",
+        {"elections": elections, "compare": cvr.split_compare() is not None, **_analyses()},
+    )
 
 
 # The Democrat and the Republican in each down-ballot contest of the ticket gap analysis
@@ -335,6 +339,21 @@ def _by_county(rows: list[dict]) -> dict:
             r for r in rows if r["minor_share_pct"] is not None and r["minor_share_pct"] > 100
         ],
     }
+
+
+@router.get("/ballots/compare/")
+async def ballots_compare(request: Request):
+    """County split and straight tickets in two generals, the reader's pick. Every ordered
+    pair is drawn; split_compare.js shows one. Declared before /ballots/{code}/."""
+    data = cvr.split_compare()
+    if data is None:
+        raise HTTPException(status_code=404)
+    first, last = data["elections"][0], data["elections"][-1]
+    return _render(
+        request,
+        "results_ballots_compare.html",
+        {**data, "default": f"{first['slug']}-{last['slug']}"},
+    )
 
 
 @router.get("/ballots/ticket-gap-2026/")
@@ -462,6 +481,7 @@ async def ballots_election(request: Request, code: str):
             "e": e,
             "split": split,
             "split_map": split_ticket_map(split) if split else None,
+            "compare": split is not None and cvr.split_compare() is not None,
             "pairs": pairs,
             "choice_labels": {c: _PAIR_CHOICES.get(c) or qr.party_name(c) for c in sorted(choices)},
             "marks": marks,
