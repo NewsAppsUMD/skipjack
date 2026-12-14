@@ -186,6 +186,13 @@ def _crossing(crosstab: dict) -> dict:
             "crossed": dem_rep + rep_dem}  # fmt: skip
 
 
+def has_compare(cvr_dir: Path = CVR_DIR) -> bool:
+    """Whether two or more generals have split tickets, so split_compare has a page."""
+    if not cvr_dir.is_dir():
+        return False
+    return sum((d / "straight_ticket.csv").is_file() for d in cvr_dir.iterdir()) >= 2
+
+
 def county_split(code: str, county: str, cvr_dir: Path = CVR_DIR) -> dict | None:
     """One county's split tickets in a general: its card-1 row and the state's, its rank by
     split share among the counties (1 the highest), and for each office pair on its cards the
@@ -211,6 +218,7 @@ def county_split(code: str, county: str, cvr_dir: Path = CVR_DIR) -> dict | None
         "slug": code.lower(),
         "year": int(e["election_day"][:4]) if e else None,
         "top": pairs[0]["first"] if pairs else None,
+        "compare": has_compare(cvr_dir),  # the comparison page is built
         "one_card": code not in MULTI_CARD,
         "row": row,
         "state": t["state"],

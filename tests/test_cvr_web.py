@@ -807,6 +807,7 @@ def test_a_county_election_page_shows_its_split_tickets():
     assert "Governor and Attorney General" in text
     assert 'href="/results/ballots/gg26/#county-kent"' in text
     assert "measured on card 1" in text
+    assert 'href="/results/ballots/compare/"' in text
 
 
 @needs_cvr
@@ -834,6 +835,7 @@ def test_the_over_time_page_charts_each_generals_split_share():
         assert f'href="/results/{s["slug"]}/county/kent/#split-tickets"' in text
         assert f"{s['rank_label']} of 24" in text
     assert "early export" in text  # Kent's 2022 records
+    assert 'href="/results/ballots/compare/"' in text
 
 
 @needs_cvr
@@ -859,6 +861,8 @@ def test_the_bars_are_gold_not_a_party_colour():
 
 def test_split_compare_needs_two_generals(cvr_dir):
     assert cvr.split_compare(cvr_dir) is None  # GG26 alone; PP24 is a primary
+    assert cvr.has_compare(cvr_dir) is False
+    assert cvr.county_split("GG26", "Kent", cvr_dir)["compare"] is False
 
 
 def test_split_compare_pairs_every_general_with_every_other(cvr_dir):

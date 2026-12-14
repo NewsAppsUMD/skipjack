@@ -98,7 +98,8 @@
     with a choice in both, and the statewide share counts the counties with both offices on
     the ballot.{% endif %}
     {{ _short(s, county) }}
-    <a href="{{ base }}/results/ballots/{{ s.slug }}/#county-{{ county|slug }}">Every county's split tickets</a>.</p>
+    <a href="{{ base }}/results/ballots/{{ s.slug }}/#county-{{ county|slug }}">Every county's split tickets</a>.{% if s.compare %}
+    <a href="{{ base }}/results/ballots/compare/">Compare the counties between two generals</a>.{% endif %}</p>
 </section>
 {%- endmacro %}
 
@@ -143,6 +144,7 @@
     together, so splitting is measured on card 1, the card with governor; a split between card 1
     and a later card is not seen.{% endif %}
     {% for s in hist if s.early_short is not none %}{{ _short(s, county) }} {% endfor %}
-    <a href="{{ base }}/results/ballots/">The ballots</a>.</p>
+    <a href="{{ base }}/results/ballots/">The ballots</a>.{% if hist|length > 1 %}
+    <a href="{{ base }}/results/ballots/compare/">Compare the counties between two generals</a>.{% endif %}</p>
 </section>
 {%- endmacro %}
