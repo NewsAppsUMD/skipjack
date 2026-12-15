@@ -254,9 +254,28 @@ def figure(elections: list[dict], p: dict, which: str) -> dict | None:
     }
 
 
-def small(elections: list[dict], p: dict, which: str) -> dict | None:
+# how many points a county's fall in its election-day share may differ from the state's, over
+# the same elections, and still count as moving with the state
+SHIFT_CLOSE = 5
+
+
+def shift_words(county_drop: float, state_drop: float) -> str:
+    """A few words on how fast a county moved off election day against the state, given each
+    one's fall in the election-day share, in points, over the same elections."""
+    if county_drop <= 0 < state_drop:
+        return "No shift from election day, unlike the state"
+    diff = county_drop - state_drop
+    if diff >= SHIFT_CLOSE:
+        return "Shifted from election day faster than the state"
+    if diff <= -SHIFT_CLOSE:
+        return "Shifted from election day slower than the state"
+    return "Shifted from election day about as fast as the state"
+
+
+def small(elections: list[dict], p: dict, which: str, state: dict) -> dict | None:
     """A small multiple for one place and filter: the columns alone, with the election-day
-    share in the first and the last election it shows."""
+    share in the first and the last election it shows, the state's in those two, and words
+    for how the place's shift compares with the state's."""
     idx = [i for i in _selected(elections, which) if p["rows"][i]]
     if not idx:
         return None
@@ -273,6 +292,9 @@ def small(elections: list[dict], p: dict, which: str) -> dict | None:
         x = step * j + (step - w) / 2
         columns.append(_segments(p["rows"][i], y, x, w, f"{e['year']} {e['race']}", labels=False))
     first, last = p["rows"][idx[0]], p["rows"][idx[-1]]
+    s_first, s_last = state["rows"][idx[0]], state["rows"][idx[-1]]
+    drop = share(first, "election_day") - share(last, "election_day")
+    state_drop = share(s_first, "election_day") - share(s_last, "election_day")
     return {
         "width": SMALL_W,
         "height": SMALL_H,
@@ -281,6 +303,9 @@ def small(elections: list[dict], p: dict, which: str) -> dict | None:
         "to_year": elections[idx[-1]]["year"],
         "from_share": pct(share(first, "election_day")),
         "to_share": pct(share(last, "election_day")),
+        "state_from_share": pct(share(s_first, "election_day")),
+        "state_to_share": pct(share(s_last, "election_day")),
+        "shift": shift_words(drop, state_drop) if len(idx) > 1 else None,
     }
 
 
@@ -514,14 +539,12 @@ def page(conn: sqlite3.Connection) -> dict | None:
         return None
     state = place(data, None)
     differ = differences(data)
-    latest = {r["slug"]: r for r in differ["elections"][0]["rows"]}
     smalls = [
         {
             "name": p["name"],
             "slug": p["slug"],
-            "latest": latest.get(p["slug"]),
             "variants": [
-                {"key": key, "plot": small(data["elections"], p, key)} for key, _ in FILTERS
+                {"key": key, "plot": small(data["elections"], p, key, state)} for key, _ in FILTERS
             ],
         }
         for p in data["places"]
@@ -533,6 +556,7 @@ def page(conn: sqlite3.Connection) -> dict | None:
         "differ": differ,
         "latest_year": differ["elections"][0]["year"],
         "smalls": smalls,
+        "shift_close": SHIFT_CLOSE,
         "filters": FILTERS,
         "methods": [{"key": m, "label": METHOD_LABELS[m]} for m in METHODS],
         "first_year": data["elections"][0]["year"],

@@ -889,7 +889,7 @@ nav.breadcrumb { display: block; }
 .method-small { display: block; padding: 0.4rem; border-radius: 6px; text-decoration: none; color: inherit; }
 .method-small:hover, .method-small:focus { background: #efece4; }
 .method-small h3 { font-size: 0.95rem; margin: 0; }
-.method-small .sub { font-size: 0.8rem; color: #52514e; margin: 0 0 0.25rem; }
+.method-small .sub { font-size: 0.8rem; line-height: 1.3; color: #52514e; margin: 0 0 0.25rem; min-height: 2.6em; }
 .method-small svg { display: block; width: 100%; height: auto; }
 /* where counties differ: a dot per method on a county row, shaded rows past the threshold */
 .method-dot { stroke: #ffffff; stroke-width: 1.5; }
@@ -903,8 +903,6 @@ nav.breadcrumb { display: block; }
 .method-picker { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; margin: 0 0 0.75rem; }
 .method-picker[hidden] { display: none; }
 .method-picker select { width: auto; margin: 0; padding: 0.25rem 2rem 0.25rem 0.6rem; }
-.method-flag { font-size: 0.7rem; font-weight: 400; color: #52514e; background: #efece4; border-radius: 4px;
-               padding: 0.05rem 0.35rem; margin-left: 0.25rem; white-space: nowrap; vertical-align: 1px; }
 
 /* the split ticket comparison's arrows: gray, since each column already names its party */
 .cvr-arrow { color: #898781; font-size: 0.75em; margin-left: 0.25em; }

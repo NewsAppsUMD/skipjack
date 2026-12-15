@@ -79,12 +79,12 @@
 {# One county's small multiple under each filter, linked to its results-over-time page. #}
 {% macro small(s) -%}
 <a class="method-small" href="{{ base }}/results/county/{{ s.slug }}/#methods">
-    <h3>{{ s.name }}{% if s.latest and s.latest.differs %} <span class="method-flag" title="{{ s.latest.gap_text }} points from the state's mix in {{ page.latest_year }}">gap {{ s.latest.gap_text }}</span>{% endif %}</h3>
+    <h3>{{ s.name }}</h3>
     {% for v in s.variants %}
     <div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
         {% if v.plot %}{% set p = v.plot %}
-        <p class="sub">Election day {{ p.from_share }} in {{ p.from_year }}, {{ p.to_share }} in {{ p.to_year }}</p>
-        <svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ s.name }}: election day {{ p.from_share }} of the votes in {{ p.from_year }}, {{ p.to_share }} in {{ p.to_year }}">{{ columns(p.columns) }}</svg>
+        <p class="sub">{{ p.shift or "" }}</p>
+        <svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ s.name }}: election day {{ p.from_share }} of the votes in {{ p.from_year }}, {{ p.to_share }} in {{ p.to_year }}; the state's {{ p.state_from_share }} and {{ p.state_to_share }}">{{ columns(p.columns) }}</svg>
         {% else %}<p class="sub muted">No results on file.</p>{% endif %}
     </div>
     {% endfor %}

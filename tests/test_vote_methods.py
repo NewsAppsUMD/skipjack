@@ -99,9 +99,20 @@ def test_the_figures_stack_election_day_at_the_bottom_and_filter_by_race(conn):
     governor = vm.figure(data["elections"], allegany, "governor")
     assert [t["year"] for t in governor["x_ticks"]] == [2022]
     assert governor["x_ticks"][0]["race"] == "Gov"
-    small = vm.small(data["elections"], allegany, "all")
+    state = vm.place(data, None)
+    small = vm.small(data["elections"], allegany, "all", state)
     assert (small["from_share"], small["to_share"]) == ("10%", "50%")
+    assert (small["state_from_share"], small["state_to_share"]) == ("10%", "50%")
+    assert small["shift"] == "Shifted from election day about as fast as the state"
     assert small["columns"][0][2]["title"] == "2020 president, mail: 60%"
+    assert vm.small(data["elections"], allegany, "governor", state)["shift"] is None  # one column
+
+
+def test_shift_words_compare_the_fall_in_election_day_with_the_state():
+    assert vm.shift_words(40, 30) == "Shifted from election day faster than the state"
+    assert vm.shift_words(20, 30) == "Shifted from election day slower than the state"
+    assert vm.shift_words(33, 30) == "Shifted from election day about as fast as the state"
+    assert vm.shift_words(-2, 30) == "No shift from election day, unlike the state"
 
 
 def test_end_labels_never_overlap():
@@ -122,6 +133,8 @@ def test_methods_page_and_county_section(conn):
     assert 'data-variant="governor" hidden' in html
     assert "2020 president, mail: 60% (180 of 300 votes)" in html  # the state's
     assert "/static/vote_methods.js" in html
+    assert "Shifted from election day about as fast as the state" in html
+    assert "method-flag" not in html and "Election day 10% in 2020" not in html
     county = client.get("/results/county/allegany/").text
     assert '<h2 id="methods">How votes were cast</h2>' in county
     assert 'href="#methods"' in county and 'href="/results/methods/"' in county

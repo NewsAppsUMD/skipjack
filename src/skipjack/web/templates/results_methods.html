@@ -27,8 +27,9 @@
 <section aria-labelledby="counties">
 <h2 id="counties">By county</h2>
 <p>Each county's votes for president or governor, the same way. Select a county for its
-    results over time, where its chart has the counts. A county marked with its gap was
-    {{ page.differ.threshold }} or more points from the state's mix in {{ page.latest_year }}.</p>
+    results over time, where its chart has the counts. Above each chart, how the county's
+    shift away from election day compares with the state's over the same elections: about as
+    fast when its election-day share fell within {{ page.shift_close }} points of the state's fall.</p>
 {{ vm.legend(page.methods) }}
 <div class="method-smalls">
     {% for s in page.smalls %}{{ vm.small(s) }}{% endfor %}
