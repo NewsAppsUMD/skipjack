@@ -128,6 +128,17 @@ def test_methods_page_and_county_section(conn):
     assert 'href="/results/methods/"' in client.get("/results/").text
 
 
+def test_the_nav_offers_voting_methods_under_results(conn):
+    text = TestClient(create_app()).get("/about").text
+    results = text[text.index("<summary>Results</summary>") :]
+    results = results[: results.index("</details>")]
+    assert 'href="/results/methods/"' in results
+    assert (
+        '<summary class="current">Results</summary>'
+        in TestClient(create_app()).get("/results/methods/").text
+    )
+
+
 def test_methods_page_404s_without_a_general(monkeypatch):
     c = sqlite3.connect(":memory:", check_same_thread=False)
     c.executescript(SCHEMA_SQL)
