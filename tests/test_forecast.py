@@ -168,7 +168,7 @@ def test_the_comparison_reads_the_projected_inputs_statewide(tmp_path):
     }
     assert [(m["label"], m["projected"], m["actual"], m["error"]) for m in c["modes"]] == [
         ("Early voting", 250, 250, 0),
-        ("Election day", 440, 420, 20),
+        ("Election Day", 440, 420, 20),
         ("Mail", 330, 300, 30),
         ("Provisional", 30, 30, 0),
     ]

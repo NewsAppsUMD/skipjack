@@ -13,10 +13,10 @@
 <p class="secondary">{{ election.name.title() }}: each {{ {"contest": "contest's", "question": "ballot question's"}[kinds[0]] if kinds|length == 1 else "contest's and ballot question's" }} votes in every {{ county }}
     precinct. <a href="{{ base }}/results/{{ election.slug }}/county/{{ county_slug }}/">{{ county }}'s totals</a>.</p>
 {% if election_night_only %}
-{# keep "election-day votes only" on one line: the tests look for the phrase #}
-<p class="note">The State Board's precinct files for {{ election.year }} count election-day votes only:
+{# keep "Election Day votes only" on one line: the tests look for the phrase #}
+<p class="note">The State Board's precinct files for {{ election.year }} count Election Day votes only:
     early, absentee and provisional ballots were counted by county, not by precinct. These
-    figures add up to {{ county }}'s election-day votes, not its total.</p>
+    figures add up to {{ county }}'s Election Day votes, not its total.</p>
 {% else %}
 <p class="note">Every way of voting is counted by precinct, so these figures add up to
     {{ county }}'s totals.</p>

@@ -1,4 +1,4 @@
-"""How each county's votes for the top of the ticket were cast: on election day, during early
+"""How each county's votes for the top of the ticket were cast: on Election Day, during early
 voting, by mail or on a provisional ballot, in every certified general election.
 
 The figures are the votes for president or governor in results_votes, the board's own split
@@ -27,7 +27,7 @@ from skipjack.web.results import slugify
 TOP_OFFICES = {"president": "President - Vice Pres", "governor": "Governor / Lt. Governor"}
 METHODS = ("election_day", "early", "mail", "provisional")
 METHOD_LABELS = {
-    "election_day": "Election day",
+    "election_day": "Election Day",
     "early": "Early voting",
     "mail": "Mail",
     "provisional": "Provisional",
@@ -148,6 +148,12 @@ def share(row: dict, method: str) -> float:
     return 100 * row["votes"][method] / row["total"]
 
 
+def method_word(m: str) -> str:
+    """A method's label inside a sentence: lower case, but Election Day keeps its capitals
+    (AP style)."""
+    return METHOD_LABELS[m] if m == "election_day" else METHOD_LABELS[m].lower()
+
+
 def pct(v: float) -> str:
     """A share as the figures print it: whole numbers, "<1%" for a sliver above zero."""
     if 0 < v < 0.5:
@@ -160,7 +166,7 @@ def _selected(elections: list[dict], which: str) -> list[int]:
 
 
 def _segments(row: dict, y, x: float, w: float, title_head: str, labels: bool) -> list[dict]:
-    """The column's stacked segments, election day at the bottom. Each is shortened by the
+    """The column's stacked segments, Election Day at the bottom. Each is shortened by the
     surface gap (never below half a pixel, so a sliver still shows)."""
     out, acc = [], 0.0
     for m in METHODS:
@@ -179,10 +185,10 @@ def _segments(row: dict, y, x: float, w: float, title_head: str, labels: bool) -
             # the large figure's titles carry the count; a small multiple's only the share,
             # which keeps the 72 small figures of /results/methods/ light
             "title": (
-                f"{title_head}, {METHOD_LABELS[m].lower()}: {pct(s)} "
+                f"{title_head}, {method_word(m)}: {pct(s)} "
                 f"({row['votes'][m]:,} of {row['total']:,} votes)"
                 if labels
-                else f"{title_head}, {METHOD_LABELS[m].lower()}: {pct(s)}"
+                else f"{title_head}, {method_word(m)}: {pct(s)}"
             ),
             "label": None,
         }
@@ -260,7 +266,7 @@ def figure(elections: list[dict], p: dict, which: str) -> dict | None:
 
 
 def _bar(row: dict, x, y: float, title_head: str) -> list[dict]:
-    """One election's bar for the narrow figure, election day at the left. Each segment is
+    """One election's bar for the narrow figure, Election Day at the left. Each segment is
     shortened by the surface gap, as in the columns; provisional carries no share."""
     out, acc = [], 0.0
     for m in METHODS:
@@ -277,7 +283,7 @@ def _bar(row: dict, x, y: float, title_head: str) -> list[dict]:
             "w": round(max(w - SEGMENT_GAP, 0.5), 1),
             "h": NARROW_BAR,
             "title": (
-                f"{title_head}, {METHOD_LABELS[m].lower()}: {pct(s)} "
+                f"{title_head}, {method_word(m)}: {pct(s)} "
                 f"({row['votes'][m]:,} of {row['total']:,} votes)"
             ),
             "label": None,
@@ -325,26 +331,26 @@ def narrow_figure(elections: list[dict], p: dict, idx: list[int]) -> dict:
     }
 
 
-# how many points a county's fall in its election-day share may differ from the state's, over
+# how many points a county's fall in its Election Day share may differ from the state's, over
 # the same elections, and still count as moving with the state
 SHIFT_CLOSE = 5
 
 
 def shift_words(county_drop: float, state_drop: float) -> str:
-    """A few words on how fast a county moved off election day against the state, given each
-    one's fall in the election-day share, in points, over the same elections."""
+    """A few words on how fast a county moved off Election Day against the state, given each
+    one's fall in the Election Day share, in points, over the same elections."""
     if county_drop <= 0 < state_drop:
-        return "Election-day voting didn't fall, unlike statewide"
+        return "Election Day voting didn't fall, unlike statewide"
     diff = county_drop - state_drop
     if diff >= SHIFT_CLOSE:
-        return "Election-day voting fell faster than statewide"
+        return "Election Day voting fell faster than statewide"
     if diff <= -SHIFT_CLOSE:
-        return "Election-day voting fell slower than statewide"
-    return "Election-day voting fell about as fast as statewide"
+        return "Election Day voting fell slower than statewide"
+    return "Election Day voting fell about as fast as statewide"
 
 
 def small(elections: list[dict], p: dict, which: str, state: dict) -> dict | None:
-    """A small multiple for one place and filter: the columns alone, with the election-day
+    """A small multiple for one place and filter: the columns alone, with the Election Day
     share in the first and the last election it shows, the state's in those two, and words
     for how the place's shift compares with the state's."""
     idx = [i for i in _selected(elections, which) if p["rows"][i]]
@@ -490,7 +496,7 @@ def _lead(e: dict, rows: list[dict]) -> str:
     big = max(top["methods"], key=lambda d: abs(d["diff"]))
     direction = "more" if big["diff"] > 0 else "fewer"
     how = {
-        "election_day": "on election day",
+        "election_day": "on Election Day",
         "early": "during early voting",
         "mail": "by mail",
         "provisional": "on provisional ballots",
@@ -532,7 +538,7 @@ def _difference_plot(e: dict, rows: list[dict], scale: float) -> dict:
                     "method": d["method"],
                     "x": x(d["diff"]),
                     "title": (
-                        f"{r['name']}, {e['year']}: {METHOD_LABELS[d['method']].lower()} "
+                        f"{r['name']}, {e['year']}: {method_word(d['method'])} "
                         f"{d['share']:.1f}% (state {d['state']:.1f}%)"
                     ),
                 }

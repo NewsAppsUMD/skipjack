@@ -17,7 +17,7 @@
 {% if unofficial %}
 {% set mine = unofficial.canvass|selectattr("county", "equalto", county)|first %}
 {% if mine %}<p class="note">{{ county }} has reported {{ mine.precincts_reported }} of
-    {{ mine.precincts_total }} election-day precincts. Its counts:
+    {{ mine.precincts_total }} Election Day precincts. Its counts:
     {% for c in unofficial.canvasses %}{{ c.label|lower }} {{ {"complete": "done", "partial": "partly reported", "not_reported": "not yet reported"}[mine.states[loop.index0]] }}{% if not loop.last %}; {% endif %}{% endfor %}.
     A dot marks who has the most votes in {{ county }} so far.</p>{% endif %}
 {% else %}

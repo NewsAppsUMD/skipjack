@@ -1,5 +1,5 @@
 // The election page's pace chart: the share of mail-in ballots sent that had come back,
-// by days before election day, for the election in progress and the earlier elections it
+// by days before Election Day, for the election in progress and the earlier elections it
 // is compared with. Data comes in a JSON script tag; the axis is days out, counting down.
 import { redrawOnResize, renderLineChart, token } from "./charthelpers.js";
 
@@ -18,17 +18,17 @@ for (const s of series) {
 }
 
 const box = document.getElementById("pace-chart");
-const dayText = (d) => (d === 0 ? "election day" : `${d} day${d === 1 ? "" : "s"} out`);
+const dayText = (d) => (d === 0 ? "Election Day" : `${d} day${d === 1 ? "" : "s"} out`);
 const pct = (v) => `${Math.round(v)}%`;
 
 let drawn = null;
 function draw() {
   drawn?.destroy();
-  // ~64px between labels, as the turnout chart spaces its dates; election day always labelled
+  // ~64px between labels, as the turnout chart spaces its dates; Election Day always labelled
   const step = Math.max(1, Math.ceil((data.days.length * 64) / Math.max(box.clientWidth, 200)));
   const last = data.days.length - 1;
   const xLabels = data.days.map((d, i) =>
-    i === last ? "election day" : (last - i) % step ? "" : String(d),
+    i === last ? "Election Day" : (last - i) % step ? "" : String(d),
   );
   drawn = renderLineChart(box, {
     dates: data.days.map(String),
@@ -41,7 +41,7 @@ function draw() {
     tipLabel: (i) => dayText(data.days[i]),
     xLabels,
     ariaLabel:
-      "Share of mail-in ballots sent that had come back, by days before election day, for this election and earlier ones. The table below has the figures.",
+      "Share of mail-in ballots sent that had come back, by days before Election Day, for this election and earlier ones. The table below has the figures.",
   });
 }
 

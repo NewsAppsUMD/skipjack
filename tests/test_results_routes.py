@@ -740,7 +740,7 @@ def test_precinct_page_lists_contests_with_their_file_and_candidates(client, db)
     ]
     assert contest["kind"] == "contest"
     assert contest["has_against"] is False
-    assert "election-day votes only" not in html  # GP26 counts every way of voting by precinct
+    assert "Election Day votes only" not in html  # GP26 counts every way of voting by precinct
     assert 'href="/downloads/results/GP26/precinct/01-allegany-dem.csv.gz"' in html
     assert 'data-downloads="/downloads/"' in html
 
@@ -802,7 +802,7 @@ def test_2018_precinct_pages_say_election_day_votes_only(client, db):
     add_precinct(db, "GG18", "Allegany", "all", "Governor / Lt. Governor", "", "001-001",
                  "Larry Hogan", "REP", 50)  # fmt: skip
     html = client.get("/results/gg18/county/allegany/precincts/").text
-    assert "election-day votes only" in html
+    assert "Election Day votes only" in html
 
 
 def test_precinct_pages_use_the_base_path(data):

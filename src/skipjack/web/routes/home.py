@@ -38,7 +38,7 @@ def _short(name: str) -> str:
 
 def _results_election(conn: sqlite3.Connection, today: date) -> dict | None:
     """The election whose unofficial count the home page should lead with on ``today``: one
-    being counted (``qu.live_elections``) whose election day has come."""
+    being counted (``qu.live_elections``) whose Election Day has come."""
     for e in qu.live_elections(conn):
         if e["election_day"] and e["election_day"] <= today.isoformat():
             return e
@@ -103,7 +103,7 @@ def _results_lead(conn: sqlite3.Connection, election: dict, unofficial: dict) ->
 
 def _election_lead(conn: sqlite3.Connection, row: dict, today: date) -> dict:
     """The lead block while an election is under way: a row of headline numbers over both
-    ways of voting before election day, then one tabbed panel each for the mail-in tracking,
+    ways of voting before Election Day, then one tabbed panel each for the mail-in tracking,
     early voting and same-day registration -- tiles, a sentence and a county map linking to
     the county table (the same-day panel to its own page)."""
     code, slug = row["code"], row["slug"]
@@ -194,7 +194,7 @@ def _election_lead(conn: sqlite3.Connection, row: dict, today: date) -> dict:
             }
         )
 
-    # the headline numbers: ballots in hand before election day, when both families report
+    # the headline numbers: ballots in hand before Election Day, when both families report
     figures = []
     received = sent.get("received") if sent else None
     if early and received is not None and early.get("total") is not None:
@@ -219,7 +219,7 @@ def _election_lead(conn: sqlite3.Connection, row: dict, today: date) -> dict:
         figures.append(
             {
                 "value": str(days_left),
-                "label": "day to election day" if days_left == 1 else "days to election day",
+                "label": "day to Election Day" if days_left == 1 else "days to Election Day",
             }
         )
 
@@ -405,13 +405,13 @@ def home_context(conn: sqlite3.Connection, today: date | None = None) -> dict:
         now.append(f"Registration through {month_label(latest_date)}")
     if unofficial:
         now.append(f"Unofficial count as of {unofficial['as_of']}")
-        now.append(f"Election day {day_label(live['election_day'])}")
+        now.append(f"Election Day {day_label(live['election_day'])}")
     elif live and lead["as_of"]:
         if lead.get("mail_as_of"):
             now.append(f"Mail-in ballots as of {day_label(lead['mail_as_of'])}")
         if lead.get("early_as_of"):
             now.append(f"Early voting as of {day_label(lead['early_as_of'])}")
-        now.append(f"Election day {day_label(live['election_day'])}")
+        now.append(f"Election Day {day_label(live['election_day'])}")
 
     return {
         "lead": lead,

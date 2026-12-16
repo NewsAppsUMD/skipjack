@@ -17,7 +17,7 @@
     {% for e in elections %}
     <article>
         <h3><a href="{{ base }}/turnout/{{ e.slug }}/">{{ e.name.title() }}</a></h3>
-        <p>{% if e.election_day %}Election day: {{ e.election_day|day_label }}. {% endif %}Latest
+        <p>{% if e.election_day %}Election Day: {{ e.election_day|day_label }}. {% endif %}Latest
             snapshot: {{ e.latest|day_label }}.</p>
         <a href="{{ base }}/turnout/{{ e.slug }}/" role="button">Explore</a>
     </article>

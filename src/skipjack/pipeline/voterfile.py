@@ -131,16 +131,16 @@ MAX_REJECTED = 50  # malformed fragments tolerated before the load is refused
 
 LIMITATIONS = [
     "Participation figures describe the people on the voter list today, not the electorate on "
-    "election day. Voters who have since moved, died or been removed are missing from the file, "
+    "Election Day. Voters who have since moved, died or been removed are missing from the file, "
     "both as voters and as registered voters. Past elections are therefore undercounted, the "
     "older the election the more is missing, and these are not official turnout figures. The "
     "State Board of Elections publishes official turnout for each election.",
-    "A voter counts as eligible for an election if they were registered by election day and "
+    "A voter counts as eligible for an election if they were registered by Election Day and "
     "turned 18 by it (by that year's general election, for a primary), or if the file records "
     "a vote for it. Age bands use age today.",
     "Party switching, removals, and net registration change cannot be measured from a single "
     "snapshot. They need two snapshots compared voter by voter.",
-    "The file records whether someone voted, not how (early, mail, or election day).",
+    "The file records whether someone voted, not how (early, mail, or Election Day).",
     "Cells with 1 to 9 voters are hidden. Hidden cells are not rebalanced, so rows may not sum "
     "to their totals.",
     "Active counts in the file are about 1% below the State Board's monthly registration report "
@@ -179,7 +179,7 @@ class Election:
     kind: str  # "primary" or "general"
     label: str  # "2024 Presidential General"
     short: str  # "2024 General"
-    adult_by: str  # a voter must be 18 by this date: election day, or that year's general
+    adult_by: str  # a voter must be 18 by this date: Election Day, or that year's general
 
     @property
     def voted(self) -> str:
@@ -360,7 +360,7 @@ def scan_part(part: Part, names: list[str], elections: list[Election], snapshot:
     voted = {e.key: pl.col(e.column).fill_null("").str.strip_chars() != "" for e in elections}
 
     def eligible(e: Election) -> pl.Expr:
-        """Registered by election day and old enough, or the file records a vote."""
+        """Registered by Election Day and old enough, or the file records a vote."""
         adult = date.fromisoformat(e.adult_by)
         old_enough = birth.is_null() | (birth <= date(adult.year - 18, adult.month, adult.day))
         registered_in_time = registered.is_null() | (registered <= date.fromisoformat(e.date))

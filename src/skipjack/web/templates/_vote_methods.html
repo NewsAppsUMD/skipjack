@@ -100,7 +100,7 @@
     <div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
         {% if v.plot %}{% set p = v.plot %}
         <p class="sub">{{ p.shift or "" }}</p>
-        <svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ s.name }}: election day {{ p.from_share }} of the votes in {{ p.from_year }}, {{ p.to_share }} in {{ p.to_year }}; the state's {{ p.state_from_share }} and {{ p.state_to_share }}">{{ columns(p.columns) }}</svg>
+        <svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ s.name }}: Election Day {{ p.from_share }} of the votes in {{ p.from_year }}, {{ p.to_share }} in {{ p.to_year }}; the state's {{ p.state_from_share }} and {{ p.state_to_share }}">{{ columns(p.columns) }}</svg>
         {% else %}<p class="sub muted">No results on file.</p>{% endif %}
     </div>
     {% endfor %}

@@ -29,21 +29,21 @@ VOTES = [
     ("vote_reg", "Registration momentum"),
     ("vote_mail", "Mail ballots sent per registrant"),
     ("vote_primary", "Primary turnout per registrant"),
-    ("vote_banked", "Ballots cast before election day per registrant"),
+    ("vote_banked", "Ballots cast before Election Day per registrant"),
 ]
 CAVEATS = [
     "The spread between the low and high scenarios is the real uncertainty; the intervals "
     "within a scenario are narrow by construction.",
     "The central scenario's weights come from a written rule set before the numbers were in; "
     "the mail and early-ballot measures have no 2018 counterpart, and the early-ballot measure "
-    "counts voters who moved from election day to early voting as more engagement.",
+    "counts voters who moved from Election Day to early voting as more engagement.",
     "The early-voting count is the State Board's unofficial tally; mail ballots still to "
     "arrive are projected at 2022's rate of arrival.",
     "The 2026 primary had an incumbent governor, and its party split is estimated from the "
     "voter file.",
     "Composition is centred within party because the voter file lacks the 2022 voters who "
     "have since died or moved.",
-    "Not modelled: election-day weather, late changes in the races, changes to mail-voting "
+    "Not modelled: Election Day weather, late changes in the races, changes to mail-voting "
     "rules, and registration after September other than same-day registration.",
     "The 2014 general election is left out.",
     "The State Board's 2018-2024 turnout sheets divide by active registration; its 2026 "
@@ -67,7 +67,7 @@ def _pct(v: str | float | None) -> float | None:
 
 MODE_LABELS = [
     ("early", "Early voting"),
-    ("election_day", "Election day"),
+    ("election_day", "Election Day"),
     ("mail", "Mail"),
     ("provisional", "Provisional"),
 ]
@@ -307,7 +307,7 @@ def build_forecast(model_dir: Path = MODEL_DIR) -> dict:
             for col, label in [
                 ("mail", "Mail"),
                 ("early", "Early voting"),
-                ("election_day", "Election day"),
+                ("election_day", "Election Day"),
                 ("provisional", "Provisional"),
             ]
         ],

@@ -487,7 +487,7 @@ def test_first_limitation_says_these_are_not_official_turnout(snapshot_run):
     out, *_ = snapshot_run
     first = json.loads((out / "snapshot.json").read_text())["limitations"][0]
     assert "not official turnout" in first
-    assert "election day" in first
+    assert "Election Day" in first
 
 
 # --- an older export: one file, no readme, an election that had not happened yet ------------

@@ -11,12 +11,12 @@
     {% else %}From the State Board's unofficial same-day reports, through {{ sd.as_of|day_label }}.{% endif %}</p>
 
 <p>Maryland lets an eligible resident register and vote on the same day at an early-voting
-    center and, since a 2018 constitutional amendment, at their polling place on election day. A registered voter who
+    center and, since a 2018 constitutional amendment, at their polling place on Election Day. A registered voter who
     has moved can also update their address and vote. The State Board's same-day reports count
     both groups: <em>new registrants</em> and <em>address changes</em> (voters already
     registered who changed their address). {% if sd.certified %}In the {{ election.name }},
     {{ m.num(sd.new) }} people registered and voted on the same day, {{ m.num(sd.new_election_day) }}
-    of them on election day, and {{ m.num(sd.addrchg) }} registered voters changed their address
+    of them on Election Day, and {{ m.num(sd.addrchg) }} registered voters changed their address
     and voted.{% else %}Through {{ sd.as_of|day_label }}, {{ m.num(sd.new) }} people had registered
     and voted on the same day and {{ m.num(sd.addrchg) }} registered voters had changed their
     address and voted.{% endif %}</p>
@@ -28,7 +28,7 @@
     </div>
     <div class="tile">
         <div class="v">{{ m.num(sd.new) }}</div>
-        <div class="l">new registrants{% if sd.new_election_day %} &middot; {{ m.num(sd.new_early) }} during early voting, {{ m.num(sd.new_election_day) }} on election day{% endif %}</div>
+        <div class="l">new registrants{% if sd.new_election_day %} &middot; {{ m.num(sd.new_early) }} during early voting, {{ m.num(sd.new_election_day) }} on Election Day{% endif %}</div>
     </div>
     <div class="tile">
         <div class="v">{{ m.num(sd.addrchg) }}</div>
@@ -51,7 +51,7 @@
             <th>Election</th>
             {% if not sd.certified %}<th class="num">First {{ sd.through }} early-voting day{{ "s" if sd.through != 1 }}</th>{% endif %}
             <th class="num">New, early voting</th>
-            <th class="num">New, election day</th>
+            <th class="num">New, Election Day</th>
             <th class="num">Address changes</th>
             <th class="num">Total</th>
         </tr>
@@ -95,7 +95,7 @@
 </table>
 </div>
 {% if sd.days and sd.days[-1].addrchg is none %}
-<p class="note">The sheets print no election-day column for address changes.{% if sd.unitemized_addrchg %}
+<p class="note">The sheets print no Election Day column for address changes.{% if sd.unitemized_addrchg %}
     Their address-change total is {{ m.num(sd.unitemized_addrchg) }} higher than the
     early-voting days add up to; the board's sheet does not say which day those fall on.{% endif %}</p>
 {% endif %}
@@ -131,7 +131,7 @@
         <tr>
             <th>County</th>
             <th class="num">New, early voting</th>
-            {% if sd.certified %}<th class="num">New, election day</th>{% endif %}
+            {% if sd.certified %}<th class="num">New, Election Day</th>{% endif %}
             <th class="num">Address changes</th>
             <th class="num">Total</th>
         </tr>
@@ -160,7 +160,7 @@
         <tr>
             <th>District</th>
             <th class="num">New, early voting</th>
-            {% if sd.certified %}<th class="num">New, election day</th>{% endif %}
+            {% if sd.certified %}<th class="num">New, Election Day</th>{% endif %}
             <th class="num">Address changes</th>
             <th class="num">Total</th>
         </tr>

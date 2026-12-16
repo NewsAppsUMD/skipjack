@@ -144,9 +144,9 @@ def _area_measures(
 
 
 def elections(conn: sqlite3.Connection) -> list[dict]:
-    """Every election that has turnout data, newest election day first.
+    """Every election that has turnout data, newest Election Day first.
 
-    A row pairs the pipeline's election record (name, election day) with the set of
+    A row pairs the pipeline's election record (name, Election Day) with the set of
     snapshot dates it covers, per report family; an election without a config entry
     reads under its code.
     """
@@ -181,7 +181,7 @@ def elections(conn: sqlite3.Connection) -> list[dict]:
     return out
 
 
-# How long after election day the home page keeps leading with an election's mail-in figures:
+# How long after Election Day the home page keeps leading with an election's mail-in figures:
 # the canvass runs for about three weeks.
 LEAD_DAYS_AFTER = 21
 
@@ -190,7 +190,7 @@ def lead_election(conn: sqlite3.Connection, today: date) -> dict | None:
     """The election the home page should lead with on ``today``, else None.
 
     That is an election in progress (not certified) that has turnout snapshots, from the day
-    of its first snapshot through ``LEAD_DAYS_AFTER`` days past election day. The row is the
+    of its first snapshot through ``LEAD_DAYS_AFTER`` days past Election Day. The row is the
     ``elections()`` row.
     """
     for row in elections(conn):
@@ -553,7 +553,7 @@ def chart_data(conn: sqlite3.Connection, election: str) -> dict | None:
 
 def _returns_by_days_out(conn: sqlite3.Connection, election: str) -> dict[int, dict]:
     """One election's statewide mail-in ballots sent and received at every sent-returned
-    snapshot, keyed by days before its election day (negative after it)."""
+    snapshot, keyed by days before its Election Day (negative after it)."""
     election_day = date.fromisoformat(ELECTIONS[election].election_day)
     out: dict[int, dict] = {}
     for as_of in _snapshot_dates(conn, election, "sent-returned"):
@@ -576,9 +576,9 @@ def _election_year_label(election: str) -> str:
 
 def pace(conn: sqlite3.Connection, election: str) -> dict | None:
     """An election in progress against its pace_comparisons: each one's statewide share of
-    mail-in ballots sent that had come back, by days before election day (the chart), and
+    mail-in ballots sent that had come back, by days before Election Day (the chart), and
     each one's figures at the in-progress election's latest day (the table), with what the
-    earlier elections went on to receive by election day and in the canvass.
+    earlier elections went on to receive by Election Day and in the canvass.
 
     A comparison's row at that day is its snapshot that many days out or, where its
     scraper missed the day, its nearest one further out (``days`` says which). None when
@@ -615,7 +615,7 @@ def pace(conn: sqlite3.Connection, election: str) -> dict | None:
         rows.append(row)
 
     # the chart: days out from the furthest any series reaches (within the campaign) to
-    # election day, one line per election, a gap where an election has no report that day
+    # Election Day, one line per election, a gap where an election has no report that day
     start = max(d for series in (now, *past.values()) for d in series if d >= 0)
     axis = list(range(start, -1, -1))
     series_out = [
@@ -634,13 +634,13 @@ def pace(conn: sqlite3.Connection, election: str) -> dict | None:
 
 
 def _pace_sentence(days: int, rows: list[dict]) -> str:
-    """ "11 days before election day, 42% of the mail-in ballots sent had come back: about
+    """ "11 days before Election Day, 42% of the mail-in ballots sent had come back: about
     the same as in the 2022 general (42%) and behind the 2024 general (55%)." """
     now, *past = rows
     when = (
-        "On election day"
+        "On Election Day"
         if days == 0
-        else f"{days} day{'s' if days != 1 else ''} before election day"
+        else f"{days} day{'s' if days != 1 else ''} before Election Day"
     )
     parts = []
     for row in past:
@@ -758,7 +758,7 @@ _SAME_DAY_PARTY_LABELS = {**PARTY_LABELS, "LIB": "Libertarian", "NLM": "No Label
 
 def _early_voting_first_day(election: str) -> date | None:
     """The first of an election's eight early-voting days: the configured day, else the
-    second Thursday before election day, where Maryland's early voting has started in
+    second Thursday before Election Day, where Maryland's early voting has started in
     every election the site carries (twelve days before the Tuesday)."""
     config = ELECTIONS.get(election)
     if config is None:
@@ -770,7 +770,7 @@ def _early_voting_first_day(election: str) -> date | None:
 
 def _same_day_cells(cells: dict[str, int]) -> dict:
     """One area's same-day counts as the page reads them: new registrations during early
-    voting and on election day, address changes, and the total."""
+    voting and on Election Day, address changes, and the total."""
     new_total, election_day = cells.get("new-total", 0), cells.get("new-election-day", 0)
     return {
         "new_early": new_total - election_day,
@@ -784,7 +784,7 @@ def _same_day_cells(cells: dict[str, int]) -> dict:
 # The canvasses the election-night report's title names (its snapshot's checks), in words.
 ELECTION_NIGHT_CANVASS_LABELS = {
     "ev": "early voting",
-    "en": "election day",
+    "en": "Election Day",
     "mib1": "the first mail-in canvass",
     "mib2": "the second mail-in canvass",
     "prov": "provisional ballots",
@@ -794,7 +794,7 @@ ELECTION_NIGHT_CANVASS_LABELS = {
 def election_night(conn: sqlite3.Connection, election: str) -> dict | None:
     """The latest election-night unofficial turnout report of an election in progress: the
     ballot cards cast so far statewide and by county, each over the eligible voters the
-    report prints, its election-day precincts reported, the change from the previous run,
+    report prints, its Election Day precincts reported, the change from the previous run,
     the canvasses the count holds, and the certified ballots cast in the comparison
     elections (the pace chart's) for scale.
 
@@ -887,7 +887,7 @@ def same_day_statewide(conn: sqlite3.Connection, election: str) -> dict | None:
 
 def same_day(conn: sqlite3.Connection, election: str) -> dict | None:
     """An election's same-day registrations and address changes at its latest snapshot:
-    the state's counts, each early-voting day's and election day's, the counts by party,
+    the state's counts, each early-voting day's and Election Day's, the counts by party,
     county and congressional district, and the other elections' statewide counts beside
     them (for a running election, also through as many early-voting days as it has
     counted). None when the election has no same-day snapshot.
@@ -919,10 +919,10 @@ def same_day(conn: sqlite3.Connection, election: str) -> dict | None:
     if certified or cells.get("new-election-day"):
         days.append(
             {
-                "label": "Election day",
+                "label": "Election Day",
                 "date": ELECTIONS[election].election_day if election in ELECTIONS else None,
                 "new": cells.get("new-election-day", 0),
-                "addrchg": None,  # the sheets print no election-day address-change column
+                "addrchg": None,  # the sheets print no Election Day address-change column
             }
         )
     for d in days:

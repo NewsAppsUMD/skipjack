@@ -445,7 +445,8 @@ def test_turnout_pages_render_the_real_election(monkeypatch):
     assert "2,295,318" in r.text  # ballots cast
     assert "2,291,460" in r.text  # votes counted
     assert "604,393" in r.text  # early voting
-    assert "1,092,299" in r.text  # election day
+    assert "1,092,299" in r.text  # Election Day
+    assert "Election Day &middot;" in r.text  # the tile, AP style
     assert "510,413" in r.text  # vote by mail
     assert "88,213" in r.text  # provisional
     assert "508,150" in r.text  # mail-in accepted
@@ -1002,7 +1003,7 @@ def test_real_pg24_page_renders_the_certified_data():
     assert "3,062,158" in r.text  # votes counted
     assert "72.4%" in r.text  # the board's own printed percentage (active registration)
     assert "994,654" in r.text  # early voting
-    assert "1,158,770" in r.text  # election day
+    assert "1,158,770" in r.text  # Election Day
     assert "765,695" in r.text  # vote by mail
     assert "148,812" in r.text  # provisional
     assert "766,522" in r.text  # mail-in received back
@@ -1125,7 +1126,7 @@ def test_real_gp26_page_renders_the_certified_data():
     assert r.status_code == 200
     assert "902,818" in r.text  # ballots cast, statewide
     assert "891,567" in r.text  # votes counted
-    assert "41.3%" in r.text  # election-day share of the cast ballots
+    assert "41.3%" in r.text  # Election Day share of the cast ballots
     assert "3,281" in r.text  # mail-in ballots rejected
     # the mail-in envelope tile carries the board's word for a canvass acceptance —
     # "accepted", not "counted" (that word belongs to the counted-votes report) — and the
@@ -1165,7 +1166,7 @@ def test_lead_election_follows_the_calendar(conn):
     add(conn, "2026-10-09", [("county", "Kent", "", "ALL", "", "sent", 10)], election="PG24")
     assert turnout.lead_election(conn, date(2026, 10, 8)) is None  # before the first snapshot
     assert turnout.lead_election(conn, date(2026, 10, 9))["code"] == "GG26"
-    assert turnout.lead_election(conn, date(2026, 11, 24))["code"] == "GG26"  # election day + 21
+    assert turnout.lead_election(conn, date(2026, 11, 24))["code"] == "GG26"  # Election Day + 21
     assert turnout.lead_election(conn, date(2026, 11, 25)) is None  # canvass over
     # PG24 is certified and has snapshots too, but never leads
     assert turnout.lead_election(conn, date(2024, 11, 1)) is None
@@ -1483,7 +1484,7 @@ def test_pace_lines_the_elections_up_by_days_before_election_day(conn):
     _state_sent(conn, "GG26", "2026-10-22", 1000, 400, "a")  # 12 days out
     _state_sent(conn, "GG26", "2026-10-23", 1000, 420, "b")  # 11 days out
     _state_sent(conn, "GG22", "2022-10-28", 900, 380, "c")  # 11 days out
-    _state_sent(conn, "GG22", "2022-11-08", 900, 600, "d")  # election day
+    _state_sent(conn, "GG22", "2022-11-08", 900, 600, "d")  # Election Day
     _state_sent(conn, "GG22", "2022-11-28", 900, 770, "e")  # the canvass's last report
     _state_sent(conn, "PG24", "2024-10-23", 2000, 1100, "f")  # 13 days out: the 11th is missing
     _state_sent(conn, "PG24", "2024-11-05", 2000, 1500, "g")
@@ -1497,14 +1498,14 @@ def test_pace_lines_the_elections_up_by_days_before_election_day(conn):
     # the nearest report further out stands in for a missed day, and says so
     assert (pg24["days"], pg24["as_of"]) == (13, "2024-10-23")
     assert p["sentence"] == (
-        "11 days before election day, 42% of the mail-in ballots sent had come back: "
+        "11 days before Election Day, 42% of the mail-in ballots sent had come back: "
         "about the same as the 2022 general (42%) and behind the 2024 general (55%)."
     )
     chart = p["chart"]
     assert chart["days"][0] == 13 and chart["days"][-1] == 0
     by_name = {s["name"]: s["values"] for s in chart["series"]}
     assert by_name["2026 general"][chart["days"].index(11)] == 42.0
-    assert by_name["2022 general"][-1] == 66.7  # election day; the canvass is off the chart
+    assert by_name["2022 general"][-1] == 66.7  # Election Day; the canvass is off the chart
     assert by_name["2024 general"][chart["days"].index(11)] is None  # a gap, not a guess
 
 
@@ -1562,7 +1563,7 @@ def test_same_day_reads_the_latest_snapshot_by_day_party_county_and_district(con
         "sd2",
         "same-day",
     )
-    # a finished election, for the comparison: its whole eight days and election day
+    # a finished election, for the comparison: its whole eight days and Election Day
     add(
         conn,
         "2024-11-05",
@@ -1577,7 +1578,7 @@ def test_same_day_reads_the_latest_snapshot_by_day_party_county_and_district(con
     assert [(d["date"], d["new"], d["addrchg"]) for d in sd["days"]] == [
         ("2026-10-22", 15, 1),
         ("2026-10-23", 7, 3),
-    ]  # no election-day row while the election runs
+    ]  # no Election Day row while the election runs
     assert [(p["party"], p["total"]) for p in sd["parties"]] == [("DEM", 11), ("REP", 14)]
     assert sd["party_gap"] == 1  # the by-party rows count one fewer new registrant
     counties = {c["county"]: c["total"] for c in sd["counties"]}
@@ -1600,10 +1601,10 @@ def test_a_finished_election_s_same_day_days_end_with_election_day(conn):
         "PG24",
     )
     sd = turnout.same_day(conn, "PG24")
-    assert sd["days"][0]["date"] == "2024-10-24"  # the second Thursday before election day
+    assert sd["days"][0]["date"] == "2024-10-24"  # the second Thursday before Election Day
     assert len(sd["days"]) == 9
     assert sd["days"][-1] == {
-        "label": "Election day",
+        "label": "Election Day",
         "date": "2024-11-05",
         "new": 40,
         "addrchg": None,
@@ -1676,7 +1677,7 @@ def test_election_night_reads_the_latest_run_by_county(conn):
     assert en["canvasses"] == [
         "the first mail-in canvass",
         "early voting",
-        "election day",
+        "Election Day",
         "the second mail-in canvass",
     ]
     assert en["missing"] == ["provisional ballots"]

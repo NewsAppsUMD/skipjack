@@ -302,7 +302,7 @@ def _certified_tiles(cert: dict) -> list[dict]:
     for mode, entry in cert.get("by_mode", {}).items():
         tiles.append(
             {
-                "label": mode.replace("-", " "),
+                "label": "Election Day" if mode == "election-day" else mode.replace("-", " "),
                 "value": entry.get("cast"),
                 "sub": f"{entry['share'] * 100:.1f}% of cast" if entry.get("share") else None,
                 "as_of": cert["as_ofs"].get("county-canvass", ""),

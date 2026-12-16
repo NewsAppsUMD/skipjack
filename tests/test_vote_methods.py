@@ -94,9 +94,9 @@ def test_the_figures_stack_election_day_at_the_bottom_and_filter_by_race(conn):
     assert first[2]["label"]["text"] == "60%"
     assert first[3]["label"] is None  # provisional carries no share inside it
     assert [lb["text"] for lb in every["end_labels"]] == [
-        "Provisional 5%", "Mail 20%", "Early voting 25%", "Election day 50%",
+        "Provisional 5%", "Mail 20%", "Early voting 25%", "Election Day 50%",
     ]  # fmt: skip
-    # on a phone, a bar per election, oldest at the top, election day at the left
+    # on a phone, a bar per election, oldest at the top, Election Day at the left
     narrow = every["narrow"]
     assert [r["label"] for r in narrow["rows"]] == ["2020 Pres", "2022 Gov"]
     bar = narrow["rows"][0]["segments"]
@@ -114,16 +114,16 @@ def test_the_figures_stack_election_day_at_the_bottom_and_filter_by_race(conn):
     small = vm.small(data["elections"], allegany, "all", state)
     assert (small["from_share"], small["to_share"]) == ("10%", "50%")
     assert (small["state_from_share"], small["state_to_share"]) == ("10%", "50%")
-    assert small["shift"] == "Election-day voting fell about as fast as statewide"
+    assert small["shift"] == "Election Day voting fell about as fast as statewide"
     assert small["columns"][0][2]["title"] == "2020 president, mail: 60%"
     assert vm.small(data["elections"], allegany, "governor", state)["shift"] is None  # one column
 
 
 def test_shift_words_compare_the_fall_in_election_day_with_the_state():
-    assert vm.shift_words(40, 30) == "Election-day voting fell faster than statewide"
-    assert vm.shift_words(20, 30) == "Election-day voting fell slower than statewide"
-    assert vm.shift_words(33, 30) == "Election-day voting fell about as fast as statewide"
-    assert vm.shift_words(-2, 30) == "Election-day voting didn't fall, unlike statewide"
+    assert vm.shift_words(40, 30) == "Election Day voting fell faster than statewide"
+    assert vm.shift_words(20, 30) == "Election Day voting fell slower than statewide"
+    assert vm.shift_words(33, 30) == "Election Day voting fell about as fast as statewide"
+    assert vm.shift_words(-2, 30) == "Election Day voting didn't fall, unlike statewide"
 
 
 def test_end_labels_never_overlap():
@@ -145,8 +145,8 @@ def test_methods_page_and_county_section(conn):
     assert "2020 president, mail: 60% (180 of 300 votes)" in html  # the state's
     assert html.count('class="method-narrow"') == html.count('class="method-wide"') == 3
     assert "/static/vote_methods.js" in html
-    assert "Election-day voting fell about as fast as statewide" in html
-    assert "method-flag" not in html and "Election day 10% in 2020" not in html
+    assert "Election Day voting fell about as fast as statewide" in html
+    assert "method-flag" not in html and "Election Day 10% in 2020" not in html
     county = client.get("/results/county/allegany/").text
     assert '<h2 id="methods">How votes were cast</h2>' in county
     assert 'href="#methods"' in county and 'href="/results/methods/"' in county
@@ -212,7 +212,7 @@ def _row(ed, early, mail, prov):
 def test_the_gap_is_the_share_that_would_have_to_change_method():
     state = _row(50, 25, 20, 5)
     assert vm.gap(state, state) == 0
-    # 20 points moved from mail to election day: a gap of 20, not 40
+    # 20 points moved from mail to Election Day: a gap of 20, not 40
     assert vm.gap(_row(70, 25, 0, 5), state) == pytest.approx(20)
     assert (vm.signed(17.4), vm.signed(-6.5), vm.signed(0.4), vm.signed(-0.4)) == ("+17", "−6", "0", "0")  # fmt: skip
     assert (vm.points(1.2), vm.points(-0.6), vm.points(17)) == ("1 point", "1 point", "17 points")
@@ -243,14 +243,14 @@ def test_differences_rank_and_lead():
     assert e["rows"][0]["diffs"] == ["+30", "−15", "−10", "−5"]
     assert e["lead"] == (
         "In 2022, Far was furthest from the state's mix: 30 points more of its votes were cast "
-        "on election day. One county differed from the state by 10 points or more."
+        "on Election Day. One county differed from the state by 10 points or more."
     )
     plot = e["plot"]
     assert plot["ticks"][0]["label"] == "−30" and plot["ticks"][-1]["label"] == "+30"
     far_dots = plot["rows"][0]["dots"]
     assert far_dots[-1]["method"] == "election_day"  # the largest difference drawn on top
     assert far_dots[-1]["x"] == plot["right"]
-    assert far_dots[-1]["title"] == "Far, 2022: election day 80.0% (state 50.0%)"
+    assert far_dots[-1]["title"] == "Far, 2022: Election Day 80.0% (state 50.0%)"
 
 
 def test_methods_page_has_the_differ_section(conn):

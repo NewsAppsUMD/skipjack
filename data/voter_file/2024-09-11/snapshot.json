@@ -586,10 +586,10 @@
   },
   "suppress_below": 10,
   "limitations": [
-    "Participation figures describe the people on the voter list today, not the electorate on election day. Voters who have since moved, died or been removed are missing from the file, both as voters and as registered voters. Past elections are therefore undercounted, the older the election the more is missing, and these are not official turnout figures. The State Board of Elections publishes official turnout for each election.",
-    "A voter counts as eligible for an election if they were registered by election day and turned 18 by it (by that year's general election, for a primary), or if the file records a vote for it. Age bands use age today.",
+    "Participation figures describe the people on the voter list today, not the electorate on Election Day. Voters who have since moved, died or been removed are missing from the file, both as voters and as registered voters. Past elections are therefore undercounted, the older the election the more is missing, and these are not official turnout figures. The State Board of Elections publishes official turnout for each election.",
+    "A voter counts as eligible for an election if they were registered by Election Day and turned 18 by it (by that year's general election, for a primary), or if the file records a vote for it. Age bands use age today.",
     "Party switching, removals, and net registration change cannot be measured from a single snapshot. They need two snapshots compared voter by voter.",
-    "The file records whether someone voted, not how (early, mail, or election day).",
+    "The file records whether someone voted, not how (early, mail, or Election Day).",
     "Cells with 1 to 9 voters are hidden. Hidden cells are not rebalanced, so rows may not sum to their totals.",
     "Active counts in the file are about 1% below the State Board's monthly registration report for the same month. The monthly report remains the official count; shares and participation rates here are computed within the file.",
     "Registration cohorts show survivors: current voters by the year they first registered in Maryland, not everyone who ever registered.",

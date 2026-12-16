@@ -178,7 +178,7 @@ function draw(c, { head, body, share }) {
     if (share) row.append(cell("td", shareOf(b.cells), "num"));
     tbody.append(row);
   }
-  // the column sums: the county page's totals (election-day votes through 2018)
+  // the column sums: the county page's totals (Election Day votes through 2018)
   const tfoot = document.createElement("tfoot");
   const total = document.createElement("tr");
   total.append(cell("th", "Total", "row"));

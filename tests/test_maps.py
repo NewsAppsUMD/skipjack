@@ -207,7 +207,7 @@ def test_home_leads_with_mail_and_early_voting_while_an_election_is_under_way(ho
     home_today("2026-10-24")
     html = client.get("/").text
     # the pinned day picks the lead, not the data: the same-day map is drawn only while the
-    # same-day and early-voting reports count the same days (not once election day is in)
+    # same-day and early-voting reports count the same days (not once Election Day is in)
     with get_db() as conn:
         same_days = qt.same_day(conn, "GG26")["as_of"] == qt.early_voting(conn, "GG26")["as_of"]
     # one tab panel each for the mail-in ballots, early voting and same-day registration,
@@ -226,7 +226,7 @@ def test_home_leads_with_mail_and_early_voting_while_an_election_is_under_way(ho
         if same_days:
             assert f'href="/turnout/gg26/same-day/#county-{slugify(county)}"' in html
     assert 'href="/turnout/gg26/same-day/"' in html
-    assert "<dt>days to election day</dt><dd>10</dd>" in html
+    assert "<dt>days to Election Day</dt><dd>10</dd>" in html
 
 
 @needs_db
@@ -320,7 +320,7 @@ def test_home_lead_s_unofficial_panels_carry_the_count_and_no_winner():
 
 @needs_db
 def test_home_still_leads_with_ballots_so_far_before_election_day(home_today):
-    home_today("2026-11-02")  # the count only exists from election day on
+    home_today("2026-11-02")  # the count only exists from Election Day on
     html = client.get("/").text
     assert "ballots so far" in html and "unofficial results" not in html
 

@@ -36,7 +36,7 @@
     </dl>
     {% endif %}
     {{ maps.map_defs() }}
-    <div class="home-tabs" data-tabs aria-label="{{ lead.tabs_label or 'Voting before election day' }}">
+    <div class="home-tabs" data-tabs aria-label="{{ lead.tabs_label or 'Voting before Election Day' }}">
         {% for panel in lead.panels %}
         <section class="lead-grid" data-tab="{{ panel.label }}" id="lead-{{ panel.id }}" aria-label="{{ panel.label }}">
             <div class="lead-text">

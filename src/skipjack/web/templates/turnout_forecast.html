@@ -136,7 +136,7 @@
         ({{ ballots(k.mail.received) }} received and {{ ballots(k.mail.accepted) }} accepted, on the Board's
         certified mail-in report), so the projection was {{ ballots(k.mail.error|abs) }}
         ({{ "%.1f"|format(k.mail.error_pct|abs) }}%) too {{ "high" if k.mail.error > 0 else "low" }}.</li>
-    <li><strong>Same-day registration on election day.</strong> The model expected
+    <li><strong>Same-day registration on Election Day.</strong> The model expected
         {{ ballots(k.same_day.projected) }} new registrants; the Board reported {{ ballots(k.same_day.actual) }}.</li>
 </ul>
 {% if k.parties %}
@@ -190,11 +190,11 @@
     registration (forecast) and by the eligible voters the Board's sheet prints for the party (actual). The
     unaffiliated-and-other group joins the sheet's Unaffiliated, Other Parties, Green and Working Class blocks.</small></p>
 {% endif %}
-<p><small>Everything below this point is the forecast as published before election day, unchanged.</small></p>
+<p><small>Everything below this point is the forecast as published before Election Day, unchanged.</small></p>
 {% else %}
 <div class="callout">
     <strong>This is a forecast, not a count.</strong>
-    The figures below are what the model expects from what was known before election day. The
+    The figures below are what the model expects from what was known before Election Day. The
     <a href="{{ base }}/turnout/gg26/">2026 general election page</a> tracks the State Board's actual reports.
 </div>
 {% endif %}
@@ -211,7 +211,7 @@
     <li>Early votes plus the mail ballots expected in all come to {{ ballots(f.early.banked) }},
         {{ "%.0f"|format(100 * (f.early.banked / f.early.banked_2022 - 1)) }}% more than the same count in 2022
         ({{ ballots(f.early.banked_2022) }}). The central forecast needs {{ m.p(f.early.need.central, 1) }} of the
-        active registrants who have not yet voted to turn out on election day; in 2022 that rate was
+        active registrants who have not yet voted to turn out on Election Day; in 2022 that rate was
         {{ m.p(f.early.need_2022, 1) }}, in 2018 {{ m.p(f.early.need_2018, 1) }}.</li>
 </ul>
 
@@ -317,10 +317,10 @@
     </tbody>
 </table>
 </div>
-<p>The share of active registrants who have not yet voted that each scenario needs on election day:
+<p>The share of active registrants who have not yet voted that each scenario needs on Election Day:
     low {{ m.p(f.early.need.low, 1) }}, central {{ m.p(f.early.need.central, 1) }},
     high {{ m.p(f.early.need.high, 1) }}. The same rate was {{ m.p(f.early.need_2022, 1) }} in 2022 and
-    {{ m.p(f.early.need_2018, 1) }} in 2018. Some of 2026's early surge is voters who used to vote on election day,
+    {{ m.p(f.early.need_2018, 1) }} in 2018. Some of 2026's early surge is voters who used to vote on Election Day,
     so a large early vote does not by itself mean a large turnout.</p>
 
 <div class="section-head"><h2>Who votes</h2></div>
@@ -374,10 +374,10 @@
             <th class="num">High</th>
             <th class="num">2022</th>
             <th class="num">2018</th>
-            {% if f.has_county_need %}<th class="num">Election-day rate needed</th>{% endif %}
+            {% if f.has_county_need %}<th class="num">Election Day rate needed</th>{% endif %}
             <th class="num">Mail</th>
             <th class="num">Early</th>
-            <th class="num">Election day</th>
+            <th class="num">Election Day</th>
         </tr>
     </thead>
     <tbody>
@@ -400,7 +400,7 @@
     </tbody>
 </table>
 </div>
-<p><small>Mail, early and election day are each county's central forecast split by how ballots are cast; provisional
+<p><small>Mail, early and Election Day are each county's central forecast split by how ballots are cast; provisional
     ballots make up the rest.</small></p>
 
 <div class="section-head"><h2>How the model works</h2></div>

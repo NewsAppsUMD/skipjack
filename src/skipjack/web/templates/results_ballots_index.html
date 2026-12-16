@@ -11,7 +11,7 @@
 
 <p>A cast vote record is one row per ballot card: the precinct, the ballot style and every
     mark on the card. It has no voter in it, no party for any candidate and no way the ballot
-    was cast (early, by mail or on election day). Where a ballot ran to more than one card,
+    was cast (early, by mail or on Election Day). Where a ballot ran to more than one card,
     the cards are counted, not the ballots, since nothing ties a card to the rest of its
     ballot.</p>
 
@@ -24,7 +24,7 @@
             with choices in two or more partisan contests split between a Democrat and a
             Republican.{% else %}A primary: each party's voters see only their own contests, so
             there are no split tickets to count.{% endif %}</p>
-        <p class="muted">Election day {{ e.election_day|day_label }}. Read {{ e.as_of|day_label }}.</p>
+        <p class="muted">Election Day {{ e.election_day|day_label }}. Read {{ e.as_of|day_label }}.</p>
     </article>
     {% if loop.index is divisibleby(2) and not loop.last %}</div><div class="grid">{% endif %}
     {% endfor %}
