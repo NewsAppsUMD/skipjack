@@ -878,6 +878,14 @@ nav.breadcrumb { display: block; }
 .method-end { font-size: 12px; fill: #0b0b0b; }
 .method-race { fill: #898781; }
 .method-figure svg rect:hover { stroke: #0b0b0b; stroke-width: 1.5; }
+/* the large figure: columns where they fit, a bar per election on a phone, where the columns
+   would scroll the newest elections out of sight */
+.method-narrow { display: none; }
+@media (max-width: 575px) {
+    .method-wide { display: none; }
+    .method-narrow { display: block; }
+}
+.method-row-label { fill: #0b0b0b; }
 .method-filter { display: inline-flex; width: auto; margin: 0 0 1rem; border: 1px solid #c3c2b7; border-radius: 6px; overflow: hidden; }
 .method-filter[hidden] { display: none; }
 .method-filter button { margin: 0; border: 0; border-radius: 0; padding: 0.3rem 0.9rem; font-size: 0.9rem;

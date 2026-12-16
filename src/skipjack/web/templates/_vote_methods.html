@@ -33,17 +33,33 @@
 </svg></div>
 {%- endmacro %}
 
+{# The large figure on a phone (web/vote_methods.py's narrow_figure): a row per election, a bar
+   across from 0 to 100%. style.css shows it in place of the columns on a narrow screen. #}
+{% macro narrow_svg(p, label) -%}
+<svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="group" aria-label="{{ label }}">
+    {% for tk in p.x_ticks %}
+    <line x1="{{ tk.x }}" y1="{{ p.top }}" x2="{{ tk.x }}" y2="{{ p.bottom }}" class="{{ 'trend-zero' if loop.first else 'trend-grid-line' }}"></line>
+    <text x="{{ tk.x }}" y="{{ p.top - 4 }}" class="trend-tick">{{ tk.label }}</text>
+    {% endfor %}
+    {% for row in p.rows %}
+    <text x="{{ p.label_x }}" y="{{ row.label_y }}" class="trend-tick trend-tick-end method-row-label">{{ row.label }}</text>
+    {{ columns([row.segments]) }}
+    {% endfor %}
+</svg>
+{%- endmacro %}
+
 {# A place's large figure under each filter, with its table behind a disclosure. #}
 {% macro figure(f, label) -%}
 <figure class="trend method-figure">
     {{ legend(f.methods) }}
     {% for v in f.variants %}
     <div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
-        {% if v.plot %}{{ big_svg(v.plot, label ~ ", " ~ v.label|lower) }}{% else %}<p class="muted">No {{ v.label|lower }} results on file.</p>{% endif %}
+        {% if v.plot %}<div class="method-wide">{{ big_svg(v.plot, label ~ ", " ~ v.label|lower) }}</div>
+        <div class="method-narrow">{{ narrow_svg(v.plot.narrow, label ~ ", " ~ v.label|lower) }}</div>{% else %}<p class="muted">No {{ v.label|lower }} results on file.</p>{% endif %}
     </div>
     {% endfor %}
     <figcaption class="note">Share of the votes cast for president or governor, by how they
-        were cast. Maryland began early voting in 2010. Hover over a column for its count.</figcaption>
+        were cast. Maryland began early voting in 2010. Hover over a bar for its count, or open the table.</figcaption>
     <details class="trend-table"><summary>Table</summary>
     {{ table(f, label) }}
     </details>

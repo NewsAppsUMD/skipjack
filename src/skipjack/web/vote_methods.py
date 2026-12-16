@@ -61,6 +61,10 @@ LEFT, RIGHT, TOP, BOTTOM = 44, 132, 10, 40
 SEGMENT_GAP = 2  # the surface gap between stacked segments
 LABEL_MIN_H = 18  # a segment shorter than this carries no share inside it
 END_GAP = 14  # the least distance between two end labels
+# the large figure on a phone: a bar per election, stacked across, oldest at the top
+NARROW_W, NARROW_LEFT, NARROW_RIGHT, NARROW_TOP = 340, 62, 16, 22
+NARROW_ROW, NARROW_BAR = 28, 20
+LABEL_MIN_W = 28  # a segment narrower than this carries no share inside it
 # a small multiple
 SMALL_W, SMALL_H, SMALL_TOP, SMALL_BOTTOM = 150, 70, 4, 4
 
@@ -251,6 +255,73 @@ def figure(elections: list[dict], p: dict, which: str) -> dict | None:
         "end_labels": _end_labels(last, y, LEFT + step * (len(idx) - 1) + step / 2 + w / 2 + 10),
         "year_y": HEIGHT - 22,
         "race_y": HEIGHT - 7,
+        "narrow": narrow_figure(elections, p, idx),
+    }
+
+
+def _bar(row: dict, x, y: float, title_head: str) -> list[dict]:
+    """One election's bar for the narrow figure, election day at the left. Each segment is
+    shortened by the surface gap, as in the columns; provisional carries no share."""
+    out, acc = [], 0.0
+    for m in METHODS:
+        s = share(row, m)
+        if not row["votes"][m]:
+            acc += s
+            continue
+        left, right = x(acc), x(acc + s)
+        w = right - left
+        seg = {
+            "method": m,
+            "x": round(left, 1),
+            "y": round(y, 1),
+            "w": round(max(w - SEGMENT_GAP, 0.5), 1),
+            "h": NARROW_BAR,
+            "title": (
+                f"{title_head}, {METHOD_LABELS[m].lower()}: {pct(s)} "
+                f"({row['votes'][m]:,} of {row['total']:,} votes)"
+            ),
+            "label": None,
+        }
+        if m != "provisional" and w >= LABEL_MIN_W:
+            seg["label"] = {
+                "x": round(left + (w - SEGMENT_GAP) / 2, 1),
+                "y": round(y + NARROW_BAR / 2 + 4, 1),
+                "text": pct(s),
+            }
+        out.append(seg)
+        acc += s
+    return out
+
+
+def narrow_figure(elections: list[dict], p: dict, idx: list[int]) -> dict:
+    """The large figure turned on its side for a phone: a row per election, read down in
+    time, each a bar from 0 to 100% of its votes, so every election fits the screen's width
+    and the shares stay legible. The legend above names the methods."""
+    pw = NARROW_W - NARROW_LEFT - NARROW_RIGHT
+
+    def x(v: float) -> float:
+        return NARROW_LEFT + pw * v / 100
+
+    rows = []
+    for j, i in enumerate(idx):
+        e = elections[i]
+        top = NARROW_TOP + NARROW_ROW * j + (NARROW_ROW - NARROW_BAR) / 2
+        rows.append(
+            {
+                "label": f"{e['year']} {'Pres' if e['race'] == 'president' else 'Gov'}",
+                "label_y": round(top + NARROW_BAR / 2 + 4, 1),
+                "segments": _bar(p["rows"][i], x, top, f"{e['year']} {e['race']}"),
+            }
+        )
+    bottom = NARROW_TOP + NARROW_ROW * len(idx)
+    return {
+        "width": NARROW_W,
+        "height": bottom + 4,
+        "label_x": NARROW_LEFT - 8,
+        "top": NARROW_TOP - 6,
+        "bottom": bottom,
+        "x_ticks": [{"x": round(x(v), 1), "label": f"{v}%"} for v in (0, 25, 50, 75, 100)],
+        "rows": rows,
     }
 
 

@@ -96,8 +96,19 @@ def test_the_figures_stack_election_day_at_the_bottom_and_filter_by_race(conn):
     assert [lb["text"] for lb in every["end_labels"]] == [
         "Provisional 5%", "Mail 20%", "Early voting 25%", "Election day 50%",
     ]  # fmt: skip
+    # on a phone, a bar per election, oldest at the top, election day at the left
+    narrow = every["narrow"]
+    assert [r["label"] for r in narrow["rows"]] == ["2020 Pres", "2022 Gov"]
+    bar = narrow["rows"][0]["segments"]
+    assert [s["method"] for s in bar] == list(vm.METHODS)
+    assert bar[0]["x"] < bar[1]["x"] < bar[2]["x"] < bar[3]["x"]
+    assert bar[3]["x"] + bar[3]["w"] <= narrow["width"] - vm.NARROW_RIGHT
+    assert bar[2]["title"] == "2020 president, mail: 60% (60 of 100 votes)"
+    assert bar[2]["label"]["text"] == "60%" and bar[3]["label"] is None
+    assert narrow["rows"][0]["label_y"] < narrow["rows"][1]["label_y"]
     governor = vm.figure(data["elections"], allegany, "governor")
     assert [t["year"] for t in governor["x_ticks"]] == [2022]
+    assert [r["label"] for r in governor["narrow"]["rows"]] == ["2022 Gov"]
     assert governor["x_ticks"][0]["race"] == "Gov"
     state = vm.place(data, None)
     small = vm.small(data["elections"], allegany, "all", state)
@@ -132,6 +143,7 @@ def test_methods_page_and_county_section(conn):
     assert html.count("data-method-filter hidden") == 1  # the script reveals it
     assert 'data-variant="governor" hidden' in html
     assert "2020 president, mail: 60% (180 of 300 votes)" in html  # the state's
+    assert html.count('class="method-narrow"') == html.count('class="method-wide"') == 3
     assert "/static/vote_methods.js" in html
     assert "Shifted from election day about as fast as the state" in html
     assert "method-flag" not in html and "Election day 10% in 2020" not in html
