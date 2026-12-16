@@ -334,13 +334,13 @@ def shift_words(county_drop: float, state_drop: float) -> str:
     """A few words on how fast a county moved off election day against the state, given each
     one's fall in the election-day share, in points, over the same elections."""
     if county_drop <= 0 < state_drop:
-        return "No shift from election day, unlike the state"
+        return "Election-day voting didn't fall, unlike statewide"
     diff = county_drop - state_drop
     if diff >= SHIFT_CLOSE:
-        return "Shifted from election day faster than the state"
+        return "Election-day voting fell faster than statewide"
     if diff <= -SHIFT_CLOSE:
-        return "Shifted from election day slower than the state"
-    return "Shifted from election day about as fast as the state"
+        return "Election-day voting fell slower than statewide"
+    return "Election-day voting fell about as fast as statewide"
 
 
 def small(elections: list[dict], p: dict, which: str, state: dict) -> dict | None:
