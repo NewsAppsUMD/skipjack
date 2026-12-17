@@ -21,7 +21,7 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
 | **Election results by county** (every contest, candidate and vote type) | Every primary and general from 2010 through 2026 | SBE election data pages, county CSV files |
 | **Election results by precinct** | The same elections, except the 2020 primary, for which the board posted none; through 2018, election-day votes only | SBE election data pages, precinct CSV files by county |
 | **Ballot questions** (For, Against and any third choice, by county and by precinct) | Every general from 2010 through 2026 | SBE election data pages, question CSV files |
-| **Voter file aggregates** (participation by party, age and district; voting habits; first-time registrants by age at registration) | Snapshots of 2024-09-11 and 2026-08-12 | SBE statewide voter list, aggregates only |
+| **Voter file aggregates** (participation by party, age and district; voting habits; first-time registrants by age at registration) | Snapshots of 2024-09-11, 2025-02-13 and 2026-08-12 | SBE statewide voter list, aggregates only |
 
 ### The site
 
@@ -102,8 +102,9 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
 - **Young voters**: how many 18-to-22-year-olds registered for the first time from January 1 to the
   snapshot date, against the same stretch of earlier election years, which party they choose, and how it
   differs by county. Earlier years are undercounted because voters leave the list, so the page measures
-  that between the two snapshots and shows the comparison both ways.
-- **Voter file comparison**: how the totals moved between two snapshots (September 2024 and August 2026),
+  that between the earliest and newest snapshots and shows the comparison both ways.
+- **Voter file comparison**: how the totals moved between the two newest snapshots (February 2025 and
+  August 2026; each earlier pair has its own page),
   by party, county and age, set beside the State Board's monthly reports, plus how many voters from each
   registration year are still on the list. It compares counts only and says so.
 - **Data**: every CSV and JSON file as a download, each with its provenance file, plus all months of each

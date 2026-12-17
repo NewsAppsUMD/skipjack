@@ -240,8 +240,10 @@ def build_comparison(conn: sqlite3.Connection, earlier: str, later: str) -> dict
         "elections": {
             "earlier": [e["short"] for e in a.meta["elections"]],
             "later": [e["short"] for e in b.meta["elections"]],
-            "shared": sorted(
-                {e["key"] for e in a.meta["elections"]} & {e["key"] for e in b.meta["elections"]}
-            ),
+            "shared": [
+                e["short"]
+                for e in a.meta["elections"]
+                if e["key"] in {f["key"] for f in b.meta["elections"]}
+            ],
         },
     }

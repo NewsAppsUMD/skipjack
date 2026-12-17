@@ -374,11 +374,12 @@ def build_young(conn: sqlite3.Connection) -> dict | None:
 
     # People leave the list (they move away, die or are removed), so a year's registrants are
     # fewer in a later file than in an earlier one. Two snapshots show how many, for exactly the
-    # same stretch of the year: this is the least the older years were undercounted by.
+    # same stretch of the year: this is the least the older years were undercounted by. The
+    # earliest snapshot spans the longest stretch, so it gives the closest bound.
     shrink, adjusted = [], {}
     shrink_label = None
     if len(dates) > 1:
-        before = Cells(conn, dates[-2])
+        before = Cells(conn, dates[0])
         shrink_label = month_label(before.date[:7])
         for y in compare:
             if y >= before.year or y == year:

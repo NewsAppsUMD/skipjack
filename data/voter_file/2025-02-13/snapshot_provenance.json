@@ -1,0 +1,739 @@
+{
+  "source_id": "sbe-voterfile-2025-02-13",
+  "source_url": "https://elections.maryland.gov/voter_registration/data.html",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "Statewide voter registration list with voter history (2025-02-13)",
+  "fetch_date": "2025-02-13T14:45:50+00:00",
+  "parse_date": "2026-12-17T19:42:27+00:00",
+  "sha256_original": "6de2cff461f40338edeb80e3bee0449c27deb13a7c46b3c7b0b46cd87fbb9be7",
+  "parser_version": "skipjack 0.3.0",
+  "election": "",
+  "family": "",
+  "geography": "",
+  "notes": "Aggregated with polars; no row-level data is written.",
+  "extraction_method": "polars",
+  "checks": {
+    "readme_total_records": null,
+    "rows_read": 4501780,
+    "rows_valid": 4501776,
+    "rows_rejected": 4,
+    "duplicate_voter_ids": 0,
+    "unrecognized_counties": [
+      {
+        "county": "2024 PRESIDENTIAL GENERAL ELECTION",
+        "count": 1
+      }
+    ],
+    "status_counts": {
+      "I": 204653,
+      "A": 4297123
+    },
+    "latest_registration_date": "2025-02-12",
+    "reconciled": true,
+    "elections_not_yet_held": [],
+    "vrar_cross_check": {
+      "vrar_month": "2025-02",
+      "file_active": 4297123,
+      "vrar_active": 4290158,
+      "difference_pct": 0.16,
+      "by_county_pct": {
+        "Allegany": 0.11,
+        "Anne Arundel": 0.04,
+        "Baltimore City": 0.28,
+        "Baltimore County": 0.34,
+        "Calvert": 0.18,
+        "Caroline": -0.04,
+        "Carroll": 0.19,
+        "Cecil": 0.53,
+        "Charles": 0.29,
+        "Dorchester": 0.23,
+        "Frederick": 0.32,
+        "Garrett": 0.21,
+        "Harford": 0.3,
+        "Howard": 0.26,
+        "Kent": 0.26,
+        "Montgomery": 0.03,
+        "Prince George's": -0.06,
+        "Queen Anne's": -0.06,
+        "Somerset": 0.21,
+        "St. Mary's": 0.37,
+        "Talbot": 0.12,
+        "Washington": 0.19,
+        "Wicomico": 0.25,
+        "Worcester": -0.01
+      }
+    },
+    "electorate_coverage": {
+      "2016-PG": {
+        "month": "2016-11",
+        "Maryland": {
+          "reported": 4257744,
+          "in_file": 3129061,
+          "pct": 73.5
+        },
+        "counties": {
+          "Allegany": {
+            "reported": 46264,
+            "in_file": 34000,
+            "pct": 73.5
+          },
+          "Anne Arundel": {
+            "reported": 408075,
+            "in_file": 308981,
+            "pct": 75.7
+          },
+          "Baltimore City": {
+            "reported": 434349,
+            "in_file": 298499,
+            "pct": 68.7
+          },
+          "Baltimore County": {
+            "reported": 583237,
+            "in_file": 443203,
+            "pct": 76.0
+          },
+          "Calvert": {
+            "reported": 68478,
+            "in_file": 52006,
+            "pct": 75.9
+          },
+          "Caroline": {
+            "reported": 20985,
+            "in_file": 16777,
+            "pct": 79.9
+          },
+          "Carroll": {
+            "reported": 127017,
+            "in_file": 101978,
+            "pct": 80.3
+          },
+          "Cecil": {
+            "reported": 72141,
+            "in_file": 50083,
+            "pct": 69.4
+          },
+          "Charles": {
+            "reported": 117378,
+            "in_file": 93016,
+            "pct": 79.2
+          },
+          "Dorchester": {
+            "reported": 22802,
+            "in_file": 17989,
+            "pct": 78.9
+          },
+          "Frederick": {
+            "reported": 178095,
+            "in_file": 147304,
+            "pct": 82.7
+          },
+          "Garrett": {
+            "reported": 20885,
+            "in_file": 15876,
+            "pct": 76.0
+          },
+          "Harford": {
+            "reported": 186732,
+            "in_file": 148918,
+            "pct": 79.7
+          },
+          "Howard": {
+            "reported": 223281,
+            "in_file": 169839,
+            "pct": 76.1
+          },
+          "Kent": {
+            "reported": 13971,
+            "in_file": 10428,
+            "pct": 74.6
+          },
+          "Montgomery": {
+            "reported": 727152,
+            "in_file": 481157,
+            "pct": 66.2
+          },
+          "Prince George's": {
+            "reported": 640861,
+            "in_file": 460802,
+            "pct": 71.9
+          },
+          "Queen Anne's": {
+            "reported": 37451,
+            "in_file": 31627,
+            "pct": 84.4
+          },
+          "Somerset": {
+            "reported": 14633,
+            "in_file": 10621,
+            "pct": 72.6
+          },
+          "St. Mary's": {
+            "reported": 76117,
+            "in_file": 56322,
+            "pct": 74.0
+          },
+          "Talbot": {
+            "reported": 28508,
+            "in_file": 22559,
+            "pct": 79.1
+          },
+          "Washington": {
+            "reported": 102512,
+            "in_file": 75342,
+            "pct": 73.5
+          },
+          "Wicomico": {
+            "reported": 65555,
+            "in_file": 48471,
+            "pct": 73.9
+          },
+          "Worcester": {
+            "reported": 41265,
+            "in_file": 33263,
+            "pct": 80.6
+          }
+        }
+      },
+      "2020-PP": {
+        "month": "2020-06",
+        "Maryland": {
+          "reported": 4321405,
+          "in_file": 3600163,
+          "pct": 83.3
+        },
+        "counties": {
+          "Allegany": {
+            "reported": 46009,
+            "in_file": 38531,
+            "pct": 83.7
+          },
+          "Anne Arundel": {
+            "reported": 423860,
+            "in_file": 353342,
+            "pct": 83.4
+          },
+          "Baltimore City": {
+            "reported": 413671,
+            "in_file": 339390,
+            "pct": 82.0
+          },
+          "Baltimore County": {
+            "reported": 591276,
+            "in_file": 499158,
+            "pct": 84.4
+          },
+          "Calvert": {
+            "reported": 70896,
+            "in_file": 59707,
+            "pct": 84.2
+          },
+          "Caroline": {
+            "reported": 21730,
+            "in_file": 18964,
+            "pct": 87.3
+          },
+          "Carroll": {
+            "reported": 130402,
+            "in_file": 114424,
+            "pct": 87.7
+          },
+          "Cecil": {
+            "reported": 73674,
+            "in_file": 58933,
+            "pct": 80.0
+          },
+          "Charles": {
+            "reported": 124606,
+            "in_file": 107295,
+            "pct": 86.1
+          },
+          "Dorchester": {
+            "reported": 22833,
+            "in_file": 20144,
+            "pct": 88.2
+          },
+          "Frederick": {
+            "reported": 193620,
+            "in_file": 171613,
+            "pct": 88.6
+          },
+          "Garrett": {
+            "reported": 21135,
+            "in_file": 17785,
+            "pct": 84.1
+          },
+          "Harford": {
+            "reported": 195049,
+            "in_file": 168389,
+            "pct": 86.3
+          },
+          "Howard": {
+            "reported": 235456,
+            "in_file": 198131,
+            "pct": 84.1
+          },
+          "Kent": {
+            "reported": 14027,
+            "in_file": 11867,
+            "pct": 84.6
+          },
+          "Montgomery": {
+            "reported": 735670,
+            "in_file": 567612,
+            "pct": 77.2
+          },
+          "Prince George's": {
+            "reported": 630749,
+            "in_file": 535909,
+            "pct": 85.0
+          },
+          "Queen Anne's": {
+            "reported": 38791,
+            "in_file": 35380,
+            "pct": 91.2
+          },
+          "Somerset": {
+            "reported": 13910,
+            "in_file": 11949,
+            "pct": 85.9
+          },
+          "St. Mary's": {
+            "reported": 79417,
+            "in_file": 65388,
+            "pct": 82.3
+          },
+          "Talbot": {
+            "reported": 28820,
+            "in_file": 25426,
+            "pct": 88.2
+          },
+          "Washington": {
+            "reported": 106522,
+            "in_file": 86876,
+            "pct": 81.6
+          },
+          "Wicomico": {
+            "reported": 66875,
+            "in_file": 56154,
+            "pct": 84.0
+          },
+          "Worcester": {
+            "reported": 42407,
+            "in_file": 37796,
+            "pct": 89.1
+          }
+        }
+      },
+      "2020-PG": {
+        "month": "2020-11",
+        "Maryland": {
+          "reported": 4439285,
+          "in_file": 3737788,
+          "pct": 84.2
+        },
+        "counties": {
+          "Allegany": {
+            "reported": 47166,
+            "in_file": 39805,
+            "pct": 84.4
+          },
+          "Anne Arundel": {
+            "reported": 437771,
+            "in_file": 367099,
+            "pct": 83.9
+          },
+          "Baltimore City": {
+            "reported": 414958,
+            "in_file": 351485,
+            "pct": 84.7
+          },
+          "Baltimore County": {
+            "reported": 606404,
+            "in_file": 515847,
+            "pct": 85.1
+          },
+          "Calvert": {
+            "reported": 71607,
+            "in_file": 61904,
+            "pct": 86.4
+          },
+          "Caroline": {
+            "reported": 22619,
+            "in_file": 19804,
+            "pct": 87.6
+          },
+          "Carroll": {
+            "reported": 134217,
+            "in_file": 117883,
+            "pct": 87.8
+          },
+          "Cecil": {
+            "reported": 76488,
+            "in_file": 61587,
+            "pct": 80.5
+          },
+          "Charles": {
+            "reported": 128605,
+            "in_file": 111211,
+            "pct": 86.5
+          },
+          "Dorchester": {
+            "reported": 23060,
+            "in_file": 20890,
+            "pct": 90.6
+          },
+          "Frederick": {
+            "reported": 201306,
+            "in_file": 178349,
+            "pct": 88.6
+          },
+          "Garrett": {
+            "reported": 21230,
+            "in_file": 18410,
+            "pct": 86.7
+          },
+          "Harford": {
+            "reported": 200789,
+            "in_file": 173877,
+            "pct": 86.6
+          },
+          "Howard": {
+            "reported": 242713,
+            "in_file": 205598,
+            "pct": 84.7
+          },
+          "Kent": {
+            "reported": 14163,
+            "in_file": 12328,
+            "pct": 87.0
+          },
+          "Montgomery": {
+            "reported": 760761,
+            "in_file": 593639,
+            "pct": 78.0
+          },
+          "Prince George's": {
+            "reported": 647271,
+            "in_file": 557018,
+            "pct": 86.1
+          },
+          "Queen Anne's": {
+            "reported": 39439,
+            "in_file": 36592,
+            "pct": 92.8
+          },
+          "Somerset": {
+            "reported": 14428,
+            "in_file": 12438,
+            "pct": 86.2
+          },
+          "St. Mary's": {
+            "reported": 82419,
+            "in_file": 68201,
+            "pct": 82.7
+          },
+          "Talbot": {
+            "reported": 29255,
+            "in_file": 26370,
+            "pct": 90.1
+          },
+          "Washington": {
+            "reported": 109694,
+            "in_file": 90134,
+            "pct": 82.2
+          },
+          "Wicomico": {
+            "reported": 69081,
+            "in_file": 58236,
+            "pct": 84.3
+          },
+          "Worcester": {
+            "reported": 43841,
+            "in_file": 39083,
+            "pct": 89.1
+          }
+        }
+      },
+      "2024-PP": {
+        "month": "2024-05",
+        "Maryland": {
+          "reported": 4507821,
+          "in_file": 4274415,
+          "pct": 94.8
+        },
+        "counties": {
+          "Allegany": {
+            "reported": 47059,
+            "in_file": 45141,
+            "pct": 95.9
+          },
+          "Anne Arundel": {
+            "reported": 448456,
+            "in_file": 419942,
+            "pct": 93.6
+          },
+          "Baltimore City": {
+            "reported": 420920,
+            "in_file": 398121,
+            "pct": 94.6
+          },
+          "Baltimore County": {
+            "reported": 605757,
+            "in_file": 575989,
+            "pct": 95.1
+          },
+          "Calvert": {
+            "reported": 74892,
+            "in_file": 70072,
+            "pct": 93.6
+          },
+          "Caroline": {
+            "reported": 23497,
+            "in_file": 22304,
+            "pct": 94.9
+          },
+          "Carroll": {
+            "reported": 136466,
+            "in_file": 130824,
+            "pct": 95.9
+          },
+          "Cecil": {
+            "reported": 78215,
+            "in_file": 73170,
+            "pct": 93.5
+          },
+          "Charles": {
+            "reported": 134341,
+            "in_file": 126982,
+            "pct": 94.5
+          },
+          "Dorchester": {
+            "reported": 24445,
+            "in_file": 23571,
+            "pct": 96.4
+          },
+          "Frederick": {
+            "reported": 217075,
+            "in_file": 206412,
+            "pct": 95.1
+          },
+          "Garrett": {
+            "reported": 21968,
+            "in_file": 20835,
+            "pct": 94.8
+          },
+          "Harford": {
+            "reported": 206249,
+            "in_file": 195608,
+            "pct": 94.8
+          },
+          "Howard": {
+            "reported": 250331,
+            "in_file": 237227,
+            "pct": 94.8
+          },
+          "Kent": {
+            "reported": 14902,
+            "in_file": 14173,
+            "pct": 95.1
+          },
+          "Montgomery": {
+            "reported": 753150,
+            "in_file": 699333,
+            "pct": 92.9
+          },
+          "Prince George's": {
+            "reported": 648697,
+            "in_file": 635663,
+            "pct": 98.0
+          },
+          "Queen Anne's": {
+            "reported": 42851,
+            "in_file": 41129,
+            "pct": 96.0
+          },
+          "Somerset": {
+            "reported": 14891,
+            "in_file": 14184,
+            "pct": 95.3
+          },
+          "St. Mary's": {
+            "reported": 84204,
+            "in_file": 78602,
+            "pct": 93.3
+          },
+          "Talbot": {
+            "reported": 30471,
+            "in_file": 29748,
+            "pct": 97.6
+          },
+          "Washington": {
+            "reported": 111933,
+            "in_file": 103682,
+            "pct": 92.6
+          },
+          "Wicomico": {
+            "reported": 70984,
+            "in_file": 67250,
+            "pct": 94.7
+          },
+          "Worcester": {
+            "reported": 46067,
+            "in_file": 44453,
+            "pct": 96.5
+          }
+        }
+      },
+      "2024-PG": {
+        "month": "2024-11",
+        "Maryland": {
+          "reported": 4639253,
+          "in_file": 4421626,
+          "pct": 95.3
+        },
+        "counties": {
+          "Allegany": {
+            "reported": 48116,
+            "in_file": 46431,
+            "pct": 96.5
+          },
+          "Anne Arundel": {
+            "reported": 461566,
+            "in_file": 433882,
+            "pct": 94.0
+          },
+          "Baltimore City": {
+            "reported": 435141,
+            "in_file": 413501,
+            "pct": 95.0
+          },
+          "Baltimore County": {
+            "reported": 622251,
+            "in_file": 593399,
+            "pct": 95.4
+          },
+          "Calvert": {
+            "reported": 76997,
+            "in_file": 72357,
+            "pct": 94.0
+          },
+          "Caroline": {
+            "reported": 24133,
+            "in_file": 23003,
+            "pct": 95.3
+          },
+          "Carroll": {
+            "reported": 140125,
+            "in_file": 133929,
+            "pct": 95.6
+          },
+          "Cecil": {
+            "reported": 79870,
+            "in_file": 75793,
+            "pct": 94.9
+          },
+          "Charles": {
+            "reported": 138832,
+            "in_file": 131479,
+            "pct": 94.7
+          },
+          "Dorchester": {
+            "reported": 25239,
+            "in_file": 24327,
+            "pct": 96.4
+          },
+          "Frederick": {
+            "reported": 224210,
+            "in_file": 212943,
+            "pct": 95.0
+          },
+          "Garrett": {
+            "reported": 22487,
+            "in_file": 21402,
+            "pct": 95.2
+          },
+          "Harford": {
+            "reported": 211386,
+            "in_file": 200809,
+            "pct": 95.0
+          },
+          "Howard": {
+            "reported": 258053,
+            "in_file": 245116,
+            "pct": 95.0
+          },
+          "Kent": {
+            "reported": 15227,
+            "in_file": 14589,
+            "pct": 95.8
+          },
+          "Montgomery": {
+            "reported": 776874,
+            "in_file": 728190,
+            "pct": 93.7
+          },
+          "Prince George's": {
+            "reported": 666481,
+            "in_file": 659098,
+            "pct": 98.9
+          },
+          "Queen Anne's": {
+            "reported": 42809,
+            "in_file": 42205,
+            "pct": 98.6
+          },
+          "Somerset": {
+            "reported": 15179,
+            "in_file": 14641,
+            "pct": 96.5
+          },
+          "St. Mary's": {
+            "reported": 87070,
+            "in_file": 81765,
+            "pct": 93.9
+          },
+          "Talbot": {
+            "reported": 31148,
+            "in_file": 30530,
+            "pct": 98.0
+          },
+          "Washington": {
+            "reported": 115529,
+            "in_file": 107225,
+            "pct": 92.8
+          },
+          "Wicomico": {
+            "reported": 73182,
+            "in_file": 69380,
+            "pct": 94.8
+          },
+          "Worcester": {
+            "reported": 47348,
+            "in_file": 45632,
+            "pct": 96.4
+          }
+        }
+      }
+    },
+    "snapshot_date": "2025-02-13",
+    "parts": [
+      {
+        "part": 1,
+        "sha256": "36e7806481820c100e0df3685cca0a88622d16792490ce459bdb6aceebc8a6ff",
+        "bytes": 1166619612,
+        "rows": 4501780,
+        "has_header": true
+      }
+    ],
+    "duplicate_parts_skipped": [],
+    "elections": [
+      "2016-PG",
+      "2020-PP",
+      "2020-PG",
+      "2024-PP",
+      "2024-PG"
+    ],
+    "suppress_below": 10,
+    "suppression_rule": "Counts from 1 to 9 are null; zeros are kept."
+  }
+}

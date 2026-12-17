@@ -143,9 +143,6 @@ LIMITATIONS = [
     "The file records whether someone voted, not how (early, mail, or election day).",
     "Cells with 1 to 9 voters are hidden. Hidden cells are not rebalanced, so rows may not sum "
     "to their totals.",
-    "Active counts in the file are about 1% below the State Board's monthly registration report "
-    "for the same month. The monthly report remains the official count; shares and participation "
-    "rates here are computed within the file.",
     "Registration cohorts show survivors: current voters by the year they first registered "
     "in Maryland, not everyone who ever registered.",
     "New registrants are voters whose county and state registration dates match, which marks a "
@@ -912,6 +909,20 @@ def _snapshot_limitations(checks: dict, snapshot: str) -> list[str]:
             f"This file came without a readme, so its date ({snapshot}) was supplied by hand and "
             "its record count could not be checked against the State Board's. The latest "
             f"registration in it is dated {checks.get('latest_registration_date')}."
+        )
+    vrar = checks.get("vrar_cross_check")
+    if vrar:
+        gap = vrar["difference_pct"]
+        side = "below" if gap < 0 else "above"
+        notes.append(
+            f"Active voters in the file are {abs(gap):.1f}% {side} the State Board's monthly "
+            f"registration report for {vrar['vrar_month']}. The monthly report remains the "
+            "official count; shares and participation rates here are computed within the file."
+        )
+    else:
+        notes.append(
+            "The State Board's monthly registration report remains the official count; shares "
+            "and participation rates here are computed within the file."
         )
     held = checks.get("elections_not_yet_held")
     if held:
