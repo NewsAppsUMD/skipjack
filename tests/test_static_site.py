@@ -398,8 +398,10 @@ def test_the_snapshot_comparison_is_published_once_per_newest_pair(root_site, pr
         html = (out / "voters" / "file" / "compare" / "index.html").read_text()
         assert "This compares totals, not people." in html
         assert (out / "static" / "compare.js").is_file()
-    # With only two snapshots there is no separate address for the one pair.
-    assert not [u for u in urls if re.match(r"/voters/file/compare/\d{4}-", u)]
+    # The newest pair is the comparison page; each earlier consecutive pair has its own address.
+    assert [u for u in urls if re.match(r"/voters/file/compare/\d{4}-", u)] == [
+        "/voters/file/compare/2024-09-11/2025-02-13/"
+    ]
     html = (project_site[0] / "voters" / "file" / "compare" / "index.html").read_text()
     assert 'src="/skipjack/static/compare.js"' in html
     assert 'href="/skipjack/voters/file/county/kent/"' in html

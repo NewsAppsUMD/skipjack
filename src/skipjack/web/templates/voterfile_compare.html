@@ -182,10 +182,13 @@
         A party's count can hold steady while it loses and gains voters in equal numbers.
         Skipjack's <a href="{{ base }}/voters/party-switching/">party switching page</a> counts party changes
         directly, from the State Board's monthly reports.</li>
-    <li><strong>Participation.</strong> The {{ c.earlier }} list has vote history for
-        {{ c.elections.earlier|join(" and ") }} only, and the {{ c.later }} list for
-        {{ c.elections.later|join(", ") }}. {% if not c.elections.shared %}No election is in both, so
-        participation cannot be compared between them.{% endif %}</li>
+    <li><strong>Participation.</strong> The {{ c.earlier }} list has vote history for the
+        {{ c.elections.earlier|join(", ") }}, and the {{ c.later }} list for the
+        {{ c.elections.later|join(", ") }}. {% if c.elections.shared %}Both have the
+        {{ c.elections.shared|join(" and ") }}, but each counts only the voters still on its own list,
+        so their participation figures differ by who left or joined, not by who voted; each
+        snapshot's own page has them.{% else %}No election is in both, so participation cannot be
+        compared between them.{% endif %}</li>
     {% for note in c.earlier_meta.limitations if "without a readme" in note or "was made before" in note %}
     <li><strong>The {{ c.earlier }} list.</strong> {{ note }}</li>
     {% endfor %}

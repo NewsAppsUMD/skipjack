@@ -173,7 +173,7 @@ def test_no_official_check_without_cross_checks(conn):
 
 def test_shared_elections_are_listed(conn):
     e = compare.build_comparison(conn, "2024-09-11", "2026-08-12")["elections"]
-    assert e["shared"] == ["2016-PG"]
+    assert e["shared"] == ["2016 General"]
 
 
 def test_unknown_snapshot_raises(conn):
@@ -202,13 +202,17 @@ needs_two = pytest.mark.skipif(
 client = TestClient(app)
 
 
+# The first pair compared; the newest pair is the default page.
+PAIR = "/voters/file/compare/2024-09-11/2026-08-12/"
+
+
 def page(path: str) -> str:
     return re.sub(r"\s+", " ", client.get(path).text)
 
 
 @needs_two
 def test_comparison_page_headline_numbers():
-    html = page("/voters/file/compare/")
+    html = page(PAIR)
     assert "September 2024 to August 2026" in html
     assert "This compares totals, not people." in html
     for text in ("4,545,945", "4,561,126", "+15,181", "+80,186", "−65,005"):
@@ -219,7 +223,7 @@ def test_comparison_page_headline_numbers():
 
 @needs_two
 def test_party_and_age_sections_use_both_files_party_codes():
-    html = page("/voters/file/compare/")
+    html = page(PAIR)
     assert "+59,366" in html  # Unaffiliated, 1,003,986 to 1,063,352
     assert "(OGRN and OWCP)" in html and "(GRN and WCP)" in html
     assert 'href="/voters/file/county/prince-georges/"' in html
@@ -228,7 +232,7 @@ def test_party_and_age_sections_use_both_files_party_codes():
 
 @needs_two
 def test_cohort_section_reports_how_many_stayed():
-    html = page("/voters/file/compare/")
+    html = page(PAIR)
     assert (
         "4,240,315 voters on the 2024-09-11 list had first registered between 1980 and 2023" in html
     )
@@ -237,7 +241,7 @@ def test_cohort_section_reports_how_many_stayed():
     data = json.loads(
         re.search(
             r'id="compare-data" type="application/json">(.*?)</script>',
-            client.get("/voters/file/compare/").text,
+            client.get(PAIR).text,
             re.S,
         ).group(1)
     )
@@ -247,10 +251,12 @@ def test_cohort_section_reports_how_many_stayed():
 
 @needs_two
 def test_the_page_says_what_it_cannot_show():
-    html = page("/voters/file/compare/")
+    html = page(PAIR)
     assert "Who changed party or who left." in html
     assert "No election is in both, so participation cannot be compared between them." in html
     assert "came without a readme" in html and "2024-PG" in html
+    newest = page("/voters/file/compare/")
+    assert "Both have the 2024 Primary and 2024 General" in newest
 
 
 @needs_two
@@ -264,7 +270,7 @@ def test_pair_urls_and_bad_requests():
 @needs_two
 def test_voter_file_pages_link_to_the_comparison_only_for_the_latest_snapshot():
     assert 'href="/voters/file/compare/"' in page("/voters/file/")
-    assert "Compare with September 2024" in page("/voters/file/")
+    assert "Compare with February 2025" in page("/voters/file/")
     assert "/voters/file/compare/" not in page("/voters/file/?snapshot=2024-09-11")
 
 
