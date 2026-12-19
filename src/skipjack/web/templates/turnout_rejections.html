@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% import "_rejections.html" as rj with context %}
+{% block title %}Rejected ballots{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ base }}/turnout/">Turnout</a> &rsaquo; <span aria-current="page">Rejected ballots</span></nav>
+<h1>Rejected ballots</h1>
+<p class="secondary">How often Maryland's election boards rejected mail-in and provisional
+    ballots, and why, in every election from {{ page.elections[0].year }} to
+    {{ page.elections[-1].year }} with a certified report. Each kind has its own page, with
+    primaries, the reasons and every county.</p>
+
+{% for f in page.families %}
+<section aria-labelledby="{{ f.slug }}">
+<h2 id="{{ f.slug }}"><a href="{{ base }}/turnout/rejections/{{ f.slug }}/">{{ f.noun|capitalize }}</a></h2>
+<figure class="trend">
+    {% if f.headline %}<p class="trend-lead">{{ f.headline }}</p>{% endif %}
+    {% if f.plot %}{% set caption = "Share of " ~ f.noun ~ " " ~ f.base_word ~ " that were rejected in general elections, statewide" %}
+    <p class="rej-caption">{{ caption }}</p>{{ rj.rate_svg(f.plot, caption) }}{% endif %}
+</figure>
+<p><a href="{{ base }}/turnout/rejections/{{ f.slug }}/">Rejected {{ f.noun }}</a>: primaries,
+    {% if f.family == "provisional" %}what became of the ballots, {% endif %}why they were
+    rejected, and how each county compares with the state.</p>
+</section>
+{% endfor %}
+
+{{ rj.notes(None, page.small_base) }}
+{{ rj.source_strip(sources, "mail-in and provisional") }}
+{% endblock %}

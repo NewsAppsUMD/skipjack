@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% import "_rejections.html" as rj with context %}
+{% set f = page.f %}
+{% block title %}Rejected {{ f.noun }}{% endblock %}
+
+{% block content %}
+<div class="viz-root" data-methods>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ base }}/turnout/">Turnout</a> &rsaquo; <a href="{{ base }}/turnout/rejections/">Rejected ballots</a> &rsaquo; <span aria-current="page">{{ f.noun|capitalize }}</span></nav>
+<h1>Rejected {{ f.noun }}</h1>
+<p class="secondary">How often Maryland's election boards rejected {{ f.noun }}, and why, in
+    every election from {{ page.elections[0].year }} to {{ page.elections[-1].year }} with a
+    certified report, statewide and by county.{% for o in page.others %} See also
+    <a href="{{ base }}/turnout/rejections/{{ o.slug }}/">rejected {{ o.noun }}</a>.{% endfor %}</p>
+
+<nav class="subnav" aria-label="Sections of this page">
+    <a href="#how-often">How often</a>
+    {% if f.dispositions %}<a href="#became">What became of them</a>{% endif %}
+    <a href="#why">Why</a>
+    <a href="#counties">Where counties differ</a>
+    <a href="#by-county">By county</a>
+    <a href="#notes">How to read this</a>
+</nav>
+
+{% if f.family == "provisional" %}
+<p>Generals show first, with primaries a button away: in a primary, provisional ballots
+    rejected because the voter cast the wrong party's ballot or was not eligible for a
+    provisional ballot outnumber every other reason, so primaries' rates run far higher.</p>
+{% else %}
+<p>Generals show first, with primaries a button away, so each election is compared with
+    others of its kind.</p>
+{% endif %}
+{{ rj.filter_slot(page.filters) }}
+
+<section aria-labelledby="how-often">
+<h2 id="how-often">How often they were rejected</h2>
+<figure class="trend">
+    {{ rj.rates(f.rates, "Share of " ~ f.noun ~ " " ~ f.base_word ~ " that were rejected, statewide") }}
+    <details class="trend-table"><summary>Table</summary>
+    {{ rj.rate_table(f.table, f, "Share of " ~ f.noun ~ " rejected statewide, by election") }}
+    </details>
+</figure>
+</section>
+
+{% if f.dispositions %}
+
+<section aria-labelledby="became">
+<h2 id="became">What became of them</h2>
+<figure class="trend method-figure">
+    {{ rj.legend(f.disposition_keys) }}
+    {{ rj.stacks(f.dispositions, "Provisional ballots accepted in full, in part, or rejected, statewide") }}
+    <figcaption class="note">A ballot accepted in part counts only the contests the voter was
+        eligible to vote in, as when they voted at a polling place outside their district.
+        Hover over a bar for its count.</figcaption>
+</figure>
+</section>
+{% endif %}
+
+<section aria-labelledby="why">
+<h2 id="why">Why</h2>
+<figure class="trend method-figure">
+    {{ rj.legend(f.reason_keys) }}
+    {{ rj.stacks(f.reasons, "Why " ~ f.noun ~ " were rejected, statewide") }}
+    <figcaption class="note">The share of the rejected {{ f.noun }} by reason, grouped from the
+        reasons the board prints, which it worded and numbered differently over the years.
+        The board prints its reasons for the state only. Hover over a bar for its count, or
+        open the table.</figcaption>
+    <details class="trend-table"><summary>Table</summary>
+    {{ rj.reason_table(f) }}
+    </details>
+    <details class="trend-table"><summary>Which printed reasons are in each group</summary>
+    <dl class="rej-members">
+        {% for g in f.reason_members %}<dt>{{ g.label }}</dt><dd>{{ g.printed|join("; ")|capitalize }}</dd>{% endfor %}
+    </dl>
+    </details>
+</figure>
+
+</section>
+
+<section aria-labelledby="counties">
+<h2 id="counties">Where counties differ</h2>
+<p>Each county's share of rejected {{ f.noun }} in one election. Pick an election to compare.</p>
+{{ rj.differ(f, page.close, page.small_base) }}
+
+</section>
+
+<section aria-labelledby="by-county">
+<h2 id="by-county">By county</h2>
+<p>Each county's share of rejected {{ f.noun }} in every election the filter shows, with the
+    state's as a line across each column. Above each chart, how many of those elections the
+    county rejected a quarter or more above or below the state's share. Elections in which a
+    county had fewer than {{ page.small_base }} {{ f.noun }} {{ f.base_word }} are drawn pale
+    and left out of the count. Each chart has its own scale; the dot charts above compare the
+    counties on one.</p>
+<div class="method-smalls">
+    {% for s in f.smalls %}{{ rj.small(s, f) }}{% endfor %}
+</div>
+</section>
+
+{{ rj.notes(f.family, page.small_base) }}
+{{ rj.source_strip(sources, "mail-in" if f.family == "mail-voting" else "provisional") }}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ base }}/static/vote_methods.js"></script>
+{% endblock %}

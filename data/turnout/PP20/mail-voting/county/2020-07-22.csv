@@ -1,0 +1,105 @@
+as_of,election,family,geography,county,district,category,party,measure,value
+2020-07-22,PP20,mail-voting,county,Allegany,"",ALL,ALL,sent,42448
+2020-07-22,PP20,mail-voting,county,Allegany,"",ALL,ALL,received,13944
+2020-07-22,PP20,mail-voting,county,Allegany,"",ALL,ALL,accepted,13789
+2020-07-22,PP20,mail-voting,county,Allegany,"",ALL,ALL,rejected,155
+2020-07-22,PP20,mail-voting,county,Anne Arundel,"",ALL,ALL,sent,322413
+2020-07-22,PP20,mail-voting,county,Anne Arundel,"",ALL,ALL,received,120894
+2020-07-22,PP20,mail-voting,county,Anne Arundel,"",ALL,ALL,accepted,118627
+2020-07-22,PP20,mail-voting,county,Anne Arundel,"",ALL,ALL,rejected,2267
+2020-07-22,PP20,mail-voting,county,Baltimore City,"",ALL,ALL,sent,329514
+2020-07-22,PP20,mail-voting,county,Baltimore City,"",ALL,ALL,received,149795
+2020-07-22,PP20,mail-voting,county,Baltimore City,"",ALL,ALL,accepted,146070
+2020-07-22,PP20,mail-voting,county,Baltimore City,"",ALL,ALL,rejected,3725
+2020-07-22,PP20,mail-voting,county,Baltimore County,"",ALL,ALL,sent,445892
+2020-07-22,PP20,mail-voting,county,Baltimore County,"",ALL,ALL,received,188860
+2020-07-22,PP20,mail-voting,county,Baltimore County,"",ALL,ALL,accepted,184354
+2020-07-22,PP20,mail-voting,county,Baltimore County,"",ALL,ALL,rejected,4506
+2020-07-22,PP20,mail-voting,county,Calvert,"",ALL,ALL,sent,65584
+2020-07-22,PP20,mail-voting,county,Calvert,"",ALL,ALL,received,22992
+2020-07-22,PP20,mail-voting,county,Calvert,"",ALL,ALL,accepted,22472
+2020-07-22,PP20,mail-voting,county,Calvert,"",ALL,ALL,rejected,520
+2020-07-22,PP20,mail-voting,county,Caroline,"",ALL,ALL,sent,17686
+2020-07-22,PP20,mail-voting,county,Caroline,"",ALL,ALL,received,5718
+2020-07-22,PP20,mail-voting,county,Caroline,"",ALL,ALL,accepted,5657
+2020-07-22,PP20,mail-voting,county,Caroline,"",ALL,ALL,rejected,61
+2020-07-22,PP20,mail-voting,county,Carroll,"",ALL,ALL,sent,121752
+2020-07-22,PP20,mail-voting,county,Carroll,"",ALL,ALL,received,41836
+2020-07-22,PP20,mail-voting,county,Carroll,"",ALL,ALL,accepted,41327
+2020-07-22,PP20,mail-voting,county,Carroll,"",ALL,ALL,rejected,509
+2020-07-22,PP20,mail-voting,county,Cecil,"",ALL,ALL,sent,50438
+2020-07-22,PP20,mail-voting,county,Cecil,"",ALL,ALL,received,19457
+2020-07-22,PP20,mail-voting,county,Cecil,"",ALL,ALL,accepted,19261
+2020-07-22,PP20,mail-voting,county,Cecil,"",ALL,ALL,rejected,196
+2020-07-22,PP20,mail-voting,county,Charles,"",ALL,ALL,sent,93843
+2020-07-22,PP20,mail-voting,county,Charles,"",ALL,ALL,received,42037
+2020-07-22,PP20,mail-voting,county,Charles,"",ALL,ALL,accepted,41223
+2020-07-22,PP20,mail-voting,county,Charles,"",ALL,ALL,rejected,814
+2020-07-22,PP20,mail-voting,county,Dorchester,"",ALL,ALL,sent,18764
+2020-07-22,PP20,mail-voting,county,Dorchester,"",ALL,ALL,received,6778
+2020-07-22,PP20,mail-voting,county,Dorchester,"",ALL,ALL,accepted,6691
+2020-07-22,PP20,mail-voting,county,Dorchester,"",ALL,ALL,rejected,87
+2020-07-22,PP20,mail-voting,county,Frederick,"",ALL,ALL,sent,177487
+2020-07-22,PP20,mail-voting,county,Frederick,"",ALL,ALL,received,57999
+2020-07-22,PP20,mail-voting,county,Frederick,"",ALL,ALL,accepted,56493
+2020-07-22,PP20,mail-voting,county,Frederick,"",ALL,ALL,rejected,1506
+2020-07-22,PP20,mail-voting,county,Garrett,"",ALL,ALL,sent,16858
+2020-07-22,PP20,mail-voting,county,Garrett,"",ALL,ALL,received,6663
+2020-07-22,PP20,mail-voting,county,Garrett,"",ALL,ALL,accepted,6615
+2020-07-22,PP20,mail-voting,county,Garrett,"",ALL,ALL,rejected,48
+2020-07-22,PP20,mail-voting,county,Harford,"",ALL,ALL,sent,142382
+2020-07-22,PP20,mail-voting,county,Harford,"",ALL,ALL,received,56563
+2020-07-22,PP20,mail-voting,county,Harford,"",ALL,ALL,accepted,55551
+2020-07-22,PP20,mail-voting,county,Harford,"",ALL,ALL,rejected,1012
+2020-07-22,PP20,mail-voting,county,Howard,"",ALL,ALL,sent,205322
+2020-07-22,PP20,mail-voting,county,Howard,"",ALL,ALL,received,84705
+2020-07-22,PP20,mail-voting,county,Howard,"",ALL,ALL,accepted,82654
+2020-07-22,PP20,mail-voting,county,Howard,"",ALL,ALL,rejected,2051
+2020-07-22,PP20,mail-voting,county,Kent,"",ALL,ALL,sent,10523
+2020-07-22,PP20,mail-voting,county,Kent,"",ALL,ALL,received,4652
+2020-07-22,PP20,mail-voting,county,Kent,"",ALL,ALL,accepted,4616
+2020-07-22,PP20,mail-voting,county,Kent,"",ALL,ALL,rejected,36
+2020-07-22,PP20,mail-voting,county,Montgomery,"",ALL,ALL,sent,637604
+2020-07-22,PP20,mail-voting,county,Montgomery,"",ALL,ALL,received,242530
+2020-07-22,PP20,mail-voting,county,Montgomery,"",ALL,ALL,accepted,234632
+2020-07-22,PP20,mail-voting,county,Montgomery,"",ALL,ALL,rejected,7898
+2020-07-22,PP20,mail-voting,county,Prince George's,"",ALL,ALL,sent,509604
+2020-07-22,PP20,mail-voting,county,Prince George's,"",ALL,ALL,received,221826
+2020-07-22,PP20,mail-voting,county,Prince George's,"",ALL,ALL,accepted,214904
+2020-07-22,PP20,mail-voting,county,Prince George's,"",ALL,ALL,rejected,6922
+2020-07-22,PP20,mail-voting,county,Queen Anne's,"",ALL,ALL,sent,28811
+2020-07-22,PP20,mail-voting,county,Queen Anne's,"",ALL,ALL,received,11093
+2020-07-22,PP20,mail-voting,county,Queen Anne's,"",ALL,ALL,accepted,10969
+2020-07-22,PP20,mail-voting,county,Queen Anne's,"",ALL,ALL,rejected,124
+2020-07-22,PP20,mail-voting,county,St. Mary's,"",ALL,ALL,sent,55151
+2020-07-22,PP20,mail-voting,county,St. Mary's,"",ALL,ALL,received,19947
+2020-07-22,PP20,mail-voting,county,St. Mary's,"",ALL,ALL,accepted,19885
+2020-07-22,PP20,mail-voting,county,St. Mary's,"",ALL,ALL,rejected,62
+2020-07-22,PP20,mail-voting,county,Somerset,"",ALL,ALL,sent,10947
+2020-07-22,PP20,mail-voting,county,Somerset,"",ALL,ALL,received,3762
+2020-07-22,PP20,mail-voting,county,Somerset,"",ALL,ALL,accepted,3714
+2020-07-22,PP20,mail-voting,county,Somerset,"",ALL,ALL,rejected,48
+2020-07-22,PP20,mail-voting,county,Talbot,"",ALL,ALL,sent,21382
+2020-07-22,PP20,mail-voting,county,Talbot,"",ALL,ALL,received,9493
+2020-07-22,PP20,mail-voting,county,Talbot,"",ALL,ALL,accepted,9241
+2020-07-22,PP20,mail-voting,county,Talbot,"",ALL,ALL,rejected,252
+2020-07-22,PP20,mail-voting,county,Washington,"",ALL,ALL,sent,80594
+2020-07-22,PP20,mail-voting,county,Washington,"",ALL,ALL,received,27969
+2020-07-22,PP20,mail-voting,county,Washington,"",ALL,ALL,accepted,27539
+2020-07-22,PP20,mail-voting,county,Washington,"",ALL,ALL,rejected,430
+2020-07-22,PP20,mail-voting,county,Wicomico,"",ALL,ALL,sent,49247
+2020-07-22,PP20,mail-voting,county,Wicomico,"",ALL,ALL,received,17403
+2020-07-22,PP20,mail-voting,county,Wicomico,"",ALL,ALL,accepted,17133
+2020-07-22,PP20,mail-voting,county,Wicomico,"",ALL,ALL,rejected,270
+2020-07-22,PP20,mail-voting,county,Worcester,"",ALL,ALL,sent,30989
+2020-07-22,PP20,mail-voting,county,Worcester,"",ALL,ALL,received,12309
+2020-07-22,PP20,mail-voting,county,Worcester,"",ALL,ALL,accepted,12067
+2020-07-22,PP20,mail-voting,county,Worcester,"",ALL,ALL,rejected,242
+2020-07-22,PP20,mail-voting,county,"","",Board Action,ALL,rejected,546
+2020-07-22,PP20,mail-voting,county,"","",Identification of DL# or SS# was not timely received,ALL,rejected,93
+2020-07-22,PP20,mail-voting,county,"","",Identification was received but did not satisfy the identification requirements,ALL,rejected,141
+2020-07-22,PP20,mail-voting,county,"","",Identifying Mark on Ballot,ALL,rejected,189
+2020-07-22,PP20,mail-voting,county,"","",Late for election,ALL,rejected,29447
+2020-07-22,PP20,mail-voting,county,"","",No signature,ALL,rejected,3151
+2020-07-22,PP20,mail-voting,county,"","",Voted more than one ballot,ALL,rejected,170
+2020-07-22,PP20,mail-voting,county,"","",Voter Cancelled,ALL,rejected,4

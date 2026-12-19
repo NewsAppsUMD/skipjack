@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-pg20-mail-voting-county-20201103-21c2ebf81e2b",
+  "source_url": "https://elections.maryland.gov/press_room/2020_stats/Official Vote-By-Mail Voting.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG20 mail-voting (county) as of 2020-11-03",
+  "fetch_date": "2026-12-19T18:12:04+00:00",
+  "parse_date": "2026-12-19T18:12:13+00:00",
+  "sha256_original": "21c2ebf81e2bf194eac091af68968e5e9194f28d9126fe389c5836dbc4eb0f03",
+  "parser_version": "skipjack 0.2.0",
+  "election": "PG20",
+  "family": "mail-voting",
+  "geography": "county",
+  "notes": "PG20 mail-voting (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 107,
+    "as_of": "2020-11-03"
+  }
+}

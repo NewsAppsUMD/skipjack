@@ -274,3 +274,39 @@ Added October 17, 2026 as a second midterm anchor beside GG22. What differs:
   (`GG14_Statewide Turnout by County and Canvass.pdf`) has a text layer, but prints Baltimore
   County as "Baltimore" and curly apostrophes, and on its own carries no party or eligible
   figures. Both are left for a later increment if a 2014 anchor is wanted.
+
+## Rejected ballots back to 2010 (mail-in and provisional only)
+
+`/turnout/rejections/` compares rejected mail-in and provisional ballots across elections. For
+it, twelve earlier elections carry only their certified absentee or mail-in report and their
+provisional report (`Election.rejections_only`): they get no turnout page of their own and are
+not on the turnout hub. Their files are archived and parsed like every other snapshot, with
+provenance sidecars and manifest rows.
+
+| Election | Mail-in (absentee) | Provisional | Where |
+|---|---|---|---|
+| PG20 | yes | yes | `press_room/2020_stats/` |
+| PP20 | yes | yes | `press_room/2020_stats/`, prefixed `PP20` |
+| GP18 | yes | yes | `elections/archive/2018/turnout/primary/` |
+| PG16, PP16 | yes | yes | `elections/archive/2016/turnout/{general,primary}/` |
+| GP14 | yes | yes | `elections/archive/2014/turnout/primary/` |
+| GG14 | **left out** | yes | `elections/archive/2014/turnout/general/` |
+| PG12, PP12 | yes | yes | `elections/archive/2012/turnout/{general,primary}/` |
+| GP10 | yes | yes | `elections/archive/2010/` |
+| GG10 | **left out** | yes | `elections/archive/2010/` |
+
+- **Two absentee reports do not reconcile and are left out.** GG10's printed reasons total
+  1,709 against 1,711 rejected ballots; GG14's 811 against 815. No row says which reason is
+  short, so neither is published; their provisional reports are.
+- **Print slips registered** in `_TALLIED_PRINT_ERRORS`: accepted plus rejected misses received
+  by one to three ballots in PP16 (Montgomery), GP14 (Anne Arundel, Baltimore County, Frederick,
+  Montgomery) and PP12 (Anne Arundel), each carried into the Statewide row.
+- **Older spellings.** The 2010-2014 prints set a typographic apostrophe ("Prince George’s"),
+  and the 2012 general prints Baltimore County as "Baltimore"; `canonical_county` reads both.
+  PG20's provisional sheet heads its cast column "Provisional" alone.
+- **Reasons.** The board reworded, renumbered and dropped reasons over the years (an en dash or
+  a Unicode hyphen after the number in 2010-2014). `web/rejections.REASON_GROUPS` places every
+  printed wording in a group; a wording it does not know fails the page, so a new election's
+  reasons must be placed first.
+- **Not found:** no county-level absentee or provisional report for 2008 or earlier was looked
+  for; the archive's year pages start at 2010.

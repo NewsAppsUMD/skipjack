@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gp18-provisional-county-20180626-629dcc6a4e9b",
+  "source_url": "https://elections.maryland.gov/elections/archive/2018/turnout/primary/Official Provisional Voting.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GP18 provisional (county) as of 2018-06-26",
+  "fetch_date": "2026-12-19T18:12:06+00:00",
+  "parse_date": "2026-12-19T18:12:13+00:00",
+  "sha256_original": "629dcc6a4e9b8db835478f180cdf0d3b02ebb56adbf598ba02ee7b9be15d636f",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GP18",
+  "family": "provisional",
+  "geography": "county",
+  "notes": "GP18 provisional (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 110,
+    "as_of": "2018-06-26"
+  }
+}

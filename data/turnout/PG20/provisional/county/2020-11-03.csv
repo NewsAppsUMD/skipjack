@@ -1,0 +1,110 @@
+as_of,election,family,geography,county,district,category,party,measure,value
+2020-11-03,PG20,provisional,county,Allegany,"",ALL,ALL,cast,818
+2020-11-03,PG20,provisional,county,Allegany,"",ALL,ALL,accepted-in-full,505
+2020-11-03,PG20,provisional,county,Allegany,"",ALL,ALL,accepted-in-part,294
+2020-11-03,PG20,provisional,county,Allegany,"",ALL,ALL,rejected,19
+2020-11-03,PG20,provisional,county,Anne Arundel,"",ALL,ALL,cast,10902
+2020-11-03,PG20,provisional,county,Anne Arundel,"",ALL,ALL,accepted-in-full,9257
+2020-11-03,PG20,provisional,county,Anne Arundel,"",ALL,ALL,accepted-in-part,1258
+2020-11-03,PG20,provisional,county,Anne Arundel,"",ALL,ALL,rejected,387
+2020-11-03,PG20,provisional,county,Baltimore City,"",ALL,ALL,cast,15128
+2020-11-03,PG20,provisional,county,Baltimore City,"",ALL,ALL,accepted-in-full,11158
+2020-11-03,PG20,provisional,county,Baltimore City,"",ALL,ALL,accepted-in-part,3404
+2020-11-03,PG20,provisional,county,Baltimore City,"",ALL,ALL,rejected,566
+2020-11-03,PG20,provisional,county,Baltimore County,"",ALL,ALL,cast,15110
+2020-11-03,PG20,provisional,county,Baltimore County,"",ALL,ALL,accepted-in-full,12576
+2020-11-03,PG20,provisional,county,Baltimore County,"",ALL,ALL,accepted-in-part,2023
+2020-11-03,PG20,provisional,county,Baltimore County,"",ALL,ALL,rejected,511
+2020-11-03,PG20,provisional,county,Calvert,"",ALL,ALL,cast,583
+2020-11-03,PG20,provisional,county,Calvert,"",ALL,ALL,accepted-in-full,541
+2020-11-03,PG20,provisional,county,Calvert,"",ALL,ALL,accepted-in-part,29
+2020-11-03,PG20,provisional,county,Calvert,"",ALL,ALL,rejected,13
+2020-11-03,PG20,provisional,county,Caroline,"",ALL,ALL,cast,465
+2020-11-03,PG20,provisional,county,Caroline,"",ALL,ALL,accepted-in-full,395
+2020-11-03,PG20,provisional,county,Caroline,"",ALL,ALL,accepted-in-part,63
+2020-11-03,PG20,provisional,county,Caroline,"",ALL,ALL,rejected,7
+2020-11-03,PG20,provisional,county,Carroll,"",ALL,ALL,cast,1868
+2020-11-03,PG20,provisional,county,Carroll,"",ALL,ALL,accepted-in-full,1595
+2020-11-03,PG20,provisional,county,Carroll,"",ALL,ALL,accepted-in-part,241
+2020-11-03,PG20,provisional,county,Carroll,"",ALL,ALL,rejected,32
+2020-11-03,PG20,provisional,county,Cecil,"",ALL,ALL,cast,1122
+2020-11-03,PG20,provisional,county,Cecil,"",ALL,ALL,accepted-in-full,1077
+2020-11-03,PG20,provisional,county,Cecil,"",ALL,ALL,accepted-in-part,31
+2020-11-03,PG20,provisional,county,Cecil,"",ALL,ALL,rejected,14
+2020-11-03,PG20,provisional,county,Charles,"",ALL,ALL,cast,3326
+2020-11-03,PG20,provisional,county,Charles,"",ALL,ALL,accepted-in-full,2966
+2020-11-03,PG20,provisional,county,Charles,"",ALL,ALL,accepted-in-part,139
+2020-11-03,PG20,provisional,county,Charles,"",ALL,ALL,rejected,221
+2020-11-03,PG20,provisional,county,Dorchester,"",ALL,ALL,cast,214
+2020-11-03,PG20,provisional,county,Dorchester,"",ALL,ALL,accepted-in-full,171
+2020-11-03,PG20,provisional,county,Dorchester,"",ALL,ALL,accepted-in-part,34
+2020-11-03,PG20,provisional,county,Dorchester,"",ALL,ALL,rejected,9
+2020-11-03,PG20,provisional,county,Frederick,"",ALL,ALL,cast,3864
+2020-11-03,PG20,provisional,county,Frederick,"",ALL,ALL,accepted-in-full,3461
+2020-11-03,PG20,provisional,county,Frederick,"",ALL,ALL,accepted-in-part,313
+2020-11-03,PG20,provisional,county,Frederick,"",ALL,ALL,rejected,90
+2020-11-03,PG20,provisional,county,Garrett,"",ALL,ALL,cast,370
+2020-11-03,PG20,provisional,county,Garrett,"",ALL,ALL,accepted-in-full,298
+2020-11-03,PG20,provisional,county,Garrett,"",ALL,ALL,accepted-in-part,66
+2020-11-03,PG20,provisional,county,Garrett,"",ALL,ALL,rejected,6
+2020-11-03,PG20,provisional,county,Harford,"",ALL,ALL,cast,4024
+2020-11-03,PG20,provisional,county,Harford,"",ALL,ALL,accepted-in-full,3586
+2020-11-03,PG20,provisional,county,Harford,"",ALL,ALL,accepted-in-part,381
+2020-11-03,PG20,provisional,county,Harford,"",ALL,ALL,rejected,57
+2020-11-03,PG20,provisional,county,Howard,"",ALL,ALL,cast,5282
+2020-11-03,PG20,provisional,county,Howard,"",ALL,ALL,accepted-in-full,4488
+2020-11-03,PG20,provisional,county,Howard,"",ALL,ALL,accepted-in-part,612
+2020-11-03,PG20,provisional,county,Howard,"",ALL,ALL,rejected,182
+2020-11-03,PG20,provisional,county,Kent,"",ALL,ALL,cast,375
+2020-11-03,PG20,provisional,county,Kent,"",ALL,ALL,accepted-in-full,316
+2020-11-03,PG20,provisional,county,Kent,"",ALL,ALL,accepted-in-part,37
+2020-11-03,PG20,provisional,county,Kent,"",ALL,ALL,rejected,22
+2020-11-03,PG20,provisional,county,Montgomery,"",ALL,ALL,cast,19879
+2020-11-03,PG20,provisional,county,Montgomery,"",ALL,ALL,accepted-in-full,18012
+2020-11-03,PG20,provisional,county,Montgomery,"",ALL,ALL,accepted-in-part,1105
+2020-11-03,PG20,provisional,county,Montgomery,"",ALL,ALL,rejected,762
+2020-11-03,PG20,provisional,county,Prince George's,"",ALL,ALL,cast,21028
+2020-11-03,PG20,provisional,county,Prince George's,"",ALL,ALL,accepted-in-full,18246
+2020-11-03,PG20,provisional,county,Prince George's,"",ALL,ALL,accepted-in-part,2163
+2020-11-03,PG20,provisional,county,Prince George's,"",ALL,ALL,rejected,619
+2020-11-03,PG20,provisional,county,Queen Anne's,"",ALL,ALL,cast,911
+2020-11-03,PG20,provisional,county,Queen Anne's,"",ALL,ALL,accepted-in-full,849
+2020-11-03,PG20,provisional,county,Queen Anne's,"",ALL,ALL,accepted-in-part,46
+2020-11-03,PG20,provisional,county,Queen Anne's,"",ALL,ALL,rejected,16
+2020-11-03,PG20,provisional,county,St. Mary's,"",ALL,ALL,cast,1155
+2020-11-03,PG20,provisional,county,St. Mary's,"",ALL,ALL,accepted-in-full,1086
+2020-11-03,PG20,provisional,county,St. Mary's,"",ALL,ALL,accepted-in-part,50
+2020-11-03,PG20,provisional,county,St. Mary's,"",ALL,ALL,rejected,19
+2020-11-03,PG20,provisional,county,Somerset,"",ALL,ALL,cast,644
+2020-11-03,PG20,provisional,county,Somerset,"",ALL,ALL,accepted-in-full,371
+2020-11-03,PG20,provisional,county,Somerset,"",ALL,ALL,accepted-in-part,238
+2020-11-03,PG20,provisional,county,Somerset,"",ALL,ALL,rejected,35
+2020-11-03,PG20,provisional,county,Talbot,"",ALL,ALL,cast,424
+2020-11-03,PG20,provisional,county,Talbot,"",ALL,ALL,accepted-in-full,349
+2020-11-03,PG20,provisional,county,Talbot,"",ALL,ALL,accepted-in-part,61
+2020-11-03,PG20,provisional,county,Talbot,"",ALL,ALL,rejected,14
+2020-11-03,PG20,provisional,county,Washington,"",ALL,ALL,cast,1741
+2020-11-03,PG20,provisional,county,Washington,"",ALL,ALL,accepted-in-full,1641
+2020-11-03,PG20,provisional,county,Washington,"",ALL,ALL,accepted-in-part,63
+2020-11-03,PG20,provisional,county,Washington,"",ALL,ALL,rejected,37
+2020-11-03,PG20,provisional,county,Wicomico,"",ALL,ALL,cast,1764
+2020-11-03,PG20,provisional,county,Wicomico,"",ALL,ALL,accepted-in-full,1418
+2020-11-03,PG20,provisional,county,Wicomico,"",ALL,ALL,accepted-in-part,327
+2020-11-03,PG20,provisional,county,Wicomico,"",ALL,ALL,rejected,19
+2020-11-03,PG20,provisional,county,Worcester,"",ALL,ALL,cast,1165
+2020-11-03,PG20,provisional,county,Worcester,"",ALL,ALL,accepted-in-full,1029
+2020-11-03,PG20,provisional,county,Worcester,"",ALL,ALL,accepted-in-part,109
+2020-11-03,PG20,provisional,county,Worcester,"",ALL,ALL,rejected,27
+2020-11-03,PG20,provisional,county,"","",01 - Applicant is not registered to vote,ALL,rejected,187
+2020-11-03,PG20,provisional,county,"","",02 - Applicant returned a voted absentee ballot or already voted,ALL,rejected,1382
+2020-11-03,PG20,provisional,county,"","",04 - No signature on application,ALL,rejected,195
+2020-11-03,PG20,provisional,county,"","",05 - Applicant not eligible to receive a provisional ballot,ALL,rejected,20
+2020-11-03,PG20,provisional,county,"","",06 - Identification or DL# or SS# was not timely received,ALL,rejected,150
+2020-11-03,PG20,provisional,county,"","",07 - Incomplete information was provided on the application,ALL,rejected,197
+2020-11-03,PG20,provisional,county,"","",08 - DL# or SS# was received but was not verified,ALL,rejected,769
+2020-11-03,PG20,provisional,county,"","",09 - Identification was received but did not satisfy the identification requirements,ALL,rejected,2
+2020-11-03,PG20,provisional,county,"","",10 - No provisional ballot or more than one provisional ballot in envelope,ALL,rejected,40
+2020-11-03,PG20,provisional,county,"","",14 - Identifying mark on the ballot,ALL,rejected,3
+2020-11-03,PG20,provisional,county,"","",15 - Applicant is not 18 years old by the general election,ALL,rejected,2
+2020-11-03,PG20,provisional,county,"","",16 - Proof of residency was not timely received,ALL,rejected,732
+2020-11-03,PG20,provisional,county,"","",17 - Proof of residency was timely received but did not satisfy the requirements,ALL,rejected,5

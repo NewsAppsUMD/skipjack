@@ -7,6 +7,7 @@ from fastapi.responses import HTMLResponse
 
 from skipjack.pipeline.turnout import ELECTIONS
 from skipjack.web import forecast as fc
+from skipjack.web import rejections
 from skipjack.web import turnout as qt
 from skipjack.web.dates import day_label
 from skipjack.web.db import get_db
@@ -34,6 +35,34 @@ async def forecast(request: Request):
         request,
         "turnout_forecast.html",
         {"f": fc.build_forecast(), "has_report": fc.report_available()},
+    )
+
+
+@router.get("/rejections/")
+async def rejected_ballots(request: Request):
+    """Rejected ballots: a landing page leading to the mail-in and provisional pages.
+    Declared before /{slug}/ so "rejections" is never read as an election."""
+    with get_db() as conn:
+        page = rejections.landing(conn)
+        if page is None:
+            raise HTTPException(status_code=404)
+        sources = rejections.sources(conn)
+    return request.app.state.templates.TemplateResponse(
+        request, "turnout_rejections.html", {"page": page, "sources": sources}
+    )
+
+
+@router.get("/rejections/{kind}/")
+async def rejected_ballots_of(request: Request, kind: str):
+    """Rejected mail-in or provisional ballots across elections, statewide and by county.
+    Declared before /{slug}/{geography}/ for the same reason."""
+    with get_db() as conn:
+        page = rejections.family_page(conn, kind)
+        if page is None:
+            raise HTTPException(status_code=404)
+        sources = rejections.sources(conn, page["f"]["family"])
+    return request.app.state.templates.TemplateResponse(
+        request, "turnout_rejections_family.html", {"page": page, "sources": sources}
     )
 
 

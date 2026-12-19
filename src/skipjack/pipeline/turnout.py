@@ -74,6 +74,10 @@ class Election:
     # Earlier elections whose daily mail-in snapshots this one's page compares its pace
     # against, by days before election day
     pace_comparisons: tuple[str, ...] = ()
+    # True for an earlier election whose only files here are its certified mail-in and
+    # provisional reports, read for /turnout/rejections/: it gets no page of its own, which
+    # would have no turnout to show
+    rejections_only: bool = False
 
 
 def _gg26_files() -> list[FamilyFile]:
@@ -411,6 +415,15 @@ def _gg18_files() -> list[FamilyFile]:
     return files
 
 
+def _rejection_files(base: str, mail_stem: str, provisional_stem: str) -> list[FamilyFile]:
+    """An earlier election's two certified reports behind /turnout/rejections/: its mail-in
+    (absentee) and provisional voting PDFs, each a county table and a reasons table."""
+    return [
+        FamilyFile("mail-voting", "county", "pdf", f"{base}/{mail_stem}.pdf"),
+        FamilyFile("provisional", "county", "pdf", f"{base}/{provisional_stem}.pdf"),
+    ]
+
+
 ELECTIONS: dict[str, Election] = {
     "GG26": Election(
         code="GG26",
@@ -463,6 +476,164 @@ ELECTIONS: dict[str, Election] = {
         files=_gg18_files(),
         certified=True,
         undated_as_of="2018-11-06",
+    ),
+    # Earlier elections, for their rejected mail-in and provisional ballots only. The 2020
+    # reports sit loose in press_room/2020_stats/ (the primary's prefixed PP20); 2016's and
+    # 2018's primary in the election archive under the 2018 general's names, but for the 2016
+    # primary's. None but the 2020 primary's prints a date, so the rest file under Election Day.
+    "PG20": Election(
+        code="PG20",
+        name="2020 general election",
+        election_day="2020-11-03",
+        files=_rejection_files(
+            f"{SBE_BASE}/press_room/2020_stats",
+            "Official Vote-By-Mail Voting",
+            "Official Provisional Voting",
+        ),
+        certified=True,
+        undated_as_of="2020-11-03",
+        rejections_only=True,
+    ),
+    "PP20": Election(
+        code="PP20",
+        name="2020 primary election",
+        election_day="2020-06-02",
+        files=_rejection_files(
+            f"{SBE_BASE}/press_room/2020_stats",
+            "PP20 Official Vote-By-Mail Voting",
+            "PP20 Official Provisional Voting",
+        ),
+        certified=True,
+        rejections_only=True,
+    ),
+    "GP18": Election(
+        code="GP18",
+        name="2018 primary election",
+        election_day="2018-06-26",
+        files=_rejection_files(
+            f"{SBE_BASE}/elections/archive/2018/turnout/primary",
+            "Official ABSENTEE Voting",
+            "Official Provisional Voting",
+        ),
+        certified=True,
+        undated_as_of="2018-06-26",
+        rejections_only=True,
+    ),
+    "PG16": Election(
+        code="PG16",
+        name="2016 general election",
+        election_day="2016-11-08",
+        files=_rejection_files(
+            f"{SBE_BASE}/elections/archive/2016/turnout/general",
+            "Official ABSENTEE Voting",
+            "Official Provisional Voting",
+        ),
+        certified=True,
+        undated_as_of="2016-11-08",
+        rejections_only=True,
+    ),
+    "PP16": Election(
+        code="PP16",
+        name="2016 primary election",
+        election_day="2016-04-26",
+        files=_rejection_files(
+            f"{SBE_BASE}/elections/archive/2016/turnout/primary",
+            "Absentee Voting by County",
+            "Provisional Voting by County",
+        ),
+        certified=True,
+        undated_as_of="2016-04-26",
+        rejections_only=True,
+    ),
+    # 2010-2014 sit in the election archive under each year's own names ("Statistisc" is the
+    # board's spelling of the 2012 primary's file name).
+    # GG14's absentee sheet is left out, as GG10's below: its printed reasons total 811, four
+    # short of its 815 rejected ballots
+    "GG14": Election(
+        code="GG14",
+        name="2014 general election",
+        election_day="2014-11-04",
+        files=[
+            FamilyFile(
+                "provisional",
+                "county",
+                "pdf",
+                f"{SBE_BASE}/elections/archive/2014/turnout/general/GG14_Provisional Voting by County.pdf",
+            )
+        ],
+        certified=True,
+        undated_as_of="2014-11-04",
+        rejections_only=True,
+    ),
+    "GP14": Election(
+        code="GP14",
+        name="2014 primary election",
+        election_day="2014-06-24",
+        files=_rejection_files(
+            f"{SBE_BASE}/elections/archive/2014/turnout/primary",
+            "GP14_Absentee Voting by County",
+            "GP14_Provisional Voting by County",
+        ),
+        certified=True,
+        undated_as_of="2014-06-24",
+        rejections_only=True,
+    ),
+    "PG12": Election(
+        code="PG12",
+        name="2012 general election",
+        election_day="2012-11-06",
+        files=_rejection_files(
+            f"{SBE_BASE}/elections/archive/2012/turnout/general",
+            "2012General_Absentee Statistics",
+            "2012General_Provisional_Statistics",
+        ),
+        certified=True,
+        undated_as_of="2012-11-06",
+        rejections_only=True,
+    ),
+    "PP12": Election(
+        code="PP12",
+        name="2012 primary election",
+        election_day="2012-04-03",
+        files=_rejection_files(
+            f"{SBE_BASE}/elections/archive/2012/turnout/primary",
+            "2012Primary_Absentee Statistisc",
+            "2012Primary_Provisional Statistics",
+        ),
+        certified=True,
+        undated_as_of="2012-04-03",
+        rejections_only=True,
+    ),
+    "GP10": Election(
+        code="GP10",
+        name="2010 primary election",
+        election_day="2010-09-14",
+        files=_rejection_files(
+            f"{SBE_BASE}/elections/archive/2010",
+            "2010 Primary Election Absentee Statistics",
+            "2010 Primary Election Provisional Statistics",
+        ),
+        certified=True,
+        undated_as_of="2010-09-14",
+        rejections_only=True,
+    ),
+    # GG10's absentee sheet is left out: its printed reasons total 1,709, two short of its
+    # 1,711 rejected ballots, with no row to tell which reason is short
+    "GG10": Election(
+        code="GG10",
+        name="2010 general election",
+        election_day="2010-11-02",
+        files=[
+            FamilyFile(
+                "provisional",
+                "county",
+                "pdf",
+                f"{SBE_BASE}/elections/archive/2010/2010 General Election Provisional Statistics.pdf",
+            )
+        ],
+        certified=True,
+        undated_as_of="2010-11-02",
+        rejections_only=True,
     ),
 }
 
@@ -538,8 +709,9 @@ class TurnoutParseError(RuntimeError):
 
 
 # The site's canonical spelling (see the monthly reports); the SBE prints "Saint
-# Mary's" in these files.
-COUNTY_FIXES = {"Saint Mary's": "St. Mary's"}
+# Mary's" in these files, and its 2010-2014 prints "Baltimore" for Baltimore County beside
+# "Baltimore City" (a second Baltimore County row still fails as a duplicate).
+COUNTY_FIXES = {"Saint Mary's": "St. Mary's", "Baltimore": "Baltimore County"}
 
 # The canonical county spellings, as the monthly-report parser's SBE-label fixes
 # normalize to: a requests row whose county is not one of these is a misread cell,
@@ -555,7 +727,8 @@ def canonical_county(name: str) -> str:
     George'S"), so that is undone before the spelling fixes are applied; upper-case SBE
     spellings reach the fixes in the same shape as title-cased ones.
     """
-    name = " ".join(name.split()).title().replace("'S", "'s")
+    # the 2010-2014 prints set a typographic apostrophe ("Prince George’s")
+    name = " ".join(name.replace("’", "'").split()).title().replace("'S", "'s")
     return COUNTY_FIXES.get(name, name)
 
 
@@ -2270,6 +2443,19 @@ _TALLIED_PRINT_ERRORS: set[tuple[str, str, str, int, int]] = {
     ("PP24", "mail-voting", "Talbot", 2960, 2961),
     ("PP24", "provisional", "Baltimore County", 4518, 4517),
     ("PP24", "provisional", "Montgomery", 6562, 6563),
+    # PP16's absentee sheet prints Montgomery's 19,037 accepted and 459 rejected against
+    # 19,497 received, and carries the slip into its Statewide row
+    ("PP16", "mail-voting", "Montgomery", 19496, 19497),
+    ("PP16", "mail-voting", "Statewide", 60447, 60448),
+    # the 2012 and 2014 primaries' absentee sheets' accepted and rejected miss their received by one to
+    # three ballots in these rows, each carried into the Statewide row
+    ("GP14", "mail-voting", "Anne Arundel", 1741, 1744),
+    ("GP14", "mail-voting", "Baltimore County", 2928, 2926),
+    ("GP14", "mail-voting", "Frederick", 946, 945),
+    ("GP14", "mail-voting", "Montgomery", 5702, 5699),
+    ("GP14", "mail-voting", "Statewide", 22442, 22439),
+    ("PP12", "mail-voting", "Anne Arundel", 1389, 1388),
+    ("PP12", "mail-voting", "Statewide", 19761, 19760),
 }
 _TALLIED_SHARE_PRINT_ERRORS: set[tuple[str, str, str, str, int]] = {
     # GP22's provisional sheet prints Talbot's three shares (57.6%, 1.2%, 41.2%) over a base its
@@ -2669,6 +2855,7 @@ def parse_mail_voting_pdf(
 PROVISIONAL_SHEET = PrintedSheet(
     cells={
         "PROVISIONAL BALLOTS CAST": "cast",
+        "PROVISIONAL": "cast",  # PG20's sheet heads the column "Provisional" alone
         "# ACCEPTED IN FULL": "accepted-in-full",
         "# ACCEPTED IN PART": "accepted-in-part",
         "# REJECTED": "rejected",

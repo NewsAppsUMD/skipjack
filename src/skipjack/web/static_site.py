@@ -33,10 +33,11 @@ from skipjack.web.db import get_db
 from skipjack.web.downloads import SQLITE_NAME, download_files, results_published
 from skipjack.web.paths import DATA_DIR, PROJECT_ROOT, STATIC_DIR
 from skipjack.web.results_trends import county_slugs
-from skipjack.web import vote_methods
+from skipjack.web import rejections, vote_methods
 from skipjack.web.results_unofficial import contest_slugs_for, county_slugs_for, site_elections
 from skipjack.web import results as qr
 from skipjack.web import statewide_csv
+from skipjack.web.turnout import elections as turnout_elections
 from skipjack.web.turnout import publishable_geographies, same_day_statewide
 from skipjack.web.race import snapshots_with_race
 from skipjack.web.young import snapshots_with_young
@@ -150,13 +151,20 @@ def page_urls() -> list[str]:
         # The geography subpages are also planned from the counts, so they use this same
         # connection: an election gets only the pages its figures reach.
         turnout_urls: list[str] = []
+        page_codes = {e["code"] for e in turnout_elections(conn)}
         for code in turnout_codes:
+            if code not in page_codes:  # read only for the rejected-ballot pages
+                continue
             turnout_urls.append(f"/turnout/{code.lower()}/")
             turnout_urls += [
                 f"/turnout/{code.lower()}/{g}/" for g in publishable_geographies(conn, code)
             ]
             if same_day_statewide(conn, code) is not None:
                 turnout_urls.append(f"/turnout/{code.lower()}/same-day/")
+        try:
+            rejection_kinds = rejections.slugs(conn)
+        except sqlite3.OperationalError:  # an older database's turnout table
+            rejection_kinds = []
         try:
             results_pages = results_urls(conn)
         except sqlite3.OperationalError:  # no results tables in an older database
@@ -177,6 +185,9 @@ def page_urls() -> list[str]:
     if turnout_urls:
         urls.append("/turnout/")
         urls += turnout_urls
+    if rejection_kinds:
+        urls.append("/turnout/rejections/")
+        urls += [f"/turnout/rejections/{k}/" for k in rejection_kinds]
     if forecast_available():
         urls.append("/turnout/forecast/")
         if report_available():

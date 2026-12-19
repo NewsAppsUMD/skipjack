@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-pg16-provisional-county-20161108-c82c7f1485d7",
+  "source_url": "https://elections.maryland.gov/elections/archive/2016/turnout/general/Official Provisional Voting.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG16 provisional (county) as of 2016-11-08",
+  "fetch_date": "2026-12-19T18:12:07+00:00",
+  "parse_date": "2026-12-19T18:12:13+00:00",
+  "sha256_original": "c82c7f1485d793065afdf5f8871ae977c75fd12f9ed26c5ff746a8d39b50b564",
+  "parser_version": "skipjack 0.2.0",
+  "election": "PG16",
+  "family": "provisional",
+  "geography": "county",
+  "notes": "PG16 provisional (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 112,
+    "as_of": "2016-11-08"
+  }
+}

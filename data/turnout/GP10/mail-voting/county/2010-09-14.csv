@@ -1,0 +1,112 @@
+as_of,election,family,geography,county,district,category,party,measure,value
+2010-09-14,GP10,mail-voting,county,Allegany,"",ALL,ALL,sent,650
+2010-09-14,GP10,mail-voting,county,Allegany,"",ALL,ALL,received,550
+2010-09-14,GP10,mail-voting,county,Allegany,"",ALL,ALL,accepted,535
+2010-09-14,GP10,mail-voting,county,Allegany,"",ALL,ALL,rejected,15
+2010-09-14,GP10,mail-voting,county,Anne Arundel,"",ALL,ALL,sent,2945
+2010-09-14,GP10,mail-voting,county,Anne Arundel,"",ALL,ALL,received,1963
+2010-09-14,GP10,mail-voting,county,Anne Arundel,"",ALL,ALL,accepted,1920
+2010-09-14,GP10,mail-voting,county,Anne Arundel,"",ALL,ALL,rejected,43
+2010-09-14,GP10,mail-voting,county,Baltimore City,"",ALL,ALL,sent,3355
+2010-09-14,GP10,mail-voting,county,Baltimore City,"",ALL,ALL,received,2271
+2010-09-14,GP10,mail-voting,county,Baltimore City,"",ALL,ALL,accepted,2219
+2010-09-14,GP10,mail-voting,county,Baltimore City,"",ALL,ALL,rejected,52
+2010-09-14,GP10,mail-voting,county,Baltimore County,"",ALL,ALL,sent,4923
+2010-09-14,GP10,mail-voting,county,Baltimore County,"",ALL,ALL,received,3342
+2010-09-14,GP10,mail-voting,county,Baltimore County,"",ALL,ALL,accepted,3256
+2010-09-14,GP10,mail-voting,county,Baltimore County,"",ALL,ALL,rejected,86
+2010-09-14,GP10,mail-voting,county,Calvert,"",ALL,ALL,sent,558
+2010-09-14,GP10,mail-voting,county,Calvert,"",ALL,ALL,received,386
+2010-09-14,GP10,mail-voting,county,Calvert,"",ALL,ALL,accepted,372
+2010-09-14,GP10,mail-voting,county,Calvert,"",ALL,ALL,rejected,14
+2010-09-14,GP10,mail-voting,county,Caroline,"",ALL,ALL,sent,133
+2010-09-14,GP10,mail-voting,county,Caroline,"",ALL,ALL,received,104
+2010-09-14,GP10,mail-voting,county,Caroline,"",ALL,ALL,accepted,103
+2010-09-14,GP10,mail-voting,county,Caroline,"",ALL,ALL,rejected,1
+2010-09-14,GP10,mail-voting,county,Carroll,"",ALL,ALL,sent,1026
+2010-09-14,GP10,mail-voting,county,Carroll,"",ALL,ALL,received,771
+2010-09-14,GP10,mail-voting,county,Carroll,"",ALL,ALL,accepted,767
+2010-09-14,GP10,mail-voting,county,Carroll,"",ALL,ALL,rejected,4
+2010-09-14,GP10,mail-voting,county,Cecil,"",ALL,ALL,sent,328
+2010-09-14,GP10,mail-voting,county,Cecil,"",ALL,ALL,received,281
+2010-09-14,GP10,mail-voting,county,Cecil,"",ALL,ALL,accepted,276
+2010-09-14,GP10,mail-voting,county,Cecil,"",ALL,ALL,rejected,5
+2010-09-14,GP10,mail-voting,county,Charles,"",ALL,ALL,sent,752
+2010-09-14,GP10,mail-voting,county,Charles,"",ALL,ALL,received,511
+2010-09-14,GP10,mail-voting,county,Charles,"",ALL,ALL,accepted,502
+2010-09-14,GP10,mail-voting,county,Charles,"",ALL,ALL,rejected,9
+2010-09-14,GP10,mail-voting,county,Dorchester,"",ALL,ALL,sent,653
+2010-09-14,GP10,mail-voting,county,Dorchester,"",ALL,ALL,received,509
+2010-09-14,GP10,mail-voting,county,Dorchester,"",ALL,ALL,accepted,506
+2010-09-14,GP10,mail-voting,county,Dorchester,"",ALL,ALL,rejected,3
+2010-09-14,GP10,mail-voting,county,Frederick,"",ALL,ALL,sent,1133
+2010-09-14,GP10,mail-voting,county,Frederick,"",ALL,ALL,received,737
+2010-09-14,GP10,mail-voting,county,Frederick,"",ALL,ALL,accepted,723
+2010-09-14,GP10,mail-voting,county,Frederick,"",ALL,ALL,rejected,14
+2010-09-14,GP10,mail-voting,county,Garrett,"",ALL,ALL,sent,329
+2010-09-14,GP10,mail-voting,county,Garrett,"",ALL,ALL,received,282
+2010-09-14,GP10,mail-voting,county,Garrett,"",ALL,ALL,accepted,278
+2010-09-14,GP10,mail-voting,county,Garrett,"",ALL,ALL,rejected,4
+2010-09-14,GP10,mail-voting,county,Harford,"",ALL,ALL,sent,1146
+2010-09-14,GP10,mail-voting,county,Harford,"",ALL,ALL,received,841
+2010-09-14,GP10,mail-voting,county,Harford,"",ALL,ALL,accepted,831
+2010-09-14,GP10,mail-voting,county,Harford,"",ALL,ALL,rejected,10
+2010-09-14,GP10,mail-voting,county,Howard,"",ALL,ALL,sent,1768
+2010-09-14,GP10,mail-voting,county,Howard,"",ALL,ALL,received,1010
+2010-09-14,GP10,mail-voting,county,Howard,"",ALL,ALL,accepted,973
+2010-09-14,GP10,mail-voting,county,Howard,"",ALL,ALL,rejected,37
+2010-09-14,GP10,mail-voting,county,Kent,"",ALL,ALL,sent,255
+2010-09-14,GP10,mail-voting,county,Kent,"",ALL,ALL,received,179
+2010-09-14,GP10,mail-voting,county,Kent,"",ALL,ALL,accepted,175
+2010-09-14,GP10,mail-voting,county,Kent,"",ALL,ALL,rejected,4
+2010-09-14,GP10,mail-voting,county,Montgomery,"",ALL,ALL,sent,10137
+2010-09-14,GP10,mail-voting,county,Montgomery,"",ALL,ALL,received,5729
+2010-09-14,GP10,mail-voting,county,Montgomery,"",ALL,ALL,accepted,5648
+2010-09-14,GP10,mail-voting,county,Montgomery,"",ALL,ALL,rejected,81
+2010-09-14,GP10,mail-voting,county,Prince George's,"",ALL,ALL,sent,4245
+2010-09-14,GP10,mail-voting,county,Prince George's,"",ALL,ALL,received,2538
+2010-09-14,GP10,mail-voting,county,Prince George's,"",ALL,ALL,accepted,2442
+2010-09-14,GP10,mail-voting,county,Prince George's,"",ALL,ALL,rejected,96
+2010-09-14,GP10,mail-voting,county,Queen Anne's,"",ALL,ALL,sent,351
+2010-09-14,GP10,mail-voting,county,Queen Anne's,"",ALL,ALL,received,242
+2010-09-14,GP10,mail-voting,county,Queen Anne's,"",ALL,ALL,accepted,234
+2010-09-14,GP10,mail-voting,county,Queen Anne's,"",ALL,ALL,rejected,8
+2010-09-14,GP10,mail-voting,county,St. Mary's,"",ALL,ALL,sent,762
+2010-09-14,GP10,mail-voting,county,St. Mary's,"",ALL,ALL,received,630
+2010-09-14,GP10,mail-voting,county,St. Mary's,"",ALL,ALL,accepted,625
+2010-09-14,GP10,mail-voting,county,St. Mary's,"",ALL,ALL,rejected,5
+2010-09-14,GP10,mail-voting,county,Somerset,"",ALL,ALL,sent,214
+2010-09-14,GP10,mail-voting,county,Somerset,"",ALL,ALL,received,186
+2010-09-14,GP10,mail-voting,county,Somerset,"",ALL,ALL,accepted,183
+2010-09-14,GP10,mail-voting,county,Somerset,"",ALL,ALL,rejected,3
+2010-09-14,GP10,mail-voting,county,Talbot,"",ALL,ALL,sent,311
+2010-09-14,GP10,mail-voting,county,Talbot,"",ALL,ALL,received,244
+2010-09-14,GP10,mail-voting,county,Talbot,"",ALL,ALL,accepted,239
+2010-09-14,GP10,mail-voting,county,Talbot,"",ALL,ALL,rejected,5
+2010-09-14,GP10,mail-voting,county,Washington,"",ALL,ALL,sent,1079
+2010-09-14,GP10,mail-voting,county,Washington,"",ALL,ALL,received,852
+2010-09-14,GP10,mail-voting,county,Washington,"",ALL,ALL,accepted,845
+2010-09-14,GP10,mail-voting,county,Washington,"",ALL,ALL,rejected,7
+2010-09-14,GP10,mail-voting,county,Wicomico,"",ALL,ALL,sent,780
+2010-09-14,GP10,mail-voting,county,Wicomico,"",ALL,ALL,received,588
+2010-09-14,GP10,mail-voting,county,Wicomico,"",ALL,ALL,accepted,575
+2010-09-14,GP10,mail-voting,county,Wicomico,"",ALL,ALL,rejected,13
+2010-09-14,GP10,mail-voting,county,Worcester,"",ALL,ALL,sent,700
+2010-09-14,GP10,mail-voting,county,Worcester,"",ALL,ALL,received,529
+2010-09-14,GP10,mail-voting,county,Worcester,"",ALL,ALL,accepted,512
+2010-09-14,GP10,mail-voting,county,Worcester,"",ALL,ALL,rejected,17
+2010-09-14,GP10,mail-voting,county,"","",1 – Used agent & ballot envelope not sealed,ALL,rejected,3
+2010-09-14,GP10,mail-voting,county,"","",2 – Board action,ALL,rejected,51
+2010-09-14,GP10,mail-voting,county,"","",3 – Voter cancelled,ALL,rejected,0
+2010-09-14,GP10,mail-voting,county,"","",4 – Voter deceased,ALL,rejected,12
+2010-09-14,GP10,mail-voting,county,"","",5 – Voter is convicted felon,ALL,rejected,0
+2010-09-14,GP10,mail-voting,county,"","",6 – Identifying mark on the ballot,ALL,rejected,5
+2010-09-14,GP10,mail-voting,county,"","",7 – ID was received but did not satisfy requirements,ALL,rejected,0
+2010-09-14,GP10,mail-voting,county,"","",8 – ID or DL# or SS# was not timely received,ALL,rejected,26
+2010-09-14,GP10,mail-voting,county,"","",9 – Late for election,ALL,rejected,362
+2010-09-14,GP10,mail-voting,county,"","",10 – Voted more than one ballot,ALL,rejected,0
+2010-09-14,GP10,mail-voting,county,"","",11 – No signature,ALL,rejected,67
+2010-09-14,GP10,mail-voting,county,"","",12 – No absentee ballot application,ALL,rejected,1
+2010-09-14,GP10,mail-voting,county,"","",13 – Not a registered voter,ALL,rejected,0
+2010-09-14,GP10,mail-voting,county,"","",14 – Surrendered absentee ballot at polls,ALL,rejected,7
+2010-09-14,GP10,mail-voting,county,"","",15 – Original State absentee ballot received (FWAB rejected),ALL,rejected,2

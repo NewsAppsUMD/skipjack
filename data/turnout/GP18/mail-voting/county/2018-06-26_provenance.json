@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gp18-mail-voting-county-20180626-1c05ff45473c",
+  "source_url": "https://elections.maryland.gov/elections/archive/2018/turnout/primary/Official ABSENTEE Voting.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GP18 mail-voting (county) as of 2018-06-26",
+  "fetch_date": "2026-12-19T18:12:06+00:00",
+  "parse_date": "2026-12-19T18:12:13+00:00",
+  "sha256_original": "1c05ff45473c04aaece194b94cafa542b1e217229d5d19799f9efb73b0499223",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GP18",
+  "family": "mail-voting",
+  "geography": "county",
+  "notes": "GP18 mail-voting (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 104,
+    "as_of": "2018-06-26"
+  }
+}

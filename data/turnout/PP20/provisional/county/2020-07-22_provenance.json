@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-pp20-provisional-county-20200722-009852a7d680",
+  "source_url": "https://elections.maryland.gov/press_room/2020_stats/PP20 Official Provisional Voting.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP20 provisional (county) as of 2020-07-22",
+  "fetch_date": "2026-12-19T18:12:05+00:00",
+  "parse_date": "2026-12-19T18:12:15+00:00",
+  "sha256_original": "009852a7d68082704f720b0dedd21535552023016fe5bfd10b8374ef0e312a55",
+  "parser_version": "skipjack 0.2.0",
+  "election": "PP20",
+  "family": "provisional",
+  "geography": "county",
+  "notes": "PP20 provisional (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 108,
+    "as_of": "2020-07-22"
+  }
+}

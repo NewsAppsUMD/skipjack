@@ -1,0 +1,261 @@
+{# Rejected mail-in and provisional ballots, drawn from web/rejections.py's layouts. Every figure
+   is laid out once per filter (generals, primaries, all elections); the first shows, and
+   static/vote_methods.js reveals the filter buttons and switches every figure under the
+   [data-methods] root together. Import with context. #}
+
+{% macro filter_slot(filters) -%}
+<div class="method-filter" data-method-filter hidden role="group" aria-label="Which elections">
+    {% for key, label in filters %}<button type="button" data-filter="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro legend(keys) -%}
+<ul class="trend-legend" aria-hidden="true">
+    {% for k in keys %}<li><span class="trend-key rej-key-{{ k.key }}"></span>{{ k.label }}</li>{% endfor %}
+</ul>
+{%- endmacro %}
+
+{# Rate bars (rejections.rate_plot): a muted row is the state's. #}
+{% macro rate_svg(p, caption) -%}
+<svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ caption }}" class="rej-fig rej-rates">
+    {% for r in p.rows %}
+    <g>
+        <title>{{ r.title }}</title>
+        <text x="{{ p.label_x }}" y="{{ r.text_y }}" text-anchor="end" class="rej-bar-label{% if r.muted %} rej-bar-label-muted{% endif %}">{{ r.label }}</text>
+        {% if not r.gap %}<rect x="{{ p.x0 }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ p.bar }}" class="rej-bar{% if r.muted %} rej-bar-muted{% endif %}"></rect>{% endif %}
+        <text x="{{ r.text_x }}" y="{{ r.text_y }}" class="rej-bar-value{% if r.gap %} rej-gap{% endif %}">{{ r.text }}</text>
+    </g>
+    {% endfor %}
+    <line x1="{{ p.x0 }}" x2="{{ p.x0 }}" y1="0" y2="{{ p.height }}" class="cvr-zero"></line>
+</svg>
+{%- endmacro %}
+
+{# The state's rate per election under each filter, with the filter's headline above it. #}
+{% macro rates(variants, caption) -%}
+{% for v in variants %}
+<div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
+    {% if v.headline %}<p class="trend-lead">{{ v.headline }}</p>{% endif %}
+    {% if v.plot %}<p class="rej-caption">{{ caption }}</p>{{ rate_svg(v.plot, caption) }}{% else %}<p class="muted">No {{ v.label|lower }} on file.</p>{% endif %}
+</div>
+{% endfor %}
+{%- endmacro %}
+
+{# 100% bars, a row per election (rejections.stacked). #}
+{% macro stack_svg(p, label) -%}
+<svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="group" aria-label="{{ label }}" class="rej-fig rej-stack">
+    {% for tk in p.x_ticks %}
+    <line x1="{{ tk.x }}" y1="{{ p.top }}" x2="{{ tk.x }}" y2="{{ p.bottom }}" class="{{ 'trend-zero' if loop.first else 'trend-grid-line' }}"></line>
+    <text x="{{ tk.x }}" y="{{ p.top - 4 }}" class="trend-tick">{{ tk.label }}</text>
+    {% endfor %}
+    {% for row in p.rows %}
+    <text x="{{ p.label_x }}" y="{{ row.label_y }}" class="trend-tick trend-tick-end method-row-label">{{ row.label }}</text>
+    {% for s in row.segments %}<rect x="{{ s.x }}" y="{{ s.y }}" width="{{ s.w }}" height="{{ s.h }}" class="rej-seg rej-{{ s.key }}"><title>{{ s.title }}</title></rect>{% if s.label %}<text x="{{ s.label.x }}" y="{{ s.label.y }}" class="method-share">{{ s.label.text }}</text>{% endif %}{% endfor %}
+    {% endfor %}
+</svg>
+{%- endmacro %}
+
+{% macro stacks(variants, label) -%}
+{% for v in variants %}
+<div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
+    {% if v.plot %}{{ stack_svg(v.plot, label ~ ", " ~ v.label|lower) }}{% else %}<p class="muted">No {{ v.label|lower }} on file.</p>{% endif %}
+</div>
+{% endfor %}
+{%- endmacro %}
+
+{% macro rate_table(rows, f, label) -%}
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">{{ label }}</caption>
+    <thead><tr>
+        <th scope="col">Election</th>
+        <th scope="col" class="num">{{ f.base_word|capitalize }}</th>
+        <th scope="col" class="num">Rejected</th>
+        <th scope="col" class="num">Share rejected</th>
+        {% if rows and rows[0].state_text is not none %}<th scope="col" class="num">Statewide</th>{% endif %}
+        {% if rows and rows[0].full is defined %}<th scope="col" class="num">Accepted in full</th><th scope="col" class="num">Accepted in part</th>{% endif %}
+    </tr></thead>
+    <tbody>
+        {% for r in rows %}
+        <tr>
+            <th scope="row">{{ r.label|capitalize }}</th>
+            <td class="num">{{ "{:,}".format(r.base) }}</td>
+            <td class="num">{{ "{:,}".format(r.rejected) }}</td>
+            <td class="num">{{ r.rate_text }}</td>
+            {% if r.state_text is not none %}<td class="num">{{ r.state_text }}</td>{% endif %}
+            {% if r.full is defined %}<td class="num">{{ "{:,}".format(r.full) }}</td><td class="num">{{ "{:,}".format(r.part) }}</td>{% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{% macro reason_table(f) -%}
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">Why {{ f.noun }} were rejected statewide, by election</caption>
+    <thead><tr>
+        <th scope="col">Election</th>
+        {% for k in f.reason_keys %}<th scope="col" class="num">{{ k.label }}</th>{% endfor %}
+        <th scope="col" class="num">Rejected</th>
+    </tr></thead>
+    <tbody>
+        {% for r in f.reason_table %}
+        <tr>
+            <th scope="row">{{ r.label|capitalize }}</th>
+            {% for c in r.cells %}<td class="num">{{ "{:,}".format(c.n) }} <span class="muted">({{ "%.0f"|format(c.share) }}%)</span></td>{% endfor %}
+            <td class="num">{{ "{:,}".format(r.total) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{# Every county's rate in one election, highest first, the state's a line down the chart. #}
+{% macro dots_svg(e, f) -%}{% set p = e.plot %}
+<svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="group" class="rej-fig method-differ" aria-label="Share of each county's {{ f.noun }} rejected, {{ e.label }}">
+    {% for tk in p.ticks %}
+    <line x1="{{ tk.x }}" y1="{{ p.top - 6 }}" x2="{{ tk.x }}" y2="{{ p.bottom }}" class="{{ 'trend-zero' if loop.first else 'trend-grid-line' }}"></line>
+    <text x="{{ tk.x }}" y="{{ p.top - 10 }}" class="trend-tick">{{ tk.label }}</text>
+    {% endfor %}
+    <line x1="{{ p.state_x }}" y1="{{ p.top - 6 }}" x2="{{ p.state_x }}" y2="{{ p.bottom }}" class="rej-state-line"></line>
+    {% for r in p.rows %}
+    <a href="{{ base }}/results/county/{{ r.slug }}/#rejections"><text x="{{ p.label_x }}" y="{{ r.y + 4 }}" class="trend-label trend-tick-end{% if r.side == 'above' %} method-differs{% endif %}">{{ r.name }}</text></a>
+    <line x1="{{ p.left }}" y1="{{ r.y }}" x2="{{ p.right }}" y2="{{ r.y }}" class="method-row-rule"></line>
+    <circle cx="{{ r.x }}" cy="{{ r.y }}" r="5" class="rej-dot rej-dot-{{ r.side }}"><title>{{ r.title }}</title></circle>
+    {% endfor %}
+</svg>
+{%- endmacro %}
+
+{% macro dots_table(e, f) -%}
+<div class="overflow-auto">
+<table class="results-table compact" data-sortable>
+    <caption class="sr-only">Share of each county's {{ f.noun }} rejected, {{ e.label }}</caption>
+    <thead><tr>
+        <th scope="col">County</th>
+        <th scope="col" class="num">{{ f.base_word|capitalize }}</th>
+        <th scope="col" class="num">Rejected</th>
+        <th scope="col" class="num">Share rejected</th>
+    </tr></thead>
+    <tbody>
+        {% for r in e.plot.rows %}
+        <tr>
+            <th scope="row"><a href="{{ base }}/results/county/{{ r.slug }}/#rejections">{{ r.name }}</a></th>
+            <td class="num" data-sort="{{ r.base }}">{{ "{:,}".format(r.base) }}</td>
+            <td class="num" data-sort="{{ r.rejected }}">{{ "{:,}".format(r.rejected) }}</td>
+            <td class="num" data-sort="{{ r.rate|round(4) }}">{{ r.rate_text }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{% macro differ(f, close, small_base) -%}
+<div data-elections>
+<label class="method-picker" data-election-picker hidden>Election
+    <select>
+        {% for e in f.differ %}<option value="{{ e.key }}">{{ e.label|capitalize }}</option>{% endfor %}
+    </select>
+</label>
+{% for e in f.differ %}
+<div data-election="{{ e.key }}"{% if not loop.first %} hidden{% endif %}>
+    <p class="trend-lead">{{ e.lead }}</p>
+    <figure class="trend method-figure">
+        <ul class="trend-legend" aria-hidden="true">
+            <li><span class="trend-key rej-key-above"></span>A quarter or more above the state</li>
+            <li><span class="trend-key rej-key-close"></span>Within a quarter</li>
+            <li><span class="trend-key rej-key-below"></span>A quarter or more below</li>
+            <li><span class="trend-key rej-key-small"></span>Fewer than {{ small_base }} {{ f.base_word }}</li>
+        </ul>
+        {{ dots_svg(e, f) }}
+        <figcaption class="note">Each dot is the share of a county's {{ f.noun }}
+            {{ f.base_word }} that were rejected; the line is the state's. Hover over a dot for
+            the counts, or open the table.</figcaption>
+        <details class="trend-table"><summary>Table</summary>
+        {{ dots_table(e, f) }}
+        </details>
+    </figure>
+</div>
+{% endfor %}
+</div>
+{%- endmacro %}
+
+{# One county's small multiple, linked to its results-over-time page. #}
+{% macro small(s, f) -%}
+<a class="method-small" href="{{ base }}/results/county/{{ s.slug }}/#rejections">
+    <h3>{{ s.name }}</h3>
+    {% for v in s.variants %}
+    <div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
+        {% if v.plot %}{% set p = v.plot %}
+        <p class="sub">{{ p.words or "" }}</p>
+        <svg viewBox="0 0 {{ p.width }} {{ p.height }}" role="img" aria-label="{{ s.name }}: {{ p.words or 'share of ' ~ f.noun ~ ' rejected' }}">
+            {% for c in p.columns %}<g><title>{{ c.title }}</title><rect x="{{ c.x }}" y="{{ c.y }}" width="{{ c.w }}" height="{{ c.h }}" class="rej-col{% if c.small %} rej-col-small{% endif %}"></rect>{% if c.state_y is not none %}<line x1="{{ c.tick_x1 }}" x2="{{ c.tick_x2 }}" y1="{{ c.state_y }}" y2="{{ c.state_y }}" class="rej-state-tick"></line>{% endif %}</g>{% endfor %}
+        </svg>
+        {% else %}<p class="sub muted">None on file.</p>{% endif %}
+    </div>
+    {% endfor %}
+</a>
+{%- endmacro %}
+
+{# A family's section on a county's results-over-time page: its rates against the state's. #}
+{% macro county_family(f, county) -%}
+<h3>{{ f.noun|capitalize }}</h3>
+{% for v in f.variants %}
+<div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
+    {% if v.plot %}
+    {% if v.words %}<p>{{ v.words }}.</p>{% endif %}
+    <ul class="trend-legend" aria-hidden="true"><li><span class="trend-key rej-key-county"></span>{{ county }}</li><li><span class="trend-key rej-key-state"></span>Statewide</li></ul>
+    {{ rate_svg(v.plot, "Share of " ~ f.noun ~ " rejected, " ~ county ~ " and statewide") }}
+    {% else %}<p class="muted">No {{ v.label|lower }} on file.</p>{% endif %}
+</div>
+{% endfor %}
+<details class="trend-table"><summary>Table</summary>
+{{ rate_table(f.table, f, "Share of " ~ county|possessive ~ " " ~ f.noun ~ " rejected, by election") }}
+</details>
+{%- endmacro %}
+
+{# The notes under each rejections page: every note on the landing page, a family's own and the
+   shared ones on its page. #}
+{% macro notes(family, small_base) -%}
+<section aria-labelledby="notes">
+<h2 id="notes">How to read this</h2>
+<ul>
+    {% if family != "provisional" %}<li>A mail-in ballot's share rejected is of the ballots the county board received
+        back; ballots sent and never returned are not counted.</li>{% endif %}
+    {% if family != "mail-voting" %}<li>A provisional ballot's share rejected is of the provisional ballots cast. A
+        ballot accepted in part counts as accepted.</li>{% endif %}
+    <li>Each election's figures are the board's certified report, the latest revision where it
+        re-posted one. Statewide figures are the county figures added up.</li>
+    {% if family != "provisional" %}<li>The board called mail-in ballots absentee ballots until 2020.</li>{% endif %}
+    <li>The 2020 elections were held largely by mail during the pandemic, the primary almost
+        entirely, so their rates sit on a different footing from the other elections'.</li>
+    {% if family != "provisional" %}<li>The absentee reports for the 2010 and 2014 generals are left out: the reasons each
+        prints add up to fewer ballots (two and four) than it says were rejected.{% if not family %} Their
+        provisional reports are included.{% endif %}</li>{% endif %}
+    {% if family %}<li>The 2010 to 2016 reports print reasons the board later reworded, renumbered or
+        dropped, so the groups take in every wording.</li>{% endif %}
+    {% if family == "mail-voting" %}<li>"Board action" is the board's own label, printed without further explanation.</li>{% endif %}
+    <li>A county with few ballots can swing a long way on a handful of rejections, so a county
+        with fewer than {{ small_base }} in an election is not compared with the state in
+        that election.</li>
+</ul>
+</section>
+{%- endmacro %}
+
+{% macro source_strip(sources, what) -%}
+<div class="source-strip">
+    <strong>Source:</strong> the State Board of Elections' certified {{ what }} voting reports.
+    {% if sources %}
+    <details>
+        <summary>Sources and methods</summary>
+        <p>The {{ sources|length }} reports behind this page:</p>
+        <ul>
+            {% for s in sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label|capitalize }}</a></li>
+            {% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+</div>
+{%- endmacro %}

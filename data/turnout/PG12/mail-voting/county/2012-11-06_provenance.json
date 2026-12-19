@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-pg12-mail-voting-county-20121106-f109d97a1b1c",
+  "source_url": "https://elections.maryland.gov/elections/archive/2012/turnout/general/2012General_Absentee Statistics.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG12 mail-voting (county) as of 2012-11-06",
+  "fetch_date": "2026-12-19T18:13:27+00:00",
+  "parse_date": "2026-12-19T18:13:39+00:00",
+  "sha256_original": "f109d97a1b1c997ccdb58eefb16e8fcc544a1ea38940cb09743ef1b771143ee0",
+  "parser_version": "skipjack 0.2.0",
+  "election": "PG12",
+  "family": "mail-voting",
+  "geography": "county",
+  "notes": "PG12 mail-voting (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 113,
+    "as_of": "2012-11-06"
+  }
+}

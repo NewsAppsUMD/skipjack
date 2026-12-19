@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-pp16-mail-voting-county-20160426-6d35c56822c7",
+  "source_url": "https://elections.maryland.gov/elections/archive/2016/turnout/primary/Absentee Voting by County.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PP16 mail-voting (county) as of 2016-04-26",
+  "fetch_date": "2026-12-19T18:12:07+00:00",
+  "parse_date": "2026-12-19T18:12:22+00:00",
+  "sha256_original": "6d35c56822c7fdb3ad324793a2243c6470d7046961d37d12403647e1b109f7f6",
+  "parser_version": "skipjack 0.2.0",
+  "election": "PP16",
+  "family": "mail-voting",
+  "geography": "county",
+  "notes": "PP16 mail-voting (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 107,
+    "as_of": "2016-04-26"
+  }
+}

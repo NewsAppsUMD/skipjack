@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-pg12-provisional-county-20121106-d3cd7f5fb22b",
+  "source_url": "https://elections.maryland.gov/elections/archive/2012/turnout/general/2012General_Provisional_Statistics.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "PG12 provisional (county) as of 2012-11-06",
+  "fetch_date": "2026-12-19T18:13:28+00:00",
+  "parse_date": "2026-12-19T18:13:39+00:00",
+  "sha256_original": "d3cd7f5fb22b9cb58014f98627a33606203470be419d19f6c185e6192f7bb232",
+  "parser_version": "skipjack 0.2.0",
+  "election": "PG12",
+  "family": "provisional",
+  "geography": "county",
+  "notes": "PG12 provisional (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 110,
+    "as_of": "2012-11-06"
+  }
+}

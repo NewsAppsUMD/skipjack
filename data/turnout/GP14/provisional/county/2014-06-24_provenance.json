@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gp14-provisional-county-20140624-4c36d23cb99d",
+  "source_url": "https://elections.maryland.gov/elections/archive/2014/turnout/primary/GP14_Provisional Voting by County.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GP14 provisional (county) as of 2014-06-24",
+  "fetch_date": "2026-12-19T18:13:27+00:00",
+  "parse_date": "2026-12-19T18:13:39+00:00",
+  "sha256_original": "4c36d23cb99dcc3bd0c41a1208ded52d2c91c7a041bb606714df7351ecedd112",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GP14",
+  "family": "provisional",
+  "geography": "county",
+  "notes": "GP14 provisional (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 111,
+    "as_of": "2014-06-24"
+  }
+}

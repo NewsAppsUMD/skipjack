@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gg10-provisional-county-20101102-d4595a3c3844",
+  "source_url": "https://elections.maryland.gov/elections/archive/2010/2010 General Election Provisional Statistics.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GG10 provisional (county) as of 2010-11-02",
+  "fetch_date": "2026-12-19T18:13:29+00:00",
+  "parse_date": "2026-12-19T18:13:36+00:00",
+  "sha256_original": "d4595a3c3844dd435c4a0d8cb4e15c71899dce1b48b3f6bf04383fe27b8ff7ed",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GG10",
+  "family": "provisional",
+  "geography": "county",
+  "notes": "GG10 provisional (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 110,
+    "as_of": "2010-11-02"
+  }
+}

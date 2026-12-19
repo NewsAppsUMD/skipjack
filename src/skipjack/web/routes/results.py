@@ -21,7 +21,7 @@ from skipjack.pipeline.results import COUNTY_CODES, RESULTS_ELECTIONS
 from skipjack.web import results as qr
 from skipjack.web import results_trends, results_trends_plot
 from skipjack.web import results_unofficial as qu
-from skipjack.web import cvr, cvr_plot, incumbents, statewide_csv, ticket, vote_methods
+from skipjack.web import cvr, cvr_plot, incumbents, rejections, statewide_csv, ticket, vote_methods
 from skipjack.web.db import get_db
 from skipjack.web.maps import (
     harris_hogan_map,
@@ -505,6 +505,7 @@ async def trends_county(request: Request, county_slug: str):
         sources = source_links(conn, trends["source_ids"], with_election=True)
         context = _trends_context(conn, trends["generals"])
         methods = vote_methods.county_figures(conn, county_slug)
+        rejected = rejections.county_figures(conn, county_slug)
     plots = results_trends_plot.county_plots(trends)
     split = cvr.county_split_history(trends["county"])
     split_plot = (
@@ -526,6 +527,7 @@ async def trends_county(request: Request, county_slug: str):
             "plots": plots,
             "sources": sources,
             "methods": methods,
+            "rejected": rejected,
             "split": split,
             "split_plot": split_plot,
             **context,

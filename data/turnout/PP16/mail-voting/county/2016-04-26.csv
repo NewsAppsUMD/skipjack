@@ -1,0 +1,108 @@
+as_of,election,family,geography,county,district,category,party,measure,value
+2016-04-26,PP16,mail-voting,county,Allegany,"",ALL,ALL,sent,822
+2016-04-26,PP16,mail-voting,county,Allegany,"",ALL,ALL,received,664
+2016-04-26,PP16,mail-voting,county,Allegany,"",ALL,ALL,accepted,654
+2016-04-26,PP16,mail-voting,county,Allegany,"",ALL,ALL,rejected,10
+2016-04-26,PP16,mail-voting,county,Anne Arundel,"",ALL,ALL,sent,6532
+2016-04-26,PP16,mail-voting,county,Anne Arundel,"",ALL,ALL,received,4741
+2016-04-26,PP16,mail-voting,county,Anne Arundel,"",ALL,ALL,accepted,4618
+2016-04-26,PP16,mail-voting,county,Anne Arundel,"",ALL,ALL,rejected,123
+2016-04-26,PP16,mail-voting,county,Baltimore City,"",ALL,ALL,sent,7004
+2016-04-26,PP16,mail-voting,county,Baltimore City,"",ALL,ALL,received,5100
+2016-04-26,PP16,mail-voting,county,Baltimore City,"",ALL,ALL,accepted,5001
+2016-04-26,PP16,mail-voting,county,Baltimore City,"",ALL,ALL,rejected,99
+2016-04-26,PP16,mail-voting,county,Baltimore County,"",ALL,ALL,sent,9972
+2016-04-26,PP16,mail-voting,county,Baltimore County,"",ALL,ALL,received,7146
+2016-04-26,PP16,mail-voting,county,Baltimore County,"",ALL,ALL,accepted,6957
+2016-04-26,PP16,mail-voting,county,Baltimore County,"",ALL,ALL,rejected,189
+2016-04-26,PP16,mail-voting,county,Calvert,"",ALL,ALL,sent,1103
+2016-04-26,PP16,mail-voting,county,Calvert,"",ALL,ALL,received,768
+2016-04-26,PP16,mail-voting,county,Calvert,"",ALL,ALL,accepted,754
+2016-04-26,PP16,mail-voting,county,Calvert,"",ALL,ALL,rejected,14
+2016-04-26,PP16,mail-voting,county,Caroline,"",ALL,ALL,sent,209
+2016-04-26,PP16,mail-voting,county,Caroline,"",ALL,ALL,received,160
+2016-04-26,PP16,mail-voting,county,Caroline,"",ALL,ALL,accepted,159
+2016-04-26,PP16,mail-voting,county,Caroline,"",ALL,ALL,rejected,1
+2016-04-26,PP16,mail-voting,county,Carroll,"",ALL,ALL,sent,2444
+2016-04-26,PP16,mail-voting,county,Carroll,"",ALL,ALL,received,1648
+2016-04-26,PP16,mail-voting,county,Carroll,"",ALL,ALL,accepted,1608
+2016-04-26,PP16,mail-voting,county,Carroll,"",ALL,ALL,rejected,40
+2016-04-26,PP16,mail-voting,county,Cecil,"",ALL,ALL,sent,885
+2016-04-26,PP16,mail-voting,county,Cecil,"",ALL,ALL,received,646
+2016-04-26,PP16,mail-voting,county,Cecil,"",ALL,ALL,accepted,621
+2016-04-26,PP16,mail-voting,county,Cecil,"",ALL,ALL,rejected,25
+2016-04-26,PP16,mail-voting,county,Charles,"",ALL,ALL,sent,1259
+2016-04-26,PP16,mail-voting,county,Charles,"",ALL,ALL,received,896
+2016-04-26,PP16,mail-voting,county,Charles,"",ALL,ALL,accepted,875
+2016-04-26,PP16,mail-voting,county,Charles,"",ALL,ALL,rejected,21
+2016-04-26,PP16,mail-voting,county,Dorchester,"",ALL,ALL,sent,326
+2016-04-26,PP16,mail-voting,county,Dorchester,"",ALL,ALL,received,282
+2016-04-26,PP16,mail-voting,county,Dorchester,"",ALL,ALL,accepted,278
+2016-04-26,PP16,mail-voting,county,Dorchester,"",ALL,ALL,rejected,4
+2016-04-26,PP16,mail-voting,county,Frederick,"",ALL,ALL,sent,3557
+2016-04-26,PP16,mail-voting,county,Frederick,"",ALL,ALL,received,2369
+2016-04-26,PP16,mail-voting,county,Frederick,"",ALL,ALL,accepted,2278
+2016-04-26,PP16,mail-voting,county,Frederick,"",ALL,ALL,rejected,91
+2016-04-26,PP16,mail-voting,county,Garrett,"",ALL,ALL,sent,436
+2016-04-26,PP16,mail-voting,county,Garrett,"",ALL,ALL,received,360
+2016-04-26,PP16,mail-voting,county,Garrett,"",ALL,ALL,accepted,357
+2016-04-26,PP16,mail-voting,county,Garrett,"",ALL,ALL,rejected,3
+2016-04-26,PP16,mail-voting,county,Harford,"",ALL,ALL,sent,2334
+2016-04-26,PP16,mail-voting,county,Harford,"",ALL,ALL,received,1731
+2016-04-26,PP16,mail-voting,county,Harford,"",ALL,ALL,accepted,1683
+2016-04-26,PP16,mail-voting,county,Harford,"",ALL,ALL,rejected,48
+2016-04-26,PP16,mail-voting,county,Howard,"",ALL,ALL,sent,4501
+2016-04-26,PP16,mail-voting,county,Howard,"",ALL,ALL,received,2992
+2016-04-26,PP16,mail-voting,county,Howard,"",ALL,ALL,accepted,2896
+2016-04-26,PP16,mail-voting,county,Howard,"",ALL,ALL,rejected,96
+2016-04-26,PP16,mail-voting,county,Kent,"",ALL,ALL,sent,277
+2016-04-26,PP16,mail-voting,county,Kent,"",ALL,ALL,received,220
+2016-04-26,PP16,mail-voting,county,Kent,"",ALL,ALL,accepted,215
+2016-04-26,PP16,mail-voting,county,Kent,"",ALL,ALL,rejected,5
+2016-04-26,PP16,mail-voting,county,Montgomery,"",ALL,ALL,sent,27143
+2016-04-26,PP16,mail-voting,county,Montgomery,"",ALL,ALL,received,19497
+2016-04-26,PP16,mail-voting,county,Montgomery,"",ALL,ALL,accepted,19037
+2016-04-26,PP16,mail-voting,county,Montgomery,"",ALL,ALL,rejected,459
+2016-04-26,PP16,mail-voting,county,Prince George's,"",ALL,ALL,sent,8822
+2016-04-26,PP16,mail-voting,county,Prince George's,"",ALL,ALL,received,6513
+2016-04-26,PP16,mail-voting,county,Prince George's,"",ALL,ALL,accepted,6340
+2016-04-26,PP16,mail-voting,county,Prince George's,"",ALL,ALL,rejected,173
+2016-04-26,PP16,mail-voting,county,Queen Anne's,"",ALL,ALL,sent,509
+2016-04-26,PP16,mail-voting,county,Queen Anne's,"",ALL,ALL,received,391
+2016-04-26,PP16,mail-voting,county,Queen Anne's,"",ALL,ALL,accepted,381
+2016-04-26,PP16,mail-voting,county,Queen Anne's,"",ALL,ALL,rejected,10
+2016-04-26,PP16,mail-voting,county,St. Mary's,"",ALL,ALL,sent,1476
+2016-04-26,PP16,mail-voting,county,St. Mary's,"",ALL,ALL,received,1073
+2016-04-26,PP16,mail-voting,county,St. Mary's,"",ALL,ALL,accepted,1045
+2016-04-26,PP16,mail-voting,county,St. Mary's,"",ALL,ALL,rejected,28
+2016-04-26,PP16,mail-voting,county,Somerset,"",ALL,ALL,sent,198
+2016-04-26,PP16,mail-voting,county,Somerset,"",ALL,ALL,received,159
+2016-04-26,PP16,mail-voting,county,Somerset,"",ALL,ALL,accepted,151
+2016-04-26,PP16,mail-voting,county,Somerset,"",ALL,ALL,rejected,8
+2016-04-26,PP16,mail-voting,county,Talbot,"",ALL,ALL,sent,572
+2016-04-26,PP16,mail-voting,county,Talbot,"",ALL,ALL,received,453
+2016-04-26,PP16,mail-voting,county,Talbot,"",ALL,ALL,accepted,446
+2016-04-26,PP16,mail-voting,county,Talbot,"",ALL,ALL,rejected,7
+2016-04-26,PP16,mail-voting,county,Washington,"",ALL,ALL,sent,1536
+2016-04-26,PP16,mail-voting,county,Washington,"",ALL,ALL,received,1166
+2016-04-26,PP16,mail-voting,county,Washington,"",ALL,ALL,accepted,1146
+2016-04-26,PP16,mail-voting,county,Washington,"",ALL,ALL,rejected,20
+2016-04-26,PP16,mail-voting,county,Wicomico,"",ALL,ALL,sent,996
+2016-04-26,PP16,mail-voting,county,Wicomico,"",ALL,ALL,received,772
+2016-04-26,PP16,mail-voting,county,Wicomico,"",ALL,ALL,accepted,756
+2016-04-26,PP16,mail-voting,county,Wicomico,"",ALL,ALL,rejected,16
+2016-04-26,PP16,mail-voting,county,Worcester,"",ALL,ALL,sent,862
+2016-04-26,PP16,mail-voting,county,Worcester,"",ALL,ALL,received,701
+2016-04-26,PP16,mail-voting,county,Worcester,"",ALL,ALL,accepted,686
+2016-04-26,PP16,mail-voting,county,Worcester,"",ALL,ALL,rejected,15
+2016-04-26,PP16,mail-voting,county,"","",Board Action,ALL,rejected,26
+2016-04-26,PP16,mail-voting,county,"","",Identification of DL# or SS# was not timely received,ALL,rejected,14
+2016-04-26,PP16,mail-voting,county,"","",Identification was received but did not satisfy the identification requirements,ALL,rejected,12
+2016-04-26,PP16,mail-voting,county,"","",Identifying Mark on Ballot,ALL,rejected,18
+2016-04-26,PP16,mail-voting,county,"","",Late for election,ALL,rejected,1190
+2016-04-26,PP16,mail-voting,county,"","",No Absentee ballot application,ALL,rejected,3
+2016-04-26,PP16,mail-voting,county,"","",No signature,ALL,rejected,161
+2016-04-26,PP16,mail-voting,county,"","",Surrendered absentee ballot at polls,ALL,rejected,22
+2016-04-26,PP16,mail-voting,county,"","",Used Agent and Ballot Envelope not sealed,ALL,rejected,0
+2016-04-26,PP16,mail-voting,county,"","",Voted more than one ballot,ALL,rejected,52
+2016-04-26,PP16,mail-voting,county,"","",Voter Cancelled,ALL,rejected,7

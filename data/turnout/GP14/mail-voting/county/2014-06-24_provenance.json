@@ -1,0 +1,19 @@
+{
+  "source_id": "sbe-turnout-gp14-mail-voting-county-20140624-e7a9044a8e79",
+  "source_url": "https://elections.maryland.gov/elections/archive/2014/turnout/primary/GP14_Absentee Voting by County.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "GP14 mail-voting (county) as of 2014-06-24",
+  "fetch_date": "2026-12-19T18:13:26+00:00",
+  "parse_date": "2026-12-19T18:13:39+00:00",
+  "sha256_original": "e7a9044a8e79ffe82f2e27c3de1294a9a1e1d9b29003eb453d2643c1590ab2e2",
+  "parser_version": "skipjack 0.2.0",
+  "election": "GP14",
+  "family": "mail-voting",
+  "geography": "county",
+  "notes": "GP14 mail-voting (county) snapshot, reconciled against its printed totals.",
+  "extraction_method": "pdf text",
+  "checks": {
+    "rows": 111,
+    "as_of": "2014-06-24"
+  }
+}

@@ -912,5 +912,45 @@ nav.breadcrumb { display: block; }
 .method-picker[hidden] { display: none; }
 .method-picker select { width: auto; margin: 0; padding: 0.25rem 2rem 0.25rem 0.6rem; }
 
+/* Rejected ballots (templates/_rejections.html, web/rejections.py). The reasons and the
+   provisional dispositions take the validated categorical order, slot 1 first; every figure
+   prints its shares or has a table, for the slots below 3:1 on white. */
+.rej-fig { display: block; width: 100%; height: auto; max-width: 600px; margin-bottom: 0.5rem; }
+.rej-rates { max-width: 560px; }
+.rej-caption { margin: 0 0 0.3rem; }
+.rej-bar { fill: #c27f17; }
+.rej-bar-muted, .rej-key-state { fill: #898781; background: #898781; }
+.rej-key-county { background: #c27f17; }
+.rej-bar-label, .rej-bar-value { font-size: 12px; fill: #0b0b0b; }
+.rej-bar-label-muted { fill: #52514e; }
+.rej-gap { fill: #898781; font-style: italic; }
+.rej-rates g:hover .rej-bar { opacity: 0.85; }
+.rej-seg { stroke: none; }
+.rej-stack rect:hover { stroke: #0b0b0b; stroke-width: 1.5; }
+.rej-late, .rej-key-late, .rej-not_registered, .rej-key-not_registered, .rej-full, .rej-key-full { fill: #257de0; background: #257de0; }
+.rej-signature, .rej-key-signature, .rej-not_eligible, .rej-key-not_eligible { fill: #f47230; background: #f47230; }
+.rej-board, .rej-key-board, .rej-wrong_party, .rej-key-wrong_party, .rej-part, .rej-key-part { fill: #00b894; background: #00b894; }
+.rej-mark, .rej-key-mark, .rej-already_voted, .rej-key-already_voted { fill: #f2a600; background: #f2a600; }
+.rej-id, .rej-key-id { fill: #ee7fac; background: #ee7fac; }
+.rej-voted, .rej-key-voted, .rej-application, .rej-key-application { fill: #008a17; background: #008a17; }
+.rej-eligible, .rej-key-eligible, .rej-envelope, .rej-key-envelope { fill: #6a4ce2; background: #6a4ce2; }
+.rej-other, .rej-key-other, .rej-rejected, .rej-key-rejected { fill: #ec4647; background: #ec4647; }
+/* where counties differ: a dot per county, the state's rate a dark line. Above and below
+   the state are the diverging pair's poles, red and blue, with gray between */
+.rej-dot { stroke: #ffffff; stroke-width: 1.5; }
+.rej-dot:hover { stroke: #0b0b0b; }
+.rej-dot-above, .rej-key-above { fill: #ec4647; background: #ec4647; }
+.rej-dot-close, .rej-key-close { fill: #b4b2a9; background: #b4b2a9; }
+.rej-dot-below, .rej-key-below { fill: #257de0; background: #257de0; }
+.rej-dot-small, .rej-key-small { fill: #ffffff; stroke: #898781; background: #ffffff; box-shadow: inset 0 0 0 1.5px #898781; }
+.rej-state-line { stroke: #0b0b0b; stroke-width: 1.5; stroke-dasharray: 4 3; }
+/* the small multiples: the county's columns, the state's rate a dark tick across each */
+.rej-col { fill: #c27f17; }
+.rej-col-small { fill: #e6cfa4; }
+.rej-state-tick { stroke: #0b0b0b; stroke-width: 1.5; }
+.method-small g:hover .rej-col { opacity: 0.8; }
+.rej-members dt { font-weight: 600; margin-top: 0.4rem; }
+.rej-members dd { margin-left: 0; font-size: 0.9rem; }
+
 /* the split ticket comparison's arrows: gray, since each column already names its party */
 .cvr-arrow { color: #898781; font-size: 0.75em; margin-left: 0.25em; }

@@ -150,7 +150,12 @@ def elections(conn: sqlite3.Connection) -> list[dict]:
     snapshot dates it covers, per report family; an election without a config entry
     reads under its code.
     """
-    codes = [r[0] for r in conn.execute("SELECT DISTINCT election FROM turnout_counts")]
+    codes = [
+        r[0]
+        for r in conn.execute("SELECT DISTINCT election FROM turnout_counts")
+        # an earlier election read only for its rejected ballots has no page of its own
+        if not (r[0] in ELECTIONS and ELECTIONS[r[0]].rejections_only)
+    ]
     out = []
     for code in sorted(
         codes,
