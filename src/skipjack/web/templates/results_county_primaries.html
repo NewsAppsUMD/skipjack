@@ -1,0 +1,16 @@
+{% extends "_county_results_base.html" %}
+{% block heading %}primaries, over time{% endblock %}
+{% block county %}
+<p class="secondary">Each party's primary voters in {{ trends.county }} since
+    {{ trends.elections[0].year }}, and who won each primary contest here.</p>
+
+<nav class="subnav" aria-label="Sections of this page">
+    <a href="#electorate">The electorate</a>
+    {% for pf, label in [("dem", "Democratic"), ("rep", "Republican"), ("non", "Nonpartisan")] if pf in primary_parties %}<a href="#{{ pf }}-primaries">{{ label }}</a>
+    {% endfor %}
+</nav>
+
+{{ t.primaries(trends, plots) }}
+
+{{ r.source_strip(sources, data_page, "this page") }}
+{% endblock %}

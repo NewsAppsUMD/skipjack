@@ -101,9 +101,21 @@ def results_urls(conn: sqlite3.Connection) -> list[str]:
         urls += [f"{base}{c}/" for c in contest_slugs_for(conn, e["code"])]
     if urls:
         urls.append("/results/county/")
-        if vote_methods.load(conn) is not None:
+        methods = vote_methods.load(conn)
+        if methods is not None:
             urls.append("/results/methods/")
-        urls += [f"/results/county/{c}/" for c in county_slugs(conn)]
+        try:
+            rejected = rejections.load(conn)
+        except sqlite3.OperationalError:  # an older database's turnout table
+            rejected = None
+        for c in county_slugs(conn):
+            # a county's overview and the pages under it; the voting page needs figures
+            urls += [f"/results/county/{c}/", f"/results/county/{c}/offices/"]
+            if (methods and vote_methods.place(methods, c)) or (
+                rejected and rejections.place(rejected, c)
+            ):
+                urls.append(f"/results/county/{c}/voting/")
+            urls.append(f"/results/county/{c}/primaries/")
     return urls
 
 

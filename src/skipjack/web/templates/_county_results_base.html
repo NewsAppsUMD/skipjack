@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_results.html" as r with context %}
+{% import "_macros.html" as m with context %}
+{% import "_results_trends.html" as t with context %}
+{% import "_unofficial.html" as u with context %}
+{% import "_vote_methods.html" as vm with context %}
+{% import "_cvr.html" as cvr with context %}
+{% import "_rejections.html" as rj with context %}
+{# A county's results over time: the frame its overview and the pages under it share. A page
+   sets its own title word, intro, section menu and sections. #}
+{% block title %}{{ trends.county }}: {{ "results over time" if not part else part_label|lower ~ ", over time" }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ base }}/static/charts.css">
+{% endblock %}
+
+{% block content %}
+<div class="viz-root">
+{% if part %}
+{{ r.breadcrumb(none, [("By county, over time", base ~ "/results/county/"), (trends.county, base ~ "/results/county/" ~ trends.slug ~ "/"), (part_label, none)]) }}
+{% else %}
+{{ r.breadcrumb(none, [("By county, over time", base ~ "/results/county/"), (trends.county, none)]) }}
+{% endif %}
+{{ m.county_nav("results", trends.county) }}
+<h1>{{ trends.county }}: {% block heading %}results over time{% endblock %}</h1>
+{{ u.banner(full=false) }}
+<nav class="subnav county-parts" aria-label="{{ trends.county|possessive }} results over time">
+    {% for p in parts %}<a href="{{ base }}{{ p.href }}"{% if p.key == part %} aria-current="page"{% endif %}>{{ p.label }}</a>
+    {% endfor %}
+</nav>
+{% block county %}{% endblock %}
+</div>
+{% endblock %}

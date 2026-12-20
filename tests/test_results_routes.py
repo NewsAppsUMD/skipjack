@@ -516,11 +516,23 @@ def test_trends_index_lists_every_county_with_the_shift_and_the_map(history_clie
 def test_trends_county_page_sections_and_links(history_client):
     html = history_client.get("/results/county/allegany/").text
     assert "<h1>Allegany: results over time</h1>" in html
-    for anchor in ("lean", "ballot", "federal", "state", "county", "ticket", "ballots",
-                   "primaries", "disagreements", "winners"):  # fmt: skip
-        assert f'href="#{anchor}"' in html, anchor
+    for anchor in ("lean", "ballot", "ballots", "disagreements", "more"):
+        assert f'<h2 id="{anchor}">' in html, anchor
+    # the page menu: the overview is current, and each page under it is linked
+    assert '<a href="/results/county/allegany/" aria-current="page">Overview</a>' in html
+    for part in ("offices", "voting", "primaries"):
+        assert f'<a href="/results/county/allegany/{part}/">' in html, part
+    offices = history_client.get("/results/county/allegany/offices/").text
+    assert "<h1>Allegany: offices, over time</h1>" in offices
+    assert '<a href="/results/county/allegany/offices/" aria-current="page">Offices</a>' in offices
+    for anchor in ("federal", "state", "county", "ticket", "winners"):
+        assert f'href="#{anchor}"' in offices, anchor
     for level in ("Federal", "State", "County"):
-        assert f'<h2 id="{level.lower()}">{level}</h2>' in html
+        assert f'<h2 id="{level.lower()}">{level}</h2>' in offices
+    # the grid's office names lead to the offices page, where the same links stay in the page
+    assert 'href="/results/county/allegany/offices/#sheriff"' in html
+    assert 'href="#sheriff"' in offices
+    assert history_client.get("/results/county/allegany/nope/").status_code == 404
     # the ballot grid links each margin cell to the election's county page
     grid = html[html.index('id="ballot"') :]
     assert '<a href="/results/gg22/county/allegany/#' in grid
@@ -535,10 +547,39 @@ def test_trends_county_page_tables_carry_the_summary(history_client):
     html = history_client.get("/results/county/allegany/").text
     lean = html[html.index('id="lean"') : html.index('id="ballot"')]
     assert "2022" in lean and "2024" in lean
-    winners = html[html.index('id="winners"') :]
+    offices = history_client.get("/results/county/allegany/offices/").text
+    winners = offices[offices.index('id="winners"') :]
     assert "Sal Sheriff (REP)" in winners and "2022, 2024" in winners
-    primaries = html[html.index('id="primaries"') : html.index('id="disagreements"')]
+    primaries = history_client.get("/results/county/allegany/primaries/").text
+    assert "<h1>Allegany: primaries, over time</h1>" in primaries
     assert "Wes Moore" in primaries and "Dan Cox" in primaries
+    assert '<h2 id="dem-primaries">Democratic primaries</h2>' in primaries
+    assert 'href="#dem-primaries"' in primaries and 'href="#non-primaries"' not in primaries
+
+
+def test_county_primaries_page_shows_the_newest_year_and_folds_the_rest(history_client, data):
+    add(data, "GP22", "Allegany", "dem", "Governor / Lt. Governor", "",
+        [("Wes Moore", "DEM", True, {"early": 50}), ("Tom Perez", "DEM", False, {"early": 40})])  # fmt: skip
+    html = history_client.get("/results/county/allegany/primaries/").text
+    dem = html[html.index('id="dem-primaries"') : html.index('id="rep-primaries"')]
+    # 2026 is open under its own heading; 2022 is behind its year, with its contests counted
+    assert dem.index("<h3>2026</h3>") < dem.index('<details class="primary-year">')
+    assert dem.count('<details class="primary-year">') == 1
+    folded = dem[dem.index('<details class="primary-year">') :]
+    assert "<summary>2022" in folded and "1 contest</span>" in folded
+    assert "Tom Perez" not in dem and folded.count("Wes Moore") == 1  # the winner, not the field
+    rep = html[html.index('id="rep-primaries"') :]
+    assert "<h3>2026</h3>" in rep and "primary-year" not in rep  # one year: nothing to fold
+
+
+def test_county_overview_sends_an_old_section_link_to_its_page(history_client):
+    html = history_client.get("/results/county/allegany/").text
+    script = html[html.index("const moved = {") :]
+    for old, page in (("winners", "offices"), ("rejections", "voting"), ("primaries", "primaries")):
+        assert f'{old}: "{page}"' in script
+    assert "location.replace(" in script
+    # only the overview held those sections
+    assert "const moved" not in history_client.get("/results/county/allegany/offices/").text
 
 
 def test_trends_unknown_county_is_404(history_client):
@@ -578,15 +619,19 @@ def test_source_links_can_carry_the_election(history_client, data):
 
 def test_trends_county_page_draws_each_section_with_a_table_twin(history_client):
     html = history_client.get("/results/county/allegany/").text
-    sections = ["lean", "ballot", "federal", "ticket", "split-tickets", "ballots", "primaries",
-                "disagreements"]  # fmt: skip
-    for a, b in zip(sections, sections[1:], strict=False):
-        part = html[html.index(f'id="{a}"') : html.index(f'id="{b}"')]
-        if a in ("lean", "ballot", "ticket", "ballots", "primaries"):
-            assert (
-                "<svg" in part and '<details class="trend-table"><summary>Table</summary>' in part
-            ), a
-    lean = html[html.index('id="lean"') : html.index('id="ballot"')]
+    offices = history_client.get("/results/county/allegany/offices/").text
+    primaries = history_client.get("/results/county/allegany/primaries/").text
+    twin = '<details class="trend-table"><summary>Table</summary>'
+    for page, sections in (
+        (html, ["lean", "more", "ballot", "ballots", "disagreements"]),
+        (offices, ["ticket", "split-tickets"]),
+        (primaries, ["electorate", "dem-primaries"]),
+    ):
+        for a, b in zip(sections, sections[1:], strict=False):
+            part = page[page.index(f'id="{a}"') : page.index(f'id="{b}"')]
+            if a != "more":
+                assert "<svg" in part and twin in part, a
+    lean = html[html.index('id="lean"') : html.index('id="more"')]
     # the lead sentence and the hero figures: Cox +20 in 2022, Trump +39.6 in 2024
     flat = " ".join(lean.split())
     assert "Allegany has voted Republican for president or governor in 2 of 2 generals since 2022" in flat  # fmt: skip
@@ -595,14 +640,14 @@ def test_trends_county_page_draws_each_section_with_a_table_twin(history_client)
     assert "<strong>19.6 points</strong> toward Republicans since 2022" in lean
     assert 'class="trend-dot-rep"' in lean and "lean vs. the state" in lean
     assert "<title>2022 Governor: Allegany R+20.0, Maryland R+30.0, lean +10.0</title>" in lean
-    grid = html[html.index('id="ballot"') : html.index('id="federal"')]
+    grid = html[html.index('id="ballot"') : html.index('id="ballots"')]
     assert 'id="trend-hatch"' in grid and 'class="trend-cell trend-absent"' in grid
     assert 'class="trend-cell trend-only-rep"' in grid and ">R+20<" in grid
     assert "<title>2022 Sheriff: R+25.0</title>" in grid and "<title>2024 Sheriff: only a Republican on the ballot</title>" in grid  # fmt: skip
     # the federal level: the president has one point, so a table alone, no card
-    federal = html[html.index('id="federal"') : html.index('id="state"')]
+    federal = offices[offices.index('id="federal"') : offices.index('id="state"')]
     assert "<svg" not in federal and 'id="president"' in federal
-    county = html[html.index('id="county"') : html.index('id="ticket"')]
+    county = offices[offices.index('id="county"') : offices.index('id="ticket"')]
     assert '<article class="viz-card trend-card" id="sheriff">' in county
     assert (
         "trend-line-rep" in county
@@ -611,30 +656,37 @@ def test_trends_county_page_draws_each_section_with_a_table_twin(history_client)
         and ">38%<" in county
     )  # the latest shares
     # the split tickets come from the committed cast vote records, not the fixture database
-    ticket = html[html.index('id="ticket"') : html.index('id="split-tickets"')]
+    ticket = offices[offices.index('id="ticket"') : offices.index('id="split-tickets"')]
     assert "2022, Governor" in ticket and "Sheriff: Dem share 37.5%, 2.5 points below the Democratic ticket" in ticket  # fmt: skip
     assert 'role="group" aria-label="2022, Governor:' in ticket and 'role="img"' not in ticket
     assert "Presidential years have no county offices on the ballot." in ticket
+    voting = history_client.get("/results/county/allegany/voting/").text
     assert (
-        html.count('<div class="trend-scroll"><svg') == 8
+        sum(p.count('<div class="trend-scroll"><svg') for p in (html, offices, primaries, voting))
+        == 8
     )  # every full-width figure scrolls, the three vote-method filters among them
-    ballots = html[html.index('id="ballots"') : html.index('id="primaries"')]
+    ballots = html[html.index('id="ballots"') : html.index('id="disagreements"')]
     assert (
         'class="trend-col trend-col-pres"' in ballots and ">101<" in ballots
     )  # the 2024 total, the max and latest
-    primaries = html[html.index('id="primaries"') : html.index('id="disagreements"')]
     assert ">D 73%<" in primaries  # 131 Democratic ballots of 180
-    assert "None" not in html
+    # the overview's lines about the pages under it
+    more = html[html.index('id="more"') : html.index('id="ballot"')]
+    assert "offices on its general ballots since 2022" in more
+    assert "voted on the Democratic ballot" in more and "% Democratic." in more
+    for page in (html, offices, primaries, voting):
+        assert "None" not in page
 
 
 def test_trends_county_page_marks_new_lines_on_a_redistricted_series(history_client, data):
     for code, name in (("GG18", "Dave Trone"), ("PG24", "April Delaney")):
         add(data, code, "Allegany", "all", "U.S. Congress", "6",
             [("Neil Parrott", "REP", False, {"early": 55}), (name, "DEM", True, {"early": 45})])  # fmt: skip
-    html = history_client.get("/results/county/allegany/").text
-    federal = html[html.index('id="federal"') : html.index('id="state"')]
+    offices = history_client.get("/results/county/allegany/offices/").text
+    federal = offices[offices.index('id="federal"') : offices.index('id="state"')]
     assert 'id="us_house-6"' in federal and ">new lines<" in federal
     assert "Lines redrawn for 2022." in federal
+    html = history_client.get("/results/county/allegany/").text
     # a general without a top-of-ticket contest leaves a gap, not a crash
     assert "2018" in html[html.index('id="lean"') : html.index('id="ballot"')]
 
@@ -646,12 +698,13 @@ def test_trends_baltimore_city_level_is_the_city(history_client, data):
             [("Rep R", "REP", False, {"early": 30}), ("Dem D", "DEM", True, {"early": 70})])  # fmt: skip
     add(data, "PG24", "Baltimore City", "all", "Mayor", "",
         [("Rep M", "REP", False, {"early": 20}), ("Dem M", "DEM", True, {"early": 80})])  # fmt: skip
-    html = history_client.get("/results/county/baltimore-city/").text
+    html = history_client.get("/results/county/baltimore-city/offices/").text
     assert '<h2 id="county">City</h2>' in html and '<a href="#county">City</a>' in html
     # the city elects its offices in presidential years, so the ticket caption does not deny it
-    ticket = html[html.index('id="ticket"') : html.index('id="ballots"')]
+    ticket = html[html.index('id="ticket"') : html.index('id="winners"')]
     assert "2024, President" in ticket and "Presidential years have no county offices" not in ticket
-    assert '<h2 id="county">County</h2>' in history_client.get("/results/county/allegany/").text
+    allegany = history_client.get("/results/county/allegany/offices/").text
+    assert '<h2 id="county">County</h2>' in allegany
 
 
 def test_possessive_filter_follows_ap_style(history_client, data):

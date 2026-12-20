@@ -202,7 +202,7 @@ def test_each_kind_has_its_own_page(conn):
     for html in (mail, prov):
         assert html.count("data-method-filter hidden") == 1
         assert 'data-variant="primary" hidden' in html
-        assert 'href="/results/county/allegany/#rejections"' in html
+        assert 'href="/results/county/allegany/voting/#rejections"' in html
         assert "/static/vote_methods.js" in html
         assert 'href="/turnout/rejections/">Rejected ballots</a>' in html  # breadcrumb
     assert "2022 general: 1.1% (22 of 2,000 received)" in mail
@@ -222,9 +222,11 @@ def test_the_county_section_and_the_links(conn):
     # a county's results-over-time page needs a result to exist
     add(conn, "GG22", "Allegany", "all", "Governor / Lt. Governor", "",
         [("Moore", "DEM", True, {"early": 25, "election_night": 50})])  # fmt: skip
-    county = client.get("/results/county/allegany/").text
+    county = client.get("/results/county/allegany/voting/").text
+    assert "<h1>Allegany: how people voted, over time</h1>" in county
     assert '<h2 id="rejections">Rejected ballots</h2>' in county
-    assert 'href="#rejections"' in county and 'href="/turnout/rejections/mail/"' in county
+    assert 'href="/turnout/rejections/mail/"' in county
+    assert 'id="rejections"' not in client.get("/results/county/allegany/").text
     assert "2022 general, Allegany: 2.0% (20 of 1,000 received)" in county
     assert "2022 general, Maryland: 1.1%" in county
     nav = client.get("/about").text
@@ -313,5 +315,5 @@ def test_the_county_comparison_prints_its_cutoffs(conn):
     assert "in the 2022 general, when the state rejected 1.1%, 1.4% or more counted" in flat
     add(conn, "GG22", "Allegany", "all", "Governor / Lt. Governor", "",
         [("Moore", "DEM", True, {"early": 25, "election_night": 50})])  # fmt: skip
-    county = " ".join(client.get("/results/county/allegany/").text.split())
+    county = " ".join(client.get("/results/county/allegany/voting/").text.split())
     assert "when the state rejected 1.1% of mail-in ballots, 1.4% or more counted" in county

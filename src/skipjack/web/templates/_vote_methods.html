@@ -94,7 +94,7 @@
 
 {# One county's small multiple under each filter, linked to its results-over-time page. #}
 {% macro small(s) -%}
-<a class="method-small" href="{{ base }}/results/county/{{ s.slug }}/#methods">
+<a class="method-small" href="{{ base }}/results/county/{{ s.slug }}/voting/#methods">
     <h3>{{ s.name }}</h3>
     {% for v in s.variants %}
     <div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
@@ -122,7 +122,7 @@
     <text x="{{ tk.x }}" y="{{ p.top - 10 }}" class="trend-tick">{{ tk.label }}</text>
     {% endfor %}
     {% for r in p.rows %}
-    <a href="{{ base }}/results/county/{{ r.slug }}/#methods"><text x="{{ p.label_x }}" y="{{ r.y + 4 }}" class="trend-label{% if r.differs %} method-differs{% endif %}">{{ r.name }}</text></a>
+    <a href="{{ base }}/results/county/{{ r.slug }}/voting/#methods"><text x="{{ p.label_x }}" y="{{ r.y + 4 }}" class="trend-label{% if r.differs %} method-differs{% endif %}">{{ r.name }}</text></a>
     <text x="{{ p.gap_x }}" y="{{ r.y + 4 }}" class="trend-tick trend-tick-end{% if r.differs %} method-differs{% endif %}">{{ r.gap }}</text>
     <line x1="{{ p.left }}" y1="{{ r.y }}" x2="{{ p.right }}" y2="{{ r.y }}" class="method-row-rule"></line>
     {% for d in r.dots %}<circle cx="{{ d.x }}" cy="{{ r.y }}" r="5" class="method-dot method-{{ d.method }}"><title>{{ d.title }}</title></circle>{% endfor %}
@@ -145,7 +145,7 @@
     <tbody>
         {% for r in e.rows %}
         <tr>
-            <th scope="row"><a href="{{ base }}/results/county/{{ r.slug }}/#methods">{{ r.name }}</a></th>
+            <th scope="row"><a href="{{ base }}/results/county/{{ r.slug }}/voting/#methods">{{ r.name }}</a></th>
             <td class="num" data-sort="{{ r.gap|round(2) }}">{{ r.gap_text }}</td>
             {% for m in r.methods %}<td class="num" data-sort="{{ m.diff|round(2) }}">{{ r.diffs[loop.index0] }}</td>{% endfor %}
             <td class="num"{% if r.average is not none %} data-sort="{{ r.average|round(2) }}"{% endif %}>{{ r.average_text if r.average_text is not none else "—" }}</td>

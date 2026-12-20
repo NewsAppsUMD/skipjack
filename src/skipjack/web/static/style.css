@@ -633,6 +633,17 @@ tr[id^="county-"]:target > * { background: #fbf1cf !important; }
     border-bottom: 2px solid var(--pico-primary);
 }
 
+/* A county's results pages: the menu of its pages, and an earlier primary folded by year. */
+.county-parts { font-weight: 500; }
+.county-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.county-cards article { margin: 0; padding: 1rem 1.25rem; }
+.county-cards h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.county-cards p { margin-bottom: 0.4rem; }
+.primary-year { margin: 0; padding: 0.45rem 0; border-top: 1px solid var(--pico-table-border-color); }
+.primary-year > summary { font-weight: 600; cursor: pointer; }
+.primary-year > summary .muted { font-weight: 400; margin-left: 0.4rem; }
+.primary-year[open] > summary { margin-bottom: 0.5rem; }
+
 /* Where a page's numbers came from. */
 .source-strip {
     background: var(--cream);

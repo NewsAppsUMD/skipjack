@@ -1,0 +1,42 @@
+{% extends "_county_results_base.html" %}
+{% block heading %}offices, over time{% endblock %}
+{% block county %}
+<p class="secondary">Every office {{ trends.county }} has voted on in a general election since
+    {{ trends.generals[0].year }}: each party's share, how county offices ran against the top
+    of the ticket, and who won.</p>
+
+<nav class="subnav" aria-label="Sections of this page">
+    <a href="#federal">Federal</a>
+    <a href="#state">State</a>
+    <a href="#county">{{ t.level_label("county", "County", trends) }}</a>
+    <a href="#ticket">Against the ticket</a>
+    {% if split %}<a href="#split-tickets">Split tickets</a>{% endif %}
+    <a href="#winners">Winners</a>
+</nav>
+
+{% for lv in trends.levels %}
+<section aria-labelledby="{{ lv.level }}">
+<h2 id="{{ lv.level }}">{{ t.level_label(lv.level, lv.label, trends) }}</h2>
+{{ t.level(lv, trends, plots) }}
+</section>
+{% endfor %}
+
+<section aria-labelledby="ticket">
+<h2 id="ticket">Against the ticket</h2>
+<p>How county offices ran against the top of the ticket.</p>
+{{ t.ticket_gap(trends, plots) }}
+</section>
+
+{% if split %}{{ cvr.split_history(split, split_plot, trends.county) }}{% endif %}
+
+<section aria-labelledby="winners">
+<h2 id="winners">Winners</h2>
+<p>Who has won each office in {{ trends.county }}, general by general.</p>
+{{ t.winners_wall(trends) }}
+</section>
+
+<p class="note">Congressional districts were redrawn for 2012 and 2022, legislative districts for
+    2014 and 2022; county council and commissioner lines are detected from the districts on the
+    ballot and may miss a redraw that kept the same numbers.</p>
+{{ r.source_strip(sources, data_page, "this page") }}
+{% endblock %}

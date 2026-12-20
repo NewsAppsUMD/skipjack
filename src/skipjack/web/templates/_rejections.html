@@ -121,7 +121,7 @@
     {% endfor %}
     <line x1="{{ p.state_x }}" y1="{{ p.top - 6 }}" x2="{{ p.state_x }}" y2="{{ p.bottom }}" class="rej-state-line"></line>
     {% for r in p.rows %}
-    <a href="{{ base }}/results/county/{{ r.slug }}/#rejections"><text x="{{ p.label_x }}" y="{{ r.y + 4 }}" class="trend-label trend-tick-end{% if r.side == 'above' %} method-differs{% endif %}">{{ r.name }}</text></a>
+    <a href="{{ base }}/results/county/{{ r.slug }}/voting/#rejections"><text x="{{ p.label_x }}" y="{{ r.y + 4 }}" class="trend-label trend-tick-end{% if r.side == 'above' %} method-differs{% endif %}">{{ r.name }}</text></a>
     <line x1="{{ p.left }}" y1="{{ r.y }}" x2="{{ p.right }}" y2="{{ r.y }}" class="method-row-rule"></line>
     <circle cx="{{ r.x }}" cy="{{ r.y }}" r="5" class="rej-dot rej-dot-{{ r.side }}"><title>{{ r.title }}</title></circle>
     {% endfor %}
@@ -141,7 +141,7 @@
     <tbody>
         {% for r in e.plot.rows %}
         <tr>
-            <th scope="row"><a href="{{ base }}/results/county/{{ r.slug }}/#rejections">{{ r.name }}</a></th>
+            <th scope="row"><a href="{{ base }}/results/county/{{ r.slug }}/voting/#rejections">{{ r.name }}</a></th>
             <td class="num" data-sort="{{ r.base }}">{{ "{:,}".format(r.base) }}</td>
             <td class="num" data-sort="{{ r.rejected }}">{{ "{:,}".format(r.rejected) }}</td>
             <td class="num" data-sort="{{ r.rate|round(4) }}">{{ r.rate_text }}</td>
@@ -187,7 +187,7 @@
 
 {# One county's small multiple, linked to its results-over-time page. #}
 {% macro small(s, f) -%}
-<a class="method-small" href="{{ base }}/results/county/{{ s.slug }}/#rejections">
+<a class="method-small" href="{{ base }}/results/county/{{ s.slug }}/voting/#rejections">
     <h3>{{ s.name }}</h3>
     {% for v in s.variants %}
     <div data-variant="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>

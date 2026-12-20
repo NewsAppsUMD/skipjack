@@ -187,7 +187,9 @@ def test_page_urls_include_every_results_page_per_election():
         assert "/results/county/" in urls
         assert "/results/methods/" in urls
         for slug in results_trends.county_slugs(conn):
-            assert f"/results/county/{slug}/" in urls
+            # a county's overview and the pages under it
+            for part in ("", "offices/", "voting/", "primaries/"):
+                assert f"/results/county/{slug}/{part}" in urls
 
 
 @needs_db

@@ -1,0 +1,63 @@
+{% extends "_county_results_base.html" %}
+{% block county %}
+<p class="secondary">Every general and primary election since {{ trends.elections[0].year }},
+    from the State Board of Elections' county results: {{ trends.generals|length }}
+    general{{ "s" if trends.generals|length != 1 }} and {{ trends.primaries|length }}
+    primar{{ "y" if trends.primaries|length == 1 else "ies" }}.</p>
+
+<section aria-labelledby="lean">
+<h2 id="lean">Lean</h2>
+{{ t.lean(trends, plots) }}
+</section>
+
+<section aria-labelledby="more">
+<h2 id="more">More on {{ trends.county }}</h2>
+<div class="county-cards">
+    {% for p in parts if p.key %}
+    <article>
+        <h3><a href="{{ base }}{{ p.href }}">{{ p.label }}</a></h3>
+        {% if cards[p.key] %}<p>{{ cards[p.key] }}</p>{% endif %}
+        <p class="note">{{ {"offices": "Each office's results, ticket-splitting and every winner.",
+                            "voting": "Election Day, early and mail voting, and rejected ballots.",
+                            "primaries": "Each party's primary voters and winners."}[p.key] }}</p>
+    </article>
+    {% endfor %}
+</div>
+</section>
+
+<section aria-labelledby="ballot">
+<h2 id="ballot">The ballot</h2>
+<p>Every office {{ trends.county }} has voted on, with the margin in each general election.
+    Each office's chart is on the <a href="{{ base }}{{ series_base }}">offices page</a>.</p>
+{{ t.ballot_grid(trends, plots) }}
+</section>
+
+<section aria-labelledby="ballots">
+<h2 id="ballots">Ballots cast</h2>
+<p>Votes for president or governor in {{ trends.county }}, general by general.</p>
+{{ t.ballots_cast(trends, plots) }}
+</section>
+
+<section aria-labelledby="disagreements">
+<h2 id="disagreements">Disagreements with the state</h2>
+{{ t.disagreements(trends) }}
+</section>
+
+{{ r.source_strip(sources, data_page, "this page") }}
+{% endblock %}
+
+{% block scripts %}
+{# The sections this page held before it was split: an old link's #section goes to its page. #}
+<script>
+(() => {
+    const moved = {
+        federal: "offices", state: "offices", county: "offices", ticket: "offices",
+        "split-tickets": "offices", winners: "offices",
+        methods: "voting", rejections: "voting", primaries: "primaries",
+    };
+    const id = location.hash.slice(1);
+    const page = moved[id] || (id && !document.getElementById(id) ? "offices" : null);
+    if (page) location.replace(page + "/" + (id === "primaries" ? "" : "#" + id));
+})();
+</script>
+{% endblock %}

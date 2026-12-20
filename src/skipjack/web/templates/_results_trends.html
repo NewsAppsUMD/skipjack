@@ -164,7 +164,7 @@
         {% if row.level_header %}
         <text x="4" y="{{ row.y + 15 }}" class="trend-level">{{ level_label(row.level, row.label, trends) }}</text>
         {% else %}
-        <a href="{{ row.href }}"><text x="{{ g.label_x }}" y="{{ row.y + 15 }}" class="trend-label"><title>{{ row.title }}</title>{{ row.label }}</text></a>
+        <a href="{{ (base ~ series_base) if series_base }}{{ row.href }}"><text x="{{ g.label_x }}" y="{{ row.y + 15 }}" class="trend-label"><title>{{ row.title }}</title>{{ row.label }}</text></a>
         {% endif %}
         {% endfor %}
         {% for c in g.cells %}
@@ -201,7 +201,7 @@
         <tr class="group"><th scope="rowgroup" colspan="{{ trends.generals|length + 1 }}">{{ level_label(level.level, level.label, trends) }}</th></tr>
         {% for s in level.offices %}
         <tr>
-            <th scope="row"><a href="#{{ s.id }}">{{ s.title }}</a></th>
+            <th scope="row"><a href="{{ (base ~ series_base) if series_base }}#{{ s.id }}">{{ s.title }}</a></th>
             {% for p in s.general %}
             <td class="num">{% if p is none %}<span class="muted">&mdash;</span>{% elif p.contested %}<a href="{{ base }}{{ p.href }}">{{ short_margin(p.margin) }}</a>{% elif p.dem %}<a href="{{ base }}{{ p.href }}">D only</a>{% elif p.rep %}<a href="{{ base }}{{ p.href }}">R only</a>{% else %}<a href="{{ base }}{{ p.href }}">nonpartisan</a>{% endif %}</td>
             {% endfor %}
@@ -472,13 +472,43 @@
 {%- endmacro %}
 
 {# The primaries: who turned out for each party's ballot, and who won each contest. #}
+{# One year's primary winners for a party: ``rows`` are (series, point) pairs. #}
+{% macro primary_year_table(rows, label, year, trends, disagreed) -%}
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">{{ label }} primary winners in {{ trends.county }}, {{ year }}</caption>
+    <thead>
+        <tr>
+            <th scope="col">Contest</th>
+            <th scope="col">Winner</th>
+            <th scope="col" class="num">Share</th>
+            <th scope="col" class="num">Candidates</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s, p in rows %}
+        <tr>
+            <th scope="row"><a href="{{ base }}{{ p.href }}">{{ s.title }}</a></th>
+            <td>{% if p.winner %}{{ p.winner.name }}{% if p.href in disagreed %} <span class="tag">&ne; statewide</span>{% endif %}{% else %}<span class="muted">{{ "not yet called" if p.unofficial else "&mdash;"|safe }}</span>{% endif %}</td>
+            <td class="num">{% if p.winner %}{{ m.p(p.winner.share, 1) }}{% else %}<span class="muted">&mdash;</span>{% endif %}</td>
+            <td class="num">{{ p.candidates }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{# The primaries page: the electorate, then each party's winners, the newest primary shown and
+   each earlier one folded behind its year. #}
 {% macro primaries(trends, plots) -%}
 {% if not trends.primaries %}
 <p class="muted">No primary results on file for {{ trends.county }}.</p>
 {% else %}
 {% set disagreed = trends.summary.disagreements|map(attribute="href")|list %}
 {% set p = plots.electorate %}
-<h3>The primary electorate</h3>
+<section aria-labelledby="electorate">
+<h2 id="electorate">The primary electorate</h2>
 {% if p %}
 <figure class="trend">
     {{ legend(p.legend) }}
@@ -492,36 +522,26 @@
 {% else %}
 {{ electorate_table(trends) }}
 {% endif %}
+</section>
 {% for pf, label in [("dem", "Democratic"), ("rep", "Republican"), ("non", "Nonpartisan")] %}
 {% set rows = [] %}
 {% for level in trends.levels %}{% for s in level.offices if pf in s.primary %}{% for p in s.primary[pf] if p %}{% set _ = rows.append((s, p)) %}{% endfor %}{% endfor %}{% endfor %}
 {% if rows %}
-<h3>{{ label }} primaries</h3>
-<div class="overflow-auto">
-<table class="results-table compact">
-    <caption class="sr-only">{{ label }} primary winners in {{ trends.county }}, by contest and year</caption>
-    <thead>
-        <tr>
-            <th scope="col">Year</th>
-            <th scope="col">Contest</th>
-            <th scope="col">Winner</th>
-            <th scope="col" class="num">Share</th>
-            <th scope="col" class="num">Candidates</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for s, p in rows|sort(attribute="1.year") %}
-        <tr>
-            <th scope="row">{{ p.year }}{{ unofficial_tag(p.unofficial) }}</th>
-            <td><a href="{{ base }}{{ p.href }}">{{ s.title }}</a></td>
-            <td>{% if p.winner %}{{ p.winner.name }}{% if p.href in disagreed %} <span class="tag">&ne; statewide</span>{% endif %}{% else %}<span class="muted">{{ "not yet called" if p.unofficial else "&mdash;"|safe }}</span>{% endif %}</td>
-            <td class="num">{% if p.winner %}{{ m.p(p.winner.share, 1) }}{% else %}<span class="muted">&mdash;</span>{% endif %}</td>
-            <td class="num">{{ p.candidates }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-</div>
+<section aria-labelledby="{{ pf }}-primaries">
+<h2 id="{{ pf }}-primaries">{{ label }} primaries</h2>
+{% for year, mine in rows|groupby("1.year")|reverse %}
+{% set tag = unofficial_tag(mine[0][1].unofficial) %}
+{% if loop.first %}
+<h3>{{ year }}{{ tag }}</h3>
+{{ primary_year_table(mine, label, year, trends, disagreed) }}
+{% else %}
+<details class="primary-year">
+    <summary>{{ year }}{{ tag }} <span class="muted">{{ mine|length }} contest{{ "s" if mine|length != 1 }}</span></summary>
+    {{ primary_year_table(mine, label, year, trends, disagreed) }}
+</details>
+{% endif %}
+{% endfor %}
+</section>
 {% endif %}
 {% endfor %}
 <p class="note">The winner is the State Board's flag: the nominee, or for a county office the

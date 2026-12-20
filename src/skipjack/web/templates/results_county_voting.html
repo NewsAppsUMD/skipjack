@@ -1,0 +1,40 @@
+{% extends "_county_results_base.html" %}
+{% block heading %}how people voted, over time{% endblock %}
+{% block county %}
+<p class="secondary">How {{ trends.county|possessive }} voters cast their ballots, and how often
+    its board rejected a mail-in or provisional ballot, against the state.</p>
+
+{% if methods %}
+<section aria-labelledby="methods" data-methods>
+<h2 id="methods">How votes were cast</h2>
+<p>{{ trends.county|possessive }} votes for president or governor on Election Day, during early
+    voting, by mail or on a provisional ballot. <a href="{{ base }}/results/methods/">Every county
+    and the state</a>.</p>
+{{ vm.filter_slot(methods.filters) }}
+{{ vm.figure(methods, "How " ~ trends.county|possessive ~ " votes for president or governor were cast, by general election") }}
+</section>
+{% endif %}
+
+{% if rejected %}
+<section aria-labelledby="rejections" data-methods>
+<h2 id="rejections">Rejected ballots</h2>
+<p>The share of {{ trends.county|possessive }} mail-in ballots received, and provisional
+    ballots cast, that its board rejected, against the state's, from the board's certified
+    reports. An election counts as more or less often when the county's share is at least 25%
+    higher or lower than the state's{% if rejected.example %}: in the {{ rejected.example.label }},
+    when the state rejected {{ rejected.example.state }} of mail-in ballots,
+    {{ rejected.example.hi }} or more counted as higher and {{ rejected.example.lo }} or less
+    as lower{% endif %}. Every county, and why ballots were rejected:
+    <a href="{{ base }}/turnout/rejections/mail/">mail-in</a> and
+    <a href="{{ base }}/turnout/rejections/provisional/">provisional</a>.</p>
+{{ rj.filter_slot(rejected.filters) }}
+{% for f in rejected.families %}{{ rj.county_family(f, trends.county) }}{% endfor %}
+</section>
+{% endif %}
+
+{{ r.source_strip(sources, data_page, "this page") }}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ base }}/static/vote_methods.js"></script>
+{% endblock %}

@@ -137,8 +137,8 @@ def test_methods_page_and_county_section(conn):
     client = TestClient(create_app())
     html = client.get("/results/methods/").text
     assert "<h1>How Marylanders vote</h1>" in html
-    assert 'href="/results/county/allegany/#methods"' in html
-    assert 'href="/results/county/garrett/#methods"' in html
+    assert 'href="/results/county/allegany/voting/#methods"' in html
+    assert 'href="/results/county/garrett/voting/#methods"' in html
     assert "every general election from 2020 to 2022" in " ".join(html.split())
     assert html.count("data-method-filter hidden") == 1  # the script reveals it
     assert 'data-variant="governor" hidden' in html
@@ -147,9 +147,11 @@ def test_methods_page_and_county_section(conn):
     assert "/static/vote_methods.js" in html
     assert "Election Day voting fell about as fast as statewide" in html
     assert "method-flag" not in html and "Election Day 10% in 2020" not in html
-    county = client.get("/results/county/allegany/").text
+    county = client.get("/results/county/allegany/voting/").text
     assert '<h2 id="methods">How votes were cast</h2>' in county
-    assert 'href="#methods"' in county and 'href="/results/methods/"' in county
+    assert 'href="/results/methods/"' in county
+    overview = client.get("/results/county/allegany/").text
+    assert 'id="methods"' not in overview and "on Election Day" in overview  # its card's line
     assert 'href="/results/methods/"' in client.get("/results/").text
 
 

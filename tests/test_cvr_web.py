@@ -828,7 +828,7 @@ def test_a_primarys_county_page_has_no_split_tickets():
 @needs_cvr
 @needs_db
 def test_the_over_time_page_charts_each_generals_split_share():
-    text = _page("/results/county/kent/")
+    text = _page("/results/county/kent/offices/")
     assert 'id="split-tickets"' in text and 'href="#split-tickets"' in text
     for s in cvr.county_split_history("Kent"):
         assert f"{s['year']}: Kent" in text and f"{s['year']}: Maryland" in text

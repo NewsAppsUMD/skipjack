@@ -496,43 +496,134 @@ async def ballots_election(request: Request, code: str):
     )
 
 
-@router.get("/county/{county_slug}/")
-async def trends_county(request: Request, county_slug: str):
+# a county's results over time: an overview and the pages under it, in the page menu's order
+COUNTY_PARTS = (
+    ("", "Overview"),
+    ("offices", "Offices"),
+    ("voting", "How people voted"),
+    ("primaries", "Primaries"),
+)
+
+
+def _county_cards(trends: dict, methods: dict | None) -> dict[str, str]:
+    """A line for each page under a county's overview, from figures the overview has already
+    loaded; a page with nothing to say gets no line."""
+    out: dict[str, str] = {}
+    counts = {lv["level"]: len(lv["offices"]) for lv in trends["levels"]}
+    if sum(counts.values()):
+        out["offices"] = (
+            f"{sum(counts.values())} offices on its general ballots since "
+            f"{trends['generals'][0]['year']}: {counts.get('federal', 0)} federal, "
+            f"{counts.get('state', 0)} state and {counts.get('county', 0)} local."
+        )
+    if methods and methods["table"]:
+        row = methods["table"][0]
+        shares = ", ".join(
+            f"{round(c['share'])}% {word}"
+            for c, word in zip(row["cells"], ("on Election Day", "early", "by mail"), strict=False)
+        )
+        out["voting"] = f"In the {row['year']} general, {shares}."
+    latest = next(
+        (
+            (e, pe)
+            for e, pe in zip(
+                reversed(trends["primaries"]),
+                reversed(trends["summary"]["primary_electorate"]),
+                strict=True,
+            )
+            if pe and pe.get("dem") and pe.get("rep")
+        ),
+        None,
+    )
+    if latest:
+        e, pe = latest
+        out["primaries"] = (
+            f"In the {e['year']} primary, {pe['dem']['total']:,} voted on the Democratic "
+            f"ballot and {pe['rep']['total']:,} on the Republican: "
+            f"{pe['dem_share_of_two']:.1f}% Democratic."
+        )
+    return out
+
+
+def _primary_parties(trends: dict) -> list[str]:
+    """The party files with a primary contest in the county, for the primaries page's menu."""
+    found = {
+        pf
+        for level in trends["levels"]
+        for s in level["offices"]
+        for pf, points in s["primary"].items()
+        if any(points)
+    }
+    return [pf for pf in ("dem", "rep", "non") if pf in found]
+
+
+def _county_trends_page(request: Request, county_slug: str, part: str):
+    """One page of a county's results over time. Each loads only the figures it shows; the
+    overview also loads the vote methods, for its line about them."""
     with get_db() as conn:
         trends = results_trends.county_trends(conn, county_slug)
         if trends is None:
             raise HTTPException(status_code=404)
         sources = source_links(conn, trends["source_ids"], with_election=True)
         context = _trends_context(conn, trends["generals"])
-        methods = vote_methods.county_figures(conn, county_slug)
-        rejected = rejections.county_figures(conn, county_slug)
-    plots = results_trends_plot.county_plots(trends)
-    split = cvr.county_split_history(trends["county"])
-    split_plot = (
-        cvr_plot.bars(
-            [(f"{s['year']}: {where}", row["split_pct"])
-             for s in split
-             for where, row in ((trends["county"], s["row"]), (cvr.STATE, s["state"]))],
-            lambda v: f"{v:.1f}%",
-            muted=lambda label: label.endswith(cvr.STATE),
-        )
-        if split
-        else None
-    )  # fmt: skip
+        methods = rejected = None
+        if part in ("", "voting"):
+            methods = vote_methods.county_figures(conn, county_slug)
+        if part == "voting":
+            rejected = rejections.county_figures(conn, county_slug)
+    if part == "voting" and not (methods or rejected):
+        raise HTTPException(status_code=404)
+    split = split_plot = None
+    if part == "offices":
+        split = cvr.county_split_history(trends["county"])
+        split_plot = (
+            cvr_plot.bars(
+                [(f"{s['year']}: {where}", row["split_pct"])
+                 for s in split
+                 for where, row in ((trends["county"], s["row"]), (cvr.STATE, s["state"]))],
+                lambda v: f"{v:.1f}%",
+                muted=lambda label: label.endswith(cvr.STATE),
+            )
+            if split
+            else None
+        )  # fmt: skip
+    home = f"/results/county/{county_slug}/"
     return _render(
         request,
-        "results_county_trends.html",
+        f"results_county_{part or 'overview'}.html",
         {
             "trends": trends,
-            "plots": plots,
+            "plots": results_trends_plot.county_plots(trends),
             "sources": sources,
             "methods": methods,
             "rejected": rejected,
             "split": split,
             "split_plot": split_plot,
+            "part": part,
+            "part_label": dict(COUNTY_PARTS)[part],
+            "cards": _county_cards(trends, methods) if not part else {},
+            "primary_parties": _primary_parties(trends),
+            "parts": [
+                {"key": k, "label": label, "href": home + (f"{k}/" if k else "")}
+                for k, label in COUNTY_PARTS
+            ],
+            # the ballot grid's offices are on the offices page
+            "series_base": "" if part == "offices" else f"{home}offices/",
             **context,
         },
     )
+
+
+@router.get("/county/{county_slug}/")
+async def trends_county(request: Request, county_slug: str):
+    return _county_trends_page(request, county_slug, "")
+
+
+@router.get("/county/{county_slug}/{part}/")
+async def trends_county_part(request: Request, county_slug: str, part: str):
+    if part not in {k for k, _ in COUNTY_PARTS if k}:
+        raise HTTPException(status_code=404)
+    return _county_trends_page(request, county_slug, part)
 
 
 @router.get("/{slug}/")
