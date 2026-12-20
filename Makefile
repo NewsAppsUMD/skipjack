@@ -1,4 +1,4 @@
-.PHONY: fetch parse turnout results results-unofficial voterfile cvr race build-db site serve test clean turnout-model turnout-compare
+.PHONY: fetch parse turnout results results-unofficial voterfile cvr race reports build-db site serve test clean turnout-model turnout-compare
 
 fetch:
 	uv run skipjack fetch
@@ -45,6 +45,12 @@ race:
 	uv run skipjack race-input --path "$(VOTERFILE_DIR)" --out "$(RACE_DIR)"
 	Rscript scripts/race/predict_race.R "$(RACE_DIR)/$$(ls -1 "$(RACE_DIR)" | sort | tail -1)"
 	uv run skipjack voterfile --path "$(VOTERFILE_DIR)" --race-predictions "$(RACE_DIR)/$$(ls -1 "$(RACE_DIR)" | sort | tail -1)" --force
+
+# The board's Recent Reports page: archive its files, then parse the 2026 precinct reference and
+# the Schaefer Center wait-time tables into data/reports/. Usage: make reports
+reports:
+	uv run skipjack reports-fetch
+	uv run skipjack reports-parse
 
 build-db:
 	uv run skipjack build-db

@@ -13,6 +13,7 @@ unofficial results (results_unofficial) are offered only while the count runs, a
 newest snapshot: once the certified results are published they are no longer offered.
 The cast vote record aggregates (cvr: the county tables under cvr/<CODE>/ and the two
 analyses' tables under cvr/analyses/) are mounted and served wholesale; they hold no voter data.
+The reports files (the 2026 precinct reference and the wait-time tables) are mounted too.
 """
 
 from __future__ import annotations
@@ -31,8 +32,9 @@ DOWNLOAD_ROOTS = (
     "results_unofficial",
     "turnout_model",
     "cvr",
+    "reports",
 )
-MOUNTED_ROOTS = ("voter_registration", "voter_file", "turnout_model", "cvr")
+MOUNTED_ROOTS = ("voter_registration", "voter_file", "turnout_model", "cvr", "reports")
 DOWNLOAD_SUFFIXES = {".csv", ".json"}
 GZIP_SUFFIX = ".csv.gz"  # the precinct and question-precinct files
 # Only results/ offers gzipped CSVs: turnout_model's .csv.gz draw files are left out of the

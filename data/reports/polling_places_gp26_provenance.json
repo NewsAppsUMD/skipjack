@@ -1,0 +1,44 @@
+{
+  "source_id": "sbe-report-GP26_State_Precinct_Reference",
+  "source_url": "https://elections.maryland.gov/elections/2026/GP26_State_Precinct_Reference.xlsx",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "State Precinct Reference with Polling Places and Districts",
+  "fetch_date": "2026-12-20T18:52:46+00:00",
+  "parse_date": "2026-12-20T18:58:36+00:00",
+  "sha256_original": "345ab022681e617f499c3ee4fbba8b796bd56537b7b90b28debf514807f30866",
+  "parser_version": "skipjack reports 1",
+  "election": "",
+  "family": "",
+  "geography": "",
+  "notes": "",
+  "extraction_method": "python-calamine; checked against the Pre-003 PDFs read with natural-pdf",
+  "checks": {
+    "counties": 24,
+    "precincts": 1978,
+    "precincts_pdf": 1979,
+    "polling_places": 1462,
+    "polling_places_pdf": 1437,
+    "missing_precincts": [
+      "Prince George's/009-015"
+    ],
+    "place_differences": {
+      "Baltimore County": [
+        212,
+        191
+      ],
+      "Frederick": [
+        56,
+        57
+      ],
+      "Prince George's": [
+        236,
+        231
+      ]
+    },
+    "legislative_corrections": 9,
+    "districts_checked": {
+      "congressional": 33,
+      "legislative": 94
+    }
+  }
+}

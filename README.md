@@ -21,6 +21,8 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
 | **Election results by county** (every contest, candidate and vote type) | Every primary and general from 2010 through 2026 | SBE election data pages, county CSV files |
 | **Election results by precinct** | The same elections, except the 2020 primary, for which the board posted none; through 2018, election-day votes only | SBE election data pages, precinct CSV files by county |
 | **Ballot questions** (For, Against and any third choice, by county and by precinct) | Every general from 2010 through 2026 | SBE election data pages, question CSV files |
+| **Precincts and polling places** (every precinct's polling place, building type, districts and voters by party) | The 2026 primary | SBE State Precinct Reference, XLSX, checked against its Pre-003 precinct counts, PDF |
+| **Wait times by county** (estimated share waiting over 30 minutes; observed time to vote in four jurisdictions) | The 2012 and 2014 generals; the 2016 primary | Schaefer Center studies for the SBE, PDF |
 | **Voter file aggregates** (participation by party, age and district; voting habits; first-time registrants by age at registration) | Snapshots of 2024-09-11, 2025-02-13 and 2026-08-12 | SBE statewide voter list, aggregates only |
 
 ### The site
@@ -119,6 +121,10 @@ It is named for the Chesapeake Bay skipjack, Maryland's state boat.
   August 2026; each earlier pair has its own page),
   by party, county and age, set beside the State Board's monthly reports, plus how many voters from each
   registration year are still on the list. It compares counts only and says so.
+- **Reports**: the SBE's Recent Reports page as a directory, each document summarized with its date,
+  author and who required it, and pages for the two whose numbers are read: precincts and polling
+  places in the 2026 primary by county, and the Schaefer Center's wait times by county (the 2012 and
+  2014 figures are the study's model estimates, and the page says so).
 - **Data**: every CSV and JSON file as a download, each with its provenance file, plus all months of each
   table combined into one file with a `source_id` on every row.
 - **About**: every source document, with a link to the original (the results files are summarized
@@ -157,6 +163,8 @@ brings only httpx, polars and python-calamine, and the `pdf` and `web` extras ad
 | `uv run skipjack turnout-backfill PATH` | Archive the daily mail-in sent-and-returned workbooks in a local clone of maryland_git_scraping (its `absentee/` folder), under each report's printed date; `turnout-parse` then writes them |
 | `make results` | Download and parse the SBE's county results files (`results-fetch`, `results-parse`) into `data/results/`; `uv run skipjack results-fetch --election GP26` does one election |
 | `make results-unofficial` | Snapshot and parse the board's running count of the 2026 general (`unofficial-fetch`, `unofficial-parse`) into `data/results_unofficial/`; does nothing once the certified results are published |
+| `make reports` | Archive the files on the SBE's Recent Reports page (`reports-fetch`) and parse the 2026 precinct reference and the wait-time tables into `data/reports/` (`reports-parse`) |
+| `uv run skipjack reports-check` | Compare the SBE's Recent Reports page with the registry in `pipeline/reports.py` and list links that are new or gone |
 | `make voterfile VOTERFILE_DIR="/path/to/voter files"` | Aggregate a statewide voter file into `data/voter_file/` |
 | `make build-db` | Build `skipjack.db` from everything in `data/` |
 | `make serve` | Run the site with auto-reload |
@@ -299,6 +307,9 @@ data/results_unofficial/<CODE>/<snapshot>/county/<NN>-<county>.csv   one county'
 data/voter_file/<snapshot>/*.json              suppressed aggregates, plus snapshot.json
 data/cvr/<CODE>/*.csv                          county aggregates of the cast vote records
 data/cvr/analyses/<analysis>/*.csv             the ticket gap and Hogan-Trump analyses' tables
+data/reports/precincts_gp26.csv                one row per 2026 primary precinct: polling place, districts, voters by party
+data/reports/polling_places_gp26.csv           one row per polling place (a building: name and address)
+data/reports/wait_times.csv                    the Schaefer Center's wait times by county (estimated and observed)
 ```
 
 Combined files for the whole history (`registration_monthly_all.csv`, `registration_activity_all.csv`

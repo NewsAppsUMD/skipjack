@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% import "_rejections.html" as rj with context %}
+{% block title %}Wait times{% endblock %}
+
+{% block content %}
+{% set t = page.totals %}
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ base }}/reports/">Reports</a> &rsaquo; <span aria-current="page">Wait times</span></nav>
+<h1>Wait times</h1>
+<p class="secondary">How long Marylanders waited to vote in the 2012 and 2014 generals and the
+    2016 primary, from three studies the University of Baltimore's Schaefer Center did for the
+    State Board of Elections. The 2012 and 2014 figures are the study's estimates from a model,
+    not measurements.</p>
+
+<section aria-labelledby="estimated">
+<h2 id="estimated">Estimated waits of more than 30 minutes, 2012 and 2014</h2>
+<p class="trend-lead">In the 2012 presidential general the study estimated that
+    {{ "{:.1f}".format(t.GG12_early.share) }}% of early voters and
+    {{ "{:.1f}".format(t.GG12_election_day.share) }}% of Election Day voters waited more than 30
+    minutes. In the 2014 governor's race, with lower turnout, it put those shares at
+    {{ "{:.1f}".format(t.GG14_early.share) }}% and {{ "{:.1f}".format(t.GG14_election_day.share) }}%.</p>
+
+{% for ch in page.charts %}
+<figure class="trend">
+    {% set caption = "Estimated share of " ~ ch.label|lower ~ " voters who waited more than 30 minutes, 2012 general, by county" %}
+    <p class="rej-caption">{{ ch.label }}, 2012: estimated share waiting more than 30 minutes</p>
+    {{ rj.rate_svg(ch.plot, caption) }}
+    <figcaption class="muted">{{ ch.top.county }} had the highest estimated share
+        ({{ "{:.1f}".format(ch.top["GG12_" ~ ch.period].share) }}%); in
+        {{ ch.none_2012 }} counties the study estimated nobody waited that long. In 2014 no county
+        topped {{ "{:.1f}".format(ch.max_2014["GG14_" ~ ch.period].share) }}%
+        ({{ ch.max_2014.county }}).</figcaption>
+</figure>
+{% endfor %}
+
+<div class="overflow-auto">
+<table class="results-table compact" data-sortable>
+    <caption class="sr-only">Estimated voters waiting more than 30 minutes, by county, 2012 and 2014 generals</caption>
+    <thead>
+        <tr>
+            <th scope="col" rowspan="2">County</th>
+            <th scope="colgroup" colspan="2" class="num">2012 early voting</th>
+            <th scope="colgroup" colspan="2" class="num">2012 Election Day</th>
+            <th scope="colgroup" colspan="2" class="num">2014 early voting</th>
+            <th scope="colgroup" colspan="2" class="num">2014 Election Day</th>
+        </tr>
+        <tr>
+            {% for _ in range(4) %}<th scope="col" class="num">Voted</th><th scope="col" class="num">Share waiting 30+ min.</th>{% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in page.rows if not r.state %}
+        <tr>
+            <th scope="row">{{ r.county }}</th>
+            {% for key in ("GG12_early", "GG12_election_day", "GG14_early", "GG14_election_day") %}
+            <td class="num">{{ "{:,}".format(r[key].voted) }}</td>
+            <td class="num" data-sort="{{ r[key].share }}">{{ "{:.1f}".format(r[key].share) }}%</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot><tr>
+        <th scope="row">Maryland</th>
+        {% for key in ("GG12_early", "GG12_election_day", "GG14_early", "GG14_election_day") %}
+        <td class="num">{{ "{:,}".format(t[key].voted) }}</td>
+        <td class="num">{{ "{:.1f}".format(t[key].share) }}%</td>
+        {% endfor %}
+    </tr></tfoot>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="observed">
+<h2 id="observed">Observed time to vote, 2016 primary</h2>
+<p>In the 2016 primary, the first on paper ballots, observers timed voters from joining the line
+    to casting a ballot at 37 polling places in four jurisdictions, chosen because they had had long
+    lines before. The average voter took 8 minutes 29 seconds.</p>
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">Observed minutes from joining the line to casting a ballot, 2016 primary</caption>
+    <thead><tr><th scope="col">Jurisdiction</th><th scope="col">When</th><th scope="col" class="num">Median</th><th scope="col" class="num">Most common</th><th scope="col" class="num">Range</th></tr></thead>
+    <tbody>
+        {% for o in page.observed %}
+        <tr><th scope="row">{{ o.county }}</th><td>{{ o.period_label }}</td><td class="num">{{ o.median }} min.</td><td class="num">{{ o.mode }} min.</td><td class="num">{{ o.range }} min.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="notes">
+<h2 id="notes">How to read this</h2>
+<ul>
+    <li>The 2012 and 2014 shares are model estimates. The Schaefer Center fitted a simulation of each
+        polling place to reported and observed waits, then estimated how many voters in each county
+        waited more than 30 minutes. Observers watched only the five largest jurisdictions in 2014.</li>
+    <li>"Voted" is the number of early or Election Day voters the study used for each county.</li>
+    <li>The 2016 times run from joining the line to casting a ballot, so they include voting itself.
+        They come from four jurisdictions only and are not comparable with the 2012 and 2014 estimates.
+        The range is the longest observed time less the shortest.</li>
+    <li>Summaries of all three studies are on the <a href="{{ base }}/reports/">reports page</a>.</li>
+</ul>
+</section>
+
+<div class="source-strip">
+    <strong>Source:</strong> the Schaefer Center's
+    <a href="{{ page.study_2014.url }}">{{ page.study_2014.title }}</a> ({{ page.study_2014.date_label }}), Table 7, and
+    <a href="{{ page.study_2016.url }}">{{ page.study_2016.title }}</a> ({{ page.study_2016.date_label }}), Tables 12 and 13.
+    Download <a href="{{ base }}/downloads/reports/wait_times.csv">the figures</a> (CSV).
+</div>
+{% endblock %}

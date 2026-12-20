@@ -13,6 +13,7 @@ from polars.exceptions import PolarsError
 
 from skipjack.models import SCHEMA_SQL
 from skipjack.pipeline.officials import load_officials
+from skipjack.pipeline.reports_data import load_reports
 from skipjack.pipeline.provenance import sidecar_path
 from skipjack.pipeline.results import (
     COUNTY_CODES,
@@ -931,6 +932,7 @@ def build(db_path: Path = DB_PATH, data_dir: Path = DATA_DIR) -> Path:
     counts["results_questions"] = load_results_questions(conn, data_dir)
     counts["results_unofficial"] = load_results_unofficial(conn, data_dir)
     counts["officials"] = load_officials(conn, data_dir)
+    counts["reports"] = load_reports(conn, data_dir)
     conn.commit()
     conn.close()
 

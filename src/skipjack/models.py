@@ -410,4 +410,76 @@ CREATE TABLE IF NOT EXISTS congress_members (
     icpsr_id TEXT,
     wikipedia_id TEXT
 );
+
+-- The board's Recent Reports page (press_room/reports.html), one row per link, from the
+-- registry in skipjack.pipeline.reports. date is ISO, as precise as the document gives it.
+CREATE TABLE IF NOT EXISTS reports (
+    slug TEXT PRIMARY KEY,
+    position INTEGER NOT NULL,
+    report_group TEXT NOT NULL,
+    title TEXT NOT NULL,
+    url TEXT NOT NULL,
+    source_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    date TEXT,
+    author TEXT,
+    pages INTEGER,
+    summary TEXT NOT NULL,
+    required_by TEXT,
+    data TEXT
+);
+
+-- The 2026 primary's State Precinct Reference: one row per precinct (DDD-PPP, as the results
+-- files write it), its polling place and districts, and its voters by party as the workbook
+-- counts them. A precinct with pieces in two districts lists both, space-separated.
+CREATE TABLE IF NOT EXISTS report_precincts (
+    source_id TEXT REFERENCES sources(source_id),
+    county TEXT NOT NULL,
+    precinct TEXT NOT NULL,
+    pieces INTEGER NOT NULL,
+    place_id TEXT NOT NULL,
+    legislative TEXT,
+    congressional TEXT,
+    councilmanic TEXT,
+    dem INTEGER NOT NULL,
+    rep INTEGER NOT NULL,
+    non INTEGER NOT NULL,
+    voters INTEGER NOT NULL,
+    PRIMARY KEY (county, precinct)
+);
+
+-- One row per polling place in that workbook (a building: its name and address).
+CREATE TABLE IF NOT EXISTS report_polling_places (
+    source_id TEXT REFERENCES sources(source_id),
+    county TEXT NOT NULL,
+    place_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    address TEXT NOT NULL,
+    city TEXT,
+    zip TEXT,
+    building_type TEXT,
+    college_nearby INTEGER NOT NULL,
+    college_name TEXT,
+    precincts INTEGER NOT NULL,
+    voters INTEGER NOT NULL
+);
+
+-- The Schaefer Center's wait times by county: basis 'estimated' rows are Table 7 of the 2014
+-- study (its model's count of voters waiting over 30 minutes, 2012 and 2014 generals); basis
+-- 'observed' rows are Tables 12 and 13 of the 2016 study (minutes from joining the line to
+-- casting a ballot, four jurisdictions). period is 'early' or 'election_day'.
+CREATE TABLE IF NOT EXISTS report_wait_times (
+    source_id TEXT REFERENCES sources(source_id),
+    study TEXT NOT NULL,
+    election TEXT NOT NULL,
+    county TEXT NOT NULL,
+    period TEXT NOT NULL,
+    basis TEXT NOT NULL,
+    voted INTEGER,
+    waited_over_30 INTEGER,
+    share_over_30 REAL,
+    median_minutes REAL,
+    mode_minutes REAL,
+    range_minutes REAL
+);
 """

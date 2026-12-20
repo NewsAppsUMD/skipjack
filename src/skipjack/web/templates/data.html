@@ -150,6 +150,22 @@
 {% endfor %}
 {% endif %}
 
+{% if report_files %}
+<h2>Board reports</h2>
+<p>
+    Figures read from the State Board's <a href="{{ base }}/reports/">reports</a>: the 2026
+    primary's precincts and polling places, and the Schaefer Center's wait times by county.
+    Each CSV has a provenance file with its source, checksum and checks.
+</p>
+<section class="dataset">
+    <p>
+        {% for f in report_files %}
+        <a href="{{ base }}/downloads/{{ f }}" style="white-space:nowrap">{{ f.split("/")[-1] }}</a>&nbsp;
+        {% endfor %}
+    </p>
+</section>
+{% endif %}
+
 {% if results_sections or unofficial_sections %}
 <h2>Election results</h2>
 <p>

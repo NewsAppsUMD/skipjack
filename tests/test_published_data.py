@@ -64,6 +64,7 @@ def test_downloads_only_include_expected_folders_and_types():
         "results_unofficial",
         "turnout_model",
         "cvr",
+        "reports",
     }
     assert {f.suffix for f in files} <= {".csv", ".json", ".gz"}
     # gzipped only as the precinct files are: results/<CODE>/precinct/ and questions/precinct/

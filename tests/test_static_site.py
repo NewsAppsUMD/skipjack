@@ -109,6 +109,7 @@ def test_downloads_are_only_aggregates():
             "results_unofficial",
             "turnout_model",
             "cvr",
+            "reports",
         }
         for f in files
     )
@@ -195,6 +196,17 @@ def test_page_urls_include_every_results_page_per_election():
 @needs_db
 def test_page_urls_include_the_ballots_pages():
     assert set(static_site.ballots_urls()) <= set(page_urls())
+
+
+@needs_db
+def test_page_urls_include_the_reports_pages():
+    from skipjack.web.db import get_db
+    from skipjack.web.reports import available
+
+    with get_db() as conn:
+        if not available(conn):
+            pytest.skip("skipjack.db has no reports tables")
+    assert {"/reports/", "/reports/precincts/", "/reports/wait-times/"} <= set(page_urls())
 
 
 def test_page_urls_have_no_results_pages_when_the_tables_are_empty(tmp_path, monkeypatch):

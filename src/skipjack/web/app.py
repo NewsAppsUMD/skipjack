@@ -20,6 +20,7 @@ from skipjack.web.routes import (
     voterfile,
     voters,
     race,
+    reports,
     results,
     young,
 )
@@ -82,6 +83,7 @@ def create_app() -> FastAPI:
     application.include_router(race.router)
     application.include_router(turnout.router)
     application.include_router(results.router)
+    application.include_router(reports.router)
     application.include_router(voterfile.router)
     application.include_router(data.router)
     application.include_router(errata.router)

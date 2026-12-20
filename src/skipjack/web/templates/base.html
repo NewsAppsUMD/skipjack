@@ -49,6 +49,7 @@
                             </ul>
                         </details>
                     </li>
+                    <li><a href="{{ base }}/reports/"{% if path.startswith("/reports") %} aria-current="true"{% endif %}>Reports</a></li>
                     <li><a href="{{ base }}/data/"{% if path.startswith("/data") %} aria-current="true"{% endif %}>Data</a></li>
                     <li><a href="{{ base }}/about"{% if path.startswith("/about") %} aria-current="true"{% endif %}>About</a></li>
                 </ul>

@@ -293,6 +293,38 @@ def cmd_congress_fetch(args: argparse.Namespace) -> None:
     print(f"Wrote {dest}")
 
 
+def cmd_reports_fetch(args: argparse.Namespace) -> None:
+    from skipjack.pipeline.reports import fetch
+
+    records = fetch(force=args.force)
+    print(f"Archived {len(records)} files from the board's Recent Reports page")
+
+
+def cmd_reports_parse(args: argparse.Namespace) -> None:
+    from skipjack.pipeline.reports_data import precincts, wait_times
+
+    checks = precincts()
+    print(f"Wrote {checks['precincts']} precincts and {checks['polling_places']} polling places")
+    checks = wait_times()
+    print(f"Wrote {checks['table_7_rows'] + checks['observed_rows']} wait-time rows")
+
+
+def cmd_reports_check(args: argparse.Namespace) -> None:
+    from skipjack.pipeline.reports import PAGE_URL, check
+
+    found = check()
+    if not found["new"] and not found["gone"]:
+        print(f"The registry matches {PAGE_URL}")
+        return
+    for label, urls in (
+        ("New on the page", found["new"]),
+        ("No longer on the page", found["gone"]),
+    ):
+        for url in urls:
+            print(f"{label}: {url}")
+    sys.exit(1)
+
+
 def cmd_build_db(args: argparse.Namespace) -> None:
     from skipjack.pipeline.build_db import build
 
@@ -442,6 +474,18 @@ def main(argv: list[str] | None = None) -> None:
         help="gh-pages commit of unitedstates/congress-legislators (default: pinned)",
     )
 
+    reports_fetch_p = sub.add_parser(
+        "reports-fetch", help="Archive the files on the board's Recent Reports page"
+    )
+    reports_fetch_p.add_argument("--force", action="store_true", help="Fetch again")
+    sub.add_parser(
+        "reports-parse", help="Parse the precinct reference and wait-time tables into CSVs"
+    )
+
+    sub.add_parser(
+        "reports-check", help="List documents new to or gone from the board's Recent Reports page"
+    )
+
     sub.add_parser("build-db", help="Build SQLite database from CSVs")
 
     serve_p = sub.add_parser("serve", help="Run the web server")
@@ -477,6 +521,9 @@ def main(argv: list[str] | None = None) -> None:
         "build-site": cmd_build_site,
         "officials-fetch": cmd_officials_fetch,
         "congress-fetch": cmd_congress_fetch,
+        "reports-fetch": cmd_reports_fetch,
+        "reports-parse": cmd_reports_parse,
+        "reports-check": cmd_reports_check,
         "build-db": cmd_build_db,
         "serve": cmd_serve,
     }

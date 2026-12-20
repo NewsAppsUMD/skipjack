@@ -966,3 +966,11 @@ nav.breadcrumb { display: block; }
 
 /* the split ticket comparison's arrows: gray, since each column already names its party */
 .cvr-arrow { color: #898781; font-size: 0.75em; margin-left: 0.25em; }
+
+/* The reports directory: a heading per board grouping, a short entry per report. */
+.report-group h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+.report { margin-bottom: 1.5rem; }
+.report h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+.report-kind { font-weight: 400; font-size: 0.85rem; }
+.report-meta { color: var(--muted-color, #52514e); font-size: 0.9rem; margin-bottom: 0.4rem; }
+.report-data { font-weight: 600; }

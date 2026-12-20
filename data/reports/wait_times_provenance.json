@@ -1,0 +1,41 @@
+{
+  "source_id": "sbe-report-Wait_Time_Observations_from_2014",
+  "source_url": "https://elections.maryland.gov/press_room/documents/Wait%20Time%20Obersvations%20from%202014.pdf",
+  "source_name": "Maryland State Board of Elections",
+  "document_title": "Wait Time Observations from the 2014 Maryland General Election",
+  "fetch_date": "2026-12-20T18:52:49+00:00",
+  "parse_date": "2026-12-20T18:58:42+00:00",
+  "sha256_original": "39bb7a647bedbcad16961e3d8dcbe46157d68d6ae11587c43463cd26568bc079",
+  "parser_version": "skipjack reports 1",
+  "election": "",
+  "family": "",
+  "geography": "",
+  "notes": "Table 7's figures for 2012 and 2014 are the Schaefer Center's model estimates, not measurements. The 2016 rows are observed times from joining the line to casting the ballot, in four jurisdictions only, from https://elections.maryland.gov/press_room/documents/2016%20Primary_%20Schaefer%20Center%20Wait%20Time%20Study_FINAL.pdf",
+  "extraction_method": "natural-pdf text of Table 7 (2014 study, page 19) and Tables 12 and 13 (2016 study, page 30)",
+  "checks": {
+    "table_7_rows": 96,
+    "table_7_maryland": {
+      "GG12 early": {
+        "voted": 430547,
+        "waited_over_30": 209183,
+        "share_over_30": 48.6
+      },
+      "GG12 election_day": {
+        "voted": 2068531,
+        "waited_over_30": 207398,
+        "share_over_30": 10.0
+      },
+      "GG14 early": {
+        "voted": 307800,
+        "waited_over_30": 695,
+        "share_over_30": 0.2
+      },
+      "GG14 election_day": {
+        "voted": 1350546,
+        "waited_over_30": 1942,
+        "share_over_30": 0.1
+      }
+    },
+    "observed_rows": 7
+  }
+}

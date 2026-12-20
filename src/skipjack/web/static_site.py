@@ -29,6 +29,8 @@ from skipjack.web.compare import snapshot_pairs
 from skipjack.web.county_history import county_document
 from skipjack.web.forecast import available as forecast_available
 from skipjack.web.forecast import report_available
+from skipjack.web.reports import DATA_PAGES, has_data
+from skipjack.web.reports import available as reports_available
 from skipjack.web.db import get_db
 from skipjack.web.downloads import SQLITE_NAME, download_files, results_published
 from skipjack.web.paths import DATA_DIR, PROJECT_ROOT, STATIC_DIR
@@ -177,6 +179,11 @@ def page_urls() -> list[str]:
             rejection_kinds = rejections.slugs(conn)
         except sqlite3.OperationalError:  # an older database's turnout table
             rejection_kinds = []
+        report_pages = (
+            ["/reports/"] + [f"/reports/{p}/" for p in DATA_PAGES if has_data(conn, p)]
+            if reports_available(conn)
+            else []
+        )
         try:
             results_pages = results_urls(conn)
         except sqlite3.OperationalError:  # no results tables in an older database
@@ -208,6 +215,7 @@ def page_urls() -> list[str]:
         urls.append("/results/")
         urls += results_pages
         urls += ballots_urls()  # they link back to /results/, so they come with it
+    urls += report_pages
     urls += [f"/voters/month/{d}/" for d in dates]
     urls += ["/voters/county/"] + [f"/voters/county/{slugify(c)}/" for c in counties]
     if latest_snapshot:

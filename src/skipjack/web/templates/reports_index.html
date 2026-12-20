@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<h1>Reports</h1>
+<p class="secondary">What the State Board of Elections lists on its
+    <a href="{{ page.page_url }}">Recent Reports page</a>: {{ page.count }} documents from
+    {{ page.first }} to {{ page.last }}, on precincts, wait times, early voting, ballot audits and
+    the board's online services. Each is summarized here and links to the board's copy.</p>
+
+{% if page.data_pages %}
+<p>Two of them hold numbers Skipjack reads and checks:
+    {% for d in page.data_pages %}<a href="{{ base }}/reports/{{ d.slug }}/">{{ d.label|lower }}</a>{% if not loop.last %} and {% endif %}{% endfor %}.</p>
+{% endif %}
+
+{% for g in page.groups %}
+<section aria-labelledby="group-{{ loop.index }}" class="report-group">
+<h2 id="group-{{ loop.index }}">{{ g.name }}</h2>
+{% for r in g.reports %}
+<article class="report">
+    <h3><a href="{{ r.url }}">{{ r.title }}</a> <span class="muted report-kind">{{ r.kind }}{% if r.pages %}, {{ r.pages }} page{{ "s" if r.pages != 1 }}{% endif %}</span></h3>
+    <p class="report-meta">{{ r.date_label }}{% if r.author %} &middot; {{ r.author }}{% endif %}{% if r.required_by %} &middot; {{ r.required_by }}{% endif %}</p>
+    <p>{{ r.summary }}</p>
+    {% if r.shared %}<p class="muted">The board links this document under two headings; it is one file.</p>{% endif %}
+</article>
+{% endfor %}
+{% for d in g.data %}<p class="report-data"><a href="{{ base }}/reports/{{ d.slug }}/">{{ d.label }}</a>: the figures, by county.</p>{% endfor %}
+</section>
+{% endfor %}
+
+<div class="source-strip">
+    <strong>Source:</strong> the State Board of Elections'
+    <a href="{{ page.page_url }}">Recent Reports page</a>. Skipjack keeps a copy of each of its
+    {{ page.files }} files. Summaries are Skipjack's, written from the documents; dates, authors
+    and page counts are as each document prints them, and who required each is as the document
+    or the board's page states it.
+</div>
+{% endblock %}

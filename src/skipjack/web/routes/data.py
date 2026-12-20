@@ -336,6 +336,7 @@ async def data_page(request: Request):
             "unofficial_sections": results_unofficial_listing(DATA_DIR),
             "statewide_sections": statewide_listing(),
             "cvr_sections": cvr_listing(DATA_DIR),
+            "report_files": sorted(a for a in available if a.startswith("reports/")),
             "discrepancies": "voter_registration/source_discrepancies.csv" in available,
         },
     )

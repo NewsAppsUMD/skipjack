@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% import "_rejections.html" as rj with context %}
+{% block title %}Precincts and polling places, 2026 primary{% endblock %}
+
+{% block content %}
+{% set s = page.state %}
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ base }}/reports/">Reports</a> &rsaquo; <span aria-current="page">Precincts and polling places</span></nav>
+<h1>Precincts and polling places</h1>
+<p class="secondary">Where Marylanders were assigned to vote in the 2026 primary, from the State
+    Board of Elections' precinct reference: {{ "{:,}".format(s.precincts) }} precincts voting at
+    {{ "{:,}".format(s.places) }} polling places.</p>
+
+<section aria-labelledby="per-place">
+<h2 id="per-place">Voters per polling place</h2>
+<figure class="trend">
+    <p class="trend-lead">A polling place in {{ page.highest.county }} served
+        {{ "{:,.0f}".format(page.highest.per_place) }} voters on average, the most of any county;
+        one in {{ page.lowest.county }} served {{ "{:,.0f}".format(page.lowest.per_place) }}.
+        Statewide the average was {{ "{:,.0f}".format(s.per_place) }}.</p>
+    {% set caption = "Voters assigned to a polling place, on average, by county, 2026 primary" %}
+    <p class="rej-caption">{{ caption }}</p>
+    {{ rj.rate_svg(page.chart, caption) }}
+</figure>
+<p class="muted">Voters are those the board's workbook assigns to each precinct:
+    {{ "{:,}".format(s.voters) }} in all{% if page.registered %}, against
+    {{ "{:,}".format(page.registered.voters) }} active voters in the board's
+    {{ page.registered.month }} registration report{% endif %}. Early voting centers are not in
+    the workbook.</p>
+</section>
+
+<section aria-labelledby="by-county">
+<h2 id="by-county">By county</h2>
+<p>{{ "{:,}".format(s.shared) }} polling places served more than one precinct.
+    {{ "{:.0f}".format(s.schools_share) }}% of polling places were schools.</p>
+<div class="overflow-auto">
+<table class="results-table compact" data-sortable>
+    <caption class="sr-only">Precincts and polling places by county, 2026 primary</caption>
+    <thead><tr>
+        <th scope="col">County</th>
+        <th scope="col" class="num">Precincts</th>
+        <th scope="col" class="num">Polling places</th>
+        <th scope="col" class="num">Voters</th>
+        <th scope="col" class="num">Voters per place</th>
+        <th scope="col" class="num">Places with 2+ precincts</th>
+        <th scope="col" class="num">In schools</th>
+    </tr></thead>
+    <tbody>
+        {% for r in page.rows %}
+        <tr>
+            <th scope="row">{{ r.county }}{% if r.note %}<sup><a href="#differences" aria-label="Counted differently by the board's PDF">*</a></sup>{% endif %}</th>
+            <td class="num">{{ "{:,}".format(r.precincts) }}</td>
+            <td class="num">{{ "{:,}".format(r.places) }}</td>
+            <td class="num">{{ "{:,}".format(r.voters) }}</td>
+            <td class="num">{{ "{:,.0f}".format(r.per_place) }}</td>
+            <td class="num">{{ "{:,}".format(r.shared) }}</td>
+            <td class="num" data-sort="{{ r.schools_share }}">{{ "{:.0f}".format(r.schools_share) }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot><tr>
+        <th scope="row">Maryland</th>
+        <td class="num">{{ "{:,}".format(s.precincts) }}</td>
+        <td class="num">{{ "{:,}".format(s.places) }}</td>
+        <td class="num">{{ "{:,}".format(s.voters) }}</td>
+        <td class="num">{{ "{:,.0f}".format(s.per_place) }}</td>
+        <td class="num">{{ "{:,}".format(s.shared) }}</td>
+        <td class="num">{{ "{:.0f}".format(s.schools_share) }}%</td>
+    </tr></tfoot>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="buildings">
+<h2 id="buildings">What kind of building</h2>
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">Polling places by building type, statewide</caption>
+    <thead><tr><th scope="col">Building, as the board lists it</th><th scope="col" class="num">Polling places</th><th scope="col" class="num">Share</th></tr></thead>
+    <tbody>
+        {% for b in page.buildings %}
+        <tr><th scope="row">{{ b.type }}</th><td class="num">{{ "{:,}".format(b.places) }}</td><td class="num">{{ "{:.1f}".format(b.share) }}%</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<p class="muted">The board marks {{ s.colleges }} polling places as near a college.</p>
+</section>
+
+<section aria-labelledby="largest">
+<h2 id="largest">The largest polling places</h2>
+<div class="overflow-auto">
+<table class="results-table compact">
+    <caption class="sr-only">The ten polling places with the most voters assigned, 2026 primary</caption>
+    <thead><tr><th scope="col">Polling place</th><th scope="col">County</th><th scope="col" class="num">Precincts</th><th scope="col" class="num">Voters</th></tr></thead>
+    <tbody>
+        {% for p in page.largest %}
+        <tr><th scope="row">{{ p.name|title }}, {{ p.city|title }}</th><td>{{ p.county }}</td><td class="num">{{ p.precincts }}</td><td class="num">{{ "{:,}".format(p.voters) }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="differences">
+<h2 id="differences">How to read this</h2>
+<ul>
+    <li>A precinct is counted once however many pieces the board splits it into. A polling place is a
+        building: two entries with the same name and address are one place.</li>
+    <li>The board's three PDFs, dated {{ page.pdfs[0].date_label }}, count precincts and polling
+        places by county and district. The workbook agrees with them on every county's precincts
+        but one: it has no row for {% for c, p in page.missing %}{{ c }} precinct {{ p }}{% endfor %},
+        which the PDFs count and which has certified results.</li>
+    <li>The workbook counts a different number of polling places from the PDF in
+        {{ page.differences|length }} counties: {% for d in page.differences %}{{ d.county }}
+        ({{ d.workbook }} against {{ d.pdf }}){{ ", " if not loop.last else "." }}{% endfor %}
+        The workbook's count is shown.</li>
+    <li>The workbook puts {{ page.corrections }} precincts in a different legislative district from
+        both the PDF and the certified results; the download uses the PDF's district.</li>
+</ul>
+</section>
+
+<div class="source-strip">
+    <strong>Source:</strong> the State Board of Elections'
+    <a href="{{ page.source.url }}">{{ page.source.title }}</a> for the 2026 primary, checked
+    against its precinct counts by <a href="{{ page.pdfs[0].url }}">county</a>,
+    <a href="{{ page.pdfs[1].url }}">congressional district</a> and
+    <a href="{{ page.pdfs[2].url }}">legislative district</a>.
+    Download <a href="{{ base }}/downloads/reports/precincts_gp26.csv">precincts</a> and
+    <a href="{{ base }}/downloads/reports/polling_places_gp26.csv">polling places</a> (CSV).
+</div>
+{% endblock %}
