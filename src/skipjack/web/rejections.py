@@ -606,6 +606,26 @@ def _ticks(top: float) -> list[float]:
     return [0, top]
 
 
+def cutoffs(state_rate: float) -> dict:
+    """The rates at which a county counts as rejecting more or less often than the state:
+    CLOSE (a quarter) above or below the state's rate, as the page prints them."""
+    return {
+        "state": rate_text(state_rate),
+        "hi": rate_text(state_rate * (1 + CLOSE)),
+        "lo": rate_text(state_rate * (1 - CLOSE)),
+    }
+
+
+def example(data: dict, family: str) -> dict | None:
+    """The cutoffs in the latest general with the family's report, to show what "a quarter
+    above or below" means: ``{label, state, hi, lo}``."""
+    state = data["places"][0][family]
+    for e, r in zip(reversed(data["elections"]), reversed(state), strict=True):
+        if r and e["kind"] == "general":
+            return {"label": e["label"], **cutoffs(r["rate"])}
+    return None
+
+
 def county_dots(data: dict, family: str, i: int, top: float) -> dict | None:
     """Every county's rejection rate in election ``i``, highest first, with the state's as a
     line down the chart. Counties with too few ballots to compare are drawn hollow."""
@@ -657,6 +677,7 @@ def county_dots(data: dict, family: str, i: int, top: float) -> dict | None:
         "bottom": height - DOT_BOTTOM,
         "state_x": x(state["rate"]),
         "state_text": f"Statewide {rate_text(state['rate'])}",
+        "cut": cutoffs(state["rate"]),
         "ticks": [{"x": x(v), "label": f"{v:g}%"} for v in _ticks(top)],
         "rows": out,
     }
@@ -669,12 +690,14 @@ def _lead(e: dict, family: str, plot: dict) -> str:
     above = sum(r["side"] == "above" for r in plot["rows"])
     below = sum(r["side"] == "below" for r in plot["rows"])
     many = lambda n: "One county" if n == 1 else f"{n} counties"  # noqa: E731
+    cut = plot["cut"]
     return (
         f"In the {e['label']}, {top['name']} rejected the largest share of its {noun}, "
         f"{top['rate_text']} ({top['rejected']:,} of {top['base']:,}), against "
         f"{plot['state_text'].removeprefix('Statewide ')} statewide. "
-        f"{many(above) if above else 'No county'} rejected a share at least a quarter above "
-        f"the state's; {many(below).lower() if below else 'none'} at least a quarter below."
+        f"{many(above) if above else 'No county'} rejected {cut['hi']} or more, a quarter "
+        f"above the state's share; {many(below).lower() if below else 'none'} rejected "
+        f"{cut['lo']} or less, a quarter below."
     )
 
 
@@ -757,6 +780,7 @@ def family_section(data: dict, family: str) -> dict:
         "family": family,
         "noun": FAMILY_LABELS[family],
         "base_word": BASE_WORD[family],
+        "example": example(data, family),
         "rates": [
             {
                 "key": k,
@@ -904,4 +928,10 @@ def county_figures(conn: sqlite3.Connection, county_slug: str) -> dict | None:
                 "table": table(elections, p[f], state[f]),
             }
         )
-    return {"name": p["name"], "slug": p["slug"], "filters": FILTERS, "families": families}
+    return {
+        "name": p["name"],
+        "slug": p["slug"],
+        "filters": FILTERS,
+        "families": families,
+        "example": example(data, MAIL),
+    }

@@ -87,7 +87,9 @@
 <h2 id="by-county">By county</h2>
 <p>Each county's share of rejected {{ f.noun }} in every election the filter shows, with the
     state's as a line across each column. Above each chart, how many of those elections the
-    county rejected a quarter or more above or below the state's share. Elections in which a
+    county rejected a share at least 25% higher or lower than the state's{% if f.example %}:
+    in the {{ f.example.label }}, when the state rejected {{ f.example.state }},
+    {{ f.example.hi }} or more counted as higher and {{ f.example.lo }} or less as lower{% endif %}. Elections in which a
     county had fewer than {{ page.small_base }} {{ f.noun }} {{ f.base_word }} are drawn pale
     and left out of the count. Each chart has its own scale; the dot charts above compare the
     counties on one.</p>

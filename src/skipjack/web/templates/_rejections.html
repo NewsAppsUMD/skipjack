@@ -164,14 +164,17 @@
     <p class="trend-lead">{{ e.lead }}</p>
     <figure class="trend method-figure">
         <ul class="trend-legend" aria-hidden="true">
-            <li><span class="trend-key rej-key-above"></span>A quarter or more above the state</li>
-            <li><span class="trend-key rej-key-close"></span>Within a quarter</li>
-            <li><span class="trend-key rej-key-below"></span>A quarter or more below</li>
+            {% set cut = e.plot.cut %}
+            <li><span class="trend-key rej-key-above"></span>{{ cut.hi }} or more</li>
+            <li><span class="trend-key rej-key-close"></span>Between {{ cut.lo }} and {{ cut.hi }}</li>
+            <li><span class="trend-key rej-key-below"></span>{{ cut.lo }} or less</li>
             <li><span class="trend-key rej-key-small"></span>Fewer than {{ small_base }} {{ f.base_word }}</li>
         </ul>
         {{ dots_svg(e, f) }}
         <figcaption class="note">Each dot is the share of a county's {{ f.noun }}
-            {{ f.base_word }} that were rejected; the line is the state's. Hover over a dot for
+            {{ f.base_word }} that were rejected; the line is the state's, {{ e.plot.cut.state }}.
+            The cutoffs are a quarter above and below it: 25% of the state's share, not 25
+            percentage points. Hover over a dot for
             the counts, or open the table.</figcaption>
         <details class="trend-table"><summary>Table</summary>
         {{ dots_table(e, f) }}

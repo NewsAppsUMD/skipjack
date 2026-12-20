@@ -294,3 +294,24 @@ def test_real_known_figures_and_reconciliation(real):
                 assert row["full"] + row["part"] + row["rejected"] == row["base"], codes[i]
             if data["reasons"][f][i]:
                 assert sum(data["reasons"][f][i].values()) == row["rejected"], (f, codes[i])
+
+
+def test_cutoffs_are_a_quarter_of_the_states_share_not_points():
+    assert rj.cutoffs(0.46) == {"state": "0.46%", "hi": "0.58%", "lo": "0.35%"}
+    assert rj.cutoffs(20.0) == {"state": "20.0%", "hi": "25.0%", "lo": "15.0%"}
+
+
+def test_the_county_comparison_prints_its_cutoffs(conn):
+    client = TestClient(create_app())
+    flat = " ".join(client.get("/turnout/rejections/mail/").text.split())
+    # the state's mail rate in the 2022 general is 1.1% (22 of 2,000)
+    assert "rejected 1.4% or more, a quarter above the state&#39;s share" in flat or (
+        "rejected 1.4% or more, a quarter above the state's share" in flat
+    )
+    assert "Between 0.83% and 1.4%" in flat
+    assert "not 25 percentage points" in flat
+    assert "in the 2022 general, when the state rejected 1.1%, 1.4% or more counted" in flat
+    add(conn, "GG22", "Allegany", "all", "Governor / Lt. Governor", "",
+        [("Moore", "DEM", True, {"early": 25, "election_night": 50})])  # fmt: skip
+    county = " ".join(client.get("/results/county/allegany/").text.split())
+    assert "when the state rejected 1.1% of mail-in ballots, 1.4% or more counted" in county

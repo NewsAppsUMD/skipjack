@@ -86,8 +86,11 @@
 <h2 id="rejections">Rejected ballots</h2>
 <p>The share of {{ trends.county|possessive }} mail-in ballots received, and provisional
     ballots cast, that its board rejected, against the state's, from the board's certified
-    reports. An election counts as more or less often when the county's share is at least a
-    quarter above or below the state's. Every county, and why ballots were rejected:
+    reports. An election counts as more or less often when the county's share is at least 25%
+    higher or lower than the state's{% if rejected.example %}: in the {{ rejected.example.label }},
+    when the state rejected {{ rejected.example.state }} of mail-in ballots,
+    {{ rejected.example.hi }} or more counted as higher and {{ rejected.example.lo }} or less
+    as lower{% endif %}. Every county, and why ballots were rejected:
     <a href="{{ base }}/turnout/rejections/mail/">mail-in</a> and
     <a href="{{ base }}/turnout/rejections/provisional/">provisional</a>.</p>
 {{ rj.filter_slot(rejected.filters) }}
