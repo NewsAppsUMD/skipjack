@@ -572,6 +572,26 @@ def test_county_primaries_page_shows_the_newest_year_and_folds_the_rest(history_
     assert "<h3>2026</h3>" in rep and "primary-year" not in rep  # one year: nothing to fold
 
 
+def test_county_disagreements_are_totalled_and_folded_by_kind_of_election(history_client):
+    html = history_client.get("/results/county/garrett/").text
+    part = " ".join(html[html.index('id="disagreements"') : html.index("source-strip")].split())
+    part = part.replace("&#39;", "'")
+    # Garrett led Trump in 2024, Cox in 2022 and Felber in the 2026 Democratic primary
+    assert "3 times since 2008, Garrett's voters preferred a candidate who lost statewide" in part
+    assert "2 in general elections and 1 in primaries." in part
+    assert part.count('<details class="primary-year">') == 2 and "<details open" not in part
+    general, primary = part.split('<details class="primary-year">')[1:]
+    assert '<summary>General elections <span class="muted">2 contests, 2022 to 2024' in general
+    assert "Dan Cox (REP) led here; Wes Moore (DEM) won statewide." in general
+    assert '<summary>Primaries <span class="muted">1 contest, 2026</span>' in primary
+    assert "2026 Democratic primary" in primary and "Eric Felber (DEM) led here" in primary
+    # a county with none in a primary says so and folds only the generals
+    allegany = history_client.get("/results/county/allegany/").text
+    part = " ".join(allegany[allegany.index('id="disagreements"') :].split())
+    assert "2 in general elections and none in primaries." in part
+    assert part.count('<details class="primary-year">') == 1 and "<summary>Primaries" not in part
+
+
 def test_county_overview_sends_an_old_section_link_to_its_page(history_client):
     html = history_client.get("/results/county/allegany/").text
     script = html[html.index("const moved = {") :]

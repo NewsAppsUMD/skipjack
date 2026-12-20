@@ -633,7 +633,8 @@ tr[id^="county-"]:target > * { background: #fbf1cf !important; }
     border-bottom: 2px solid var(--pico-primary);
 }
 
-/* A county's results pages: the menu of its pages, and an earlier primary folded by year. */
+/* A county's results pages: the menu of its pages, and a list folded behind its total (an
+   earlier primary's winners, the disagreements with the state). */
 .county-parts { font-weight: 500; }
 .county-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
 .county-cards article { margin: 0; padding: 1rem 1.25rem; }

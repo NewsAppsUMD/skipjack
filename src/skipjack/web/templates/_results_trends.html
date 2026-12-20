@@ -578,21 +578,32 @@
     nearest the results files come to a count of each party's primary voters.</p>
 {%- endmacro %}
 
-{# Statewide contests where the county's leader was not the winner. #}
+{# Statewide contests where the county's leader was not the winner: a total for the generals
+   and one for the primaries, each list folded behind its total. #}
 {% macro disagreements(trends) -%}
 {% set found = trends.summary.disagreements %}
 {% if not found %}
 <p>Never since 2008: in every statewide contest on file, the candidate who led in
     {{ trends.county }} won statewide.</p>
 {% else %}
+{% set generals = found|selectattr("kind", "equalto", "general")|list %}
+{% set primaries = found|selectattr("kind", "equalto", "primary")|list %}
 <p>{{ found|length }} time{{ "s" if found|length != 1 }} since 2008, {{ trends.county|possessive }}
-    voters preferred a candidate who lost statewide.</p>
-<ul>
-    {% for d in found %}
-    <li>{{ d.year }}{% if d.party_label %} {{ d.party_label }}{% endif %}, <a href="{{ base }}{{ d.href }}">{{ d.title }}</a>: {{ d.county_leader.name }}{% if d.county_leader.party|shown_party %} ({{ d.county_leader.party }}){% endif %}
-        led here; {{ d.statewide_winner.name }}{% if d.statewide_winner.party|shown_party %} ({{ d.statewide_winner.party }}){% endif %} won statewide.</li>
-    {% endfor %}
-</ul>
+    voters preferred a candidate who lost statewide: {{ generals|length or "none" }} in general
+    elections and {{ primaries|length or "none" }} in primaries.</p>
+{% for label, rows in [("General elections", generals), ("Primaries", primaries)] %}
+{% if rows %}
+<details class="primary-year">
+    <summary>{{ label }} <span class="muted">{{ rows|length }} contest{{ "s" if rows|length != 1 }}, {{ rows[-1].year }}{% if rows[0].year != rows[-1].year %} to {{ rows[0].year }}{% endif %}</span></summary>
+    <ul>
+        {% for d in rows %}
+        <li>{{ d.year }}{% if d.party_label %} {{ d.party_label }}{% endif %}, <a href="{{ base }}{{ d.href }}">{{ d.title }}</a>: {{ d.county_leader.name }}{% if d.county_leader.party|shown_party %} ({{ d.county_leader.party }}){% endif %}
+            led here; {{ d.statewide_winner.name }}{% if d.statewide_winner.party|shown_party %} ({{ d.statewide_winner.party }}){% endif %} won statewide.</li>
+        {% endfor %}
+    </ul>
+</details>
+{% endif %}
+{% endfor %}
 {% endif %}
 {%- endmacro %}
 
