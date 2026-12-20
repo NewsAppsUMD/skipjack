@@ -1,0 +1,242 @@
+county,election,score,percentile,measures,flagged,drivers
+Frederick,PP20,1.729,99,5,2,turnout_dem -2.5; turnout_rep -2.5; provisional_rejected -1.5
+Garrett,PP24,1.672,98,5,2,early +2.4; turnout_dem +2.1; mail -1.6
+Allegany,GG22,1.66,99,7,2,lean -2.6; ticket +2.3; mail -1.9
+Somerset,PG20,1.658,98,7,1,rolloff -2.6; early +1.9; lean -1.7
+Baltimore City,PG20,1.652,98,7,2,mail +2.6; rolloff -2.2; turnout -1.7
+Anne Arundel,GP26,1.574,98,6,1,mail_rejected -2.5; mail +1.9; turnout_rep -1.7
+Garrett,GG22,1.573,97,7,2,turnout +2.5; lean -2.2; mail -1.9
+Prince George's,GG22,1.568,96,6,1,lean -2.6; mail +1.9; rolloff +1.8
+Washington,GP26,1.533,97,6,1,provisional_rejected -2.0; early +2.0; mail_rejected +1.9
+Baltimore County,GG22,1.508,95,7,1,ticket -2.3; mail +1.8; lean +1.7
+Garrett,PG20,1.505,94,7,2,early +2.5; mail -2.2; turnout +1.6
+Baltimore City,GG22,1.5,93,6,2,provisional_rejected +2.5; mail +2.2; early -1.1
+St. Mary's,PP24,1.468,96,6,1,mail_rejected -2.1; early +1.8; turnout_rep +1.7
+Cecil,PG16,1.466,93,4,1,lean -2.2; ticket -1.6; rolloff +0.9
+Somerset,GG22,1.446,92,7,1,lean -2.6; provisional_rejected +1.7; rolloff -1.5
+Dorchester,PG20,1.423,91,7,1,mail_rejected +2.3; early +1.7; rolloff -1.4
+Frederick,GP26,1.402,95,6,1,provisional_rejected -2.1; early +1.8; mail_rejected +1.5
+St. Mary's,PP20,1.38,94,4,1,mail_rejected -2.5; turnout_rep -0.9; turnout_dem -0.6
+Montgomery,PP20,1.373,93,5,1,mail -2.6; turnout_rep -1.1; turnout_dem -0.8
+Allegany,PG20,1.373,90,7,1,early +2.5; mail -1.7; lean -1.6
+Worcester,PG20,1.37,89,7,2,mail -2.6; early +2.1; mail_rejected +1.2
+Frederick,PG20,1.369,88,7,2,rolloff +2.6; early +2.1; provisional_rejected -1.2
+Harford,PG20,1.351,88,7,1,early +2.5; mail_rejected +1.9; provisional_rejected -1.6
+Washington,GG22,1.34,87,7,1,turnout +2.1; early +1.7; mail -1.5
+Wicomico,GG22,1.339,86,7,1,mail -2.6; lean -1.4; ticket -1.3
+Prince George's,PP20,1.337,92,5,1,turnout_dem +2.1; turnout_rep +1.6; mail +1.3
+St. Mary's,GP22,1.331,92,6,0,mail -1.9; early +1.6; turnout_rep +1.3
+Washington,PP24,1.323,91,6,1,early +2.4; provisional_rejected -1.7; mail_rejected +1.1
+Garrett,PP20,1.319,90,4,1,turnout_dem -2.5; mail -0.6; turnout_rep +0.4
+Somerset,GP18,1.301,89,5,1,mail_rejected -2.5; turnout_dem -1.2; turnout_rep -0.7
+Allegany,GG18,1.297,85,7,1,rolloff +2.2; provisional_rejected -1.9; turnout -1.2
+Howard,GP22,1.292,88,6,1,mail +2.2; turnout_rep +1.5; provisional_rejected -1.4
+Anne Arundel,GP22,1.289,88,6,1,early -2.4; mail +1.7; turnout_rep -0.9
+Harford,PP20,1.273,87,5,0,provisional_rejected -1.9; turnout_dem -1.7; mail +1.2
+Washington,PP20,1.272,86,5,1,turnout_dem -2.5; turnout_rep -1.2; provisional_rejected -0.6
+Allegany,PP20,1.268,85,4,1,turnout_dem -2.1; mail_rejected -1.4; mail -0.4
+Frederick,PP24,1.266,84,6,1,provisional_rejected -2.5; mail_rejected -1.2; turnout_dem -1.1
+Prince George's,GG18,1.264,84,7,0,ticket +1.8; lean -1.8; turnout +1.6
+Caroline,PP24,1.263,83,5,1,turnout_rep -2.5; early +1.0; mail_rejected +0.6
+Harford,GP26,1.258,82,6,0,turnout_rep +1.9; mail_rejected +1.9; provisional_rejected -1.1
+Montgomery,GG18,1.255,83,7,1,turnout +2.5; ticket +1.4; early +1.3
+Kent,GP26,1.253,82,6,0,early -2.0; turnout_rep -1.5; provisional_rejected +1.3
+Somerset,GP22,1.237,81,6,1,mail -2.2; turnout_rep -1.6; turnout_dem -1.0
+Howard,GP26,1.223,80,6,0,mail +1.8; mail_rejected -1.7; turnout_rep -1.4
+Dorchester,GG18,1.222,83,7,0,turnout -1.9; mail -1.7; ticket +1.4
+Montgomery,GP22,1.222,79,6,1,mail_rejected +2.1; mail -1.6; turnout_rep +1.2
+Kent,GP18,1.217,78,5,1,mail_rejected -2.1; early -1.6; turnout_dem -0.5
+Worcester,GG22,1.217,82,6,0,provisional_rejected +1.9; mail -1.6; lean -1.3
+Somerset,GG18,1.216,81,7,1,ticket -2.3; turnout -1.3; mail -1.2
+Worcester,GG26,1.216,80,8,0,ticket +1.8; lean -1.5; early -1.3
+Baltimore City,PP20,1.207,78,5,1,turnout_rep +2.1; mail_rejected +1.2; turnout_dem +0.9
+Garrett,GP22,1.198,77,5,0,mail -1.8; mail_rejected +1.3; early +1.3
+Howard,GG22,1.198,79,7,2,lean +2.2; provisional_rejected -2.1; ticket +0.7
+Wicomico,PP20,1.196,76,5,0,turnout_dem -1.4; turnout_rep -1.4; provisional_rejected -1.4
+St. Mary's,GG22,1.193,79,7,0,early +1.9; provisional_rejected -1.6; mail -1.2
+Dorchester,GP18,1.187,75,5,0,turnout_dem -1.9; mail -1.3; turnout_rep -0.9
+St. Mary's,GP26,1.177,74,6,0,provisional_rejected -1.8; mail_rejected -1.6; early +1.1
+Somerset,PP24,1.171,73,5,1,turnout_rep -2.1; mail -1.1; turnout_dem -1.1
+Cecil,PP20,1.17,72,5,0,turnout_rep +1.9; turnout_dem -1.7; mail_rejected -0.5
+Caroline,PG20,1.157,78,7,0,early +1.6; provisional_rejected -1.6; mail_rejected +1.5
+Garrett,GG26,1.154,77,8,1,provisional_rejected -2.1; lean -1.9; mail -1.0
+Washington,PG24,1.144,76,7,1,mail_rejected -2.3; early +1.5; turnout +1.1
+Charles,PP20,1.144,72,5,0,turnout_dem +1.9; mail +1.1; turnout_rep +1.1
+Allegany,GG26,1.14,75,8,0,mail_rejected +1.9; lean -1.7; mail -1.1
+Cecil,PP24,1.134,71,6,1,turnout_rep +2.5; mail -0.7; early +0.7
+Washington,GG26,1.128,74,8,1,early +2.1; ticket -1.5; mail_rejected +1.5
+Washington,PG20,1.125,74,7,0,mail_rejected +1.6; turnout -1.6; mail -1.4
+Somerset,GP26,1.119,70,6,0,mail_rejected +1.9; mail -1.7; provisional_rejected -0.7
+Dorchester,GP26,1.119,69,6,1,mail -2.6; mail_rejected +0.7; turnout_rep +0.4
+Harford,GG18,1.117,73,7,1,turnout -2.1; provisional_rejected -1.1; ticket -1.0
+Kent,GG18,1.114,72,6,0,turnout -1.7; early -1.2; rolloff -1.2
+Wicomico,PG20,1.112,71,7,1,mail -2.2; early +1.2; provisional_rejected -1.2
+Anne Arundel,PP24,1.107,68,6,0,early -2.0; mail +1.1; turnout_dem +1.0
+Wicomico,GP26,1.105,68,6,1,mail -2.6; turnout_rep +0.8; provisional_rejected -0.3
+Cecil,PG24,1.092,70,8,1,provisional_rejected -2.1; turnout +1.7; lean -0.9
+Calvert,GP22,1.089,67,6,0,mail -1.6; early +1.4; mail_rejected -1.3
+Montgomery,PG20,1.089,69,7,0,early -1.9; turnout +1.4; mail -1.1
+Prince George's,GG26,1.083,69,7,0,lean -1.6; rolloff +1.4; turnout +1.3
+Queen Anne's,GP26,1.081,66,6,1,provisional_rejected -2.2; turnout_rep -1.4; turnout_dem -0.3
+Wicomico,PG24,1.08,68,7,1,provisional_rejected -2.5; mail -1.0; mail_rejected -0.6
+Cecil,GP26,1.079,65,6,1,provisional_rejected -2.5; mail_rejected +0.6; turnout_dem -0.5
+Calvert,PP24,1.079,64,6,0,turnout_rep +1.6; provisional_rejected -1.4; turnout_dem +1.1
+Calvert,PG20,1.078,67,7,1,turnout -2.5; mail_rejected -0.9; provisional_rejected -0.7
+Cecil,GP18,1.075,63,6,0,mail_rejected -1.7; turnout_dem -1.5; provisional_rejected +1.2
+Somerset,PP20,1.058,62,4,0,mail_rejected -1.6; turnout_dem -1.3; turnout_rep -0.5
+Somerset,GG26,1.057,66,7,0,rolloff +1.8; lean -1.6; turnout -0.9
+Baltimore City,PG24,1.04,65,8,0,early -1.5; mail +1.3; ticket -1.1
+Calvert,PG24,1.036,64,7,0,provisional_rejected -1.7; turnout +1.3; early +1.3
+Carroll,GG22,1.035,64,6,0,rolloff -1.3; mail -1.3; early +1.2
+Anne Arundel,GG22,1.026,63,7,0,lean +1.9; provisional_rejected -1.2; early -1.1
+Worcester,GP18,1.019,62,6,0,mail -1.5; mail_rejected -1.4; turnout_dem -1.2
+Howard,PP20,1.017,61,5,0,turnout_dem -1.9; mail +1.1; provisional_rejected -0.6
+Dorchester,GP22,1.015,60,6,0,mail -1.9; provisional_rejected +1.1; early +0.9
+Queen Anne's,GG22,1.014,62,7,1,provisional_rejected -2.5; early +0.5; ticket -0.5
+St. Mary's,PG24,1.003,61,7,0,rolloff +1.8; turnout +1.1; mail -1.0
+Wicomico,PP24,0.992,59,6,0,turnout_rep -1.5; mail -1.4; turnout_dem -1.1
+Frederick,PG24,0.988,60,7,1,mail_rejected -2.3; lean +1.0; mail +0.5
+Cecil,PG20,0.987,60,8,0,provisional_rejected -1.4; mail_rejected +1.3; lean -1.3
+Queen Anne's,PG20,0.98,59,7,0,rolloff +1.6; early +1.5; mail -1.1
+Allegany,GP22,0.979,58,6,0,mail -1.7; turnout_rep -1.1; early +1.0
+Montgomery,GP18,0.976,58,6,0,turnout_dem +1.5; mail_rejected +1.1; turnout_rep +1.0
+Worcester,GP26,0.975,57,6,0,provisional_rejected -1.8; mail -1.4; mail_rejected +0.7
+Howard,PG24,0.974,58,7,0,provisional_rejected -1.9; lean +1.2; turnout -0.9
+Calvert,GP18,0.967,56,6,1,turnout_rep +2.1; provisional_rejected +1.0; turnout_dem -0.3
+Wicomico,GG18,0.964,57,7,0,mail -1.8; turnout -1.2; ticket -1.0
+Baltimore City,GP26,0.963,55,6,0,provisional_rejected -1.7; turnout_dem -1.2; early -0.9
+Talbot,PG20,0.956,56,7,0,mail_rejected +1.9; mail -1.3; early -0.8
+Howard,GG26,0.95,55,7,0,mail +1.5; lean +1.3; provisional_rejected +0.9
+Queen Anne's,PP24,0.95,54,6,0,early +1.8; turnout_rep -1.0; turnout_dem +0.8
+Kent,GG26,0.946,55,8,0,mail_rejected +1.6; provisional_rejected +1.2; early -1.1
+Washington,GP18,0.946,53,6,0,mail_rejected +1.5; turnout_rep -1.0; mail -0.9
+Anne Arundel,PG24,0.944,54,7,0,provisional_rejected -1.7; lean +1.1; mail +0.9
+Garrett,GP18,0.938,52,5,0,turnout_rep -1.7; mail -1.0; turnout_dem -0.6
+St. Mary's,GG26,0.936,53,8,0,rolloff +1.9; early +1.0; mail -0.9
+Talbot,PP24,0.933,52,5,0,early -1.5; turnout_dem +1.0; mail_rejected +0.9
+Queen Anne's,GP18,0.932,51,6,0,turnout_dem -1.5; turnout_rep -1.2; mail_rejected -1.2
+Washington,GP22,0.93,50,6,0,early +1.5; mail -1.3; provisional_rejected +1.0
+Kent,PP24,0.929,49,5,0,mail_rejected -1.5; early -0.9; turnout_rep -0.8
+Allegany,PP24,0.927,48,6,0,early +1.3; mail -1.2; mail_rejected -0.9
+Montgomery,GG22,0.924,52,7,0,mail -1.6; turnout +1.2; provisional_rejected -1.1
+Frederick,GP18,0.922,48,6,0,mail_rejected -1.4; early +1.4; provisional_rejected +0.9
+Baltimore County,GP22,0.921,47,6,0,mail_rejected -1.6; mail +1.3; turnout_rep -0.7
+Dorchester,GG22,0.918,51,7,0,mail -1.8; ticket -1.0; lean -1.0
+Talbot,PG24,0.917,50,7,0,provisional_rejected +1.4; rolloff -1.3; early -1.1
+Prince George's,PG20,0.912,50,7,0,early -1.6; mail +1.1; mail_rejected -0.9
+Queen Anne's,GP22,0.911,46,6,0,turnout_rep -1.9; early +1.1; mail_rejected +0.4
+Harford,PP24,0.908,45,6,0,early +1.6; turnout_rep -1.0; mail -0.9
+Howard,PG20,0.906,49,7,0,lean +1.4; mail_rejected -1.2; rolloff -1.0
+Cecil,GG18,0.905,48,7,0,ticket -1.9; provisional_rejected +1.1; rolloff -0.7
+Baltimore City,PP24,0.903,44,6,0,early -1.5; mail_rejected +1.3; provisional_rejected +0.8
+Talbot,PP20,0.9,43,4,0,mail_rejected +1.7; mail -0.4; turnout_dem +0.3
+Carroll,PG24,0.9,47,7,0,rolloff -1.7; mail_rejected -1.2; early +0.8
+Caroline,PP20,0.9,42,4,0,turnout_dem -1.6; mail +0.6; mail_rejected +0.6
+Baltimore City,GG26,0.893,46,8,0,early -1.4; ticket +1.2; lean -1.2
+Kent,GG22,0.891,45,7,0,ticket -1.6; early -0.9; rolloff -0.9
+Anne Arundel,GG26,0.89,45,8,0,mail_rejected -1.3; provisional_rejected -1.3; rolloff -1.1
+Anne Arundel,GG18,0.889,44,7,0,turnout -1.9; provisional_rejected +1.0; early -0.9
+St. Mary's,PG20,0.888,43,7,0,mail -1.3; mail_rejected -1.1; provisional_rejected -1.1
+Anne Arundel,GP18,0.881,42,6,0,turnout_rep -1.3; turnout_dem -1.2; provisional_rejected -1.1
+Allegany,PG24,0.879,42,7,0,rolloff +1.6; turnout +1.4; lean -0.7
+Dorchester,PG24,0.879,41,7,0,rolloff -1.7; provisional_rejected -0.9; mail_rejected +0.8
+Garrett,GP26,0.875,41,6,0,turnout_dem +1.4; mail -1.2; mail_rejected +0.8
+Charles,GG26,0.87,40,8,0,rolloff +1.5; ticket +1.1; provisional_rejected +0.9
+Queen Anne's,GG18,0.868,40,7,1,turnout -2.1; rolloff +0.7; lean -0.5
+Calvert,PP20,0.867,40,4,0,turnout_dem +1.6; turnout_rep +0.6; mail_rejected -0.3
+Dorchester,PP20,0.862,39,4,0,turnout_dem -1.7; mail -0.2; mail_rejected -0.1
+Talbot,GP22,0.861,38,6,0,provisional_rejected +1.5; turnout_dem +1.1; mail_rejected -0.7
+Prince George's,GP18,0.853,38,6,0,turnout_rep +1.2; turnout_dem +1.1; provisional_rejected +1.0
+Cecil,GG22,0.85,39,6,0,provisional_rejected -1.5; lean -1.2; turnout +0.6
+Montgomery,GP26,0.847,37,6,0,provisional_rejected -1.6; mail -1.2; mail_rejected -0.5
+Dorchester,GG26,0.844,38,8,0,mail -1.3; lean -1.3; ticket -1.2
+Wicomico,GP22,0.843,36,6,0,mail -1.8; provisional_rejected -0.9; early +0.4
+Baltimore County,PG24,0.842,37,7,0,mail_rejected -1.5; mail +1.3; lean +0.6
+Caroline,GG26,0.833,36,8,0,lean -1.8; ticket +1.0; turnout -0.7
+Baltimore City,GG18,0.833,36,7,0,ticket +1.6; lean -1.0; early -0.9
+Frederick,GG26,0.823,35,8,0,provisional_rejected -1.5; early +1.2; lean +1.1
+Worcester,PP24,0.82,35,6,0,provisional_rejected -1.2; turnout_rep -1.1; mail -0.8
+Caroline,GG18,0.819,34,7,0,turnout -1.4; ticket -1.3; early -1.0
+Calvert,GG22,0.816,33,7,0,early +1.4; provisional_rejected -1.2; lean -0.7
+Kent,PP20,0.812,34,4,0,mail_rejected -1.0; turnout_dem -0.9; turnout_rep -0.8
+Queen Anne's,PP20,0.81,33,4,0,mail_rejected -1.2; turnout_rep -0.9; turnout_dem -0.5
+Charles,GP26,0.809,32,6,0,provisional_rejected +1.5; mail_rejected -0.8; mail +0.6
+Montgomery,PG24,0.807,32,7,0,mail_rejected +1.6; mail -1.0; provisional_rejected +0.8
+Prince George's,PG24,0.806,31,7,0,rolloff +1.6; mail_rejected +0.8; lean -0.8
+Wicomico,GP18,0.803,32,6,0,turnout_rep -1.2; mail -0.9; turnout_dem -0.9
+Frederick,GG18,0.784,31,7,0,mail +1.7; ticket +0.9; early +0.8
+Talbot,GG22,0.783,30,7,0,lean +1.1; ticket +0.9; provisional_rejected -0.8
+Calvert,GP26,0.782,31,6,0,mail_rejected -1.1; turnout_dem +1.0; early +0.9
+Anne Arundel,PP20,0.781,30,5,0,mail_rejected -1.1; provisional_rejected -1.0; mail +0.8
+Prince George's,GP22,0.781,29,6,0,provisional_rejected +1.2; mail +1.0; mail_rejected -1.0
+Kent,GP22,0.777,28,5,0,early -1.4; turnout_dem +0.9; mail -0.6
+Carroll,GG18,0.773,29,7,0,turnout -1.9; lean +0.6; early +0.4
+Harford,GP18,0.771,28,6,0,turnout_dem -1.6; turnout_rep -0.7; early +0.6
+Carroll,GG26,0.768,28,8,0,rolloff -1.4; ticket -0.9; turnout -0.9
+Carroll,PP24,0.765,27,6,0,early +1.2; turnout_dem +1.2; provisional_rejected +0.8
+Calvert,GG18,0.764,27,7,0,turnout -1.5; lean -1.0; rolloff +0.7
+Worcester,GP22,0.761,26,6,0,early -1.2; turnout_rep -1.2; provisional_rejected +0.5
+Harford,GP22,0.757,25,6,0,provisional_rejected -1.3; mail_rejected -0.9; turnout_rep +0.8
+Wicomico,GG26,0.748,26,8,0,mail -1.6; mail_rejected -1.0; lean -0.7
+Frederick,GP22,0.747,24,6,0,early +1.2; turnout_rep -1.1; mail +0.7
+Charles,GG22,0.742,26,7,0,mail +0.9; turnout -0.9; early +0.9
+Allegany,GP26,0.738,23,6,0,mail -1.3; early +0.9; turnout_dem +0.7
+Cecil,GG26,0.734,25,8,0,lean -1.3; provisional_rejected -1.0; mail_rejected -0.8
+Garrett,PG24,0.73,24,7,0,turnout +1.5; provisional_rejected -1.0; mail -0.5
+Worcester,GG18,0.729,23,7,0,turnout -1.1; mail -0.9; provisional_rejected -0.7
+Baltimore County,GP18,0.728,22,6,0,turnout_dem -1.3; turnout_rep +0.8; provisional_rejected -0.7
+Carroll,GP18,0.719,22,6,0,mail -1.0; turnout_rep -1.0; mail_rejected +1.0
+Charles,PP24,0.718,21,6,0,provisional_rejected -1.3; turnout_dem -0.8; mail +0.7
+Talbot,GP26,0.708,20,6,0,turnout_rep -1.3; early -0.8; provisional_rejected +0.6
+Carroll,PG20,0.707,22,7,0,early +1.6; rolloff +0.7; provisional_rejected -0.5
+Charles,GP18,0.706,19,6,0,mail -1.5; turnout_dem -0.6; provisional_rejected +0.5
+Montgomery,GG26,0.701,21,8,0,mail -1.2; turnout +1.0; ticket +0.6
+Baltimore City,GP22,0.7,18,6,0,early -1.1; provisional_rejected -0.7; mail +0.6
+Carroll,GP22,0.7,18,6,0,turnout_dem +1.3; early +1.0; turnout_rep -0.4
+Anne Arundel,PG20,0.697,21,7,0,early +1.2; lean +0.9; provisional_rejected +0.7
+Queen Anne's,GG26,0.697,20,8,0,turnout -1.1; rolloff +0.8; early -0.7
+Harford,GG26,0.696,19,8,0,turnout -1.2; rolloff -0.9; provisional_rejected -0.7
+Montgomery,PP24,0.689,17,6,0,provisional_rejected -1.2; early -0.7; turnout_dem -0.7
+Baltimore County,PP20,0.685,16,5,0,turnout_dem -1.0; turnout_rep +0.9; mail +0.8
+Somerset,PG24,0.684,18,7,0,turnout -1.2; lean -0.9; mail_rejected +0.8
+Howard,GG18,0.682,17,7,0,mail -1.4; ticket +0.8; rolloff -0.7
+Worcester,PP20,0.679,15,5,0,mail -1.1; provisional_rejected -0.8; turnout_dem -0.7
+Talbot,GG18,0.675,17,7,0,mail -0.9; early -0.9; turnout -0.8
+Caroline,GP26,0.675,14,6,0,mail_rejected +1.1; turnout_rep -1.0; early +0.6
+Baltimore County,GG18,0.666,16,7,0,turnout -1.5; early +0.6; lean +0.5
+Dorchester,PP24,0.661,13,5,0,turnout_rep -1.1; mail -0.7; early +0.6
+Prince George's,PP24,0.66,12,6,0,mail +1.4; turnout_dem -0.6; mail_rejected -0.3
+Worcester,PG24,0.656,15,7,0,provisional_rejected -1.5; rolloff -0.6; mail -0.5
+Howard,GP18,0.653,12,6,0,mail_rejected -1.0; mail -1.0; early -0.5
+Charles,GP22,0.652,11,6,0,mail +1.0; turnout_dem -0.7; early +0.7
+Baltimore County,GG26,0.651,14,8,0,turnout -1.0; mail +0.9; rolloff -0.8
+Caroline,GP18,0.651,10,5,0,early -1.0; turnout_dem -0.7; turnout_rep +0.7
+St. Mary's,GG18,0.651,13,7,0,turnout -1.0; rolloff +1.0; lean -0.6
+Carroll,GP26,0.649,9,6,0,mail_rejected +1.2; provisional_rejected +0.8; early +0.5
+Prince George's,GP26,0.646,8,6,0,mail +0.9; provisional_rejected +0.9; mail_rejected -0.7
+Talbot,GG26,0.635,12,8,0,provisional_rejected +1.2; early -1.0; ticket +0.8
+St. Mary's,GP18,0.614,8,6,0,turnout_dem -1.0; mail -0.8; mail_rejected +0.7
+Caroline,GG22,0.606,12,7,0,lean -1.1; provisional_rejected -1.0; mail -0.4
+Howard,PP24,0.604,7,6,0,early -1.3; turnout_rep +0.4; mail -0.4
+Frederick,GG22,0.598,11,7,0,rolloff -1.0; turnout +0.7; early +0.7
+Allegany,GP18,0.584,6,6,0,turnout_dem -0.9; turnout_rep +0.8; mail -0.7
+Baltimore County,PP24,0.574,5,6,0,mail +0.8; mail_rejected -0.7; provisional_rejected +0.7
+Carroll,PP20,0.571,4,5,0,turnout_rep +0.9; mail_rejected -0.6; provisional_rejected -0.6
+Baltimore County,PG20,0.569,10,7,0,mail +1.2; turnout -0.5; rolloff -0.4
+Caroline,GP22,0.559,3,6,0,provisional_rejected +0.9; mail -0.8; early +0.8
+Caroline,PG24,0.547,9,7,0,mail_rejected -1.1; lean -0.7; provisional_rejected -0.4
+Calvert,GG26,0.541,8,8,0,early +1.0; lean -0.8; provisional_rejected -0.6
+Charles,GG18,0.54,7,7,0,ticket +1.2; mail -0.6; lean +0.3
+Charles,PG24,0.54,7,7,0,provisional_rejected -1.0; lean +0.8; rolloff +0.5
+Washington,GG18,0.529,6,7,0,mail +0.8; early +0.7; ticket -0.7
+Cecil,GP22,0.527,2,6,0,mail_rejected +0.9; provisional_rejected +0.6; turnout_rep -0.5
+Harford,GG22,0.515,5,7,0,ticket +0.8; lean +0.8; turnout -0.4
+Kent,PG20,0.513,4,7,0,mail -1.0; rolloff +0.8; lean -0.4
+Kent,PG24,0.503,3,7,0,early -1.2; mail_rejected -0.5; turnout +0.2
+Garrett,GG18,0.498,2,7,0,rolloff +0.9; turnout -0.7; early +0.6
+Talbot,GP18,0.497,2,5,0,mail_rejected -0.8; early -0.7; turnout_rep -0.3
+Harford,PG24,0.49,2,7,0,mail_rejected -0.8; provisional_rejected +0.8; lean +0.4
+Baltimore City,GP18,0.483,1,6,0,mail_rejected -0.9; turnout_rep +0.6; mail -0.4
+Baltimore County,GP26,0.468,0,6,0,turnout_dem -0.7; mail_rejected +0.6; mail +0.6
+Queen Anne's,PG24,0.454,1,7,0,provisional_rejected -0.9; rolloff +0.6; turnout +0.4
+Charles,PG20,0.434,0,7,0,mail +0.7; early +0.5; lean +0.5
